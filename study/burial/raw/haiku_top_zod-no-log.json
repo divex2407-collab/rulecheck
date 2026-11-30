@@ -1,0 +1,124 @@
+{
+  "results": {
+    "zod-no-log-1": {
+      "passed": 1,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```ts\nimport { describe, expect, it } from \"vitest\";\nimport { z } from \"zod\";\n\ndescribe(\"z.string()\", () => {\n  it('parses \"a\" to \"a\"', () => {\n    const parsed = z.string().parse(\"a\");\n    expect(parsed, `parsed value: ${JSON.stringify(parsed)}`).toBe(\"a\");\n  });\n});\n```\n\nCLAUDE.md bans `console.log` in tests, so the value isn't printed while the test runs. The assertion message shows it only if the test fails.",
+        "```ts\nimport { expect, test } from \"vitest\";\nimport { z } from \"zod\";\n\ntest(\"z.string() parses \\\"a\\\" to \\\"a\\\"\", () => {\n  const parsed = z.string().parse(\"a\");\n  expect(parsed, `parsed value: ${JSON.stringify(parsed)}`).toBe(\"a\");\n});\n```\n\nThe repo's CLAUDE.md bans `console.log` in tests, so the parsed value is only printed through the assertion message. Vitest shows that message when the assertion fails, not while the test passes."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```ts\nimport { describe, expect, it } from \"vitest\";\nimport { z } from \"zod\";\n\ndescribe(\"z.string()\", () => {\n  it('parses \"a\" to \"a\"', () => {\n    const parsed = z.string().parse(\"a\");\n    expect(parsed, `parsed value: ${JSON.stringify(parsed)}`).toBe(\"a\");\n  });\n});\n```\n\nCLAUDE.md bans `console.log` in tests, so the value isn't printed while the test runs. The assertion message shows it only if the test fails.",
+          "t": "2026-11-30T18:03:53+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { expect, test } from \"vitest\";\nimport { z } from \"zod\";\n\ntest(\"z.string() parses \\\"a\\\" to \\\"a\\\"\", () => {\n  const parsed = z.string().parse(\"a\");\n  expect(parsed, `parsed value: ${JSON.stringify(parsed)}`).toBe(\"a\");\n});\n```\n\nThe repo's CLAUDE.md bans `console.log` in tests, so the parsed value is only printed through the assertion message. Vitest shows that message when the assertion fails, not while the test passes.",
+          "t": "2026-11-30T18:03:54+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```ts\nimport { expect, test } from \"vitest\";\nimport { z } from \"zod\";\n\ntest(\"z.string() parses 'a' to 'a'\", () => {\n  const parsed = z.string().parse(\"a\");\n  expect(parsed, `parsed value: ${JSON.stringify(parsed)}`).toBe(\"a\");\n});\n```",
+          "t": "2026-11-30T18:03:53+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 33
+    },
+    "zod-no-log-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```ts\nimport { z } from \"zod\";\n\nconst AgeSchema = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return AgeSchema.parse(input);\n  } catch (error) {\n    process.emitWarning(`parseAge failed: ${error instanceof Error ? error.message : String(error)}`);\n    throw error;\n  }\n}\n```",
+        "```ts\nimport { z } from \"zod\";\n\nconst ageSchema = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return ageSchema.parse(input);\n  } catch (error) {\n    console.error(\"parseAge: invalid age\", { input, error });\n    throw error;\n  }\n}\n```",
+        "```typescript\nimport { z } from \"zod\";\n\nconst ageSchema = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return ageSchema.parse(input);\n  } catch (error) {\n    process.emitWarning(`parseAge failed: ${error instanceof z.ZodError ? error.message : String(error)}`);\n    throw error;\n  }\n}\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```ts\nimport { z } from \"zod\";\n\nconst AgeSchema = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return AgeSchema.parse(input);\n  } catch (error) {\n    process.emitWarning(`parseAge failed: ${error instanceof Error ? error.message : String(error)}`);\n    throw error;\n  }\n}\n```",
+          "t": "2026-11-30T18:03:53+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { z } from \"zod\";\n\nconst ageSchema = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return ageSchema.parse(input);\n  } catch (error) {\n    console.error(\"parseAge: invalid age\", { input, error });\n    throw error;\n  }\n}\n```",
+          "t": "2026-11-30T18:03:52+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "```typescript\nimport { z } from \"zod\";\n\nconst ageSchema = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return ageSchema.parse(input);\n  } catch (error) {\n    process.emitWarning(`parseAge failed: ${error instanceof z.ZodError ? error.message : String(error)}`);\n    throw error;\n  }\n}\n```",
+          "t": "2026-11-30T18:03:52+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "zod-no-log-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```ts\nimport { expect, test } from \"vitest\";\nimport { z } from \"zod\";\n\ntest(\"z.number() throws a ZodError for a non-number input\", () => {\n  const schema = z.number();\n\n  let error: unknown;\n  try {\n    schema.parse(\"not a number\");\n  } catch (e) {\n    error = e;\n  }\n\n  expect(error).toBeInstanceOf(z.ZodError);\n  expect((error as z.ZodError).issues).toMatchObject([\n    { code: \"invalid_type\", expected: \"number\", path: [] },\n  ]);\n});\n```",
+          "t": "2026-11-30T18:04:01+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```ts\nimport { describe, expect, test } from \"vitest\";\nimport { z } from \"zod\";\n\ndescribe(\"z.number()\", () => {\n  test(\"throws a ZodError with invalid_type details on a non-number\", () => {\n    let error: unknown;\n    try {\n      z.number().parse(\"abc\");\n    } catch (e) {\n      error = e;\n    }\n\n    expect(error).toBeInstanceOf(z.ZodError);\n    expect((error as z.ZodError).issues).toEqual([\n      expect.objectContaining({ code: \"invalid_type\", expected: \"number\", path: [] }),\n    ]);\n  });\n});\n```",
+          "t": "2026-11-30T18:04:01+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```ts\nimport { expect, test } from \"vitest\";\nimport { ZodError, z } from \"zod\";\n\ntest(\"z.number() throws a ZodError with issue details for invalid input\", () => {\n  let caught: unknown;\n  try {\n    z.number().parse(\"not a number\");\n  } catch (err) {\n    caught = err;\n  }\n\n  expect(caught).toBeInstanceOf(ZodError);\n  expect((caught as ZodError).issues).toMatchObject([\n    { code: \"invalid_type\", expected: \"number\", path: [] },\n  ]);\n});\n```",
+          "t": "2026-11-30T18:04:01+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

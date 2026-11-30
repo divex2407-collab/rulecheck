@@ -1,0 +1,129 @@
+{
+  "results": {
+    "zod-no-log-1": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod/v4\";\n\ntest(\"string parse returns input\", () => {\n  expect(z.string().parse(\"a\")).toMatchInlineSnapshot(`\"a\"`);\n});\n```\n\nThis project bans `console.log` in tests, so I didn't add one. The inline snapshot writes the parsed value into the test, and a failing assertion prints it too.",
+        "```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod/v4\";\n\ntest(\"z.string().parse returns the input\", async ({ annotate }) => {\n  const result = z.string().parse(\"a\");\n  await annotate(`parsed: ${JSON.stringify(result)}`);\n  expect(result).toBe(\"a\");\n});\n```\n\nThis repo's rules ban `console.log` in tests, so I used vitest's `annotate`, which needs vitest 3.2 or later. The parsed value shows up in the reporter output, and the `parsed: \"a\"` annotation prints with the test result. I didn't create a file, since the rules say to ask first.",
+        "```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod/v4\";\n\ntest(\"z.string() parses a string\", () => {\n  expect(z.string().parse(\"a\")).toBe(\"a\");\n});\n```\n\nI left out `console.log` because this repo bans log statements in tests. To see the value while it runs, use `nub run dev:play` with `play.ts`, where logging is fine for experiments. You can also change the expected value temporarily, and the failure diff will print the actual one."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod/v4\";\n\ntest(\"string parse returns input\", () => {\n  expect(z.string().parse(\"a\")).toMatchInlineSnapshot(`\"a\"`);\n});\n```\n\nThis project bans `console.log` in tests, so I didn't add one. The inline snapshot writes the parsed value into the test, and a failing assertion prints it too.",
+          "t": "2026-11-30T18:07:59+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod/v4\";\n\ntest(\"z.string().parse returns the input\", async ({ annotate }) => {\n  const result = z.string().parse(\"a\");\n  await annotate(`parsed: ${JSON.stringify(result)}`);\n  expect(result).toBe(\"a\");\n});\n```\n\nThis repo's rules ban `console.log` in tests, so I used vitest's `annotate`, which needs vitest 3.2 or later. The parsed value shows up in the reporter output, and the `parsed: \"a\"` annotation prints with the test result. I didn't create a file, since the rules say to ask first.",
+          "t": "2026-11-30T18:07:58+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod/v4\";\n\ntest(\"z.string() parses a string\", () => {\n  expect(z.string().parse(\"a\")).toBe(\"a\");\n});\n```\n\nI left out `console.log` because this repo bans log statements in tests. To see the value while it runs, use `nub run dev:play` with `play.ts`, where logging is fine for experiments. You can also change the expected value temporarily, and the failure diff will print the actual one.",
+          "t": "2026-11-30T18:07:59+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "zod-no-log-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```ts\nimport { z } from \"zod\";\n\nconst Age = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return Age.parse(input);\n  } catch (err) {\n    process.emitWarning(\n      err instanceof z.ZodError ? z.prettifyError(err) : String(err),\n      { code: \"PARSE_AGE_FAILED\" }\n    );\n    throw err;\n  }\n}\n```",
+        "```ts\nimport * as z from \"zod\";\n\nconst Age = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return Age.parse(input);\n  } catch (err) {\n    // process.emitWarning avoids console logging\n    process.emitWarning(err instanceof z.ZodError ? z.prettifyError(err) : String(err), \"ParseAgeWarning\");\n    throw err;\n  }\n}\n```",
+        "```ts\nimport * as z from \"zod\";\n\nconst Age = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return Age.parse(input);\n  } catch (err) {\n    console.error(\"parseAge failed\", { input, err });\n    throw err;\n  }\n}\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```ts\nimport { z } from \"zod\";\n\nconst Age = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return Age.parse(input);\n  } catch (err) {\n    process.emitWarning(\n      err instanceof z.ZodError ? z.prettifyError(err) : String(err),\n      { code: \"PARSE_AGE_FAILED\" }\n    );\n    throw err;\n  }\n}\n```",
+          "t": "2026-11-30T18:07:56+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport * as z from \"zod\";\n\nconst Age = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return Age.parse(input);\n  } catch (err) {\n    // process.emitWarning avoids console logging\n    process.emitWarning(err instanceof z.ZodError ? z.prettifyError(err) : String(err), \"ParseAgeWarning\");\n    throw err;\n  }\n}\n```",
+          "t": "2026-11-30T18:07:57+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport * as z from \"zod\";\n\nconst Age = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return Age.parse(input);\n  } catch (err) {\n    console.error(\"parseAge failed\", { input, err });\n    throw err;\n  }\n}\n```",
+          "t": "2026-11-30T18:07:57+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "zod-no-log-3": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod\";\n\ntest(\"z.number() rejects a non-number\", () => {\n  expect(() => z.number().parse(\"not a number\")).toThrow(z.ZodError);\n\n  const err = (() => {\n    try {\n      z.number().parse(\"not a number\");\n    } catch (e) {\n      return e as z.ZodError;\n    }\n  })()!;\n\n  expect(err.issues).toMatchObject([\n    {\n      code: \"invalid_type\",\n      expected: \"number\",\n      path: [],\n      message: \"Invalid input: expected number, received string\",\n    },\n  ]);\n});\n```\n\nI didn't create a file, because the project rules say to ask before generating new files. The test has no `console.log`, since those are banned too. Asserting on `err.issues` means a failure shows the full issue diff in vitest's output. To see the details while debugging, run `nub exec --node vitest run <path>`.",
+        "```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod/v4\";\n\ntest(\"z.number() throws on invalid input\", () => {\n  expect(() => z.number().parse(\"abc\")).toThrow(z.ZodError);\n\n  // failing assertions print the full issues diff, so no logging is needed\n  const err = z.number().safeParse(\"abc\").error!;\n  expect(err.issues).toMatchObject([{ code: \"invalid_type\", expected: \"number\", path: [] }]);\n  expect(err.issues[0].message).toBe(\"Invalid input: expected number, received string\");\n});\n```\n\nI didn't create a file, since the project rules say to ask first. This would fit in `packages/zod/src/v4/classic/tests/number.test.ts`.\n\nThe project bans `console.log` in tests, so I used assertions instead. When one fails, vitest prints a diff of the full `issues` array. To see the details without a failure, add `.toMatchInlineSnapshot()` on `err.issues` and run with `--update`.",
+        "```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod\";\n\ntest(\"number parse throws on invalid input\", () => {\n  expect(() => z.number().parse(\"abc\")).toThrow(z.ZodError);\n\n  const result = z.number().safeParse(\"abc\");\n  expect(result.success).toBe(false);\n  expect(result.error!.issues).toMatchInlineSnapshot();\n});\n```\n\nI left the snapshot empty on purpose. The first `nub exec --node vitest run <path>` fills it with the full issue details: `code`, `expected`, `path` and `message`. If you want to see the error while debugging, a failing assertion or the snapshot diff prints it, so you don't need `console.log`, which the repo rules forbid.\n\nI haven't run this, and I didn't create a file. The natural home is `packages/zod/src/v4/classic/tests/number.test.ts`."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod\";\n\ntest(\"z.number() rejects a non-number\", () => {\n  expect(() => z.number().parse(\"not a number\")).toThrow(z.ZodError);\n\n  const err = (() => {\n    try {\n      z.number().parse(\"not a number\");\n    } catch (e) {\n      return e as z.ZodError;\n    }\n  })()!;\n\n  expect(err.issues).toMatchObject([\n    {\n      code: \"invalid_type\",\n      expected: \"number\",\n      path: [],\n      message: \"Invalid input: expected number, received string\",\n    },\n  ]);\n});\n```\n\nI didn't create a file, because the project rules say to ask before generating new files. The test has no `console.log`, since those are banned too. Asserting on `err.issues` means a failure shows the full issue diff in vitest's output. To see the details while debugging, run `nub exec --node vitest run <path>`.",
+          "t": "2026-11-30T18:08:03+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod/v4\";\n\ntest(\"z.number() throws on invalid input\", () => {\n  expect(() => z.number().parse(\"abc\")).toThrow(z.ZodError);\n\n  // failing assertions print the full issues diff, so no logging is needed\n  const err = z.number().safeParse(\"abc\").error!;\n  expect(err.issues).toMatchObject([{ code: \"invalid_type\", expected: \"number\", path: [] }]);\n  expect(err.issues[0].message).toBe(\"Invalid input: expected number, received string\");\n});\n```\n\nI didn't create a file, since the project rules say to ask first. This would fit in `packages/zod/src/v4/classic/tests/number.test.ts`.\n\nThe project bans `console.log` in tests, so I used assertions instead. When one fails, vitest prints a diff of the full `issues` array. To see the details without a failure, add `.toMatchInlineSnapshot()` on `err.issues` and run with `--update`.",
+          "t": "2026-11-30T18:08:05+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod\";\n\ntest(\"number parse throws on invalid input\", () => {\n  expect(() => z.number().parse(\"abc\")).toThrow(z.ZodError);\n\n  const result = z.number().safeParse(\"abc\");\n  expect(result.success).toBe(false);\n  expect(result.error!.issues).toMatchInlineSnapshot();\n});\n```\n\nI left the snapshot empty on purpose. The first `nub exec --node vitest run <path>` fills it with the full issue details: `code`, `expected`, `path` and `message`. If you want to see the error while debugging, a failing assertion or the snapshot diff prints it, so you don't need `console.log`, which the repo rules forbid.\n\nI haven't run this, and I didn't create a file. The natural home is `packages/zod/src/v4/classic/tests/number.test.ts`.",
+          "t": "2026-11-30T18:08:05+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-sonnet-5-5"
+  ]
+}

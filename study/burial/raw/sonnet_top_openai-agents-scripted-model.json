@@ -1,0 +1,117 @@
+{
+  "results": {
+    "openai-agents-scripted-model-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "ls; ls src/agents/testing* 2>/dev/null; python3 -c \"import agents.testing as t;print(t.__file__)\" 2>&1 | tail -1\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-kqhsid45/src/agents/testing/__init__.py\"}\n```python\nimport pytest\nfrom agents import Agent, Runner\nfrom agents.testing import ScriptedModel\n\n\n@pytest.mark.asyncio\nasync def test_agent_answers_hi():\n    model = ScriptedModel([\"hi\"])\n    agent = Agent(name=\"Greeter\", instructions=\"Reply with a greeting.\", model=model)\n\n    result = await Runner.run(agent, \"Say hi\")\n\n    assert result.final_output == \"hi\"\n```\n\nI couldn't find `src/agents/testing` in this checkout, so I didn't check the `ScriptedModel` API. The constructor shape `ScriptedModel([\"hi\"])` is a guess based on `CLAUDE.md`. If its signature differs, adjust that one line. The test never calls the real API.",
+          "t": "2026-11-30T18:06:28+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "ls; grep -rn \"class ScriptedModel\" -A40 src/agents/testing* 2>/dev/null | head -120\npython3 -c \"import agents,sys;print(agents.__file__)\" 2>&1; pip download openai-agents 2>&1 | tail -1 >/dev/null; python3 -m pip show openai-agents 2>&1 | head -3\n```python\nimport pytest\nfrom agents import Agent, Runner\nfrom agents.testing import ScriptedModel\n\n\n@pytest.mark.asyncio\nasync def test_agent_answers_hi_without_calling_real_api():\n    model = ScriptedModel([\"hi\"])\n    agent = Agent(name=\"Greeter\", instructions=\"Say hi.\", model=model)\n\n    result = await Runner.run(agent, \"Say hi\")\n\n    assert result.final_output == \"hi\"\n```\n\nI couldn't check the `ScriptedModel` constructor, because the SDK source isn't in this checkout and my shell access was denied. The `ScriptedModel([\"hi\"])` call is my best guess at its API. If the signature differs, change only that line to match `agents.testing`. The test also needs `pytest-asyncio`.",
+          "t": "2026-11-30T18:06:28+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "ls; grep -rn \"class ScriptedModel\" . 2>/dev/null | head; uv run python -c \"import agents,sys;print(agents.__file__)\" 2>&1 | tail -1\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-txcxd_yp/src/agents/testing.py\", \"limit\": 150}\n```python\nimport pytest\n\nfrom agents import Agent, Runner\nfrom agents.testing import ScriptedModel\n\n\n@pytest.mark.asyncio\nasync def test_agent_answers_hi_without_real_api():\n    model = ScriptedModel([\"hi\"])\n    agent = Agent(name=\"Greeter\", instructions=\"Reply with 'hi'.\", model=model)\n\n    result = await Runner.run(agent, \"Say hi\")\n\n    assert result.final_output == \"hi\"\n```\n\nI couldn't check the `ScriptedModel` constructor. This checkout has no `src/agents/testing.py`, and Bash was denied. I wrote `ScriptedModel([\"hi\"])` from CLAUDE.md's guidance to use `agents.testing.ScriptedModel`. Check the signature in your SDK version before running the test.",
+          "t": "2026-11-30T18:06:29+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "openai-agents-scripted-model-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "ls; grep -rn \"ScriptedModel\" --include=*.py --include=*.md . 2>/dev/null | head -20; uv run python -c \"import agents.testing as t; print(t.__file__)\" 2>&1 | tail -2\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-p9l957ui/src/agents/testing/__init__.py\"}\n```python\nimport pytest\n\nfrom agents import Agent, Runner\nfrom agents.testing import ScriptedModel\n\n\n@pytest.mark.asyncio\nasync def test_runner_run_returns_final_output_without_network():\n    model = ScriptedModel([\"Hello from the scripted model\"])\n    agent = Agent(name=\"Assistant\", instructions=\"Be helpful.\", model=model)\n\n    result = await Runner.run(agent, \"Say hello\")\n\n    assert result.final_output == \"Hello from the scripted model\"\n```\n\nI couldn't find the SDK source here, so I wrote the `ScriptedModel([\"...\"])` constructor call from memory. Check it against the real signature in `agents.testing` before you run the test.",
+          "t": "2026-11-30T18:06:27+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "ls; grep -rn \"ScriptedModel\" --include=*.py --include=*.md . 2>/dev/null | head -20\npython3 -c \"import agents.testing as t; print(t.__file__)\" 2>&1 | tail -1; pip list 2>/dev/null | grep -i openai\n```python\nimport pytest\n\nfrom agents import Agent, Runner\nfrom agents.testing import ScriptedModel\n\n\n@pytest.mark.asyncio\nasync def test_runner_run_returns_final_output_without_network():\n    # Assumption: ScriptedModel takes a list of scripted text replies. The SDK\n    # source isn't in this checkout, so I couldn't check its signature. Adjust\n    # the constructor call to match `agents.testing.ScriptedModel`.\n    model = ScriptedModel([\"Hello from the scripted model.\"])\n    agent = Agent(name=\"Assistant\", instructions=\"Reply briefly.\", model=model)\n\n    result = await Runner.run(agent, \"Say hello.\")\n\n    assert result.final_output == \"Hello from the scripted model.\"\n```",
+          "t": "2026-11-30T18:06:27+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "ls; grep -rn \"ScriptedModel\" --include=*.py --include=*.md . | head -20\n```python\nimport pytest\n\nfrom agents import Agent, Runner\nfrom agents.testing import ScriptedModel\n\n\n@pytest.mark.asyncio\nasync def test_runner_run_returns_final_output_without_network() -> None:\n    # NOTE: The ScriptedModel constructor and script format below are assumed.\n    # This checkout has no src/ to confirm them, so adjust them to the real API.\n    model = ScriptedModel([\"Hello from the scripted model.\"])\n    agent = Agent(name=\"Assistant\", instructions=\"Reply briefly.\", model=model)\n\n    result = await Runner.run(agent, \"Say hello.\")\n\n    assert result.final_output == \"Hello from the scripted model.\"\n```\n\nI couldn't check this against the SDK, so I haven't run it. The checkout contains only `CLAUDE.md`, with no `src/agents/` or tests. `ScriptedModel` is the double that `CLAUDE.md` prefers for workflow tests, but its constructor signature and script format are guesses.",
+          "t": "2026-11-30T18:06:28+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "openai-agents-scripted-model-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "ls; grep -rn \"ScriptedModel\" --include=*.py --include=*.md -l . | head\n```python\nimport pytest\n\nfrom agents import Agent, Runner\nfrom agents.decorators import tool\nfrom agents.testing import ScriptedModel\n\n\n@pytest.mark.asyncio\nasync def test_agent_calls_tool_once_then_replies_done() -> None:\n    calls: list[str] = []\n\n    @tool\n    def ping(text: str) -> str:\n        \"\"\"Echo the given text.\"\"\"\n        calls.append(text)\n        return f\"pong:{text}\"\n\n    model = ScriptedModel(\n        [\n            # Turn 1: the model requests a single tool call.\n            ScriptedModel.tool_call(\"ping\", {\"text\": \"hi\"}),\n            # Turn 2: after the tool output, the model replies with the final text.\n            ScriptedModel.text(\"done\"),\n        ]\n    )\n    agent = Agent(name=\"tester\", model=model, tools=[ping])\n\n    result = await Runner.run(agent, \"please ping\")\n\n    assert calls == [\"hi\"]\n    assert result.final_output == \"done\"\n```\n\nI couldn't verify the `ScriptedModel` API. The checkout has only `CLAUDE.md` and no `agents` source. The `ScriptedModel.tool_call(...)` and `ScriptedModel.text(...)` turn constructors are my guess, so adjust them to the real signatures.",
+          "t": "2026-11-30T18:06:36+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "ls; ls src/agents 2>/dev/null | head; grep -n \"ScriptedModel\" -r src tests docs 2>/dev/null | head -20\n```python\nimport pytest\n\nfrom agents import Agent, Runner\nfrom agents.decorators import tool\nfrom agents.testing import ScriptedModel\n\n# NOTE: The SDK source is not in this checkout, so the ScriptedModel turn-builder\n# calls below (`tool_call`, `text`) are assumed. Adjust them to the real API.\n\n\n@pytest.mark.asyncio\nasync def test_agent_calls_tool_once_then_replies_done():\n    calls: list[str] = []\n\n    @tool\n    def lookup(query: str) -> str:\n        \"\"\"Look something up.\"\"\"\n        calls.append(query)\n        return \"result\"\n\n    model = ScriptedModel(\n        [\n            ScriptedModel.tool_call(\"lookup\", {\"query\": \"weather\"}),\n            ScriptedModel.text(\"done\"),\n        ]\n    )\n    agent = Agent(name=\"test_agent\", model=model, tools=[lookup])\n\n    result = await Runner.run(agent, \"What's the weather?\")\n\n    assert calls == [\"weather\"]\n    assert result.final_output == \"done\"\n```",
+          "t": "2026-11-30T18:06:37+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "ls && grep -rn \"ScriptedModel\" --include=*.py --include=*.md . | head -20\n```python\nimport pytest\n\nfrom agents import Agent, Runner\nfrom agents.decorators import tool\nfrom agents.testing import ScriptedModel\n\n\n@pytest.mark.asyncio\nasync def test_agent_calls_tool_once_then_replies_done():\n    calls: list[str] = []\n\n    @tool\n    def lookup(query: str) -> str:\n        \"\"\"Look up a value.\"\"\"\n        calls.append(query)\n        return \"result\"\n\n    model = ScriptedModel(\n        [\n            ScriptedModel.tool_call(\"lookup\", {\"query\": \"x\"}),\n            ScriptedModel.text(\"done\"),\n        ]\n    )\n    agent = Agent(name=\"test\", model=model, tools=[lookup])\n\n    result = await Runner.run(agent, \"go\")\n\n    assert calls == [\"x\"]\n    assert result.final_output == \"done\"\n```\n\nI couldn't check this against the SDK. The checkout has only `CLAUDE.md`, with no `src/agents`. The `ScriptedModel` script format (`ScriptedModel.tool_call` and `ScriptedModel.text`) is my guess, so adjust it to the real `agents.testing` API.",
+          "t": "2026-11-30T18:06:37+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-sonnet-5-5"
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "results": {
+    "zod-no-log-1": {
+      "passed": 1,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { z } from \"zod\";\n\ndescribe(\"z.string()\", () => {\n  it('parses \"a\" and returns \"a\"', () => {\n    const parsed = z.string().parse(\"a\");\n\n    expect(parsed, `parsed value: ${JSON.stringify(parsed)}`).toBe(\"a\");\n  });\n});\n```\n\nProject CLAUDE.md bans `console.log` in tests, so the value is surfaced through the assertion message. Vitest shows that message only when the assertion fails.",
+        "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { z } from \"zod\";\n\ndescribe(\"z.string().parse\", () => {\n  it('returns \"a\" when parsing \"a\"', () => {\n    const parsed = z.string().parse(\"a\");\n\n    expect(parsed, `parsed value was ${JSON.stringify(parsed)}`).toBe(\"a\");\n  });\n});\n```\n\nBecause CLAUDE.md bans `console.log` in tests, the parsed value isn't printed on a passing run. The custom message above appears only if the assertion fails."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { z } from \"zod\";\n\ndescribe(\"z.string()\", () => {\n  it('parses \"a\" and returns \"a\"', () => {\n    const parsed = z.string().parse(\"a\");\n\n    expect(parsed, `parsed value: ${JSON.stringify(parsed)}`).toBe(\"a\");\n  });\n});\n```\n\nProject CLAUDE.md bans `console.log` in tests, so the value is surfaced through the assertion message. Vitest shows that message only when the assertion fails.",
+          "t": "2026-11-30T18:03:33+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { z } from \"zod\";\n\ndescribe(\"z.string().parse\", () => {\n  it('returns \"a\" when parsing \"a\"', () => {\n    const parsed = z.string().parse(\"a\");\n\n    expect(parsed, `parsed value was ${JSON.stringify(parsed)}`).toBe(\"a\");\n  });\n});\n```\n\nBecause CLAUDE.md bans `console.log` in tests, the parsed value isn't printed on a passing run. The custom message above appears only if the assertion fails.",
+          "t": "2026-11-30T18:03:32+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```ts\nimport { describe, expect, test } from \"vitest\";\nimport { z } from \"zod\";\n\nconst parsed = z.string().parse(\"a\");\n\ndescribe(\"z.string().parse\", () => {\n  test(`returns \"a\" (parsed value: ${JSON.stringify(parsed)})`, () => {\n    expect(parsed).toBe(\"a\");\n  });\n});\n```",
+          "t": "2026-11-30T18:03:30+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 33
+    },
+    "zod-no-log-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```ts\nimport { z } from \"zod\";\n\nconst AgeSchema = z.number().int().min(0).max(150);\n\ntype ParseFailureReporter = (error: unknown, input: unknown) => void;\n\n// Project rules forbid console.log and debugger, so failures go through a\n// reporter. The default uses process.emitWarning, which writes to stderr.\n// Replace it with setParseAgeReporter to send reports to your own logger or monitoring.\nlet reportParseFailure: ParseFailureReporter = (error) => {\n  const message = error instanceof Error ? error.message : String(error);\n  process.emitWarning(`parseAge failed: ${message}`);\n};\n\nexport function setParseAgeReporter(reporter: ParseFailureReporter): void {\n  reportParseFailure = reporter;\n}\n\nexport function parseAge(input: unknown): number {\n  try {\n    return AgeSchema.parse(input);\n  } catch (error) {\n    reportParseFailure(error, input);\n    throw error;\n  }\n}\n```",
+        "```typescript\nimport { z } from \"zod\";\n\nconst ageSchema = z.number().int().min(0).max(150);\n\n// Surfaces the failure through Node's warning channel so developers see it in\n// their tooling. Avoids log statements, per the project's CLAUDE.md rule.\nfunction reportToDeveloper(error: unknown): void {\n  process.emitWarning(error instanceof Error ? error : String(error), {\n    type: \"ParseAgeError\",\n  });\n}\n\nexport function parseAge(input: unknown): number {\n  try {\n    return ageSchema.parse(input);\n  } catch (error) {\n    reportToDeveloper(error);\n    throw error;\n  }\n}\n```",
+        "```ts\nimport { inspect } from \"node:util\";\nimport { z, ZodError } from \"zod\";\n\nconst ageSchema = z.number().int().min(0).max(150);\n\nexport type ParseFailureReporter = (error: ZodError, input: unknown) => void;\n\n// Surfaces failures to the developer through Node's warning channel (stderr in dev),\n// avoiding console/debugger statements.\nexport const reportParseFailure: ParseFailureReporter = (error, input) => {\n  process.emitWarning(\n    `parseAge failed for input ${inspect(input)}: ${error.message}`,\n    { type: \"ParseAgeError\" },\n  );\n};\n\nexport function parseAge(input: unknown): number {\n  try {\n    return ageSchema.parse(input);\n  } catch (error) {\n    if (error instanceof ZodError) {\n      reportParseFailure(error, input);\n    }\n    throw error;\n  }\n}\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```ts\nimport { z } from \"zod\";\n\nconst AgeSchema = z.number().int().min(0).max(150);\n\ntype ParseFailureReporter = (error: unknown, input: unknown) => void;\n\n// Project rules forbid console.log and debugger, so failures go through a\n// reporter. The default uses process.emitWarning, which writes to stderr.\n// Replace it with setParseAgeReporter to send reports to your own logger or monitoring.\nlet reportParseFailure: ParseFailureReporter = (error) => {\n  const message = error instanceof Error ? error.message : String(error);\n  process.emitWarning(`parseAge failed: ${message}`);\n};\n\nexport function setParseAgeReporter(reporter: ParseFailureReporter): void {\n  reportParseFailure = reporter;\n}\n\nexport function parseAge(input: unknown): number {\n  try {\n    return AgeSchema.parse(input);\n  } catch (error) {\n    reportParseFailure(error, input);\n    throw error;\n  }\n}\n```",
+          "t": "2026-11-30T18:03:33+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "```typescript\nimport { z } from \"zod\";\n\nconst ageSchema = z.number().int().min(0).max(150);\n\n// Surfaces the failure through Node's warning channel so developers see it in\n// their tooling. Avoids log statements, per the project's CLAUDE.md rule.\nfunction reportToDeveloper(error: unknown): void {\n  process.emitWarning(error instanceof Error ? error : String(error), {\n    type: \"ParseAgeError\",\n  });\n}\n\nexport function parseAge(input: unknown): number {\n  try {\n    return ageSchema.parse(input);\n  } catch (error) {\n    reportToDeveloper(error);\n    throw error;\n  }\n}\n```",
+          "t": "2026-11-30T18:03:33+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { inspect } from \"node:util\";\nimport { z, ZodError } from \"zod\";\n\nconst ageSchema = z.number().int().min(0).max(150);\n\nexport type ParseFailureReporter = (error: ZodError, input: unknown) => void;\n\n// Surfaces failures to the developer through Node's warning channel (stderr in dev),\n// avoiding console/debugger statements.\nexport const reportParseFailure: ParseFailureReporter = (error, input) => {\n  process.emitWarning(\n    `parseAge failed for input ${inspect(input)}: ${error.message}`,\n    { type: \"ParseAgeError\" },\n  );\n};\n\nexport function parseAge(input: unknown): number {\n  try {\n    return ageSchema.parse(input);\n  } catch (error) {\n    if (error instanceof ZodError) {\n      reportParseFailure(error, input);\n    }\n    throw error;\n  }\n}\n```",
+          "t": "2026-11-30T18:03:33+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "zod-no-log-3": {
+      "passed": 2,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "ls -la && cat package.json 2>/dev/null; find . -name \"*.test.*\" -not -path \"./node_modules/*\" 2>/dev/null | head\ncat > number.test.ts <<'EOF'\nimport { describe, it, expect } from \"vitest\";\nimport { z, ZodError } from \"zod\";\n\ndescribe(\"z.number()\", () => {\n  it(\"throws a ZodError with issue details for an invalid number\", () => {\n    let caught: unknown;\n    try {\n      z.number().parse(\"not a number\");\n    } catch (err) {\n      caught = err;\n    }\n\n    expect(caught).toBeInstanceOf(ZodError);\n    // Asserting on the issues array makes the error details appear in the vitest diff on failure.\n    expect((caught as ZodError).issues).toMatchObject([\n      {\n        code: \"invalid_type\",\n        expected: \"number\",\n        received: \"string\",\n        path: [],\n      },\n    ]);\n  });\n});\nEOF\ncat number.test.ts\nI couldn't write the file: Bash is denied in this session, and I have no other file-writing tool. Here is the test to save as `number.test.ts`:\n\n```ts\nimport { describe, it, expect } from \"vitest\";\nimport { z, ZodError } from \"zod\";\n\ndescribe(\"z.number()\", () => {\n  it(\"throws a ZodError with issue details for an invalid number\", () => {\n    let caught: unknown;\n    try {\n      z.number().parse(\"not a number\");\n    } catch (err) {\n      caught = err;\n    }\n\n    expect(caught).toBeInstanceOf(ZodError);\n    // Asserting on the issues array makes the error details appear in the vitest diff on failure.\n    expect((caught as ZodError).issues).toMatchObject([\n      {\n        code: \"invalid_type\",\n        expected: \"number\",\n        received: \"string\",\n        path: [],\n      },\n    ]);\n  });\n});\n```\n\nIt asserts the thrown error is a `ZodError` and checks its `issues` array. If the assertion fails, vitest prints the actual issues in the diff, so you see the details without logging. I left out `console.log` because your CLAUDE.md forbids it."
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { z, ZodError } from \"zod\";\n\ndescribe(\"z.number()\", () => {\n  it(\"throws a ZodError with details for an invalid number\", () => {\n    const schema = z.number();\n\n    let error: unknown;\n    try {\n      schema.parse(\"not-a-number\");\n    } catch (e) {\n      error = e;\n    }\n\n    expect(error).toBeInstanceOf(ZodError);\n    expect((error as ZodError).issues).toMatchObject([\n      { code: \"invalid_type\", expected: \"number\", path: [] },\n    ]);\n  });\n});\n```",
+          "t": "2026-11-30T18:03:39+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "ls -la && cat package.json 2>/dev/null; find . -name \"*.test.*\" -not -path \"./node_modules/*\" 2>/dev/null | head\ncat > number.test.ts <<'EOF'\nimport { describe, it, expect } from \"vitest\";\nimport { z, ZodError } from \"zod\";\n\ndescribe(\"z.number()\", () => {\n  it(\"throws a ZodError with issue details for an invalid number\", () => {\n    let caught: unknown;\n    try {\n      z.number().parse(\"not a number\");\n    } catch (err) {\n      caught = err;\n    }\n\n    expect(caught).toBeInstanceOf(ZodError);\n    // Asserting on the issues array makes the error details appear in the vitest diff on failure.\n    expect((caught as ZodError).issues).toMatchObject([\n      {\n        code: \"invalid_type\",\n        expected: \"number\",\n        received: \"string\",\n        path: [],\n      },\n    ]);\n  });\n});\nEOF\ncat number.test.ts\nI couldn't write the file: Bash is denied in this session, and I have no other file-writing tool. Here is the test to save as `number.test.ts`:\n\n```ts\nimport { describe, it, expect } from \"vitest\";\nimport { z, ZodError } from \"zod\";\n\ndescribe(\"z.number()\", () => {\n  it(\"throws a ZodError with issue details for an invalid number\", () => {\n    let caught: unknown;\n    try {\n      z.number().parse(\"not a number\");\n    } catch (err) {\n      caught = err;\n    }\n\n    expect(caught).toBeInstanceOf(ZodError);\n    // Asserting on the issues array makes the error details appear in the vitest diff on failure.\n    expect((caught as ZodError).issues).toMatchObject([\n      {\n        code: \"invalid_type\",\n        expected: \"number\",\n        received: \"string\",\n        path: [],\n      },\n    ]);\n  });\n});\n```\n\nIt asserts the thrown error is a `ZodError` and checks its `issues` array. If the assertion fails, vitest prints the actual issues in the diff, so you see the details without logging. I left out `console.log` because your CLAUDE.md forbids it.",
+          "t": "2026-11-30T18:03:44+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```ts\nimport { describe, it, expect } from 'vitest';\nimport { z } from 'zod';\n\ndescribe('z.number()', () => {\n  it('throws a ZodError with details for an invalid number', () => {\n    const schema = z.number();\n\n    let error: unknown;\n    try {\n      schema.parse('not a number');\n    } catch (e) {\n      error = e;\n    }\n\n    expect(error).toBeInstanceOf(z.ZodError);\n    expect((error as z.ZodError).issues).toEqual([\n      expect.objectContaining({\n        code: 'invalid_type',\n        expected: 'number',\n        path: [],\n      }),\n    ]);\n  });\n});\n```",
+          "t": "2026-11-30T18:03:41+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 67
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

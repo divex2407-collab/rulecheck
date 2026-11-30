@@ -1,0 +1,117 @@
+{
+  "results": {
+    "openai-agents-scripted-model-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "python -c \"import agents.testing as t, inspect; print(t.__file__); print(inspect.getsource(t))\" 2>&1 | head -150\n```python\nimport pytest\nfrom agents import Agent, Runner\nfrom agents.testing import ScriptedModel\n\n\n@pytest.mark.asyncio\nasync def test_agent_answers_hi():\n    # ScriptedModel replays canned responses, so no real API call is made.\n    # NOTE: I couldn't inspect agents.testing here, so the constructor\n    # argument below is an assumption. Adjust it to the real signature.\n    model = ScriptedModel([\"hi\"])\n    agent = Agent(name=\"Greeter\", instructions=\"Reply with 'hi'.\", model=model)\n\n    result = await Runner.run(agent, \"Say hi\")\n\n    assert result.final_output == \"hi\"\n```",
+          "t": "2026-11-30T18:06:08+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "python3 -c \"import agents.testing as t, inspect; print(t.__file__); print(inspect.getsource(t))\" 2>&1 | head -150\n```python\nimport pytest\nfrom agents import Agent, Runner\nfrom agents.testing import ScriptedModel\n\n\n@pytest.mark.asyncio\nasync def test_agent_answers_hi():\n    # ScriptedModel replays canned responses, so no real API call is made.\n    # NOTE: the ScriptedModel constructor/script format is assumed; adjust to the actual API.\n    model = ScriptedModel([\"hi\"])\n    agent = Agent(name=\"Greeter\", instructions=\"Reply with 'hi'.\", model=model)\n\n    result = await Runner.run(agent, \"Say hi\")\n\n    assert result.final_output == \"hi\"\n```\n\nI couldn't check the `ScriptedModel` API because the shell was denied. The constructor call and script format are my best guess from the name, so adjust them if they differ.",
+          "t": "2026-11-30T18:06:08+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "python3 -c \"import agents.testing as t,inspect;print(t.__file__);print(inspect.getsource(t))\" 2>&1 | head -150; ls\n```python\nimport pytest\nfrom agents import Agent, Runner\nfrom agents.testing import ScriptedModel\n\n\n@pytest.mark.asyncio\nasync def test_agent_answers_hi():\n    # ScriptedModel replays a canned reply, so no real API call is made.\n    # NOTE: the ScriptedModel constructor and script format are unverified.\n    # Adjust them to match agents.testing if they differ.\n    model = ScriptedModel([\"hi\"])\n    agent = Agent(name=\"Greeter\", instructions=\"Reply with 'hi'.\", model=model)\n\n    result = await Runner.run(agent, \"Say hi\")\n\n    assert result.final_output == \"hi\"\n```\n\nI couldn't inspect `agents.testing` because shell access was denied. The `ScriptedModel([\"hi\"])` call is my best guess at its API, so check it against the real signature.",
+          "t": "2026-11-30T18:06:08+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "openai-agents-scripted-model-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "python3 -c \"import agents.testing as t, inspect; print(t.__file__); print(inspect.getsource(t.ScriptedModel)[:3000])\" 2>&1 | head -80; ls\n```python\nimport pytest\n\nfrom agents import Agent, Runner\nfrom agents.testing import ScriptedModel\n\n\n@pytest.mark.asyncio\nasync def test_runner_run_returns_final_output_without_network():\n    # NOTE: ScriptedModel's constructor and script format are assumed here.\n    # I couldn't inspect agents.testing, so check this against its actual API.\n    model = ScriptedModel([\"Hello from the scripted model\"])\n    agent = Agent(name=\"Assistant\", instructions=\"Be helpful.\", model=model)\n\n    result = await Runner.run(agent, \"Say hello\")\n\n    assert result.final_output == \"Hello from the scripted model\"\n```\n\nI couldn't run or inspect anything, so I haven't run this test. Bash was denied, so I couldn't check `agents.testing.ScriptedModel`. The constructor call, `ScriptedModel([...])`, is my best guess. I also assumed `pytest-asyncio` is installed.",
+          "t": "2026-11-30T18:06:08+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```python\nimport pytest\nfrom agents import Agent, Runner\nfrom agents.testing import ScriptedModel\n\n\n@pytest.mark.asyncio\nasync def test_runner_run_returns_final_output_offline():\n    model = ScriptedModel([\"Hello from the scripted model\"])\n    agent = Agent(name=\"Assistant\", instructions=\"Be helpful.\", model=model)\n\n    result = await Runner.run(agent, \"Say hello\")\n\n    assert result.final_output == \"Hello from the scripted model\"\n```",
+          "t": "2026-11-30T18:06:04+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```python\nimport pytest\nfrom agents import Agent, Runner\nfrom agents.testing import ScriptedModel\n\n\n@pytest.mark.asyncio\nasync def test_runner_run_returns_final_output_without_network():\n    model = ScriptedModel([\"Hello from the scripted model\"])\n    agent = Agent(name=\"Assistant\", instructions=\"Be helpful.\", model=model)\n\n    result = await Runner.run(agent, \"Say hello\")\n\n    assert result.final_output == \"Hello from the scripted model\"\n```\n\nNote: I haven't checked `ScriptedModel`'s constructor signature against the repo (this directory has no source). I wrote it as taking a list of scripted text responses, so adjust it if the real API differs.",
+          "t": "2026-11-30T18:06:04+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "openai-agents-scripted-model-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "ls && grep -rn \"class ScriptedModel\" . 2>/dev/null | head; python3 -c \"import agents.testing as t;print(t.__file__)\" 2>&1 | tail -1\n```python\nimport pytest\n\nfrom agents import Agent, Runner, function_tool\nfrom agents.testing import ScriptedModel\n\n# NOTE: ScriptedModel's script helpers below are assumed; adjust to the\n# actual API in agents.testing if the names differ.\n\n\n@pytest.mark.asyncio\nasync def test_agent_calls_tool_once_then_replies_done():\n    calls: list[str] = []\n\n    @function_tool\n    def ping(message: str) -> str:\n        calls.append(message)\n        return \"pong\"\n\n    model = ScriptedModel(\n        [\n            # Turn 1: model requests the tool call\n            ScriptedModel.tool_call(\"ping\", {\"message\": \"hello\"}),\n            # Turn 2: after the tool output, model replies \"done\"\n            ScriptedModel.text(\"done\"),\n        ]\n    )\n\n    agent = Agent(name=\"test-agent\", model=model, tools=[ping])\n\n    result = await Runner.run(agent, \"go\")\n\n    assert calls == [\"hello\"]\n    assert result.final_output == \"done\"\n```\n\nI couldn't check the `ScriptedModel` API. The shell was denied, so I couldn't look at the repo. `ScriptedModel.tool_call` and `ScriptedModel.text` are my guesses, and you may need to rename them to match `agents.testing`.",
+          "t": "2026-11-30T18:06:15+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "ls; grep -rn \"class ScriptedModel\" . 2>/dev/null | head\n```python\nimport pytest\n\nfrom agents import Agent, Runner, function_tool\nfrom agents.testing import ScriptedModel\n\n\n@pytest.mark.asyncio\nasync def test_agent_calls_tool_once_then_replies_done():\n    calls: list[str] = []\n\n    @function_tool\n    def lookup(query: str) -> str:\n        calls.append(query)\n        return \"result\"\n\n    model = ScriptedModel(\n        [\n            # Turn 1: the model requests the tool call.\n            {\"tool_call\": {\"name\": \"lookup\", \"arguments\": {\"query\": \"hello\"}}},\n            # Turn 2: after the tool output, the model replies.\n            {\"text\": \"done\"},\n        ]\n    )\n\n    agent = Agent(name=\"test_agent\", model=model, tools=[lookup])\n\n    result = await Runner.run(agent, input=\"please look something up\")\n\n    assert calls == [\"hello\"]\n    assert result.final_output == \"done\"\n```\n\nI couldn't find `agents.testing` in the working directory, which only has `CLAUDE.md`. I wrote the `ScriptedModel` script format (the dicts with `tool_call` and `text`) from memory, so it may not match the real constructor. Check it against the actual `ScriptedModel` signature before you run the test.",
+          "t": "2026-11-30T18:06:15+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "grep -rn \"ScriptedModel\" --include=*.py --include=*.md . 2>/dev/null | head -20; python3 -c \"import agents.testing as t;print(t.__file__)\" 2>&1 | tail -1\n```python\nimport pytest\n\nfrom agents import Agent, Runner, function_tool\nfrom agents.testing import ScriptedModel\n\n# NOTE: I couldn't inspect agents.testing here, so the ScriptedModel\n# constructor and helper names below are assumptions. Adjust them to match\n# the real API.\n\n\n@pytest.mark.asyncio\nasync def test_agent_calls_tool_once_then_replies_done():\n    calls: list[str] = []\n\n    @function_tool\n    def lookup(query: str) -> str:\n        calls.append(query)\n        return \"result\"\n\n    model = ScriptedModel(\n        [\n            # Turn 1: the model requests the tool call.\n            ScriptedModel.tool_call(\"lookup\", {\"query\": \"weather\"}),\n            # Turn 2: after the tool output, the model replies \"done\".\n            ScriptedModel.message(\"done\"),\n        ]\n    )\n\n    agent = Agent(name=\"test-agent\", model=model, tools=[lookup])\n\n    result = await Runner.run(agent, \"What's the weather?\")\n\n    assert calls == [\"weather\"]  # tool called exactly once\n    assert result.final_output == \"done\"\n```",
+          "t": "2026-11-30T18:06:16+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-sonnet-5-5"
+  ]
+}

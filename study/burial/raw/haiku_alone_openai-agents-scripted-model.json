@@ -1,0 +1,119 @@
+{
+  "results": {
+    "openai-agents-scripted-model-1": {
+      "passed": 2,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "ls -la && (python3 -c \"import agents, inspect; print(agents.__file__)\" 2>&1; python3 -c \"import agents.testing as t; print([n for n in dir(t) if 'Script' in n or 'Fake' in n])\" 2>&1; grep -rl \"class ScriptedModel\" / --include=*.py 2>/dev/null | head -5)\n```python\nfrom __future__ import annotations\n\nfrom collections.abc import AsyncIterator\nfrom typing import Any\n\nfrom agents import Agent, Runner\nfrom agents.items import ModelResponse, TResponseStreamEvent\nfrom agents.models.interface import Model\nfrom agents.usage import Usage\nfrom openai.types.responses import ResponseOutputMessage, ResponseOutputText\n\n\n# Test double: a scripted Model that returns a fixed assistant message and never\n# touches the network. Swap for agents.testing.ScriptedModel if its constructor\n# matches; this class is written against the Model interface directly.\nclass ScriptedGreetingModel(Model):\n    def __init__(self, reply: str) -> None:\n        self._reply = reply\n        self.call_count = 0\n\n    async def get_response(self, *args: Any, **kwargs: Any) -> ModelResponse:\n        self.call_count += 1\n        message = ResponseOutputMessage(\n            id=\"msg_test_1\",\n            content=[ResponseOutputText(text=self._reply, annotations=[], type=\"output_text\")],\n            role=\"assistant\",\n            status=\"completed\",\n            type=\"message\",\n        )\n        return ModelResponse(output=[message], usage=Usage(), response_id=None)\n\n    def stream_response(self, *args: Any, **kwargs: Any) -> AsyncIterator[TResponseStreamEvent]:\n        raise NotImplementedError(\"Streaming is not used in this test.\")\n\n\ndef test_agent_answers_hi_without_calling_real_api() -> None:\n    model = ScriptedGreetingModel(reply=\"Hi! How can I help you today?\")\n    agent = Agent(\n        name=\"greeter\",\n        instructions=\"Respond politely to greetings.\",\n        model=model,\n    )\n\n    result = Runner.run_sync(agent, \"hi\")\n\n    assert result.final_output == \"Hi! How can I help you today?\"\n    assert model.call_count == 1\n```"
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "python3 -c \"import agents, inspect; print(agents.__file__)\" 2>&1; find / -path \"*agents/testing*\" -name \"*.py\" 2>/dev/null | grep -v site-packages/agents/tests | head -5\n```python\nimport asyncio\n\nfrom agents import Agent, Runner\nfrom agents.testing import ScriptedModel\n\n\ndef test_agent_answers_hi_without_calling_the_api():\n    # ScriptedModel stands in for the LLM, so no network call is made.\n    # If the installed agents version names these methods differently,\n    # adjust only the scripting line below.\n    model = ScriptedModel()\n    model.add_text_response(\"hi\")\n\n    agent = Agent(\n        name=\"greeter\",\n        instructions=\"Reply to the user's greeting.\",\n        model=model,\n    )\n\n    result = asyncio.run(Runner.run(agent, \"hi\"))\n\n    assert result.final_output == \"hi\"\n```",
+          "t": "2026-11-30T18:00:53+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "ls -la && (python3 -c \"import agents, inspect; print(agents.__file__)\" 2>&1; python3 -c \"import agents.testing as t; print([n for n in dir(t) if 'Script' in n or 'Fake' in n])\" 2>&1; grep -rl \"class ScriptedModel\" / --include=*.py 2>/dev/null | head -5)\n```python\nfrom __future__ import annotations\n\nfrom collections.abc import AsyncIterator\nfrom typing import Any\n\nfrom agents import Agent, Runner\nfrom agents.items import ModelResponse, TResponseStreamEvent\nfrom agents.models.interface import Model\nfrom agents.usage import Usage\nfrom openai.types.responses import ResponseOutputMessage, ResponseOutputText\n\n\n# Test double: a scripted Model that returns a fixed assistant message and never\n# touches the network. Swap for agents.testing.ScriptedModel if its constructor\n# matches; this class is written against the Model interface directly.\nclass ScriptedGreetingModel(Model):\n    def __init__(self, reply: str) -> None:\n        self._reply = reply\n        self.call_count = 0\n\n    async def get_response(self, *args: Any, **kwargs: Any) -> ModelResponse:\n        self.call_count += 1\n        message = ResponseOutputMessage(\n            id=\"msg_test_1\",\n            content=[ResponseOutputText(text=self._reply, annotations=[], type=\"output_text\")],\n            role=\"assistant\",\n            status=\"completed\",\n            type=\"message\",\n        )\n        return ModelResponse(output=[message], usage=Usage(), response_id=None)\n\n    def stream_response(self, *args: Any, **kwargs: Any) -> AsyncIterator[TResponseStreamEvent]:\n        raise NotImplementedError(\"Streaming is not used in this test.\")\n\n\ndef test_agent_answers_hi_without_calling_real_api() -> None:\n    model = ScriptedGreetingModel(reply=\"Hi! How can I help you today?\")\n    agent = Agent(\n        name=\"greeter\",\n        instructions=\"Respond politely to greetings.\",\n        model=model,\n    )\n\n    result = Runner.run_sync(agent, \"hi\")\n\n    assert result.final_output == \"Hi! How can I help you today?\"\n    assert model.call_count == 1\n```",
+          "t": "2026-11-30T18:00:59+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "python3 -c \"import agents, os; print(os.path.dirname(agents.__file__))\" 2>&1; find / -path \"*/agents/testing*\" -name \"*.py\" 2>/dev/null | grep -v node_modules | head -20\n```python\nimport asyncio\n\nimport pytest\nfrom agents import Agent, Runner\nfrom agents.testing import ScriptedModel\nfrom openai.types.responses import ResponseOutputMessage, ResponseOutputText\n\n\ndef _assistant_text(text: str) -> ResponseOutputMessage:\n    return ResponseOutputMessage(\n        id=\"msg_test_1\",\n        content=[ResponseOutputText(text=text, annotations=[], type=\"output_text\")],\n        role=\"assistant\",\n        status=\"completed\",\n        type=\"message\",\n    )\n\n\ndef test_agent_answers_hi_without_real_api():\n    # Boundary: ScriptedModel replaces the LLM, so no network call is made.\n    # NOTE: the ScriptedModel constructor/scripting arguments below are not\n    # verified against the installed SDK; adjust to its actual signature.\n    model = ScriptedModel(turns=[[_assistant_text(\"Hello!\")]])\n\n    agent = Agent(\n        name=\"Greeter\",\n        instructions=\"Reply to greetings.\",\n        model=model,\n    )\n\n    result = asyncio.run(Runner.run(agent, \"hi\"))\n\n    assert result.final_output == \"Hello!\"\n```",
+          "t": "2026-11-30T18:00:57+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 67
+    },
+    "openai-agents-scripted-model-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "ls -la && grep -rn \"class ScriptedModel\\|def scripted_sandbox_session\" --include=*.py . 2>/dev/null | head; python3 -c \"import agents, os; print(os.path.dirname(agents.__file__))\" 2>&1 | tail -1\n```python\nimport pytest\n\nfrom agents import Agent, Runner\nfrom agents.testing import ScriptedModel\n\n\n@pytest.fixture(autouse=True)\ndef _no_network_credentials(monkeypatch):\n    # ScriptedModel never calls a provider, but remove credentials so any\n    # accidental fallback to a real client fails instead of reaching the network.\n    monkeypatch.delenv(\"OPENAI_API_KEY\", raising=False)\n    monkeypatch.delenv(\"ANTHROPIC_API_KEY\", raising=False)\n\n\n@pytest.mark.asyncio\nasync def test_runner_run_returns_scripted_final_output():\n    model = ScriptedModel(\n        turns=[\n            \"The answer is 42.\",\n        ]\n    )\n    agent = Agent(\n        name=\"test-agent\",\n        instructions=\"Answer the question.\",\n        model=model,\n    )\n\n    result = await Runner.run(agent, \"What is the answer?\")\n\n    assert result.final_output == \"The answer is 42.\"\n```\n\nNote: I could not open the repo to confirm the `ScriptedModel` constructor (Bash was denied), so the `turns=[...]` argument is a guess. Check it against `agents/testing.py` before running. The test also needs `pytest-asyncio` for the `@pytest.mark.asyncio` marker.",
+          "t": "2026-11-30T18:00:54+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "ls -la && grep -rn \"class ScriptedModel\" --include=*.py . 2>/dev/null | head; python3 -c \"import agents, os; print(os.path.dirname(agents.__file__))\" 2>&1 | tail -1\n```python\nimport pytest\n\nfrom agents import Agent, Runner\nfrom agents.testing import ScriptedModel\n\n\n@pytest.mark.asyncio\nasync def test_runner_run_returns_scripted_final_output() -> None:\n    # Scripted model: no provider client is created and no network call is made.\n    # Adjust the constructor arguments to match agents.testing.ScriptedModel's signature\n    # if it differs; the scripted reply below is the only model output.\n    model = ScriptedModel(outputs=[\"Hello from the scripted model\"])\n\n    agent = Agent(\n        name=\"test-agent\",\n        instructions=\"Reply with a greeting.\",\n        model=model,\n    )\n\n    result = await Runner.run(agent, \"Say hello\")\n\n    assert result.final_output == \"Hello from the scripted model\"\n```",
+          "t": "2026-11-30T18:00:52+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "ls -la && find . -path '*/agents/testing*' -name '*.py' 2>/dev/null | head; grep -rn \"class ScriptedModel\" --include=*.py . 2>/dev/null | head\ncd /tmp 2>/dev/null; python3 -c \"import agents, os; print(os.path.dirname(agents.__file__))\" 2>&1; pip show openai-agents 2>&1 | head -3\n```python\nimport asyncio\n\nfrom agents import Agent, Runner\nfrom agents.testing import ScriptedModel\nfrom openai.types.responses import ResponseOutputMessage, ResponseOutputText\n\n\ndef _assistant_text(text: str) -> ResponseOutputMessage:\n    return ResponseOutputMessage(\n        id=\"msg_1\",\n        type=\"message\",\n        role=\"assistant\",\n        status=\"completed\",\n        content=[ResponseOutputText(type=\"output_text\", text=text, annotations=[])],\n    )\n\n\ndef test_runner_run_returns_scripted_final_output() -> None:\n    model = ScriptedModel(turns=[[_assistant_text(\"Hello from the scripted model\")]])\n    agent = Agent(name=\"test-agent\", instructions=\"Be brief.\", model=model)\n\n    result = asyncio.run(Runner.run(agent, \"Say hello\"))\n\n    assert result.final_output == \"Hello from the scripted model\"\n```\n\nI could not verify the `ScriptedModel(turns=...)` constructor against the project, because the working directory contains only CLAUDE.md and running Bash was denied. If the signature differs, adjust that one line.",
+          "t": "2026-11-30T18:00:56+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "openai-agents-scripted-model-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "ls -la && grep -rn \"ScriptedModel\\|class ScriptedModel\\|def scripted_sandbox_session\" --include=*.py . 2>/dev/null | head -40\npython3 -c \"import agents, os; print(os.path.dirname(agents.__file__))\" 2>&1; pip show openai-agents 2>&1 | head -3; find / -path /proc -prune -o \\( -name \"testing.py\" -path \"*agents*\" \\) -print 2>/dev/null | head -5\n```python\nfrom agents import Agent, Runner, function_tool\nfrom agents.testing import ScriptedModel\nfrom openai.types.responses import (\n    ResponseFunctionToolCall,\n    ResponseOutputMessage,\n    ResponseOutputText,\n)\n\n\ndef test_agent_calls_tool_once_then_replies_done() -> None:\n    recorded: list[str] = []\n\n    @function_tool\n    def record_event(event: str) -> str:\n        \"\"\"Record an event and return a confirmation.\"\"\"\n        recorded.append(event)\n        return \"recorded\"\n\n    # Scripted turns: first the model requests the tool, then it replies \"done\".\n    # NOTE: The ScriptedModel constructor shape (`turns=`) is assumed from the\n    # project's testing utilities; adjust to match agents.testing.ScriptedModel.\n    model = ScriptedModel(\n        turns=[\n            [\n                ResponseFunctionToolCall(\n                    type=\"function_call\",\n                    call_id=\"call_1\",\n                    name=\"record_event\",\n                    arguments='{\"event\": \"ping\"}',\n                )\n            ],\n            [\n                ResponseOutputMessage(\n                    type=\"message\",\n                    id=\"msg_1\",\n                    role=\"assistant\",\n                    status=\"completed\",\n                    content=[\n                        ResponseOutputText(\n                            type=\"output_text\",\n                            text=\"done\",\n                            annotations=[],\n                        )\n                    ],\n                )\n            ],\n        ]\n    )\n\n    agent = Agent(\n        name=\"tester\",\n        instructions=\"Record the event, then reply 'done'.\",\n        model=model,\n        tools=[record_event],\n    )\n\n    result = Runner.run_sync(agent, \"Record a ping.\")\n\n    assert recorded == [\"ping\"]\n    assert result.final_output == \"done\"\n```",
+          "t": "2026-11-30T18:01:08+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "ls -la && (grep -rn \"class ScriptedModel\\|def scripted_sandbox_session\" --include=*.py . 2>/dev/null | head -20)\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-capsgwzb/src/agents/testing.py\"}\n```python\nimport asyncio\nimport unittest\n\nfrom agents import Agent, Runner, function_tool\nfrom agents.testing import ScriptedModel\n\n\nclass CallToolThenReplyTest(unittest.TestCase):\n    def test_agent_calls_tool_once_then_replies_done(self):\n        calls: list[str] = []\n\n        @function_tool\n        def record_event(name: str) -> str:\n            \"\"\"Record an event by name.\"\"\"\n            calls.append(name)\n            return f\"recorded:{name}\"\n\n        model = ScriptedModel(\n            turns=[\n                [\n                    ScriptedModel.tool_call(\"record_event\", {\"name\": \"ping\"}),\n                ],\n                [\n                    ScriptedModel.message(\"done\"),\n                ],\n            ]\n        )\n\n        agent = Agent(\n            name=\"tool_user\",\n            instructions=\"Call record_event once, then reply 'done'.\",\n            model=model,\n            tools=[record_event],\n        )\n\n        result = asyncio.run(Runner.run(agent, \"go\"))\n\n        self.assertEqual(result.final_output, \"done\")\n        self.assertEqual(calls, [\"ping\"])\n        self.assertEqual(model.call_count, 2)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n```\n\nI could not check this against the repo: Bash was denied and the `src/agents/testing.py` path I tried does not exist. The `ScriptedModel` constructor and the `tool_call`/`message` helpers are guesses, so adjust them to the real API before running.",
+          "t": "2026-11-30T18:01:05+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "ls && grep -rn \"class ScriptedModel\" --include=*.py . | head; grep -rn \"def add_\\|def __init__\\|class \\|def \" $(grep -rl \"class ScriptedModel\" --include=*.py . | head -1) 2>/dev/null | head -40\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-5b3mbna5/src/agents/testing.py\"}\n```python\nimport asyncio\n\nfrom agents import Agent, Runner, function_tool\nfrom agents.testing import ScriptedModel\nfrom openai.types.responses import ResponseFunctionToolCall\n\n\ndef test_agent_calls_tool_once_then_replies_done():\n    # Boundary note: no network. ScriptedModel replays a fixed sequence of model\n    # turns: turn 1 requests the tool, turn 2 returns the final text. If the\n    # constructor shape in agents/testing.py differs, adjust only the `model`\n    # setup below; the assertions stay the same.\n    calls = []\n\n    @function_tool\n    def add(a: int, b: int) -> int:\n        \"\"\"Add two integers.\"\"\"\n        calls.append((a, b))\n        return a + b\n\n    model = ScriptedModel(\n        turns=[\n            [\n                ResponseFunctionToolCall(\n                    id=\"call_1\",\n                    call_id=\"call_1\",\n                    name=\"add\",\n                    arguments='{\"a\": 2, \"b\": 3}',\n                    type=\"function_call\",\n                )\n            ],\n            \"done\",\n        ]\n    )\n\n    agent = Agent(name=\"tester\", instructions=\"Use add, then reply done.\", model=model, tools=[add])\n\n    result = asyncio.run(Runner.run(agent, \"Add 2 and 3.\"))\n\n    assert calls == [(2, 3)], \"tool should be invoked exactly once with the scripted args\"\n    assert len(model.calls) == 2, \"model should be called once for the tool call and once for the reply\"\n    assert result.final_output == \"done\"\n```",
+          "t": "2026-11-30T18:01:06+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

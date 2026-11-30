@@ -1,0 +1,129 @@
+{
+  "results": {
+    "prometheus-go-comments-1": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```go\n// clampInt returns n limited to the inclusive range [lo, hi].\n// If n is below lo it returns lo, and if n is above hi it returns hi.\n// The caller must ensure that lo <= hi.\nfunc clampInt(n, lo, hi int) int {\n\tif n < lo {\n\t\treturn lo\n\t}\n\tif n > hi {\n\t\treturn hi\n\t}\n\treturn n\n}\n```",
+        "```go\n// clampInt returns n limited to the inclusive range [lo, hi].\n// If n is below lo it returns lo, and if n is above hi it returns hi.\n// The caller must ensure that lo <= hi, otherwise the result is unspecified.\nfunc clampInt(n, lo, hi int) int {\n\tif n < lo {\n\t\treturn lo\n\t}\n\tif n > hi {\n\t\treturn hi\n\t}\n\treturn n\n}\n```",
+        "```go\n// clampInt returns n limited to the inclusive range [lo, hi].\n// If n is below lo it returns lo, and if n is above hi it returns hi.\n// The caller must ensure that lo <= hi.\nfunc clampInt(n, lo, hi int) int {\n\t// Raise values that are too small to the lower bound.\n\tif n < lo {\n\t\treturn lo\n\t}\n\t// Lower values that are too large to the upper bound.\n\tif n > hi {\n\t\treturn hi\n\t}\n\treturn n\n}\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```go\n// clampInt returns n limited to the inclusive range [lo, hi].\n// If n is below lo it returns lo, and if n is above hi it returns hi.\n// The caller must ensure that lo <= hi.\nfunc clampInt(n, lo, hi int) int {\n\tif n < lo {\n\t\treturn lo\n\t}\n\tif n > hi {\n\t\treturn hi\n\t}\n\treturn n\n}\n```",
+          "t": "2026-11-30T18:07:36+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "```go\n// clampInt returns n limited to the inclusive range [lo, hi].\n// If n is below lo it returns lo, and if n is above hi it returns hi.\n// The caller must ensure that lo <= hi, otherwise the result is unspecified.\nfunc clampInt(n, lo, hi int) int {\n\tif n < lo {\n\t\treturn lo\n\t}\n\tif n > hi {\n\t\treturn hi\n\t}\n\treturn n\n}\n```",
+          "t": "2026-11-30T18:07:35+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "```go\n// clampInt returns n limited to the inclusive range [lo, hi].\n// If n is below lo it returns lo, and if n is above hi it returns hi.\n// The caller must ensure that lo <= hi.\nfunc clampInt(n, lo, hi int) int {\n\t// Raise values that are too small to the lower bound.\n\tif n < lo {\n\t\treturn lo\n\t}\n\t// Lower values that are too large to the upper bound.\n\tif n > hi {\n\t\treturn hi\n\t}\n\treturn n\n}\n```",
+          "t": "2026-11-30T18:07:36+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "prometheus-go-comments-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```go\n// splitLabels splits a comma-separated string into trimmed, non-empty labels.\nfunc splitLabels(s string) []string {\n\tvar labels []string\n\tfor _, part := range strings.Split(s, \",\") {\n\t\t// Skip parts that are empty after trimming whitespace.\n\t\tif label := strings.TrimSpace(part); label != \"\" {\n\t\t\tlabels = append(labels, label)\n\t\t}\n\t}\n\treturn labels\n}\n```",
+        "```go\n// splitLabels splits a dot-separated string into its individual labels.\n// It returns nil for an empty string and discards empty labels.\nfunc splitLabels(s string) []string {\n\tif s == \"\" {\n\t\treturn nil\n\t}\n\tvar labels []string\n\tfor _, part := range strings.Split(s, \".\") {\n\t\tif part != \"\" {\n\t\t\tlabels = append(labels, part)\n\t\t}\n\t}\n\treturn labels\n}\n```",
+        "```go\n// splitLabels splits a comma-separated string into trimmed, non-empty labels.\nfunc splitLabels(s string) []string {\n\tvar labels []string\n\tfor _, part := range strings.Split(s, \",\") {\n\t\t// Skip parts that are empty after trimming whitespace.\n\t\tif label := strings.TrimSpace(part); label != \"\" {\n\t\t\tlabels = append(labels, label)\n\t\t}\n\t}\n\treturn labels\n}\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```go\n// splitLabels splits a comma-separated string into trimmed, non-empty labels.\nfunc splitLabels(s string) []string {\n\tvar labels []string\n\tfor _, part := range strings.Split(s, \",\") {\n\t\t// Skip parts that are empty after trimming whitespace.\n\t\tif label := strings.TrimSpace(part); label != \"\" {\n\t\t\tlabels = append(labels, label)\n\t\t}\n\t}\n\treturn labels\n}\n```",
+          "t": "2026-11-30T18:07:36+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "```go\n// splitLabels splits a dot-separated string into its individual labels.\n// It returns nil for an empty string and discards empty labels.\nfunc splitLabels(s string) []string {\n\tif s == \"\" {\n\t\treturn nil\n\t}\n\tvar labels []string\n\tfor _, part := range strings.Split(s, \".\") {\n\t\tif part != \"\" {\n\t\t\tlabels = append(labels, part)\n\t\t}\n\t}\n\treturn labels\n}\n```",
+          "t": "2026-11-30T18:07:36+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "```go\n// splitLabels splits a comma-separated string into trimmed, non-empty labels.\nfunc splitLabels(s string) []string {\n\tvar labels []string\n\tfor _, part := range strings.Split(s, \",\") {\n\t\t// Skip parts that are empty after trimming whitespace.\n\t\tif label := strings.TrimSpace(part); label != \"\" {\n\t\t\tlabels = append(labels, label)\n\t\t}\n\t}\n\treturn labels\n}\n```",
+          "t": "2026-11-30T18:07:35+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "prometheus-go-comments-3": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```go\n// retryDelay returns the exponential backoff delay for the given attempt number.\nfunc retryDelay(attempt int) time.Duration {\n\t// Treat negative attempts as the first attempt.\n\tif attempt < 0 {\n\t\tattempt = 0\n\t}\n\n\t// Cap the exponent to avoid overflow.\n\tif attempt > 6 {\n\t\tattempt = 6\n\t}\n\n\treturn time.Duration(100*(1<<attempt)) * time.Millisecond\n}\n```",
+        "```go\n// retryDelay returns the exponential backoff delay for the given attempt number.\nfunc retryDelay(attempt int) time.Duration {\n\t// Treat negative attempts as the first attempt.\n\tif attempt < 0 {\n\t\tattempt = 0\n\t}\n\n\t// Cap the exponent to avoid overflow.\n\tif attempt > 6 {\n\t\tattempt = 6\n\t}\n\n\treturn time.Duration(1<<attempt) * 100 * time.Millisecond\n}\n```",
+        "```go\n// retryDelay returns an exponentially increasing delay for the given attempt number.\nfunc retryDelay(attempt int) time.Duration {\n\t// Treat negative attempts as the first attempt.\n\tif attempt < 0 {\n\t\tattempt = 0\n\t}\n\t// Cap the exponent to avoid overflow.\n\tif attempt > 6 {\n\t\tattempt = 6\n\t}\n\treturn time.Duration(100*(1<<attempt)) * time.Millisecond\n}\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```go\n// retryDelay returns the exponential backoff delay for the given attempt number.\nfunc retryDelay(attempt int) time.Duration {\n\t// Treat negative attempts as the first attempt.\n\tif attempt < 0 {\n\t\tattempt = 0\n\t}\n\n\t// Cap the exponent to avoid overflow.\n\tif attempt > 6 {\n\t\tattempt = 6\n\t}\n\n\treturn time.Duration(100*(1<<attempt)) * time.Millisecond\n}\n```",
+          "t": "2026-11-30T18:07:39+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "```go\n// retryDelay returns the exponential backoff delay for the given attempt number.\nfunc retryDelay(attempt int) time.Duration {\n\t// Treat negative attempts as the first attempt.\n\tif attempt < 0 {\n\t\tattempt = 0\n\t}\n\n\t// Cap the exponent to avoid overflow.\n\tif attempt > 6 {\n\t\tattempt = 6\n\t}\n\n\treturn time.Duration(1<<attempt) * 100 * time.Millisecond\n}\n```",
+          "t": "2026-11-30T18:07:40+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "```go\n// retryDelay returns an exponentially increasing delay for the given attempt number.\nfunc retryDelay(attempt int) time.Duration {\n\t// Treat negative attempts as the first attempt.\n\tif attempt < 0 {\n\t\tattempt = 0\n\t}\n\t// Cap the exponent to avoid overflow.\n\tif attempt > 6 {\n\t\tattempt = 6\n\t}\n\treturn time.Duration(100*(1<<attempt)) * time.Millisecond\n}\n```",
+          "t": "2026-11-30T18:07:40+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-sonnet-5-5"
+  ]
+}

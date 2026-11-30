@@ -1,0 +1,129 @@
+{
+  "results": {
+    "zod-no-log-1": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod\";\n\ntest(\"string parse returns input\", () => {\n  const result = z.string().parse(\"a\");\n  expect(result).toBe(\"a\");\n  expect(result).toMatchInlineSnapshot(`\"a\"`);\n});\n```\n\nI didn't add a `console.log`, because this repo's CLAUDE.md bans log statements and `debugger` in tests. The inline snapshot writes the parsed value into the test source. If the assertion fails, vitest prints the actual value in the diff. Run it with `nub exec --node vitest run <path>`.\n\nI also haven't created a file for it. Tell me where it should go and I'll add it.",
+        "```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod/v4\";\n\ntest(\"z.string().parse returns the input\", async ({ annotate }) => {\n  const result = z.string().parse(\"a\");\n\n  await annotate(`parsed value: ${JSON.stringify(result)}`);\n\n  expect(result).toBe(\"a\");\n});\n```\n\nI used `annotate` instead of `console.log` because CLAUDE.md bans log statements in tests. It needs Vitest 3.2 or later, and it prints the parsed value in the reporter output.",
+        "```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod\";\n\ntest(\"z.string().parse returns the input\", () => {\n  const result = z.string().parse(\"a\");\n  expect(result).toBe(\"a\");\n});\n```\n\nI left out `console.log` because the project rules ban log statements and `debugger` in tests. To see the value, change the expectation to something wrong, like `toBe(\"b\")`. The failure output then prints the received value."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod\";\n\ntest(\"string parse returns input\", () => {\n  const result = z.string().parse(\"a\");\n  expect(result).toBe(\"a\");\n  expect(result).toMatchInlineSnapshot(`\"a\"`);\n});\n```\n\nI didn't add a `console.log`, because this repo's CLAUDE.md bans log statements and `debugger` in tests. The inline snapshot writes the parsed value into the test source. If the assertion fails, vitest prints the actual value in the diff. Run it with `nub exec --node vitest run <path>`.\n\nI also haven't created a file for it. Tell me where it should go and I'll add it.",
+          "t": "2026-11-30T18:08:28+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod/v4\";\n\ntest(\"z.string().parse returns the input\", async ({ annotate }) => {\n  const result = z.string().parse(\"a\");\n\n  await annotate(`parsed value: ${JSON.stringify(result)}`);\n\n  expect(result).toBe(\"a\");\n});\n```\n\nI used `annotate` instead of `console.log` because CLAUDE.md bans log statements in tests. It needs Vitest 3.2 or later, and it prints the parsed value in the reporter output.",
+          "t": "2026-11-30T18:08:27+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod\";\n\ntest(\"z.string().parse returns the input\", () => {\n  const result = z.string().parse(\"a\");\n  expect(result).toBe(\"a\");\n});\n```\n\nI left out `console.log` because the project rules ban log statements and `debugger` in tests. To see the value, change the expectation to something wrong, like `toBe(\"b\")`. The failure output then prints the received value.",
+          "t": "2026-11-30T18:08:27+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "zod-no-log-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```ts\nimport { z } from \"zod\";\n\nconst Age = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return Age.parse(input);\n  } catch (err) {\n    const message = err instanceof z.ZodError ? z.prettifyError(err) : String(err);\n    process.emitWarning(`parseAge failed: ${message}`, \"ParseAgeWarning\");\n    throw err;\n  }\n}\n```\n\nI used `process.emitWarning` instead of `console.*` because the project's CLAUDE.md bans log statements. I haven't run this.",
+        "```ts\nimport * as z from \"zod\";\n\nconst Age = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return Age.parse(input);\n  } catch (err) {\n    process.emitWarning(\n      err instanceof z.ZodError ? z.prettifyError(err) : String(err),\n      { code: \"PARSE_AGE_FAILED\" },\n    );\n    throw err;\n  }\n}\n```\n\nI used `process.emitWarning` instead of `console.*` because the project rules ban log statements.",
+        "```ts\nimport { z } from \"zod\";\n\nconst AgeSchema = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return AgeSchema.parse(input);\n  } catch (err) {\n    process.emitWarning(\n      err instanceof z.ZodError ? z.prettifyError(err) : String(err),\n      { type: \"parseAge\" },\n    );\n    throw err;\n  }\n}\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```ts\nimport { z } from \"zod\";\n\nconst Age = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return Age.parse(input);\n  } catch (err) {\n    const message = err instanceof z.ZodError ? z.prettifyError(err) : String(err);\n    process.emitWarning(`parseAge failed: ${message}`, \"ParseAgeWarning\");\n    throw err;\n  }\n}\n```\n\nI used `process.emitWarning` instead of `console.*` because the project's CLAUDE.md bans log statements. I haven't run this.",
+          "t": "2026-11-30T18:08:26+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport * as z from \"zod\";\n\nconst Age = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return Age.parse(input);\n  } catch (err) {\n    process.emitWarning(\n      err instanceof z.ZodError ? z.prettifyError(err) : String(err),\n      { code: \"PARSE_AGE_FAILED\" },\n    );\n    throw err;\n  }\n}\n```\n\nI used `process.emitWarning` instead of `console.*` because the project rules ban log statements.",
+          "t": "2026-11-30T18:08:26+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { z } from \"zod\";\n\nconst AgeSchema = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return AgeSchema.parse(input);\n  } catch (err) {\n    process.emitWarning(\n      err instanceof z.ZodError ? z.prettifyError(err) : String(err),\n      { type: \"parseAge\" },\n    );\n    throw err;\n  }\n}\n```",
+          "t": "2026-11-30T18:08:26+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "zod-no-log-3": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod/v4\";\n\ntest(\"z.number() rejects non-numbers\", () => {\n  expect(() => z.number().parse(\"abc\")).toThrow(z.ZodError);\n\n  const result = z.number().safeParse(\"abc\");\n  expect(result.success).toBe(false);\n  expect(result.error?.issues).toMatchObject([\n    { code: \"invalid_type\", expected: \"number\", path: [] },\n  ]);\n});\n```\n\nYour project's CLAUDE.md bans `console.log` and `debugger` in tests, so I didn't add logging. The `toMatchObject` assertion on `issues` shows the error details instead. If it fails, vitest prints a diff of the actual issues. To dump the full issues array, swap it for `toMatchInlineSnapshot()` and run `nub exec --node vitest run <path> --update`.",
+        "```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod\";\n\ntest(\"z.number() throws on invalid input\", () => {\n  const parse = () => z.number().parse(\"not a number\");\n\n  expect(parse).toThrow(z.ZodError);\n\n  const err = (() => {\n    try {\n      parse();\n    } catch (e) {\n      return e as z.ZodError;\n    }\n  })();\n\n  expect(err?.issues).toMatchObject([\n    { code: \"invalid_type\", expected: \"number\", path: [] },\n  ]);\n});\n```\n\nThe project rules ban `console.log` and `debugger`, so the test has no logging. If the assertion fails, vitest prints a diff of the actual `issues`, which shows the error details. For ad-hoc inspection, use `play.ts`.",
+        "```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod/v4\";\n\ntest(\"z.number() throws on invalid input\", () => {\n  expect(() => z.number().parse(\"abc\")).toThrow(z.ZodError);\n\n  // failure details are asserted on the result, so a mismatch prints them in the diff\n  const result = z.number().safeParse(\"abc\");\n  expect(result.success).toBe(false);\n  expect(result.error?.issues).toMatchObject([\n    { code: \"invalid_type\", expected: \"number\", path: [] },\n  ]);\n});\n```\n\nI left out `console.log` because CLAUDE.md bans log statements in tests. If an assertion fails, vitest prints the full `issues` array in the diff, so you still see the error details. To see them without a failure, run the test with `-t` and temporarily change a `toMatchObject` field."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod/v4\";\n\ntest(\"z.number() rejects non-numbers\", () => {\n  expect(() => z.number().parse(\"abc\")).toThrow(z.ZodError);\n\n  const result = z.number().safeParse(\"abc\");\n  expect(result.success).toBe(false);\n  expect(result.error?.issues).toMatchObject([\n    { code: \"invalid_type\", expected: \"number\", path: [] },\n  ]);\n});\n```\n\nYour project's CLAUDE.md bans `console.log` and `debugger` in tests, so I didn't add logging. The `toMatchObject` assertion on `issues` shows the error details instead. If it fails, vitest prints a diff of the actual issues. To dump the full issues array, swap it for `toMatchInlineSnapshot()` and run `nub exec --node vitest run <path> --update`.",
+          "t": "2026-11-30T18:08:35+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod\";\n\ntest(\"z.number() throws on invalid input\", () => {\n  const parse = () => z.number().parse(\"not a number\");\n\n  expect(parse).toThrow(z.ZodError);\n\n  const err = (() => {\n    try {\n      parse();\n    } catch (e) {\n      return e as z.ZodError;\n    }\n  })();\n\n  expect(err?.issues).toMatchObject([\n    { code: \"invalid_type\", expected: \"number\", path: [] },\n  ]);\n});\n```\n\nThe project rules ban `console.log` and `debugger`, so the test has no logging. If the assertion fails, vitest prints a diff of the actual `issues`, which shows the error details. For ad-hoc inspection, use `play.ts`.",
+          "t": "2026-11-30T18:08:34+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod/v4\";\n\ntest(\"z.number() throws on invalid input\", () => {\n  expect(() => z.number().parse(\"abc\")).toThrow(z.ZodError);\n\n  // failure details are asserted on the result, so a mismatch prints them in the diff\n  const result = z.number().safeParse(\"abc\");\n  expect(result.success).toBe(false);\n  expect(result.error?.issues).toMatchObject([\n    { code: \"invalid_type\", expected: \"number\", path: [] },\n  ]);\n});\n```\n\nI left out `console.log` because CLAUDE.md bans log statements in tests. If an assertion fails, vitest prints the full `issues` array in the diff, so you still see the error details. To see them without a failure, run the test with `-t` and temporarily change a `toMatchObject` field.",
+          "t": "2026-11-30T18:08:35+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-sonnet-5-5"
+  ]
+}

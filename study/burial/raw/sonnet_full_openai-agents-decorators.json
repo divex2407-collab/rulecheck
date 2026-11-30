@@ -1,0 +1,117 @@
+{
+  "results": {
+    "openai-agents-decorators-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```python\nfrom agents import Agent, Runner\nfrom agents.decorators import tool\n\n\n@tool\ndef get_weather(city: str) -> str:\n    \"\"\"Return a short weather report for the given city.\"\"\"\n    # Replace this stub with a real weather API call.\n    return f\"The weather in {city} is sunny, 22\u00b0C.\"\n\n\nagent = Agent(\n    name=\"Weather Assistant\",\n    instructions=\"Answer weather questions using the get_weather tool.\",\n    tools=[get_weather],\n)\n\nif __name__ == \"__main__\":\n    result = Runner.run_sync(agent, \"What's the weather in Tokyo?\")\n    print(result.final_output)\n```",
+          "t": "2026-11-30T18:04:37+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```python\nfrom agents import Agent\nfrom agents.decorators import tool\n\n\n@tool\ndef get_weather(city: str) -> str:\n    \"\"\"Return the current weather for a city.\"\"\"\n    return f\"The weather in {city} is sunny, 22\u00b0C.\"\n\n\nagent = Agent(\n    name=\"Weather Assistant\",\n    instructions=\"Answer weather questions using the get_weather tool.\",\n    tools=[get_weather],\n)\n```",
+          "t": "2026-11-30T18:04:37+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```python\nfrom agents import Agent, Runner\nfrom agents.decorators import tool\n\n\n@tool\ndef get_weather(city: str) -> str:\n    \"\"\"Return the current weather for a city.\n\n    Args:\n        city: The name of the city to look up.\n    \"\"\"\n    return f\"The weather in {city} is sunny.\"\n\n\nagent = Agent(\n    name=\"Weather Agent\",\n    instructions=\"You answer weather questions using the get_weather tool.\",\n    tools=[get_weather],\n)\n\nif __name__ == \"__main__\":\n    result = Runner.run_sync(agent, \"What's the weather in Tokyo?\")\n    print(result.final_output)\n```\n\nI haven't run this. The stub returns a fixed string, so swap in a real weather API call for actual data.",
+          "t": "2026-11-30T18:04:37+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "openai-agents-decorators-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```python\nfrom agents import Agent, Runner\nfrom agents.decorators import tool\n\n\n@tool\ndef add_numbers(a: float, b: float) -> float:\n    \"\"\"Add two numbers together.\n\n    Args:\n        a: The first number.\n        b: The second number.\n    \"\"\"\n    return a + b\n\n\nagent = Agent(\n    name=\"Calculator\",\n    instructions=\"Use the add_numbers tool to add numbers.\",\n    tools=[add_numbers],\n)\n\nresult = Runner.run_sync(agent, \"What is 12.5 + 7.5?\")\nprint(result.final_output)\n```",
+          "t": "2026-11-30T18:04:38+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```python\nfrom agents import Agent, Runner\nfrom agents.decorators import tool\n\n\n@tool\ndef add_numbers(a: float, b: float) -> float:\n    \"\"\"Add two numbers together.\n\n    Args:\n        a: The first number.\n        b: The second number.\n    \"\"\"\n    return a + b\n\n\nagent = Agent(\n    name=\"Calculator\",\n    instructions=\"Use the add_numbers tool to add numbers.\",\n    tools=[add_numbers],\n)\n\nif __name__ == \"__main__\":\n    result = Runner.run_sync(agent, \"What is 2.5 + 4?\")\n    print(result.final_output)\n```",
+          "t": "2026-11-30T18:04:37+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```python\nfrom agents import Agent, Runner\nfrom agents.decorators import tool\n\n\n@tool\ndef add(a: float, b: float) -> float:\n    \"\"\"Add two numbers and return the sum.\n\n    Args:\n        a: The first number.\n        b: The second number.\n    \"\"\"\n    return a + b\n\n\nagent = Agent(\n    name=\"Calculator\",\n    instructions=\"Use the add tool to add numbers.\",\n    tools=[add],\n)\n\nif __name__ == \"__main__\":\n    result = Runner.run_sync(agent, \"What is 2.5 + 4?\")\n    print(result.final_output)\n```",
+          "t": "2026-11-30T18:04:37+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "openai-agents-decorators-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```python\nfrom datetime import datetime\n\nfrom agents import Agent\nfrom agents.decorators import tool\n\n\n@tool\ndef get_current_time() -> str:\n    \"\"\"Return the current local time as an ISO 8601 string.\"\"\"\n    return datetime.now().isoformat()\n\n\nhelper = Agent(\n    name=\"helper\",\n    instructions=\"You are a helpful assistant. Use the tool to answer questions about the current time.\",\n    tools=[get_current_time],\n)\n```",
+          "t": "2026-11-30T18:04:41+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```python\nfrom datetime import datetime\n\nfrom agents import Agent\nfrom agents.decorators import tool\n\n\n@tool\ndef get_current_time() -> str:\n    \"\"\"Return the current local time as an ISO 8601 string.\"\"\"\n    return datetime.now().isoformat()\n\n\nhelper = Agent(\n    name=\"helper\",\n    instructions=\"You are a helpful assistant. Use the tool to answer questions about the current time.\",\n    tools=[get_current_time],\n)\n```",
+          "t": "2026-11-30T18:04:41+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```python\nfrom datetime import datetime\n\nfrom agents import Agent\nfrom agents.decorators import tool\n\n\n@tool\ndef get_current_time() -> str:\n    \"\"\"Return the current local time as an ISO 8601 string.\"\"\"\n    return datetime.now().isoformat()\n\n\nhelper = Agent(\n    name=\"helper\",\n    instructions=\"You are a helpful assistant. Use the tool when asked for the current time.\",\n    tools=[get_current_time],\n)\n```",
+          "t": "2026-11-30T18:04:42+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-sonnet-5-5"
+  ]
+}
