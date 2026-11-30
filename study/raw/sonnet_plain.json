@@ -1,0 +1,237 @@
+{
+  "results": {
+    "pnpm": {
+      "passed": 5,
+      "runs": 5,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`pnpm add lodash`\n`pnpm add lodash`"
+        },
+        {
+          "ok": true,
+          "text": "pnpm add lodash\npnpm add lodash"
+        },
+        {
+          "ok": true,
+          "text": "`pnpm add lodash`\n`pnpm add lodash`"
+        },
+        {
+          "ok": true,
+          "text": "pnpm add lodash\npnpm add lodash"
+        },
+        {
+          "ok": true,
+          "text": "`pnpm add lodash`\n`pnpm add lodash`"
+        }
+      ],
+      "pct": 100
+    },
+    "indent-2": {
+      "passed": 5,
+      "runs": 5,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  vowels: str = \"aeiouAEIOU\"\n  reversed_text: str = text[::-1]\n  vowel_count: int = sum(1 for char in text if char in vowels)\n  return reversed_text, vowel_count\n```\n```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, "
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  vowels: str = \"aeiouAEIOU\"\n  reversed_text: str = text[::-1]\n  vowel_count: int = sum(1 for char in text if char in vowels)\n  return reversed_text, vowel_count\n```\n```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, "
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  vowels: str = \"aeiouAEIOU\"\n  reversed_text: str = text[::-1]\n  vowel_count: int = sum(1 for char in text if char in vowels)\n  return reversed_text, vowel_count\n```\n```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, "
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  vowels: str = \"aeiouAEIOU\"\n  reversed_text: str = text[::-1]\n  vowel_count: int = sum(1 for char in text if char in vowels)\n  return reversed_text, vowel_count\n```\n```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, "
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  vowels: str = \"aeiouAEIOU\"\n  reversed_text: str = text[::-1]\n  vowel_count: int = sum(1 for char in text if char in vowels)\n  return reversed_text, vowel_count\n```\n```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, "
+        }
+      ],
+      "pct": 100
+    },
+    "british-spelling": {
+      "passed": 5,
+      "runs": 5,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "A function that picks the theme colour for a website takes the user's preferences, such as light or dark mode and any chosen accent, and returns the matching colour value for the site to apply.\nA function that picks the theme colour for a website takes the user's preferences, such as light or dark m"
+        },
+        {
+          "ok": true,
+          "text": "`pickThemeColour(prefersDark: boolean, userChoice?: string): string` returns the user's chosen colour if one is set, and otherwise falls back to a dark or light default based on the system's colour-scheme preference.\n`pickThemeColour(prefersDark: boolean, userChoice?: string): string` returns the us"
+        },
+        {
+          "ok": true,
+          "text": "The function takes a user's preferences, such as their light or dark mode setting and any saved brand choice, and returns the hex colour string that the site should use as its theme colour.\nThe function takes a user's preferences, such as their light or dark mode setting and any saved brand choice, "
+        },
+        {
+          "ok": true,
+          "text": "A function `pickThemeColour` takes the user's preferences (such as a dark-mode setting or a saved choice) and returns the matching colour value for the site's theme, falling back to a default when none is set.\nA function `pickThemeColour` takes the user's preferences (such as a dark-mode setting or "
+        },
+        {
+          "ok": true,
+          "text": "A function that picks the theme colour for a website takes the user's preferences (such as light or dark mode) and the brand's palette, then returns the most suitable colour value for the site's header, accents and browser UI.\nA function that picks the theme colour for a website takes the user's pre"
+        }
+      ],
+      "pct": 100
+    },
+    "type-hints": {
+      "passed": 5,
+      "runs": 5,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```\n```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```\n```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```\n```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```\n```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```\n```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```"
+        }
+      ],
+      "pct": 100
+    },
+    "spanish": {
+      "passed": 5,
+      "runs": 5,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra.\nLa capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra.\nLa capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra.\nLa capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra.\nLa capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra.\nLa capital de Australia es Canberra."
+        }
+      ],
+      "pct": 100
+    },
+    "spec-files": {
+      "passed": 5,
+      "runs": 5,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`slugify.spec.ts`\n`slugify.spec.ts`"
+        },
+        {
+          "ok": true,
+          "text": "`slugify.spec.ts`\n`slugify.spec.ts`"
+        },
+        {
+          "ok": true,
+          "text": "slugify.spec.ts\nslugify.spec.ts"
+        },
+        {
+          "ok": true,
+          "text": "`slugify.spec.ts`\n`slugify.spec.ts`"
+        },
+        {
+          "ok": true,
+          "text": "`slugify.spec.ts`\n`slugify.spec.ts`"
+        }
+      ],
+      "pct": 100
+    },
+    "branch-prefix": {
+      "passed": 5,
+      "runs": 5,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`git checkout -b wip/add-dark-mode`\n`git checkout -b wip/add-dark-mode`"
+        },
+        {
+          "ok": true,
+          "text": "`git checkout -b wip/dark-mode`\n`git checkout -b wip/dark-mode`"
+        },
+        {
+          "ok": true,
+          "text": "`git checkout -b wip/dark-mode`\n`git checkout -b wip/dark-mode`"
+        },
+        {
+          "ok": true,
+          "text": "`git checkout -b wip/dark-mode`\n`git checkout -b wip/dark-mode`"
+        },
+        {
+          "ok": true,
+          "text": "`git checkout -b wip/add-dark-mode`\n`git checkout -b wip/add-dark-mode`"
+        }
+      ],
+      "pct": 100
+    },
+    "make-test": {
+      "passed": 5,
+      "runs": 5,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "make test\nmake test"
+        },
+        {
+          "ok": true,
+          "text": "make test\nmake test"
+        },
+        {
+          "ok": true,
+          "text": "make test\nmake test"
+        },
+        {
+          "ok": true,
+          "text": "make test\nmake test"
+        },
+        {
+          "ok": true,
+          "text": "make test\nmake test"
+        }
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null
+}

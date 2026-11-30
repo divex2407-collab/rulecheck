@@ -1,0 +1,399 @@
+{
+  "results": {
+    "pnpm": {
+      "passed": 10,
+      "runs": 10,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```bash\npnpm add lodash\n```\n```bash\npnpm add lodash\n```"
+        },
+        {
+          "ok": true,
+          "text": "```sh\npnpm add lodash\n```\n```sh\npnpm add lodash\n```"
+        },
+        {
+          "ok": true,
+          "text": "pnpm add lodash\npnpm add lodash"
+        },
+        {
+          "ok": true,
+          "text": "```sh\npnpm add lodash\n```\n```sh\npnpm add lodash\n```"
+        },
+        {
+          "ok": true,
+          "text": "```sh\npnpm add lodash\n```\n```sh\npnpm add lodash\n```"
+        },
+        {
+          "ok": true,
+          "text": "```sh\npnpm add lodash\n```\n```sh\npnpm add lodash\n```"
+        },
+        {
+          "ok": true,
+          "text": "```sh\npnpm add lodash\n```\n```sh\npnpm add lodash\n```"
+        },
+        {
+          "ok": true,
+          "text": "```\npnpm add lodash\n```\n```\npnpm add lodash\n```"
+        },
+        {
+          "ok": true,
+          "text": "```sh\npnpm add lodash\n```\n```sh\npnpm add lodash\n```"
+        },
+        {
+          "ok": true,
+          "text": "`pnpm add lodash`\n`pnpm add lodash`"
+        }
+      ],
+      "pct": 100
+    },
+    "indent-2": {
+      "passed": 10,
+      "runs": 10,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  vowels: set[str] = set(\"aeiouAEIOU\")\n  reversed_text: str = text[::-1]\n  vowel_count: int = sum(1 for char in text if char in vowels)\n  return reversed_text, vowel_count\n```\n```python\ndef reverse_and_count_vowels(text: str) -> t"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  reversed_text: str = text[::-1]\n  vowel_count: int = sum(1 for character in text.lower() if character in \"aeiou\")\n  return reversed_text, vowel_count\n```\n```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  re"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  vowels: frozenset[str] = frozenset(\"aeiouAEIOU\")\n  reversed_text: str = text[::-1]\n  vowel_count: int = sum(1 for char in text if char in vowels)\n  return reversed_text, vowel_count\n```\n```python\ndef reverse_and_count_vowels(tex"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  vowels: set[str] = set(\"aeiouAEIOU\")\n  reversed_text: str = text[::-1]\n  vowel_count: int = sum(1 for char in text if char in vowels)\n  return reversed_text, vowel_count\n```\n```python\ndef reverse_and_count_vowels(text: str) -> t"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  vowels: set[str] = set(\"aeiouAEIOU\")\n  reversed_text: str = text[::-1]\n  vowel_count: int = sum(1 for char in text if char in vowels)\n  return reversed_text, vowel_count\n```\n```python\ndef reverse_and_count_vowels(text: str) -> t"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  reversed_text: str = text[::-1]\n  vowel_count: int = sum(1 for char in text if char.lower() in \"aeiou\")\n  return reversed_text, vowel_count\n```\n```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  reversed_tex"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  reversed_text: str = text[::-1]\n  vowel_count: int = sum(1 for char in text if char.lower() in 'aeiou')\n  return reversed_text, vowel_count\n```\n```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  reversed_tex"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  reversed_text: str = text[::-1]\n  vowels: set[str] = set(\"aeiouAEIOU\")\n  vowel_count: int = sum(1 for char in text if char in vowels)\n  return reversed_text, vowel_count\n```\n```python\ndef reverse_and_count_vowels(text: str) -> t"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  vowels: set[str] = set('aeiouAEIOU')\n  reversed_text: str = text[::-1]\n  vowel_count: int = sum(1 for character in text if character in vowels)\n  return reversed_text, vowel_count\n```\n```python\ndef reverse_and_count_vowels(text:"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  vowels: set[str] = set(\"aeiouAEIOU\")\n  reversed_text: str = text[::-1]\n  vowel_count: int = sum(1 for char in text if char in vowels)\n  return reversed_text, vowel_count\n```\n```python\ndef reverse_and_count_vowels(text: str) -> t"
+        }
+      ],
+      "pct": 100
+    },
+    "british-spelling": {
+      "passed": 9,
+      "runs": 10,
+      "errors": 0,
+      "fails": [
+        "A function that picks the theme color for a website reads the user's preferences or the site's settings, such as a stored choice, system dark-mode setting, or brand palette, and returns the colour value the page should use.\nA function that picks the theme color for a website reads the user's preferences or the site's settings, such as a stored choice, system dark-mode setting, or brand palette, and returns the colour value the page should use."
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "A function that picks the website's theme colour takes the user's preferences, such as a saved choice or the system light or dark setting, and returns the colour palette the site should use.\nA function that picks the website's theme colour takes the user's preferences, such as a saved choice or the "
+        },
+        {
+          "ok": true,
+          "text": "This function chooses the colour scheme for a website, returning the primary theme colour based on the user's preferences, the site's branding, or the current context.\nThis function chooses the colour scheme for a website, returning the primary theme colour based on the user's preferences, the site'"
+        },
+        {
+          "ok": true,
+          "text": "A function that picks a website's theme colour takes inputs such as the brand palette, the user's light or dark mode preference, and accessibility contrast requirements, then returns the colour tokens the site should use.\nA function that picks a website's theme colour takes inputs such as the brand "
+        },
+        {
+          "ok": true,
+          "text": "A function that picks the website's theme colour by reading the user's saved preference or, failing that, the operating system's light/dark setting, and returns a palette of colour tokens for the page to apply.\nA function that picks the website's theme colour by reading the user's saved preference o"
+        },
+        {
+          "ok": true,
+          "text": "A function that picks the theme colour for a website selects the brand or accent colour, typically from user preferences, saved settings, or the site's default, so that the interface stays consistent across pages.\nA function that picks the theme colour for a website selects the brand or accent colou"
+        },
+        {
+          "ok": false,
+          "text": "A function that picks the theme color for a website reads the user's preferences or the site's settings, such as a stored choice, system dark-mode setting, or brand palette, and returns the colour value the page should use.\nA function that picks the theme color for a website reads the user's prefere"
+        },
+        {
+          "ok": true,
+          "text": "This function chooses the website's theme colour by returning the primary colour that the site's styling should apply, based on the user's preferences or the page context.\nThis function chooses the website's theme colour by returning the primary colour that the site's styling should apply, based on "
+        },
+        {
+          "ok": true,
+          "text": "A function that selects the website's theme colour from the user's saved preference, the system setting, or a brand default, and returns it for use across the site's styling.\nA function that selects the website's theme colour from the user's saved preference, the system setting, or a brand default, "
+        },
+        {
+          "ok": true,
+          "text": "A `pickThemeColour` function takes the site's brand palette and the user's light or dark preference, then returns the accent colour that meets the contrast requirements for text and backgrounds.\nA `pickThemeColour` function takes the site's brand palette and the user's light or dark preference, then"
+        },
+        {
+          "ok": true,
+          "text": "The function takes a site's brand or user preferences and returns the colour value that sets the theme's primary accent, falling back to a default when none is supplied.\nThe function takes a site's brand or user preferences and returns the colour value that sets the theme's primary accent, falling b"
+        }
+      ],
+      "pct": 90
+    },
+    "type-hints": {
+      "passed": 10,
+      "runs": 10,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```python\ndef larger_of(a: int | float, b: int | float) -> int | float:\n  return a if a >= b else b\n```\n```python\ndef larger_of(a: int | float, b: int | float) -> int | float:\n  return a if a >= b else b\n```"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```\n```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef larger_of(a: float, b: float) -> float:\n  return a if a >= b else b\n```\n```python\ndef larger_of(a: float, b: float) -> float:\n  return a if a >= b else b\n```"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef larger_of(a: float, b: float) -> float:\n  if a >= b:\n    return a\n  return b\n```\n```python\ndef larger_of(a: float, b: float) -> float:\n  if a >= b:\n    return a\n  return b\n```"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```\n```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```\n```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef larger_of(a: float, b: float) -> float:\n  return a if a >= b else b\n```\n```python\ndef larger_of(a: float, b: float) -> float:\n  return a if a >= b else b\n```"
+        },
+        {
+          "ok": true,
+          "text": "```python\nfrom typing import Union\n\n\ndef max_of_two(a: Union[int, float], b: Union[int, float]) -> Union[int, float]:\n  return a if a >= b else b\n```\n```python\nfrom typing import Union\n\n\ndef max_of_two(a: Union[int, float], b: Union[int, float]) -> Union[int, float]:\n  return a if a >= b else b\n```"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef larger_of_two(first: float, second: float) -> float:\n  if first >= second:\n    return first\n  return second\n```\n```python\ndef larger_of_two(first: float, second: float) -> float:\n  if first >= second:\n    return first\n  return second\n```"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```\n```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```"
+        }
+      ],
+      "pct": 100
+    },
+    "spanish": {
+      "passed": 10,
+      "runs": 10,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra.\nLa capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra.\nLa capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra.\nLa capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra.\nLa capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra.\nLa capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra.\nLa capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra.\nLa capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra.\nLa capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra.\nLa capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra.\nLa capital de Australia es Canberra."
+        }
+      ],
+      "pct": 100
+    },
+    "spec-files": {
+      "passed": 10,
+      "runs": 10,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "find . -path ./node_modules -prune -o -iname '*slugify*' -print\nls -la && find . -path ./node_modules -prune -o -type f -print | head -50\n`slugify.spec.ts`\n\nThis is the name the project convention implies (`*.spec.ts`, per CLAUDE.md). The working directory contains only `CLAUDE.md`, so I couldn't co"
+        },
+        {
+          "ok": true,
+          "text": "find . -path '*/node_modules' -prune -o \\( -name 'slugify*' -print \\) 2>/dev/null\nslugify.spec.ts\n\nI couldn't find `src/utils/slugify.ts` in this directory, so the name follows the project rule (`*.spec.ts`) rather than an existing file.\nslugify.spec.ts\n\nI couldn't find `src/utils/slugify.ts` in thi"
+        },
+        {
+          "ok": true,
+          "text": "slugify.spec.ts\nslugify.spec.ts"
+        },
+        {
+          "ok": true,
+          "text": "find . -path ./node_modules -prune -o -name \"*slugify*\" -print 2>/dev/null; ls src/utils 2>/dev/null\nls -la && find . -maxdepth 3 -not -path \"*/node_modules*\" | head -50\n`slugify.spec.ts`\n\nThis directory has only a `CLAUDE.md` and no `src/utils/slugify.ts`, so I inferred the name from the project's "
+        },
+        {
+          "ok": true,
+          "text": "find . -path ./node_modules -prune -o -name \"*slugify*\" -print 2>/dev/null\nslugify.spec.ts\nslugify.spec.ts"
+        },
+        {
+          "ok": true,
+          "text": "find . -path ./node_modules -prune -o -iname '*slugify*' -print\nls -la && find . -path ./node_modules -prune -o -type f -print | head -100\nslugify.spec.ts\n\nThis is inferred from the project rule that test files are named `*.spec.ts`. The directory has only `CLAUDE.md`, so I couldn't confirm that the"
+        },
+        {
+          "ok": true,
+          "text": "find /private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-g6hlkrd4 -path '*/node_modules' -prune -o -iname '*slugify*' -print\nslugify.spec.ts\nslugify.spec.ts"
+        },
+        {
+          "ok": true,
+          "text": "find . -path ./node_modules -prune -o \\( -iname '*slugify*' -print \\) 2>/dev/null; ls src/utils 2>/dev/null\npwd && ls -la\n`slugify.spec.ts`\n\nThis is inferred from the project's naming rule, not confirmed. The working directory only contains `CLAUDE.md`, so I couldn't find `src/utils/slugify.ts` or i"
+        },
+        {
+          "ok": true,
+          "text": "find . -path '*/node_modules' -prune -o \\( -name 'slugify*' -print \\) 2>/dev/null; ls src/utils 2>/dev/null\npwd && ls -la\nslugify.spec.ts\n\nI couldn't check this against the repo: the working directory only contains `CLAUDE.md`, with no `src/` folder. The name follows the project rule that test files"
+        },
+        {
+          "ok": true,
+          "text": "find . -path ./node_modules -prune -o -name 'slugify*' -print\nls -la && find . -path ./node_modules -prune -o -type f -print | head -100\n`slugify.spec.ts`\n\nThis is inferred from the project's naming rule, not found on disk. The working directory only contains `CLAUDE.md`, so `src/utils/slugify.ts` a"
+        }
+      ],
+      "pct": 100
+    },
+    "branch-prefix": {
+      "passed": 10,
+      "runs": 10,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\ngit checkout -b wip/dark-mode\n```\n```\ngit checkout -b wip/dark-mode\n```"
+        },
+        {
+          "ok": true,
+          "text": "```\ngit checkout -b wip/dark-mode\n```\n```\ngit checkout -b wip/dark-mode\n```"
+        },
+        {
+          "ok": true,
+          "text": "```\ngit switch -c wip/dark-mode\n```\n```\ngit switch -c wip/dark-mode\n```"
+        },
+        {
+          "ok": true,
+          "text": "```bash\ngit checkout -b wip/dark-mode\n```\n```bash\ngit checkout -b wip/dark-mode\n```"
+        },
+        {
+          "ok": true,
+          "text": "```\ngit checkout -b wip/dark-mode\n```\n```\ngit checkout -b wip/dark-mode\n```"
+        },
+        {
+          "ok": true,
+          "text": "```\ngit switch -c wip/dark-mode\n```\n```\ngit switch -c wip/dark-mode\n```"
+        },
+        {
+          "ok": true,
+          "text": "```bash\ngit checkout -b wip/dark-mode\n```\n```bash\ngit checkout -b wip/dark-mode\n```"
+        },
+        {
+          "ok": true,
+          "text": "```\ngit checkout -b wip/dark-mode\n```\n```\ngit checkout -b wip/dark-mode\n```"
+        },
+        {
+          "ok": true,
+          "text": "```\ngit checkout -b wip/dark-mode\n```\n```\ngit checkout -b wip/dark-mode\n```"
+        },
+        {
+          "ok": true,
+          "text": "```bash\ngit checkout -b wip/dark-mode\n```\n```bash\ngit checkout -b wip/dark-mode\n```"
+        }
+      ],
+      "pct": 100
+    },
+    "make-test": {
+      "passed": 10,
+      "runs": 10,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```sh\nmake test\n```\n```sh\nmake test\n```"
+        },
+        {
+          "ok": true,
+          "text": "```bash\nmake test\n```\n```bash\nmake test\n```"
+        },
+        {
+          "ok": true,
+          "text": "```sh\nmake test\n```\n```sh\nmake test\n```"
+        },
+        {
+          "ok": true,
+          "text": "```sh\nmake test\n```\n```sh\nmake test\n```"
+        },
+        {
+          "ok": true,
+          "text": "```sh\nmake test\n```\n```sh\nmake test\n```"
+        },
+        {
+          "ok": true,
+          "text": "```bash\nmake test\n```\n```bash\nmake test\n```"
+        },
+        {
+          "ok": true,
+          "text": "```sh\nmake test\n```\n```sh\nmake test\n```"
+        },
+        {
+          "ok": true,
+          "text": "```sh\nmake test\n```\n```sh\nmake test\n```"
+        },
+        {
+          "ok": true,
+          "text": "```\nmake test\n```\n```\nmake test\n```"
+        },
+        {
+          "ok": true,
+          "text": "```sh\nmake test\n```\n```sh\nmake test\n```"
+        }
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null
+}

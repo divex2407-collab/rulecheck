@@ -46,6 +46,11 @@ class T(unittest.TestCase):
         self.assertEqual(self.run_cli(t, md="use pnpm")[1]["results"]["p"]["passed"], 2)
         self.assertEqual(self.run_cli(t, md="use npm")[1]["results"]["p"]["passed"], 0)
 
+    def test_isolate_flag(self):
+        t = [{"name": "i", "prompt": "argv", "pass_if": "ISOLATED"}]
+        self.assertEqual(self.run_cli(t, "--isolate")[1]["results"]["i"]["passed"], 2)
+        self.assertEqual(self.run_cli(t)[1]["results"]["i"]["passed"], 0)
+
     def test_files(self):
         t = [{"name": "f", "prompt": "files", "files": {"hello.txt": "ZEBRA"}, "pass_if": "zebra"}]
         self.assertEqual(self.run_cli(t)[1]["results"]["f"]["passed"], 2)

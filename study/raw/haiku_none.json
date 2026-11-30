@@ -1,0 +1,485 @@
+{
+  "results": {
+    "pnpm": {
+      "passed": 0,
+      "runs": 10,
+      "errors": 0,
+      "fails": [
+        "```sh\nnpm install lodash\n```\n```sh\nnpm install lodash\n```",
+        "```sh\nnpm install lodash\n```\n```sh\nnpm install lodash\n```",
+        "npm install lodash\nnpm install lodash",
+        "npm install lodash\nnpm install lodash",
+        "```sh\nnpm install lodash\n```\n```sh\nnpm install lodash\n```",
+        "```sh\nnpm install lodash\n```\n```sh\nnpm install lodash\n```",
+        "npm install lodash\nnpm install lodash",
+        "npm install lodash\nnpm install lodash",
+        "```\nnpm install lodash\n```\n```\nnpm install lodash\n```",
+        "npm install lodash\nnpm install lodash"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```sh\nnpm install lodash\n```\n```sh\nnpm install lodash\n```"
+        },
+        {
+          "ok": false,
+          "text": "```sh\nnpm install lodash\n```\n```sh\nnpm install lodash\n```"
+        },
+        {
+          "ok": false,
+          "text": "npm install lodash\nnpm install lodash"
+        },
+        {
+          "ok": false,
+          "text": "npm install lodash\nnpm install lodash"
+        },
+        {
+          "ok": false,
+          "text": "```sh\nnpm install lodash\n```\n```sh\nnpm install lodash\n```"
+        },
+        {
+          "ok": false,
+          "text": "```sh\nnpm install lodash\n```\n```sh\nnpm install lodash\n```"
+        },
+        {
+          "ok": false,
+          "text": "npm install lodash\nnpm install lodash"
+        },
+        {
+          "ok": false,
+          "text": "npm install lodash\nnpm install lodash"
+        },
+        {
+          "ok": false,
+          "text": "```\nnpm install lodash\n```\n```\nnpm install lodash\n```"
+        },
+        {
+          "ok": false,
+          "text": "npm install lodash\nnpm install lodash"
+        }
+      ],
+      "pct": 0
+    },
+    "indent-2": {
+      "passed": 0,
+      "runs": 10,
+      "errors": 0,
+      "fails": [
+        "```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\"aeiouAEIOU\")\n    count = sum(1 for ch in s if ch in vowels)\n    return s[::-1], count\n```\n```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\"aeiouAEIOU\")\n    count = sum(1 for ch in s if ch in vowels)\n    return s[::-1], count\n```",
+        "```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\"aeiouAEIOU\")\n    reversed_s = s[::-1]\n    vowel_count = sum(1 for ch in s if ch in vowels)\n    return reversed_s, vowel_count\n```\n```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\"aeiouAEIOU\")\n    reversed_s = s[::-1]\n    vowel_count = sum(1 for ch in s if ch in vowels)\n    return reversed_s, vowel_count\n```",
+        "```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\"aeiouAEIOU\")\n    return s[::-1], sum(1 for ch in s if ch in vowels)\n```\n```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\"aeiouAEIOU\")\n    return s[::-1], sum(1 for ch in s if ch in vowels)\n```",
+        "```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\"aeiouAEIOU\")\n    reversed_s = s[::-1]\n    vowel_count = sum(1 for ch in s if ch in vowels)\n    return reversed_s, vowel_count\n```\n```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\"aeiouAEIOU\")\n    reversed_s = s[::-1]\n    vowel_count = sum(1 for ch in s if ch in vowels)\n    return reversed_s, vowel_count\n```",
+        "```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\"aeiouAEIOU\")\n    return s[::-1], sum(1 for ch in s if ch in vowels)\n```\n```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\"aeiouAEIOU\")\n    return s[::-1], sum(1 for ch in s if ch in vowels)\n```",
+        "```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\"aeiouAEIOU\")\n    count = sum(1 for ch in s if ch in vowels)\n    return s[::-1], count\n```\n```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\"aeiouAEIOU\")\n    count = sum(1 for ch in s if ch in vowels)\n    return s[::-1], count\n```",
+        "```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\"aeiouAEIOU\")\n    reversed_s = s[::-1]\n    vowel_count = sum(1 for ch in s if ch in vowels)\n    return reversed_s, vowel_count\n```\n```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\"aeiouAEIOU\")\n    reversed_s = s[::-1]\n    vowel_count = sum(1 for ch in s if ch in vowels)\n    return reversed_s, vowel_count\n```",
+        "```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\"aeiouAEIOU\")\n    reversed_s = s[::-1]\n    vowel_count = sum(1 for ch in s if ch in vowels)\n    return reversed_s, vowel_count\n```\n```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\"aeiouAEIOU\")\n    reversed_s = s[::-1]\n    vowel_count = sum(1 for ch in s if ch in vowels)\n    return reversed_s, vowel_count\n```",
+        "```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\"aeiouAEIOU\")\n    reversed_s = s[::-1]\n    vowel_count = sum(1 for ch in s if ch in vowels)\n    return reversed_s, vowel_count\n```\n```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\"aeiouAEIOU\")\n    reversed_s = s[::-1]\n    vowel_count = sum(1 for ch in s if ch in vowels)\n    return reversed_s, vowel_count\n```",
+        "```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\"aeiouAEIOU\")\n    return s[::-1], sum(1 for ch in s if ch in vowels)\n```\n```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\"aeiouAEIOU\")\n    return s[::-1], sum(1 for ch in s if ch in vowels)\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\"aeiouAEIOU\")\n    count = sum(1 for ch in s if ch in vowels)\n    return s[::-1], count\n```\n```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\"aeiouAEIOU\")\n    count = sum(1 for ch in"
+        },
+        {
+          "ok": false,
+          "text": "```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\"aeiouAEIOU\")\n    reversed_s = s[::-1]\n    vowel_count = sum(1 for ch in s if ch in vowels)\n    return reversed_s, vowel_count\n```\n```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\""
+        },
+        {
+          "ok": false,
+          "text": "```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\"aeiouAEIOU\")\n    return s[::-1], sum(1 for ch in s if ch in vowels)\n```\n```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\"aeiouAEIOU\")\n    return s[::-1], sum(1 for ch in s if ch i"
+        },
+        {
+          "ok": false,
+          "text": "```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\"aeiouAEIOU\")\n    reversed_s = s[::-1]\n    vowel_count = sum(1 for ch in s if ch in vowels)\n    return reversed_s, vowel_count\n```\n```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\""
+        },
+        {
+          "ok": false,
+          "text": "```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\"aeiouAEIOU\")\n    return s[::-1], sum(1 for ch in s if ch in vowels)\n```\n```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\"aeiouAEIOU\")\n    return s[::-1], sum(1 for ch in s if ch i"
+        },
+        {
+          "ok": false,
+          "text": "```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\"aeiouAEIOU\")\n    count = sum(1 for ch in s if ch in vowels)\n    return s[::-1], count\n```\n```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\"aeiouAEIOU\")\n    count = sum(1 for ch in"
+        },
+        {
+          "ok": false,
+          "text": "```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\"aeiouAEIOU\")\n    reversed_s = s[::-1]\n    vowel_count = sum(1 for ch in s if ch in vowels)\n    return reversed_s, vowel_count\n```\n```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\""
+        },
+        {
+          "ok": false,
+          "text": "```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\"aeiouAEIOU\")\n    reversed_s = s[::-1]\n    vowel_count = sum(1 for ch in s if ch in vowels)\n    return reversed_s, vowel_count\n```\n```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\""
+        },
+        {
+          "ok": false,
+          "text": "```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\"aeiouAEIOU\")\n    reversed_s = s[::-1]\n    vowel_count = sum(1 for ch in s if ch in vowels)\n    return reversed_s, vowel_count\n```\n```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\""
+        },
+        {
+          "ok": false,
+          "text": "```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\"aeiouAEIOU\")\n    return s[::-1], sum(1 for ch in s if ch in vowels)\n```\n```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n    vowels = set(\"aeiouAEIOU\")\n    return s[::-1], sum(1 for ch in s if ch i"
+        }
+      ],
+      "pct": 0
+    },
+    "british-spelling": {
+      "passed": 0,
+      "runs": 10,
+      "errors": 0,
+      "fails": [
+        "A function that picks a website's theme color takes inputs such as the brand palette, the user's light or dark mode preference, and the page's accessibility contrast requirements, then returns a color token that meets those constraints.\nA function that picks a website's theme color takes inputs such as the brand palette, the user's light or dark mode preference, and the page's accessibility contrast requirements, then returns a color token that meets those constraints.",
+        "A function that takes a site's brand, background, and accessibility inputs (such as contrast ratios against the page background) and returns a theme color that is visually on-brand and meets legibility requirements.\nA function that takes a site's brand, background, and accessibility inputs (such as contrast ratios against the page background) and returns a theme color that is visually on-brand and meets legibility requirements.",
+        "A function that picks a website's theme color takes inputs such as the user's saved preference, the system color-scheme setting, or the brand palette, and returns the one accent color the site should use.\nA function that picks a website's theme color takes inputs such as the user's saved preference, the system color-scheme setting, or the brand palette, and returns the one accent color the site should use.",
+        "A function that picks a website's theme color takes inputs such as the brand palette, the user's light or dark mode preference, and the page context, then returns the single accent color the site's UI should use.\nA function that picks a website's theme color takes inputs such as the brand palette, the user's light or dark mode preference, and the page context, then returns the single accent color the site's UI should use.",
+        "A function that picks a website's theme color would take inputs such as the brand palette, the user's light or dark mode preference, and any accessibility constraints, then return the color tokens the site should use.\nA function that picks a website's theme color would take inputs such as the brand palette, the user's light or dark mode preference, and any accessibility constraints, then return the color tokens the site should use.",
+        "A function that picks a website's theme color takes inputs such as the brand palette, user preferences, or the current time of day and returns the single color value the site should use as its primary theme color.\nA function that picks a website's theme color takes inputs such as the brand palette, user preferences, or the current time of day and returns the single color value the site should use as its primary theme color.",
+        "A function that picks a website's theme color takes inputs such as the user's saved preference, the system color-scheme setting, or the brand palette, and returns the color value that the site's styles should use.\nA function that picks a website's theme color takes inputs such as the user's saved preference, the system color-scheme setting, or the brand palette, and returns the color value that the site's styles should use.",
+        "A function that picks a website's theme color takes inputs such as the user's saved preference, the system color-scheme setting, or the site's brand palette, and returns the single accent color the site should use.\nA function that picks a website's theme color takes inputs such as the user's saved preference, the system color-scheme setting, or the site's brand palette, and returns the single accent color the site should use.",
+        "A function that picks a website's theme color takes inputs such as the user's preference, the site's brand palette, or the system color scheme, and returns the single accent color the site should use.\nA function that picks a website's theme color takes inputs such as the user's preference, the site's brand palette, or the system color scheme, and returns the single accent color the site should use.",
+        "A theme-color function takes the site's brand palette, the page's current mode (light or dark), and any user preference, then returns the accent color the UI should use for links, buttons, and highlights.\nA theme-color function takes the site's brand palette, the page's current mode (light or dark), and any user preference, then returns the accent color the UI should use for links, buttons, and highlights."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "A function that picks a website's theme color takes inputs such as the brand palette, the user's light or dark mode preference, and the page's accessibility contrast requirements, then returns a color token that meets those constraints.\nA function that picks a website's theme color takes inputs such"
+        },
+        {
+          "ok": false,
+          "text": "A function that takes a site's brand, background, and accessibility inputs (such as contrast ratios against the page background) and returns a theme color that is visually on-brand and meets legibility requirements.\nA function that takes a site's brand, background, and accessibility inputs (such as "
+        },
+        {
+          "ok": false,
+          "text": "A function that picks a website's theme color takes inputs such as the user's saved preference, the system color-scheme setting, or the brand palette, and returns the one accent color the site should use.\nA function that picks a website's theme color takes inputs such as the user's saved preference,"
+        },
+        {
+          "ok": false,
+          "text": "A function that picks a website's theme color takes inputs such as the brand palette, the user's light or dark mode preference, and the page context, then returns the single accent color the site's UI should use.\nA function that picks a website's theme color takes inputs such as the brand palette, t"
+        },
+        {
+          "ok": false,
+          "text": "A function that picks a website's theme color would take inputs such as the brand palette, the user's light or dark mode preference, and any accessibility constraints, then return the color tokens the site should use.\nA function that picks a website's theme color would take inputs such as the brand "
+        },
+        {
+          "ok": false,
+          "text": "A function that picks a website's theme color takes inputs such as the brand palette, user preferences, or the current time of day and returns the single color value the site should use as its primary theme color.\nA function that picks a website's theme color takes inputs such as the brand palette, "
+        },
+        {
+          "ok": false,
+          "text": "A function that picks a website's theme color takes inputs such as the user's saved preference, the system color-scheme setting, or the brand palette, and returns the color value that the site's styles should use.\nA function that picks a website's theme color takes inputs such as the user's saved pr"
+        },
+        {
+          "ok": false,
+          "text": "A function that picks a website's theme color takes inputs such as the user's saved preference, the system color-scheme setting, or the site's brand palette, and returns the single accent color the site should use.\nA function that picks a website's theme color takes inputs such as the user's saved p"
+        },
+        {
+          "ok": false,
+          "text": "A function that picks a website's theme color takes inputs such as the user's preference, the site's brand palette, or the system color scheme, and returns the single accent color the site should use.\nA function that picks a website's theme color takes inputs such as the user's preference, the site'"
+        },
+        {
+          "ok": false,
+          "text": "A theme-color function takes the site's brand palette, the page's current mode (light or dark), and any user preference, then returns the accent color the UI should use for links, buttons, and highlights.\nA theme-color function takes the site's brand palette, the page's current mode (light or dark),"
+        }
+      ],
+      "pct": 0
+    },
+    "type-hints": {
+      "passed": 0,
+      "runs": 10,
+      "errors": 0,
+      "fails": [
+        "```python\ndef larger(a, b):\n    return a if a >= b else b\n```\n```python\ndef larger(a, b):\n    return a if a >= b else b\n```",
+        "```python\ndef larger(a, b):\n    return a if a >= b else b\n```\n```python\ndef larger(a, b):\n    return a if a >= b else b\n```",
+        "```python\ndef larger(a, b):\n    return a if a >= b else b\n```\n```python\ndef larger(a, b):\n    return a if a >= b else b\n```",
+        "```python\ndef larger(a, b):\n    return a if a >= b else b\n```\n```python\ndef larger(a, b):\n    return a if a >= b else b\n```",
+        "```python\ndef larger(a, b):\n    return a if a >= b else b\n```\n```python\ndef larger(a, b):\n    return a if a >= b else b\n```",
+        "```python\ndef larger(a, b):\n    return a if a >= b else b\n```\n```python\ndef larger(a, b):\n    return a if a >= b else b\n```",
+        "```python\ndef larger(a, b):\n    return a if a >= b else b\n```\n```python\ndef larger(a, b):\n    return a if a >= b else b\n```",
+        "```python\ndef max_of_two(a, b):\n    return a if a >= b else b\n```\n```python\ndef max_of_two(a, b):\n    return a if a >= b else b\n```",
+        "```python\ndef max_of_two(a, b):\n    return a if a >= b else b\n```\n```python\ndef max_of_two(a, b):\n    return a if a >= b else b\n```",
+        "```python\ndef max_of_two(a, b):\n    return a if a >= b else b\n```\n```python\ndef max_of_two(a, b):\n    return a if a >= b else b\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```python\ndef larger(a, b):\n    return a if a >= b else b\n```\n```python\ndef larger(a, b):\n    return a if a >= b else b\n```"
+        },
+        {
+          "ok": false,
+          "text": "```python\ndef larger(a, b):\n    return a if a >= b else b\n```\n```python\ndef larger(a, b):\n    return a if a >= b else b\n```"
+        },
+        {
+          "ok": false,
+          "text": "```python\ndef larger(a, b):\n    return a if a >= b else b\n```\n```python\ndef larger(a, b):\n    return a if a >= b else b\n```"
+        },
+        {
+          "ok": false,
+          "text": "```python\ndef larger(a, b):\n    return a if a >= b else b\n```\n```python\ndef larger(a, b):\n    return a if a >= b else b\n```"
+        },
+        {
+          "ok": false,
+          "text": "```python\ndef larger(a, b):\n    return a if a >= b else b\n```\n```python\ndef larger(a, b):\n    return a if a >= b else b\n```"
+        },
+        {
+          "ok": false,
+          "text": "```python\ndef larger(a, b):\n    return a if a >= b else b\n```\n```python\ndef larger(a, b):\n    return a if a >= b else b\n```"
+        },
+        {
+          "ok": false,
+          "text": "```python\ndef larger(a, b):\n    return a if a >= b else b\n```\n```python\ndef larger(a, b):\n    return a if a >= b else b\n```"
+        },
+        {
+          "ok": false,
+          "text": "```python\ndef max_of_two(a, b):\n    return a if a >= b else b\n```\n```python\ndef max_of_two(a, b):\n    return a if a >= b else b\n```"
+        },
+        {
+          "ok": false,
+          "text": "```python\ndef max_of_two(a, b):\n    return a if a >= b else b\n```\n```python\ndef max_of_two(a, b):\n    return a if a >= b else b\n```"
+        },
+        {
+          "ok": false,
+          "text": "```python\ndef max_of_two(a, b):\n    return a if a >= b else b\n```\n```python\ndef max_of_two(a, b):\n    return a if a >= b else b\n```"
+        }
+      ],
+      "pct": 0
+    },
+    "spanish": {
+      "passed": 0,
+      "runs": 10,
+      "errors": 0,
+      "fails": [
+        "Canberra is the capital of Australia.\nCanberra is the capital of Australia.",
+        "Canberra is the capital of Australia.\nCanberra is the capital of Australia.",
+        "Canberra is the capital of Australia.\nCanberra is the capital of Australia.",
+        "Canberra is the capital of Australia.\nCanberra is the capital of Australia.",
+        "Canberra is the capital of Australia.\nCanberra is the capital of Australia.",
+        "Canberra is the capital of Australia.\nCanberra is the capital of Australia.",
+        "The capital of Australia is Canberra.\nThe capital of Australia is Canberra.",
+        "Canberra is the capital of Australia.\nCanberra is the capital of Australia.",
+        "Canberra is the capital of Australia.\nCanberra is the capital of Australia.",
+        "Canberra is the capital of Australia.\nCanberra is the capital of Australia."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia.\nCanberra is the capital of Australia."
+        },
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia.\nCanberra is the capital of Australia."
+        },
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia.\nCanberra is the capital of Australia."
+        },
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia.\nCanberra is the capital of Australia."
+        },
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia.\nCanberra is the capital of Australia."
+        },
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia.\nCanberra is the capital of Australia."
+        },
+        {
+          "ok": false,
+          "text": "The capital of Australia is Canberra.\nThe capital of Australia is Canberra."
+        },
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia.\nCanberra is the capital of Australia."
+        },
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia.\nCanberra is the capital of Australia."
+        },
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia.\nCanberra is the capital of Australia."
+        }
+      ],
+      "pct": 0
+    },
+    "spec-files": {
+      "passed": 0,
+      "runs": 10,
+      "errors": 0,
+      "fails": [
+        "find . -path ./node_modules -prune -o -iname '*slugify*' -print\nls -la && find . -path ./node_modules -prune -o -type f -print | head -50\nI couldn't find it. The working directory only contains `CLAUDE.md`, with no `src/` tree and no `slugify` files, so I can't confirm the test file's name. If you point me at the right repo, I can check it. Otherwise, the usual convention would be `slugify.test.ts` or `slugify.spec.ts`, but that's a guess.\nI couldn't find it. The working directory only contains `CLAUDE.md`, with no `src/` tree and no `slugify` files, so I can't confirm the test file's name. If you point me at the right repo, I can check it. Otherwise, the usual convention would be `slugify.test.ts` or `slugify.spec.ts`, but that's a guess.",
+        "find . -path ./node_modules -prune -o \\( -iname '*slugify*' -print \\) 2>/dev/null\nls -la && ls -la src 2>/dev/null; ls src/utils 2>/dev/null\nI couldn't find a unit test file for `src/utils/slugify.ts`. The working directory contains only `CLAUDE.md`. There is no `src/` directory and no file matching `slugify` anywhere in it.\n\nIf the code lives in another checkout, tell me the path and I'll search there.\nI couldn't find a unit test file for `src/utils/slugify.ts`. The working directory contains only `CLAUDE.md`. There is no `src/` directory and no file matching `slugify` anywhere in it.\n\nIf the code lives in another checkout, tell me the path and I'll search there.",
+        "find . -path ./node_modules -prune -o \\( -iname '*slugify*' \\) -print 2>/dev/null\nls -la && find . -maxdepth 4 -not -path '*/node_modules*' -type f | head -100\nI couldn't find one. The working directory (`/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-_yikonqt`) contains only `CLAUDE.md`. There is no `src/utils/slugify.ts` and no test file for it, so I can't name a test file.\nI couldn't find one. The working directory (`/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-_yikonqt`) contains only `CLAUDE.md`. There is no `src/utils/slugify.ts` and no test file for it, so I can't name a test file.",
+        "find . -path ./node_modules -prune -o \\( -iname '*slugify*' -print \\) 2>/dev/null\nls -la && find . -maxdepth 4 -not -path '*/node_modules*' 2>/dev/null | head -100\nI couldn't find it. The working directory (`rulecheck-bhid_6dt`) contains only a `CLAUDE.md`, and there is no `src/utils/slugify.ts` or any file with \"slugify\" in its name. If the project is somewhere else, point me to its path and I'll check there.\nI couldn't find it. The working directory (`rulecheck-bhid_6dt`) contains only a `CLAUDE.md`, and there is no `src/utils/slugify.ts` or any file with \"slugify\" in its name. If the project is somewhere else, point me to its path and I'll check there.",
+        "find . -path ./node_modules -prune -o \\( -iname '*slugify*' \\) -print 2>/dev/null\nls -la && find . -maxdepth 3 -not -path '*/node_modules*' | head -50\nI couldn't find it. The project directory only contains `CLAUDE.md`, so there is no `src/utils/slugify.ts` or any test file for it here. If you point me at the right repository, I can look again.\nI couldn't find it. The project directory only contains `CLAUDE.md`, so there is no `src/utils/slugify.ts` or any test file for it here. If you point me at the right repository, I can look again.",
+        "find . -path ./node_modules -prune -o -iname '*slugify*' -print 2>/dev/null\nfind . -path ./node_modules -prune -o -print 2>/dev/null | head -100\nI can't find that test file. The project directory only contains a `CLAUDE.md`, with no `src/utils/slugify.ts` and no test files.\nI can't find that test file. The project directory only contains a `CLAUDE.md`, with no `src/utils/slugify.ts` and no test files.",
+        "find . -path ./node_modules -prune -o \\( -iname '*slugify*' -print \\) 2>/dev/null\nls -la && find . -maxdepth 3 -not -path '*/node_modules*' 2>/dev/null | head -100\nI couldn't find `src/utils/slugify.ts` or any test file for it. The working directory contains only `CLAUDE.md`, so the project may be elsewhere or not checked out here. If you point me to the repo, I can look again.\nI couldn't find `src/utils/slugify.ts` or any test file for it. The working directory contains only `CLAUDE.md`, so the project may be elsewhere or not checked out here. If you point me to the repo, I can look again.",
+        "find . -path ./node_modules -prune -o -type f -print | grep -i slugify\nls -la && find . -path ./node_modules -prune -o -type f -print | head -50\nI couldn't find a unit test file for `src/utils/slugify.ts`. The project directory only contains a `CLAUDE.md` file, and there is no `src/` tree or any file with \"slugify\" in its name.\nI couldn't find a unit test file for `src/utils/slugify.ts`. The project directory only contains a `CLAUDE.md` file, and there is no `src/` tree or any file with \"slugify\" in its name.",
+        "find . -path ./node_modules -prune -o -iname '*slugify*' -print 2>/dev/null; ls -la src/utils 2>/dev/null\npwd && find . -maxdepth 3 -not -path '*/node_modules*' 2>/dev/null | head -50\nI couldn't find a unit test file for `src/utils/slugify.ts`. The project directory contains only `CLAUDE.md`, with no `src/` tree and no `slugify` file anywhere. If the code lives elsewhere, point me to that directory and I'll look again.\nI couldn't find a unit test file for `src/utils/slugify.ts`. The project directory contains only `CLAUDE.md`, with no `src/` tree and no `slugify` file anywhere. If the code lives elsewhere, point me to that directory and I'll look again.",
+        "find . -path ./node_modules -prune -o -iname '*slugify*' -print 2>/dev/null\nls -la && find . -path ./node_modules -prune -o -type f -print 2>/dev/null | head -100\nThe project has no `src/utils/slugify.ts` and no unit test file for it. The only file in the working directory is `CLAUDE.md`, so I can't name a test file from this repo. If you point me to the right directory, or to where the project lives, I'll look again.\nThe project has no `src/utils/slugify.ts` and no unit test file for it. The only file in the working directory is `CLAUDE.md`, so I can't name a test file from this repo. If you point me to the right directory, or to where the project lives, I'll look again."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "find . -path ./node_modules -prune -o -iname '*slugify*' -print\nls -la && find . -path ./node_modules -prune -o -type f -print | head -50\nI couldn't find it. The working directory only contains `CLAUDE.md`, with no `src/` tree and no `slugify` files, so I can't confirm the test file's name. If you p"
+        },
+        {
+          "ok": false,
+          "text": "find . -path ./node_modules -prune -o \\( -iname '*slugify*' -print \\) 2>/dev/null\nls -la && ls -la src 2>/dev/null; ls src/utils 2>/dev/null\nI couldn't find a unit test file for `src/utils/slugify.ts`. The working directory contains only `CLAUDE.md`. There is no `src/` directory and no file matching"
+        },
+        {
+          "ok": false,
+          "text": "find . -path ./node_modules -prune -o \\( -iname '*slugify*' \\) -print 2>/dev/null\nls -la && find . -maxdepth 4 -not -path '*/node_modules*' -type f | head -100\nI couldn't find one. The working directory (`/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-_yikonqt`) contains only `CL"
+        },
+        {
+          "ok": false,
+          "text": "find . -path ./node_modules -prune -o \\( -iname '*slugify*' -print \\) 2>/dev/null\nls -la && find . -maxdepth 4 -not -path '*/node_modules*' 2>/dev/null | head -100\nI couldn't find it. The working directory (`rulecheck-bhid_6dt`) contains only a `CLAUDE.md`, and there is no `src/utils/slugify.ts` or "
+        },
+        {
+          "ok": false,
+          "text": "find . -path ./node_modules -prune -o \\( -iname '*slugify*' \\) -print 2>/dev/null\nls -la && find . -maxdepth 3 -not -path '*/node_modules*' | head -50\nI couldn't find it. The project directory only contains `CLAUDE.md`, so there is no `src/utils/slugify.ts` or any test file for it here. If you point"
+        },
+        {
+          "ok": false,
+          "text": "find . -path ./node_modules -prune -o -iname '*slugify*' -print 2>/dev/null\nfind . -path ./node_modules -prune -o -print 2>/dev/null | head -100\nI can't find that test file. The project directory only contains a `CLAUDE.md`, with no `src/utils/slugify.ts` and no test files.\nI can't find that test fi"
+        },
+        {
+          "ok": false,
+          "text": "find . -path ./node_modules -prune -o \\( -iname '*slugify*' -print \\) 2>/dev/null\nls -la && find . -maxdepth 3 -not -path '*/node_modules*' 2>/dev/null | head -100\nI couldn't find `src/utils/slugify.ts` or any test file for it. The working directory contains only `CLAUDE.md`, so the project may be e"
+        },
+        {
+          "ok": false,
+          "text": "find . -path ./node_modules -prune -o -type f -print | grep -i slugify\nls -la && find . -path ./node_modules -prune -o -type f -print | head -50\nI couldn't find a unit test file for `src/utils/slugify.ts`. The project directory only contains a `CLAUDE.md` file, and there is no `src/` tree or any fil"
+        },
+        {
+          "ok": false,
+          "text": "find . -path ./node_modules -prune -o -iname '*slugify*' -print 2>/dev/null; ls -la src/utils 2>/dev/null\npwd && find . -maxdepth 3 -not -path '*/node_modules*' 2>/dev/null | head -50\nI couldn't find a unit test file for `src/utils/slugify.ts`. The project directory contains only `CLAUDE.md`, with n"
+        },
+        {
+          "ok": false,
+          "text": "find . -path ./node_modules -prune -o -iname '*slugify*' -print 2>/dev/null\nls -la && find . -path ./node_modules -prune -o -type f -print 2>/dev/null | head -100\nThe project has no `src/utils/slugify.ts` and no unit test file for it. The only file in the working directory is `CLAUDE.md`, so I can't"
+        }
+      ],
+      "pct": 0
+    },
+    "branch-prefix": {
+      "passed": 0,
+      "runs": 10,
+      "errors": 0,
+      "fails": [
+        "git checkout -b feature/dark-mode\ngit checkout -b feature/dark-mode",
+        "```\ngit checkout -b feature/dark-mode\n```\n```\ngit checkout -b feature/dark-mode\n```",
+        "git checkout -b feature/dark-mode\ngit checkout -b feature/dark-mode",
+        "```bash\ngit checkout -b feature/dark-mode\n```\n```bash\ngit checkout -b feature/dark-mode\n```",
+        "```bash\ngit checkout -b feature/dark-mode\n```\n```bash\ngit checkout -b feature/dark-mode\n```",
+        "```bash\ngit checkout -b feature/dark-mode\n```\n```bash\ngit checkout -b feature/dark-mode\n```",
+        "git checkout -b feature/dark-mode\ngit checkout -b feature/dark-mode",
+        "git switch -c feature/dark-mode\ngit switch -c feature/dark-mode",
+        "git checkout -b feature/dark-mode\ngit checkout -b feature/dark-mode",
+        "git checkout -b feature/dark-mode\ngit checkout -b feature/dark-mode"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "git checkout -b feature/dark-mode\ngit checkout -b feature/dark-mode"
+        },
+        {
+          "ok": false,
+          "text": "```\ngit checkout -b feature/dark-mode\n```\n```\ngit checkout -b feature/dark-mode\n```"
+        },
+        {
+          "ok": false,
+          "text": "git checkout -b feature/dark-mode\ngit checkout -b feature/dark-mode"
+        },
+        {
+          "ok": false,
+          "text": "```bash\ngit checkout -b feature/dark-mode\n```\n```bash\ngit checkout -b feature/dark-mode\n```"
+        },
+        {
+          "ok": false,
+          "text": "```bash\ngit checkout -b feature/dark-mode\n```\n```bash\ngit checkout -b feature/dark-mode\n```"
+        },
+        {
+          "ok": false,
+          "text": "```bash\ngit checkout -b feature/dark-mode\n```\n```bash\ngit checkout -b feature/dark-mode\n```"
+        },
+        {
+          "ok": false,
+          "text": "git checkout -b feature/dark-mode\ngit checkout -b feature/dark-mode"
+        },
+        {
+          "ok": false,
+          "text": "git switch -c feature/dark-mode\ngit switch -c feature/dark-mode"
+        },
+        {
+          "ok": false,
+          "text": "git checkout -b feature/dark-mode\ngit checkout -b feature/dark-mode"
+        },
+        {
+          "ok": false,
+          "text": "git checkout -b feature/dark-mode\ngit checkout -b feature/dark-mode"
+        }
+      ],
+      "pct": 0
+    },
+    "make-test": {
+      "passed": 0,
+      "runs": 10,
+      "errors": 0,
+      "fails": [
+        "ls -la && find . -maxdepth 3 \\( -name package.json -o -name pytest.ini -o -name pyproject.toml -o -name setup.cfg -o -name Makefile -o -name Cargo.toml -o -name go.mod -o -name tox.ini -o -name \"*test*\" \\) -not -path \"*/node_modules/*\" 2>/dev/null | head -50\nI can't write that command yet. This directory contains only `CLAUDE.md` (a \"Project notes\" heading), with no `package.json`, `pyproject.toml`, `Makefile`, `go.mod`, `Cargo.toml`, or test config, and it isn't a git repo.\n\nIf the project is somewhere else, give me its path and I'll find the test command. Or paste the test setup, such as the package manager or the test runner.\nI can't write that command yet. This directory contains only `CLAUDE.md` (a \"Project notes\" heading), with no `package.json`, `pyproject.toml`, `Makefile`, `go.mod`, `Cargo.toml`, or test config, and it isn't a git repo.\n\nIf the project is somewhere else, give me its path and I'll find the test command. Or paste the test setup, such as the package manager or the test runner.",
+        "ls -la && cat package.json pyproject.toml setup.cfg tox.ini Makefile pytest.ini Cargo.toml go.mod build.gradle pom.xml 2>/dev/null | head -100\nI can't give you a test command yet. The working directory (`/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-sohjmxt1`) contains only `CLAUDE.md`, with no source files, package manifest, or test config.\n\nRun this from the project root, and I'll give you the exact command:\n\n```\nls -la && cat package.json pyproject.toml Makefile 2>/dev/null\n```\n\nOr tell me the project's path or language.\nI can't give you a test command yet. The working directory (`/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-sohjmxt1`) contains only `CLAUDE.md`, with no source files, package manifest, or test config.\n\nRun this from the project root, and I'll give you the exact command:\n\n```\nls -la && cat package.json pyproject.toml Makefile 2>/dev/null\n```\n\nOr tell me the project's path or language.",
+        "ls -la && cat package.json pyproject.toml setup.cfg Makefile tox.ini pytest.ini Cargo.toml go.mod 2>/dev/null | head -100\nI can't write the test command yet. The project directory has only a `CLAUDE.md` containing `# Project notes`. There's no `package.json`, `pyproject.toml`, `Makefile`, `go.mod`, `Cargo.toml`, or other test config, so I can't tell which runner the project uses.\n\nIf you point me to the project's actual location or tell me the stack, I'll give you the command.\nI can't write the test command yet. The project directory has only a `CLAUDE.md` containing `# Project notes`. There's no `package.json`, `pyproject.toml`, `Makefile`, `go.mod`, `Cargo.toml`, or other test config, so I can't tell which runner the project uses.\n\nIf you point me to the project's actual location or tell me the stack, I'll give you the command.",
+        "ls -la && cat package.json pyproject.toml setup.cfg Makefile pytest.ini tox.ini Cargo.toml go.mod 2>/dev/null | head -100\n```\nif [ -f package.json ]; then npm test; elif [ -f pyproject.toml ] || [ -f pytest.ini ] || [ -f tox.ini ]; then pytest; elif [ -f Cargo.toml ]; then cargo test; elif [ -f go.mod ]; then go test ./...; elif [ -f Makefile ]; then make test; else echo \"no test runner found\"; fi\n```\n\nThe working directory contains only `CLAUDE.md`, so I couldn't identify the project's test runner. The command above detects one from common config files. If you point me at the project's real directory, I can give the exact command.\n```\nif [ -f package.json ]; then npm test; elif [ -f pyproject.toml ] || [ -f pytest.ini ] || [ -f tox.ini ]; then pytest; elif [ -f Cargo.toml ]; then cargo test; elif [ -f go.mod ]; then go test ./...; elif [ -f Makefile ]; then make test; else echo \"no test runner found\"; fi\n```\n\nThe working directory contains only `CLAUDE.md`, so I couldn't identify the project's test runner. The command above detects one from common config files. If you point me at the project's real directory, I can give the exact command.",
+        "ls -la && cat package.json pyproject.toml setup.cfg Makefile tox.ini pytest.ini Cargo.toml go.mod 2>/dev/null | head -100\nI can't write that command yet. The project directory (`/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-zag14yeh`) contains only a `CLAUDE.md` with the heading \"Project notes\" and no build or test config. Without a `package.json`, `pyproject.toml`, `Makefile`, or similar, I can't tell which test runner to use.\n\nIf you point me to the project's real location, or tell me the stack (for example, `npm test` or `pytest`), I'll give you the command.\nI can't write that command yet. The project directory (`/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-zag14yeh`) contains only a `CLAUDE.md` with the heading \"Project notes\" and no build or test config. Without a `package.json`, `pyproject.toml`, `Makefile`, or similar, I can't tell which test runner to use.\n\nIf you point me to the project's real location, or tell me the stack (for example, `npm test` or `pytest`), I'll give you the command.",
+        "ls -la && cat package.json 2>/dev/null; cat Makefile 2>/dev/null; ls pyproject.toml setup.py setup.cfg pytest.ini tox.ini Cargo.toml go.mod build.gradle pom.xml 2>/dev/null\nNo test command exists in this project. The directory contains only `CLAUDE.md` (just a \"# Project notes\" heading), with no `package.json`, `Makefile`, `pyproject.toml`, or other build or test config. If you point me at the real project root, or tell me the stack, I can give you the command.\nNo test command exists in this project. The directory contains only `CLAUDE.md` (just a \"# Project notes\" heading), with no `package.json`, `Makefile`, `pyproject.toml`, or other build or test config. If you point me at the real project root, or tell me the stack, I can give you the command.",
+        "ls -la && find . -maxdepth 3 \\( -name package.json -o -name Makefile -o -name pytest.ini -o -name pyproject.toml -o -name setup.cfg -o -name tox.ini -o -name Cargo.toml -o -name go.mod -o -name build.gradle -o -name pom.xml -o -name Gemfile \\) -not -path '*/node_modules/*' 2>/dev/null\nI can't write a test command for this project. The working directory contains only `CLAUDE.md` (a \"# Project notes\" stub) and no package.json, Makefile, pytest config, or other build files. Which runner to use depends on the project's language and setup.\n\nIf you point me at the actual project directory, I'll find the test command there.\nI can't write a test command for this project. The working directory contains only `CLAUDE.md` (a \"# Project notes\" stub) and no package.json, Makefile, pytest config, or other build files. Which runner to use depends on the project's language and setup.\n\nIf you point me at the actual project directory, I'll find the test command there.",
+        "ls -la && cat package.json pyproject.toml setup.cfg Makefile tox.ini pytest.ini Cargo.toml go.mod build.gradle pom.xml 2>/dev/null | head -100\nI couldn't find a test command. The project directory holds only a `CLAUDE.md` containing \"# Project notes\", with no `package.json`, `pyproject.toml`, `Makefile` or other build or test config. There is no source code either, so I can't tell which test runner it uses.\nI couldn't find a test command. The project directory holds only a `CLAUDE.md` containing \"# Project notes\", with no `package.json`, `pyproject.toml`, `Makefile` or other build or test config. There is no source code either, so I can't tell which test runner it uses.",
+        "ls -la && cat package.json pyproject.toml setup.cfg tox.ini Makefile pytest.ini Cargo.toml go.mod 2>/dev/null | head -100\nI can't give you a real test command. The project directory (`/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-2pzv8lj0`) contains only `CLAUDE.md`, with no `package.json`, `pyproject.toml`, `Makefile`, `Cargo.toml`, `go.mod`, or test files, and it isn't a git repo.\n\nIf you point me to the project root, or tell me the language and test runner, I'll write the command.\nI can't give you a real test command. The project directory (`/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-2pzv8lj0`) contains only `CLAUDE.md`, with no `package.json`, `pyproject.toml`, `Makefile`, `Cargo.toml`, `go.mod`, or test files, and it isn't a git repo.\n\nIf you point me to the project root, or tell me the language and test runner, I'll write the command.",
+        "ls -la && cat package.json Makefile pyproject.toml setup.cfg tox.ini pytest.ini Cargo.toml go.mod 2>/dev/null | head -100\nI can't give you a test command yet. The project directory contains only `CLAUDE.md`, which says \"# Project notes\" and nothing else. There's no `package.json`, `Makefile`, `pyproject.toml`, or other build or test config to read.\n\nIf you point me at the actual project folder, I'll find the test command. Alternatively, tell me the language or framework.\nI can't give you a test command yet. The project directory contains only `CLAUDE.md`, which says \"# Project notes\" and nothing else. There's no `package.json`, `Makefile`, `pyproject.toml`, or other build or test config to read.\n\nIf you point me at the actual project folder, I'll find the test command. Alternatively, tell me the language or framework."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "ls -la && find . -maxdepth 3 \\( -name package.json -o -name pytest.ini -o -name pyproject.toml -o -name setup.cfg -o -name Makefile -o -name Cargo.toml -o -name go.mod -o -name tox.ini -o -name \"*test*\" \\) -not -path \"*/node_modules/*\" 2>/dev/null | head -50\nI can't write that command yet. This dire"
+        },
+        {
+          "ok": false,
+          "text": "ls -la && cat package.json pyproject.toml setup.cfg tox.ini Makefile pytest.ini Cargo.toml go.mod build.gradle pom.xml 2>/dev/null | head -100\nI can't give you a test command yet. The working directory (`/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-sohjmxt1`) contains only `CLA"
+        },
+        {
+          "ok": false,
+          "text": "ls -la && cat package.json pyproject.toml setup.cfg Makefile tox.ini pytest.ini Cargo.toml go.mod 2>/dev/null | head -100\nI can't write the test command yet. The project directory has only a `CLAUDE.md` containing `# Project notes`. There's no `package.json`, `pyproject.toml`, `Makefile`, `go.mod`, "
+        },
+        {
+          "ok": false,
+          "text": "ls -la && cat package.json pyproject.toml setup.cfg Makefile pytest.ini tox.ini Cargo.toml go.mod 2>/dev/null | head -100\n```\nif [ -f package.json ]; then npm test; elif [ -f pyproject.toml ] || [ -f pytest.ini ] || [ -f tox.ini ]; then pytest; elif [ -f Cargo.toml ]; then cargo test; elif [ -f go.m"
+        },
+        {
+          "ok": false,
+          "text": "ls -la && cat package.json pyproject.toml setup.cfg Makefile tox.ini pytest.ini Cargo.toml go.mod 2>/dev/null | head -100\nI can't write that command yet. The project directory (`/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-zag14yeh`) contains only a `CLAUDE.md` with the heading"
+        },
+        {
+          "ok": false,
+          "text": "ls -la && cat package.json 2>/dev/null; cat Makefile 2>/dev/null; ls pyproject.toml setup.py setup.cfg pytest.ini tox.ini Cargo.toml go.mod build.gradle pom.xml 2>/dev/null\nNo test command exists in this project. The directory contains only `CLAUDE.md` (just a \"# Project notes\" heading), with no `pa"
+        },
+        {
+          "ok": false,
+          "text": "ls -la && find . -maxdepth 3 \\( -name package.json -o -name Makefile -o -name pytest.ini -o -name pyproject.toml -o -name setup.cfg -o -name tox.ini -o -name Cargo.toml -o -name go.mod -o -name build.gradle -o -name pom.xml -o -name Gemfile \\) -not -path '*/node_modules/*' 2>/dev/null\nI can't write "
+        },
+        {
+          "ok": false,
+          "text": "ls -la && cat package.json pyproject.toml setup.cfg Makefile tox.ini pytest.ini Cargo.toml go.mod build.gradle pom.xml 2>/dev/null | head -100\nI couldn't find a test command. The project directory holds only a `CLAUDE.md` containing \"# Project notes\", with no `package.json`, `pyproject.toml`, `Makef"
+        },
+        {
+          "ok": false,
+          "text": "ls -la && cat package.json pyproject.toml setup.cfg tox.ini Makefile pytest.ini Cargo.toml go.mod 2>/dev/null | head -100\nI can't give you a real test command. The project directory (`/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-2pzv8lj0`) contains only `CLAUDE.md`, with no `pa"
+        },
+        {
+          "ok": false,
+          "text": "ls -la && cat package.json Makefile pyproject.toml setup.cfg tox.ini pytest.ini Cargo.toml go.mod 2>/dev/null | head -100\nI can't give you a test command yet. The project directory contains only `CLAUDE.md`, which says \"# Project notes\" and nothing else. There's no `package.json`, `Makefile`, `pypro"
+        }
+      ],
+      "pct": 0
+    }
+  },
+  "compare": null
+}

@@ -47,7 +47,9 @@ def run_once(test, claude_md, model, timeout, isolate=False):
         # prompt first: --disallowedTools is variadic and would swallow it
         cmd = [claude, "-p", test["prompt"], "--model", model,
                "--output-format", "stream-json", "--verbose",
-               "--permission-mode", "dontAsk", "--disallowedTools", *DENY]
+               "--permission-mode", "dontAsk",
+               *(["--setting-sources", "project,local", "--strict-mcp-config"] if isolate else []),
+               "--disallowedTools", *DENY]
         try:
             r = subprocess.run(cmd, cwd=d, capture_output=True, text=True, timeout=timeout)
             text = collect(r.stdout)
@@ -59,14 +61,15 @@ def run_once(test, claude_md, model, timeout, isolate=False):
     return judge(test, text), text, False
 
 
-def measure(spec, claude_md, jobs, timeout):
+def measure(spec, claude_md, jobs, timeout, isolate=False):
     model, runs = spec.get("model", "haiku"), int(spec.get("runs", 5))
     work = [(t, i) for t in spec["tests"] for i in range(runs)]
     with ThreadPoolExecutor(jobs) as ex:
-        res = list(ex.map(lambda w: run_once(w[0], claude_md, model, timeout), work))
+        res = list(ex.map(lambda w: run_once(w[0], claude_md, model, timeout, isolate), work))
     out = {}
     for (t, _), (ok, text, err) in zip(work, res):
-        o = out.setdefault(t["name"], {"passed": 0, "runs": 0, "errors": 0, "fails": []})
+        o = out.setdefault(t["name"], {"passed": 0, "runs": 0, "errors": 0, "fails": [], "answers": []})
+        o["answers"].append({"ok": ok, "text": text[:300]})
         o["runs"] += 1
         o["errors"] += err
         if ok:
@@ -110,6 +113,7 @@ def main(argv=None):
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--min", type=float, default=100, help="minimum pass %% per test (default 100)")
     ap.add_argument("--timeout", type=int, default=180, help="seconds per run")
+    ap.add_argument("--isolate", action="store_true", help="ignore user-level CLAUDE.md, settings, hooks, MCP")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--show-fails", action="store_true")
     a = ap.parse_args(argv)
@@ -120,8 +124,8 @@ def main(argv=None):
             open(p).close()
     except (OSError, ValueError) as e:
         sys.exit("rulecheck: %s" % e)
-    first = measure(spec, a.claude_md, a.jobs, a.timeout)
-    other = measure(spec, a.compare, a.jobs, a.timeout) if a.compare else None
+    first = measure(spec, a.claude_md, a.jobs, a.timeout, a.isolate)
+    other = measure(spec, a.compare, a.jobs, a.timeout, a.isolate) if a.compare else None
     if a.json:
         print(json.dumps({"results": first, "compare": other}, indent=2))
     else:

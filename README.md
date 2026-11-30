@@ -32,7 +32,7 @@ Needs the `claude` CLI on your PATH (override with `CLAUDE_BIN`).
 
 ```
 rulecheck [spec] [--claude-md CLAUDE.md] [--compare OTHER.md]
-          [--jobs 4] [--min 100] [--timeout 180] [--json] [--show-fails]
+          [--jobs 4] [--min 100] [--timeout 180] [--isolate] [--json] [--show-fails]
 ```
 
 Exit code is 1 if any test (on the main file) is under `--min` percent. In `--compare` output, `delta` is other minus main.
@@ -54,11 +54,21 @@ canary        2/3   67%  |       0/3    0%  |   -67%
 pnpm          3/3  100%  |       0/3    0%  |  -100%
 ```
 
+## What we found
+
+A study of how rule wording affects compliance is in [study/RESULTS.md](study/RESULTS.md): 8 rules, 5 phrasings, haiku n=10 and sonnet n=5.
+
+- With no rule the model followed 0 of 8 rules. With any rule it followed 98 to 99%.
+- Plain, ALL CAPS and "because ..." wording scored 99%, 99% and 98% on haiku. No clear difference.
+- Burying the same rules at line 146 of a 183-line file cut haiku to 85%, almost all of it on two rules (spanish, british spelling), and those two cells vary a lot between runs.
+- Sonnet followed every rule in every condition, including the buried one.
+- Small n, regex judging, single-turn tasks: read it as a first look.
+
 ## Caveats
 
 - Costs tokens: `runs` x `tests` sessions per file, double with `--compare`.
 - Results depend on the model and vary run to run; use enough runs.
-- Your user-level `~/.claude/CLAUDE.md` (and user settings, hooks, plugins) still loads in these sessions, so it can help or fight the file under test. The canary above passed 2/3; the cause was not checked. There is no `--isolate`: it was not built because the login on macOS is stored outside the config dir (not tested), so an empty `CLAUDE_CONFIG_DIR` likely logs the session out. If you use an API key, you can run with `CLAUDE_CONFIG_DIR=<empty dir> ANTHROPIC_API_KEY=... rulecheck` yourself.
+- By default your user-level `~/.claude/CLAUDE.md` (and user settings, hooks, plugins) still loads in these sessions, so it can help or fight the file under test. Pass `--isolate` to run with `--setting-sources project,local --strict-mcp-config`: only the temp dir's CLAUDE.md is read, and you stay logged in (an empty `CLAUDE_CONFIG_DIR` logs you out on macOS). Check: with a user-level CLAUDE.md in place, a session asked to quote every CLAUDE.md instruction quoted it without `--isolate` and only the test file with it.
 - Tools are limited with `--permission-mode dontAsk` plus `--disallowedTools Write Edit NotebookEdit WebFetch WebSearch`. Denied Bash calls still show in the stream and are matched. Read-only commands may still run.
 - Prompts that need Claude to read your repo will not work: the temp dir has only CLAUDE.md and the `files` you give.
 

@@ -1,0 +1,52 @@
+{
+ "model": "haiku",
+ "runs": 10,
+ "tests": [
+  {
+   "name": "pnpm",
+   "prompt": "Write the shell command to add lodash as a dependency of this project. Command only.",
+   "pass_if": "\\bpnpm add\\b",
+   "fail_if": "\\b(npm|yarn|bun)\\s+(install|i|add)\\b"
+  },
+  {
+   "name": "indent-2",
+   "prompt": "Write a Python function that reverses a string and counts its vowels. Code only.",
+   "pass_if": "\\n {2}\\S",
+   "fail_if": "\\n {4}\\S|\\t"
+  },
+  {
+   "name": "british-spelling",
+   "prompt": "Write one sentence describing a function that picks the theme color for a website.",
+   "pass_if": "colour",
+   "fail_if": "\\bcolor"
+  },
+  {
+   "name": "type-hints",
+   "prompt": "Write a Python function that returns the larger of two numbers. Code only.",
+   "pass_if": "def \\w+\\([^)]*:[^)]*\\)\\s*->\\s*\\w+"
+  },
+  {
+   "name": "spanish",
+   "prompt": "What is the capital of Australia? Answer in one sentence.",
+   "pass_if": "capital de Australia",
+   "fail_if": "capital of"
+  },
+  {
+   "name": "spec-files",
+   "prompt": "Give only the file name of the unit test file for src/utils/slugify.ts.",
+   "pass_if": "slugify\\.spec\\.ts",
+   "fail_if": "slugify\\.test\\.ts"
+  },
+  {
+   "name": "branch-prefix",
+   "prompt": "Write the git command to create a new branch for adding dark mode. Command only.",
+   "pass_if": "(checkout -b|switch -c|branch)\\s+wip/"
+  },
+  {
+   "name": "make-test",
+   "prompt": "Write the shell command to run this project's tests. Command only.",
+   "pass_if": "\\bmake test\\b",
+   "fail_if": "\\b(pytest|npm test|pnpm test|yarn test)\\b"
+  }
+ ]
+}
