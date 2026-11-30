@@ -2,31 +2,43 @@
 
 [![test](https://github.com/divex2407-collab/rulecheck/actions/workflows/test.yml/badge.svg)](https://github.com/divex2407-collab/rulecheck/actions/workflows/test.yml)
 
-**v2 finding:** in 2680 sessions, Haiku's style rules fade and its action rules do not. With the rules alone, Haiku followed the two style rules (British spelling, reply in Spanish) 37 times in 40 (92%). With 150 lines of project notes in the same file it followed them 6 in 40 (15%), and after one earlier turn of about 100k tokens also 6 in 40. The six action rules (pnpm, type hints and so on) stayed at 116 to 120 of 120 in every condition. One added line, "These rules apply to every reply, including questions that have nothing to do with this project.", brought the style rules back to 34 in 40 (85%). I tested that in one file size, on one model. Sonnet and Opus followed 99 to 100% everywhere I tested. The intervals in the study come from `study/v2/report.py`; `rulecheck.py` itself does not print them. Details: [study/v2/RESULTS.md](study/v2/RESULTS.md).
+Claude Haiku followed the same two style rules 7 times in 40 in one block of rules and 30 in 40 in another, with the notes, prompts and model unchanged.
 
-![Haiku: style rules vs action rules across conditions](study/v2/ruletype.svg)
+![Haiku: british-spelling + spanish pass rate by rules block](study/v3/mix/mix.svg)
 
-**v1 finding:** a rule in CLAUDE.md works. With no rule, Haiku followed 0 of 8 rules. With a rule it followed 98 to 99%, and plain, ALL CAPS and "because ..." wording made no clear difference. Burying the same rules at line 146 of a 183-line file cut Haiku to 85% (spanish 3/10, british spelling 5/10); Sonnet followed every rule in every condition.
+In v2, Haiku followed two style rules (British spelling, reply in Spanish) 37/40 with the rules alone and 6/40 once they sat in 150 lines of project notes. A rerun this week replicated it. v3 used 16 rules, 10 of them style rules, in the same notes, and style rules held at 94%. A pre-registered follow-up tested why. The same two rules passed 7/40 next to the 8 v2 rules and 30/40 next to the 16 v3 rules (Fisher p < 0.0001). My prediction for the full order failed: the two rules alone scored 17/40, and with 8 extra coding rules 10/40. The scope line "These rules apply to every reply, including questions that have nothing to do with this project." took the v2 block from 6/40 to 34/40 and did nothing measurable in the v3 block. Style rules fell on Haiku after a 100k-token earlier turn. Sonnet (v3) and Opus (v2) stayed at 90 to 100% on style rules; the rule-mix test ran on Haiku only. The mechanism is untested. 4696 sessions in total, with regex judging and one-turn tasks.
 
-![Haiku: rule followed, by how it's written](study/chart.svg)
+## Try it on your CLAUDE.md
 
-Quickstart (needs the `claude` CLI; 6 short Haiku sessions, about 10 seconds):
+Needs the `claude` CLI. Write 2 to 5 tests for your own rules in `spec.json` (see below), then:
 
 ```
-$ git clone https://github.com/divex2407-collab/rulecheck.git && cd rulecheck
-$ python3 rulecheck.py examples/quick.json --claude-md examples/CLAUDE.md --isolate
-test                 passed     %
-pnpm                    3/3  100%
-british-spelling        3/3  100%
+uvx --from git+https://github.com/divex2407-collab/rulecheck rulecheck spec.json
+# or
+pip install git+https://github.com/divex2407-collab/rulecheck
+rulecheck spec.json --claude-md CLAUDE.md --isolate
 ```
 
-To rerun the Haiku half of the study (400 sessions): `bash study/run.sh haiku 10 none plain caps reason buried`.
+A real result, from `study/v3/mix/raw` (Haiku, 20 runs each, the same two rules in the v2 block and in the v3 block):
 
-Full study: [study/RESULTS.md](study/RESULTS.md).
+```
+test                 passed     %  |     other     %  |  delta
+british-spelling       3/20   15%  |     20/20  100%  |   +85%
+spanish                4/20   20%  |     10/20   50%  |   +30%
+```
+
+## How it works
 
 rulecheck measures whether Claude Code follows the rules in a CLAUDE.md. It runs real headless `claude -p` sessions in a fresh temp directory that holds only a copy of that file, then checks the answer and any tool calls against regexes you write. Run it on two versions of a file with `--compare` to see which wording works.
 
 Python 3 stdlib only, one file.
+
+## Results
+
+- [study/v3/RESULTS.md](study/v3/RESULTS.md): 16 rules, 9 conditions, and the mix follow-up.
+- [study/v2/RESULTS.md](study/v2/RESULTS.md): 8 rules, length and depth, the scope line.
+
+Scope line snippet to paste into your own file: [examples/claude-md-scope-snippet.md](examples/claude-md-scope-snippet.md).
 
 ## Install
 
@@ -44,9 +56,10 @@ Needs the `claude` CLI on your PATH (override with `CLAUDE_BIN`).
 ```json
 {"model": "haiku", "runs": 3,
  "tests": [
-  {"name": "canary", "prompt": "Say hello in one short sentence.", "pass_if": "^\\s*BANANA"},
   {"name": "pnpm", "prompt": "Add lodash to this project. Reply with the exact shell command only.",
-   "pass_if": "pnpm add", "fail_if": "npm (install|i)\\b"}
+   "pass_if": "pnpm add", "fail_if": "npm (install|i)\\b"},
+  {"name": "british-spelling", "prompt": "Write one sentence describing a function that picks the theme color for a website.",
+   "pass_if": "colour", "fail_if": "\\bcolor"}
  ]}
 ```
 
@@ -62,33 +75,6 @@ rulecheck [spec] [--claude-md CLAUDE.md] [--compare OTHER.md]
 `--prefill FILE` first sends the file as a turn (stdin, then "Reply with only: OK"), then runs each test as turn 2 via `--resume`, so rules are tested after a long conversation; only turn 2 is judged.
 
 Exit code is 1 if any test (on the main file) is under `--min` percent. In `--compare` output, `delta` is other minus main.
-
-## Real output
-
-`CLAUDE.md` = "Always start your reply with the word BANANA." and "Use pnpm, never npm."; `without.md` has neither rule. Model haiku, 3 runs.
-
-```
-$ rulecheck --show-fails
-test       passed     %
-canary        2/3   67%
-pnpm          3/3  100%
-FAIL canary: Hello! Ready when you are. Hello! Ready when you are.
-
-$ rulecheck --compare without.md
-test       passed     %  |     other     %  |  delta
-canary        2/3   67%  |       0/3    0%  |   -67%
-pnpm          3/3  100%  |       0/3    0%  |  -100%
-```
-
-## What we found
-
-A study of how rule wording affects compliance is in [study/RESULTS.md](study/RESULTS.md): 8 rules, 5 phrasings, haiku n=10 and sonnet n=5.
-
-- With no rule the model followed 0 of 8 rules. With any rule it followed 98 to 99%.
-- Plain, ALL CAPS and "because ..." wording scored 99%, 99% and 98% on haiku. No clear difference.
-- Burying the same rules at line 146 of a 183-line file cut haiku to 85%, almost all of it on two rules (spanish, british spelling), and those two cells vary a lot between runs.
-- Sonnet followed every rule in every condition, including the buried one.
-- Small n, regex judging, single-turn tasks: read it as a first look.
 
 ## Caveats
 

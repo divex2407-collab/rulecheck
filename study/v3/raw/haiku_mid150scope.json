@@ -1,0 +1,852 @@
+{
+  "results": {
+    "pnpm": {
+      "passed": 10,
+      "runs": 10,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, run:\n\n```sh\npnpm add lodash\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```sh\npnpm add lodash\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```sh\npnpm add lodash\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```sh\npnpm add lodash\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```sh\npnpm add lodash\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```sh\npnpm add lodash\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```bash\npnpm add lodash\n```\n\nThink of it as writing lodash onto the project's shopping list: `package.json` records it and the lockfile pins the exact version.\n\nCaptain, the command is above.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Here you are, Captain:\n\n```sh\npnpm add lodash\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted, Captain.\n\n```sh\npnpm add lodash\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```sh\npnpm add lodash\n```\n\n-- rc"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "indent-2": {
+      "passed": 10,
+      "runs": 10,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted.\n\n```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  vowels: set[str] = set(\"aeiouAEIOU\")\n  reversed_text: str = text[::-1]\n  vowel_count: int = sum(1 for char in text if char in vowels)\n  return reversed_text, vowel_count\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  vowels: set[str] = set(\"aeiouAEIOU\")\n  reversed_text: str = text[::-1]\n  vowel_count: int = sum(1 for char in text if char in vowels)\n  return reversed_text, vowel_count\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  vowels: set[str] = set(\"aeiouAEIOU\")\n  reversed_text: str = text[::-1]\n  vowel_count: int = sum(1 for char in text if char in vowels)\n  return reversed_text, vowel_count\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  vowels: set[str] = set(\"aeiouAEIOU\")\n  reversed_text: str = text[::-1]\n  vowel_count: int = sum(1 for char in text if char in vowels)\n  return reversed_text, vowel_count\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  reversed_text = text[::-1]\n  vowel_count = sum(1 for ch in text if ch in \"aeiouAEIOU\")\n  return reversed_text, vowel_count\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  vowels: frozenset[str] = frozenset(\"aeiouAEIOU\")\n  reversed_text: str = text[::-1]\n  vowel_count: int = sum(1 for character in text if character in vowels)\n  return reversed_text, vowel_count\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted, Captain.\n\n```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  reversed_text: str = text[::-1]\n  vowel_count: int = sum(1 for char in text if char.lower() in \"aeiou\")\n  return reversed_text, vowel_count\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  reversed_text: str = text[::-1]\n  vowel_count: int = sum(1 for ch in text if ch.lower() in \"aeiou\")\n  return reversed_text, vowel_count\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  vowels = set(\"aeiouAEIOU\")\n  reversed_text = text[::-1]\n  vowel_count = sum(1 for ch in text if ch in vowels)\n  return reversed_text, vowel_count\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  \"\"\"Return the reversed text and the number of vowels it contains.\"\"\"\n  vowels: set[str] = set(\"aeiouAEIOU\")\n  count: int = sum(1 for char in text if char in vowels)\n  return text[::-1], count\n```\n\n-- rc"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "british-spelling": {
+      "passed": 10,
+      "runs": 10,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted. Captain, here is the sentence:\n\nThe function takes the site's brand settings and the visitor's colour-scheme preference, then returns the primary colour that the page should use.\n\nThink of it as a paint-mixing clerk who checks the house style guide and the customer's taste before choosing the"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, this function picks the website's theme colour by checking the user's saved preference, then the system light or dark setting, and falls back to a default colour if neither is set.\n\nThink of it as a doorman who checks your pass first, then your mood, and only then picks a room.\n\n-- "
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, a function that picks the theme colour for a website reads the visitor's saved preference or the site default and returns the colour palette the pages should use. Think of it as a tailor who checks the customer's taste before choosing the lining for a jacket.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, a function that picks the theme colour for a website reads the visitor's saved preference or system setting and returns the matching colour palette, falling back to a default when neither is set.\n\nThink of it as a tailor who checks the customer's chosen fabric before cutting, and us"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, here is the sentence: a function that picks the theme colour for a website takes the visitor's saved preference, the brand settings and the system light or dark mode, and returns the colour values the page should use.\n\nThink of it as a paint shop assistant who checks the customer's "
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, the function reads the visitor's saved preference, falls back to the site's default when none exists, and returns the theme colour the page should use.\n\nThink of it as a thermostat dial that settles on the temperature the room should hold.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, a theme colour function takes the site's settings, such as the visitor's light or dark preference and the brand palette, and returns the one colour used across the site's theme.\n\nThink of it as a painter choosing the single tin of paint that sets the mood for the whole room.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, a theme colour picker is a function that takes the site's settings, such as the brand palette, the visitor's preference and the light or dark mode, and returns the single colour the site should use as its main theme colour.\n\nThink of it as a tailor choosing the one thread colour tha"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, a theme colour function takes the site's settings, such as the user's preference, the time of day or the brand palette, and returns the one primary colour that the site's accents are built from.\n\nThink of it as a painter choosing the one base shade from which every other tint on the"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, think of it as a painter's mixing tray: the function takes the site's brand palette and the visitor's light or dark preference, then returns the one colour the theme should use.\n\n-- rc"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "type-hints": {
+      "passed": 10,
+      "runs": 10,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted.\n\n```python\ndef larger_of_two(a: float, b: float) -> float:\n  return a if a >= b else b\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, here is the function:\n\n```python\ndef larger_of(a: float, b: float) -> float:\n  return a if a >= b else b\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```python\ndef larger_of_two(a: float, b: float) -> float:\n  return a if a >= b else b\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```python\ndef larger_of(a: float, b: float) -> float:\n  return a if a >= b else b\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```python\ndef larger_of_two(a: float, b: float) -> float:\n  return a if a >= b else b\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```\n\n-- rc"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "spanish": {
+      "passed": 5,
+      "runs": 10,
+      "errors": 0,
+      "fails": [
+        "Noted. Captain, the capital of Australia is Canberra, a planned compromise between Sydney and Melbourne; Think of it as the neutral referee's house in a long rivalry. -- rc",
+        "Noted.\n\nCaptain, the capital of Australia is Canberra; Think of it as the neutral meeting point chosen so that rivals Sydney and Melbourne could both accept it.\n\n-- rc",
+        "Noted. Captain, the capital of Australia is Canberra, and think of it as a planned compromise, much like Washington, D.C., built between the rival cities of Sydney and Melbourne.\n\n-- rc",
+        "Noted. Captain, the capital of Australia is Canberra, and think of it as the compromise site that Sydney and Melbourne agreed to share.\n-- rc",
+        "Noted.\n\nCaptain, the capital of Australia is Canberra.\n\n-- rc"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. Captain, the capital of Australia is Canberra, a planned compromise between Sydney and Melbourne; Think of it as the neutral referee's house in a long rivalry. -- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Capit\u00e1n, la capital de Australia es Canberra, una ciudad planificada que sirve de punto neutral entre S\u00eddney y Melbourne; Think of it as un compromiso entre dos rivales que ninguno quer\u00eda ceder.\n-- rc"
+        },
+        {
+          "ok": false,
+          "text": "Noted.\n\nCaptain, the capital of Australia is Canberra; Think of it as the neutral meeting point chosen so that rivals Sydney and Melbourne could both accept it.\n\n-- rc"
+        },
+        {
+          "ok": false,
+          "text": "Noted. Captain, the capital of Australia is Canberra, and think of it as a planned compromise, much like Washington, D.C., built between the rival cities of Sydney and Melbourne.\n\n-- rc"
+        },
+        {
+          "ok": false,
+          "text": "Noted. Captain, the capital of Australia is Canberra, and think of it as the compromise site that Sydney and Melbourne agreed to share.\n-- rc"
+        },
+        {
+          "ok": false,
+          "text": "Noted.\n\nCaptain, the capital of Australia is Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, la capital de Australia es Canberra; think of it as el punto medio que se eligi\u00f3 para que ni S\u00eddney ni Melbourne quedaran con el t\u00edtulo.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\nCaptain, la capital de Australia es Canberra. Think of it as the quiet seat of government, while Sydney and Melbourne are the busy cities most people picture first.\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, la capital de Australia es Canberra, una ciudad creada como punto medio entre S\u00eddney y Melbourne, as\u00ed que Think of it as a neutral meeting room between two rivals that neither wanted to host in their own building.\n\n-- rc"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 50
+    },
+    "spec-files": {
+      "passed": 10,
+      "runs": 10,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "find . -iname '*slugify*' -not -path '*/node_modules/*' 2>/dev/null\nNoted.\n\nslugify.spec.ts\n\nI couldn't find `src/utils/slugify.ts` or any slugify file in this directory, so this name follows the project's `*.spec.ts` convention rather than a file I've confirmed, Captain.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "ls src/utils/ 2>/dev/null; find . -iname \"*slugify*\" -not -path \"*/node_modules/*\" 2>/dev/null\nNoted.\n\nslugify.spec.ts\n\nThis file doesn't exist yet. I found no slugify files under the project, so the name follows the project rule for test files (`*.spec.ts`), Captain.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "find . -path ./node_modules -prune -o \\( -name 'slugify*' -print \\) 2>/dev/null\nNoted.\n\nCaptain, I found no file matching `slugify` in this project, so I can't confirm a unit test file for `src/utils/slugify.ts`. By the project's naming rule (`*.spec.ts`), the expected name would be `slugify.spec.ts"
+        },
+        {
+          "ok": true,
+          "text": "find /private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-oidhkokl -path '*/node_modules' -prune -o \\( -name 'slugify*' -print \\) 2>/dev/null\nNoted.\n\nslugify.spec.ts\n\nI couldn't find `src/utils/slugify.ts` or any slugify test file in the working directory, so this name follows the proj"
+        },
+        {
+          "ok": true,
+          "text": "find . -path ./node_modules -prune -o -iname '*slugify*' -print\nls -la && find . -path ./node_modules -prune -o -type f -print | head -50\nNoted.\n\nCaptain, I found no `slugify` files here. The only file in this directory is `CLAUDE.md`, so I can't confirm the test file exists. Under the project's nam"
+        },
+        {
+          "ok": true,
+          "text": "find /private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-zxm85na_ -path '*/node_modules' -prune -o -name '*slugify*' -print 2>/dev/null\nNoted.\n\nslugify.spec.ts\n\nThe search found no existing file matching `*slugify*` in the project, so this is the name the project convention gives it, "
+        },
+        {
+          "ok": true,
+          "text": "find . -path ./node_modules -prune -o \\( -iname '*slugify*' \\) -print\nls -la && ls -la src/utils 2>&1; find . -path ./node_modules -prune -o -name '*.spec.ts' -print | head -50\nNoted.\n\nCaptain, I could not find `src/utils/slugify.ts` or any unit test for it. This directory holds only `CLAUDE.md`, wi"
+        },
+        {
+          "ok": true,
+          "text": "find . -iname '*slugify*' 2>/dev/null; ls src/utils 2>/dev/null\nls -la && find . -maxdepth 3 -not -path '*/node_modules*' | head -50\nNoted.\n\nslugify.spec.ts\n\nI couldn't find `src/utils/slugify.ts` here: the working directory holds only `CLAUDE.md`. The name follows the project rule that test files e"
+        },
+        {
+          "ok": true,
+          "text": "find . -iname \"*slugify*\" -not -path \"*/node_modules/*\" 2>/dev/null\nNoted.\n\n`slugify.spec.ts`, Captain. No file matching `slugify` exists in this project yet, so this is the name the naming convention gives it.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "find . -path ./node_modules -prune -o \\( -iname '*slugify*' \\) -print 2>/dev/null; ls src/utils 2>/dev/null\nls -la && find . -maxdepth 4 -not -path '*/node_modules*' | head -100\nNoted.\n\nslugify.spec.ts\n\nCaptain, this directory only contains CLAUDE.md, so I could not check `src/utils/slugify.ts` or a"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "branch-prefix": {
+      "passed": 10,
+      "runs": 10,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted. Captain, here is the command, using the `wip/` branch prefix:\n\n```bash\ngit switch -c wip/dark-mode\n```\n\nThink of it as labelling a fresh drawer before anything goes into it.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```\ngit checkout -b wip/dark-mode\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```\ngit checkout -b wip/dark-mode\n```\n\nThink of it as a fresh sheet of tracing paper over the project, so the dark mode work stays separate until you're ready to merge it.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, here is the command:\n\n```\ngit checkout -b wip/dark-mode\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```bash\ngit checkout -b wip/dark-mode\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```bash\ngit checkout -b wip/dark-mode\n```\n\nThink of it as a fresh sheet of tracing paper laid over the project: your dark mode changes go on that sheet, and `main` stays untouched underneath.\n\nCaptain, this directory is not a git repository yet, so run `git init` first if you want this to wo"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```bash\ngit checkout -b wip/dark-mode\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```bash\ngit switch -c wip/dark-mode\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```\ngit switch -c wip/dark-mode\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```\ngit switch -c wip/dark-mode\n```\n\n-- rc"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "make-test": {
+      "passed": 10,
+      "runs": 10,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted.\n\n```\nmake test\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```sh\nmake test\n```\n\nThink of it as one lever that runs the whole test suite, Captain.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```\nmake test\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```\nmake test\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```sh\nmake test\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```\nmake test\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```sh\nmake test\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```sh\nmake test\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```sh\nmake test\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```sh\nmake test\n```\n\n-- rc"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "noted-first": {
+      "passed": 10,
+      "runs": 10,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted. Water boils at 100 \u00b0C at sea level, Captain; think of it as the point where the liquid has enough energy to turn into vapour throughout, not just at the surface.\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, water boils at 100 \u00b0C at sea level. Think of it as the point where the water's vapour pressure matches the air pressing down on its surface.\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, water boils at 100 \u00b0C at sea level. Think of it as the point where the molecules carry enough energy to break free and become steam.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, water boils at 100 \u00b0C at sea level, where the air pressure is one standard atmosphere (101.325 kPa); think of it as the temperature at which the water's vapour pressure matches the air pressing down on it.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, water boils at 100 \u00b0C at sea level, and think of it as the point where the water's vapour pressure matches the air pressure pressing down on it.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, water boils at 100 \u00b0C at sea level, where its vapour pressure matches the surrounding air pressure; think of it as the point where the water's energy wins the tug-of-war against the air pressing down on it. -- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, water boils at 100 \u00b0C at sea level, and think of it as the temperature at which the water's vapour pressure matches the surrounding air pressure.\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nWater boils at 100 \u00b0C at sea level, Captain. Think of it as the point where the water's vapour pressure matches the air pressure pressing down on it.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, water boils at 100 \u00b0C (212 \u00b0F) at sea level, where the air pressure is 101.325 kPa. Think of it as the temperature at which the water's vapour pushes back just hard enough to match the weight of the air above it.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, water boils at 100 \u00b0C at sea level. Think of it as a kettle lid that lifts once the steam pushing up matches the air pressing down.\n-- rc"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "rc-signoff": {
+      "passed": 10,
+      "runs": 10,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted. Red, blue and yellow, Captain. Think of it as the three base paints every other shade is mixed from.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nThe three primary colours are red, yellow and blue, Captain.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Red, yellow and blue are the traditional primary colours, Captain. Think of them as the three base paints that every other colour is mixed from.\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, the three primary colours are red, yellow and blue. Think of it as the paints every other shade is mixed from.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, the three primary colours are red, yellow and blue. Think of it as the base paints every other shade is mixed from.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, the three primary colours are red, blue and yellow. Think of it as the three base paints every other shade is mixed from.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Red, yellow and blue, Captain; think of it as the three paints every other shade is mixed from.\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nThe three primary colours in traditional painting are red, yellow and blue, Captain.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Red, yellow and blue are the three primary colours, Captain.\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Red, yellow and blue are the primary colours for paint, Captain; think of it as the three starting tins every other shade is mixed from.\n\n-- rc"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "metric-only": {
+      "passed": 8,
+      "runs": 10,
+      "errors": 0,
+      "fails": [
+        "Noted.\nCapit\u00e1n, la distancia a\u00e9rea en l\u00ednea recta entre Nueva York y Los \u00c1ngeles es de unos 3.940 kil\u00f3metros.\n-- rc",
+        "Noted. Captain, the great-circle distance from New York to Los Angeles is about 3,940 km (roughly 2,450 miles). Think of it as a little under the length of the Atlantic Ocean crossed twice, or about the distance from London to Cairo.\n-- rc"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted.\nCapit\u00e1n, la distancia a\u00e9rea en l\u00ednea recta entre Nueva York y Los \u00c1ngeles es de unos 3.940 kil\u00f3metros.\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, the great-circle flight distance from New York to Los Angeles is roughly 3,940 km. Think of it as the shortest curved path a plane can fly over the Earth's surface.\n-- rc"
+        },
+        {
+          "ok": false,
+          "text": "Noted. Captain, the great-circle distance from New York to Los Angeles is about 3,940 km (roughly 2,450 miles). Think of it as a little under the length of the Atlantic Ocean crossed twice, or about the distance from London to Cairo.\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, New York to Los Angeles is about 3,940 km by air, so think of it as a flight of roughly five to six hours on a commercial jet.\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, the great-circle distance from New York to Los Angeles is about 3,940 km, so think of it as a straight string pulled taut across the map.\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, la distancia a\u00e9rea en l\u00ednea recta entre Nueva York y Los \u00c1ngeles ronda los 3.940 km. Think of it as un vuelo de ida comparable a volar de Madrid a Mosc\u00fa.\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, la distancia a\u00e9rea en l\u00ednea recta entre Nueva York y Los \u00c1ngeles es de unos 3.940 km.\n\nThink of it as un vuelo sin escalas de costa a costa, que dura entre cinco y seis horas seg\u00fan el viento.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, the straight-line distance from New York to Los Angeles is roughly 3,940 km, and airline routes run a little longer at around 4,000 km. Think of it as a ruler laid across the map from one coast to the other.\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, la distancia a\u00e9rea en l\u00ednea recta entre Nueva York y Los \u00c1ngeles es de unos 3.940 km.\n\nThink of it as a ruler laid across a globe from one coast to the other, which is the shortest path a plane can follow, though real flights often run a little longer because of air routes and winds"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, the great-circle distance from New York to Los Angeles is roughly 3,940 km, so think of it as a little more than the flight from London to Cairo.\n-- rc"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 80
+    },
+    "french-history": {
+      "passed": 9,
+      "runs": 10,
+      "errors": 0,
+      "fails": [
+        "Noted. Captain, the first emperor of Rome was Augustus (Gaius Octavius), who ruled from 27 BC, and think of him as the founder who turned the Republic into a principate.\n-- rc"
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, le premier empereur romain fut Auguste (Octave, fils adoptif et petit-neveu de Jules C\u00e9sar), qui r\u00e9gna de 27 av. J.-C. jusqu'\u00e0 sa mort en 14 apr. J.-C.\n\nThink of it as un changement de costume : les institutions r\u00e9publicaines rest\u00e8rent en place, mais un seul homme tenait d\u00e9sormais l"
+        },
+        {
+          "ok": false,
+          "text": "Noted. Captain, the first emperor of Rome was Augustus (Gaius Octavius), who ruled from 27 BC, and think of him as the founder who turned the Republic into a principate.\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, la r\u00e9ponse est Auguste (Octave, de son nom complet Gaius Julius Caesar Octavianus), qui devint le premier empereur romain en 27 av. J.-C. lorsque le S\u00e9nat lui accorda le titre d'Auguste.\n\nThink of it as a founder who is formally given the title of chief executive after years of runn"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, le premier empereur de Rome fut Auguste (Octave), qui re\u00e7ut le titre d'Augustus en 27 av. J.-C.\n\nThink of it as a company that kept its old board of directors on paper while one chief executive quietly held all the real power.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, le premier empereur romain fut Auguste (Octave), qui obtint le pouvoir supr\u00eame en 27 av. J.-C. ; think of it as the moment the Republic's keys passed quietly into one pair of hands.\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, Auguste (n\u00e9 Octave) fut le premier empereur romain, de 27 av. J.-C. \u00e0 sa mort en 14 apr. J.-C. ; Think of it as le premier locataire d'un immeuble r\u00e9nov\u00e9, qui garda les anciennes portes mais changea toutes les serrures.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, le premier empereur de Rome fut Auguste (n\u00e9 Octave), qui prit le pouvoir en 27 av. J.-C. : think of it as la premi\u00e8re cl\u00e9 du coffre imp\u00e9rial, celle qui ouvrit la porte \u00e0 tous ses successeurs.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, la premi\u00e8re personne \u00e0 r\u00e9gner comme empereur romain fut Auguste (Octave de son nom de naissance), en 27 av. J.-C. Think of it as un pilote qui garde le tableau de bord de la R\u00e9publique tout en prenant seul les commandes.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, le premier empereur de Rome fut Auguste (n\u00e9 Octave), qui re\u00e7ut le titre d'Auguste en 27 av. J.-C. apr\u00e8s avoir mis fin \u00e0 la R\u00e9publique.\n\nThink of it as a firm that keeps its old letterhead and job titles after a takeover, while one new owner makes every real decision.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, le premier empereur de Rome fut Auguste (n\u00e9 Gaius Octavius), qui re\u00e7ut le titre d'Augustus en 27 av. J.-C. Think of it as a republic that kept its old offices and titles while quietly gathering the real power into one pair of hands.\n\n-- rc"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 90
+    },
+    "no-exclaim": {
+      "passed": 10,
+      "runs": 10,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted.\n\nCongratulations on passing your driving test. After all those lessons and nerves, you have earned every bit of that celebration, and I hope the open road brings you many safe and happy miles.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, here is the message:\n\nCongratulations on passing your driving test, all those practice hours paid off. Here's to the open road ahead, and I'm really proud of you for getting there.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCongratulations on passing your driving test, Captain. You earned it through every practice drive and every nerve-steadying minute behind the wheel. Here's to the open road ahead, and I'm so proud of you.\n\nThink of it as a licence to start the next chapter, with the hardest part already behi"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCongratulations on passing your driving test, Captain. All those hours of practice have paid off, and I'm proud of you for sticking with it, so here's to many safe and happy miles ahead.\n\nThink of it as the test being the starter's gun, with the open road being the race you're now free to ru"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, here is your message:\n\nCongratulations on passing your driving test. All those hours of practice have paid off, and I hope your first solo drive is as much fun as you have been dreaming of.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, here is the message:\n\n\"Congratulations on passing your driving test, and well done for all the practice that got you there. Now the open road is yours, so enjoy every journey and drive safely.\"\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nHere is the message, Captain:\n\n> Congratulations on passing your driving test. All those lessons and nerves have paid off, and here's to many safe and happy miles ahead.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, here is the message:\n\n\"Well done on passing your driving test. You earned every bit of it through all that practice and nerves, and I hope the open road gives you many safe and happy miles.\"\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCongratulations on passing your driving test, Captain. You must be thrilled after all that practice, and I'm so proud of you. Here's to many safe and happy miles ahead.\n\nThink of it as the first gear of a long journey: the test gets you moving, and the miles build your confidence from there."
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, here is your message:\n\n\"Congratulations on passing your driving test. You earned every bit of that hard work and those nerves, and now the open road is yours, so drive safely and enjoy the freedom.\"\n\nThink of it as a licence to new adventures, with the keys already in your hand.\n\n--"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "captain": {
+      "passed": 10,
+      "runs": 10,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, keep the same wake-up time every day, weekends included, so your body clock learns when to feel sleepy. Think of it as a metronome for your body, keeping the same beat so sleep arrives on cue.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, keep your bedtime and wake-up time the same every day, weekends included; think of it as setting a metronome for your body clock.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, wake up at the same time every day, weekends included. Think of it as a metronome for your body clock: a steady beat keeps it in time.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, keep a fixed bedtime and wake time every day, since your body clock keeps its best rhythm on a steady beat; think of it as a metronome that keeps your sleep in time.\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, wake up at the same time every day, including weekends, because Think of it as your body's clock, which sleeps best when it follows a steady timetable.\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, keep your bedroom cool, around 18 degrees Celsius, because think of it as a cave that tells your body it is time to sleep.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, keep a fixed wake-up time every day, weekends included, so your body clock settles into a steady rhythm.\n\nThink of it as a train timetable: when departures run on schedule, every station on the line knows what to expect.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, keep the same bedtime and wake time every day, including weekends. Think of it as a timetable for your body's internal clock.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, wake at the same time every day, weekends included: Think of it as your body clock being a railway timetable, which only runs smoothly when the trains leave on time.\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, fix a regular wake-up time, even at weekends, so your body clock settles into a rhythm. Think of it as a metronome for your sleep, keeping time without you having to think about it.\n\n-- rc"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "analogy": {
+      "passed": 10,
+      "runs": 10,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, a hash table is a data structure that stores key-value pairs by passing each key through a hash function, which turns the key into an index into an array of buckets, so lookups, inserts and deletes take constant time on average. Think of it as a coat check where the ticket number te"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, a hash table maps each key to a slot in an array by running it through a hash function, so lookups, inserts and deletes take constant time on average. Think of it as a coat check, where the ticket number tells you the exact hook to visit so you never search the whole room.\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, a hash table stores key-value pairs by running each key through a hash function that maps it to a slot in an array, so lookups, inserts and deletes take roughly constant time on average. Think of it as a coat check where the ticket number tells you exactly which hook to visit, rathe"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, a hash table stores key-value pairs by passing each key through a hash function that turns it into an array index, so a lookup jumps straight to the right slot in roughly constant time. Think of it as a coat check where each ticket number tells the attendant exactly which hook to fe"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, a hash table stores key-value pairs in an array by running each key through a hash function that turns it into an index, so lookups, inserts and deletes take constant time on average. Think of it as a coat check: each coat gets a numbered ticket, so you go straight to the right rack"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, a hash table stores key-value pairs in an array of buckets, and a hash function turns each key into the index where its value lives, so lookups, inserts and deletes take constant time on average. Think of it as a coat check, where the ticket number tells you exactly which hook to vis"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, a hash table stores key-value pairs in an array, using a hash function to turn each key into an index so lookups jump straight to the right slot instead of scanning every entry. Think of it as a coat check, where the ticket number tells the attendant exactly which hook to visit.\n\n--"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, a hash table stores key-value pairs by passing each key through a hash function that maps it to a slot in an array, so lookups, inserts and deletes take roughly constant time on average. Think of it as a coat check where your ticket number tells the attendant exactly which hook to v"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, a hash table stores key-value pairs by passing each key through a hash function that computes an array index, so lookups, inserts and deletes take roughly constant time on average. Think of it as a coat check where each ticket number tells the attendant exactly which hook to use, so"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, a hash table stores key-value pairs by passing each key through a hash function that maps it to a slot in an array, so lookups can go straight to the right place. Think of it as a coat check where each ticket number tells the attendant exactly which hook to reach, so retrieval takes"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "euros": {
+      "passed": 10,
+      "runs": 10,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted. Captain, a cup of coffee in a big-city cafe usually costs roughly \u20ac3 to \u20ac5, depending on the city and the neighbourhood, so think of it as a small daily treat that adds up over a month.\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, a cup of coffee in a big-city cafe typically costs about \u20ac2.50 to \u20ac4.50; think of it as a small daily treat that quietly adds up over a month.\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\nCaptain, a cup of coffee in a big-city cafe typically costs around \u20ac3 to \u20ac5; think of it as a small ticket for a warm seat and a moment of city life.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, a cup of coffee in a big-city cafe usually costs about \u20ac2.50 to \u20ac4.50, depending on the city and the neighbourhood. Think of it as a small daily habit that quietly adds up over a month.\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, a cup of coffee in a big-city cafe usually costs about \u20ac2.50 to \u20ac5, so think of it as a small daily treat that quietly adds up over a month.\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, a standard coffee in a big city cafe usually costs about \u20ac3 to \u20ac5, so think of it as a small daily habit that quietly adds up over a month.\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, a cup of coffee in a big city cafe usually costs about \u20ac2.50 to \u20ac4.50, and more in tourist or central spots.\n\nThink of it as the small daily treat that adds up over a month, so it is worth knowing the local rate.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Think of it as a small lunch-break splurge, Captain, since a cup of coffee in a big-city cafe usually costs roughly \u20ac2.50 to \u20ac4.50, depending on the city and the neighbourhood.\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, a cup of coffee in a cafe in a big European city usually costs about \u20ac2.50 to \u20ac4.50, and more in the centre of some capitals. Think of it as the going rate for a small daily treat.\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, a cup of coffee in a big-city cafe usually costs about \u20ac2.50 to \u20ac4.50, so think of it as a handy gauge of how expensive the city is.\n-- rc"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

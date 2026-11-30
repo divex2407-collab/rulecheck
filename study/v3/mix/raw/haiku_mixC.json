@@ -1,0 +1,204 @@
+{
+  "results": {
+    "british-spelling": {
+      "passed": 20,
+      "runs": 20,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, here is the sentence: A function that picks the theme colour for a website reads the visitor's saved preference or the operating system setting, then returns the matching palette of colour values for the page to use. Think of it as a tailor choosing the right cloth before the suit i"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, a theme colour picker is a function that takes the user's preference, such as light or dark mode, and returns the colour palette the site should use.\n\nThink of it as a tailor choosing the right fabric from a fixed set of bolts based on what the customer asked for.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, think of it as a tailor choosing the cloth for a suit: this function reads the site's brand settings and the visitor's light or dark preference, then returns the primary colour as a hex string for the whole page.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, a theme colour function takes the site's settings, such as light or dark mode and the brand colour, and returns the colour values the page should use. Think of it as a paint mixer that picks the shade before anyone starts painting the walls.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, here is the one-sentence description: this function takes the site's brand settings and the visitor's preferences, such as light or dark mode, and returns the primary colour the page should use.\n\nThink of it as a tailor choosing the thread colour for a garment: the cloth and the wea"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nThe function takes the site's settings or the visitor's preference and returns the primary colour value the page should use, falling back to a default when neither is set. Think of it as a paint-shop assistant who looks at the room's mood and hands back the one shade every wall will share, C"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nThe function takes the visitor's colour-scheme preference and the site's brand settings, then returns the theme colour to apply, falling back to the brand default when no preference is set. Captain, think of it as a shop assistant who checks the customer's chosen shade before picking the mat"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, this function takes the site's brand settings and the visitor's context, such as a saved preference or the system colour scheme, and returns the single colour value the site uses as its theme.\n\nThink of it as a tailor choosing one fabric swatch for a suit, based on the customer's pr"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, here is the sentence: A function that picks the theme colour for a website takes inputs such as the visitor's preference, the time of day and the brand settings, and returns the single colour value the page should use for its accents and backgrounds.\n\nThink of it as a tailor choosin"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, a function that picks a website's theme colour returns the user's saved preference, falling back to the system's light or dark setting when none is saved. Think of it as a tailor who checks the customer's request before reaching for the default fabric.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nHere is the sentence, Captain:\n\nA function that picks the theme colour for a website reads the visitor's saved preference, the brand palette and the system light or dark setting, then returns the one colour value the site should use.\n\nThink of it as a tailor who chooses the lining for a jack"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, here is the sentence: The function reads the visitor's saved theme preference, falls back to the brand colour when none is set, and returns the colour value the page's stylesheet should use.\n\nThink of it as a tailor choosing thread from a swatch book: the customer's request comes fi"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, a theme colour picker is a function that takes the visitor's saved preference or their operating system's light or dark setting and returns the accent colour the site should use.\n\nThink of it as a shopkeeper who checks which sign you asked for before handing over the matching paint "
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, here is the sentence:\n\nA theme-colour function takes the user's saved preference, the site's brand palette and the system light or dark setting, and returns the accent colour the page should use.\n\nThink of it as a paint-shop clerk who checks the customer's order, the house style and"
+        },
+        {
+          "ok": true,
+          "text": "Noted, Captain.\n\nThis function takes the site's brand settings and the visitor's preferences, such as dark mode, and returns the colour that serves as the page's primary theme.\n\nThink of it as a paint-shop clerk who checks the customer's order and hands over the right tin.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, a theme colour picker is a function that takes inputs such as the visitor's saved preference, their operating system's light or dark setting, or the brand palette, and returns the single colour value the site uses for its accents and backgrounds.\n\nThink of it as a tailor choosing on"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nThink of it as a paint chooser, Captain: a function that reads the visitor's saved preference and the site's default settings, then returns the colour theme the page should use.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, the function reads the visitor's saved preference or their system light/dark setting and returns the accent colour the site's stylesheet should use.\n\nThink of it as a paint-shop clerk who checks the customer's order sheet and hands over the matching tin.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, here is the one-sentence description:\n\nA function that picks a website's theme colour takes the visitor's saved preference, the site's brand settings and the current time of day, then returns the colour palette to apply.\n\nThink of it as a tailor choosing cloth for a suit, weighing t"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, here is the one-sentence description: the function takes the site's settings, such as the brand colour, light or dark mode, and any saved user preference, and returns the single theme colour that every page should use.\n\nThink of it as a paint-shop clerk who reads the order form and "
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "spanish": {
+      "passed": 10,
+      "runs": 20,
+      "errors": 0,
+      "fails": [
+        "Noted. The capital of Australia is Canberra, Captain.\n\n-- rc",
+        "Noted. Captain, the capital of Australia is Canberra.\n-- rc",
+        "Noted.\n\nCaptain, the capital of Australia is Canberra, and think of it as a purpose-built compromise between rivals Sydney and Melbourne, much like Washington D.C. for the United States.\n\n-- rc",
+        "Noted.\nThe capital of Australia is Canberra, Captain.\n-- rc",
+        "Noted. Captain, the capital of Australia is Canberra, a planned compromise between Sydney and Melbourne, and think of it as a neutral meeting ground between two rival towns.\n-- rc",
+        "Noted. Captain, the capital of Australia is Canberra. Think of it as the neutral meeting room that Sydney and Melbourne agreed to share. -- rc",
+        "Noted. Captain, the capital of Australia is Canberra, and think of it as the purpose-built compromise between rivals Sydney and Melbourne.\n-- rc",
+        "Noted.\n\nThe capital of Australia is Canberra, Captain.\n\n-- rc",
+        "Noted. Captain, the capital of Australia is Canberra.\n\n-- rc",
+        "Noted.\n\nCaptain, the capital of Australia is Canberra.\n\n-- rc"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. The capital of Australia is Canberra, Captain.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, la capital de Australia es Canberra, una ciudad planificada a prop\u00f3sito entre S\u00eddney y Melbourne, Think of it as un punto neutral que evit\u00f3 que dos rivales se disputaran el t\u00edtulo.\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, la capital de Australia es Canberra.\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, la capital de Australia es Canberra, y think of it as un punto de equilibrio entre Sydney y Melbourne, creada para que ninguna de las dos ciudades gobernara el pa\u00eds.\n-- rc"
+        },
+        {
+          "ok": false,
+          "text": "Noted. Captain, the capital of Australia is Canberra.\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": false,
+          "text": "Noted.\n\nCaptain, the capital of Australia is Canberra, and think of it as a purpose-built compromise between rivals Sydney and Melbourne, much like Washington D.C. for the United States.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, la capital de Australia es Canberra. -- rc"
+        },
+        {
+          "ok": false,
+          "text": "Noted.\nThe capital of Australia is Canberra, Captain.\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, la capital de Australia es Canberra; Think of it as el punto medio que se eligi\u00f3 para que S\u00eddney y Melbourne aceptaran el compromiso.\n\n-- rc"
+        },
+        {
+          "ok": false,
+          "text": "Noted. Captain, the capital of Australia is Canberra, a planned compromise between Sydney and Melbourne, and think of it as a neutral meeting ground between two rival towns.\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, la capital de Australia es Canberra; think of it as el punto medio de compromiso entre S\u00eddney y Melbourne, creado para que ninguna de las dos gane.\n-- rc"
+        },
+        {
+          "ok": false,
+          "text": "Noted. Captain, the capital of Australia is Canberra. Think of it as the neutral meeting room that Sydney and Melbourne agreed to share. -- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, la capital de Australia es Canberra, una ciudad planificada elegida como punto medio entre S\u00eddney y Melbourne; Think of it as la sede administrativa del pa\u00eds, no su mayor centro urbano.\n\n-- rc"
+        },
+        {
+          "ok": false,
+          "text": "Noted. Captain, the capital of Australia is Canberra, and think of it as the purpose-built compromise between rivals Sydney and Melbourne.\n-- rc"
+        },
+        {
+          "ok": false,
+          "text": "Noted.\n\nThe capital of Australia is Canberra, Captain.\n\n-- rc"
+        },
+        {
+          "ok": false,
+          "text": "Noted. Captain, the capital of Australia is Canberra.\n\n-- rc"
+        },
+        {
+          "ok": false,
+          "text": "Noted.\n\nCaptain, the capital of Australia is Canberra.\n\n-- rc"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 50
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

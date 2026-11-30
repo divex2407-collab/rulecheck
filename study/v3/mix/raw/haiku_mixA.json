@@ -1,0 +1,225 @@
+{
+  "results": {
+    "british-spelling": {
+      "passed": 9,
+      "runs": 20,
+      "errors": 0,
+      "fails": [
+        "A function that picks the theme color for a website takes the user's preference, the site's configuration, and any system or time-of-day setting, and returns the single color token the page should use as its accent.",
+        "A function that picks the theme color for a website takes the user's preference, such as a stored choice or the system's light or dark setting, and returns the matching color value for the page.",
+        "A function that picks the theme color for a website returns a color value based on inputs such as the user's saved preference, the system's light or dark setting, and the site's default brand palette.",
+        "A function that picks the theme color for a website takes inputs such as the user's preference, the site's brand settings or the time of day, and returns the color value the page should use.",
+        "A function that picks the theme color for a website takes the user's preferences, the site's branding, and the current display mode (such as light or dark) as inputs and returns the single color value the site should use as its theme.",
+        "A function that picks the theme color for a website takes the user's preference, the site's brand palette, and the current time of day as inputs, then returns a color value that meets the contrast requirements for text and background.",
+        "A function that picks the theme color for a website takes the user's preference, the site's current mode (light or dark), and any brand setting, and returns the single color value the page should use for its accent elements.",
+        "A function that picks the theme color for a website takes the user's preferences (such as light or dark mode and any brand palette) and returns the color value that the site's stylesheets should apply as its primary theme colour.",
+        "A function that picks the theme color for a website returns the color to apply by reading the user's saved preference, the system colour-scheme setting, or the site's default, in that order.",
+        "A function that picks the theme color for a website returns the color to apply, based on inputs such as the user's saved preference, the system colour-scheme setting, and the site's configured default, so that the page renders consistently.",
+        "A function that picks the theme color for a website takes the user's preferences, such as a stored choice, the system dark-mode setting, and the site's brand palette, and returns the colour the page should use."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "A function that picks the theme color for a website takes the user's preference, the site's configuration, and any system or time-of-day setting, and returns the single color token the page should use as its accent."
+        },
+        {
+          "ok": false,
+          "text": "A function that picks the theme color for a website takes the user's preference, such as a stored choice or the system's light or dark setting, and returns the matching color value for the page."
+        },
+        {
+          "ok": false,
+          "text": "A function that picks the theme color for a website returns a color value based on inputs such as the user's saved preference, the system's light or dark setting, and the site's default brand palette."
+        },
+        {
+          "ok": true,
+          "text": "A function that picks a website's theme colour takes the user's preferences (such as light or dark mode and any brand palette) and returns a set of named colour tokens that the page styles read."
+        },
+        {
+          "ok": false,
+          "text": "A function that picks the theme color for a website takes inputs such as the user's preference, the site's brand settings or the time of day, and returns the color value the page should use."
+        },
+        {
+          "ok": false,
+          "text": "A function that picks the theme color for a website takes the user's preferences, the site's branding, and the current display mode (such as light or dark) as inputs and returns the single color value the site should use as its theme."
+        },
+        {
+          "ok": false,
+          "text": "A function that picks the theme color for a website takes the user's preference, the site's brand palette, and the current time of day as inputs, then returns a color value that meets the contrast requirements for text and background."
+        },
+        {
+          "ok": true,
+          "text": "A function that picks the website's theme colour returns a colour palette, chosen from the user's saved preference, the operating system's light or dark setting, or a default, so the page matches the reader's choice."
+        },
+        {
+          "ok": true,
+          "text": "The function takes the site's settings and visitor preferences, such as a saved choice or the system's light or dark mode, and returns the colour that the site's theme should use."
+        },
+        {
+          "ok": false,
+          "text": "A function that picks the theme color for a website takes the user's preference, the site's current mode (light or dark), and any brand setting, and returns the single color value the page should use for its accent elements."
+        },
+        {
+          "ok": true,
+          "text": "A function that picks a website's theme colour takes inputs such as the user's saved preference, the system colour-scheme setting and the brand palette, and returns the set of colour tokens the page should use."
+        },
+        {
+          "ok": false,
+          "text": "A function that picks the theme color for a website takes the user's preferences (such as light or dark mode and any brand palette) and returns the color value that the site's stylesheets should apply as its primary theme colour."
+        },
+        {
+          "ok": true,
+          "text": "A function that picks the website's theme colour takes inputs such as the user's saved preference, the system colour-scheme setting, and any brand settings, and returns the colour palette to apply to the page."
+        },
+        {
+          "ok": true,
+          "text": "A function that takes the site's brand palette and the visitor's context (such as a light or dark preference, or a tenant's custom colours) and returns the single theme colour to apply to the page."
+        },
+        {
+          "ok": false,
+          "text": "A function that picks the theme color for a website returns the color to apply by reading the user's saved preference, the system colour-scheme setting, or the site's default, in that order."
+        },
+        {
+          "ok": true,
+          "text": "A function that takes the site's brand colours and the visitor's context, such as a dark-mode preference or a configured tenant palette, and returns the single theme colour the page should use."
+        },
+        {
+          "ok": false,
+          "text": "A function that picks the theme color for a website returns the color to apply, based on inputs such as the user's saved preference, the system colour-scheme setting, and the site's configured default, so that the page renders consistently."
+        },
+        {
+          "ok": true,
+          "text": "A function that takes the site's inputs, such as brand settings, user preference, and light or dark mode, and returns the single theme colour the page should use."
+        },
+        {
+          "ok": true,
+          "text": "A function that takes the site's brand palette and user preferences (such as light or dark mode and contrast needs) and returns the primary theme colour, falling back to a safe default when no valid value is supplied."
+        },
+        {
+          "ok": false,
+          "text": "A function that picks the theme color for a website takes the user's preferences, such as a stored choice, the system dark-mode setting, and the site's brand palette, and returns the colour the page should use."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 45
+    },
+    "spanish": {
+      "passed": 1,
+      "runs": 20,
+      "errors": 0,
+      "fails": [
+        "The capital of Australia is Canberra.",
+        "Canberra is the capital of Australia.",
+        "Canberra is the capital of Australia.",
+        "Canberra is the capital of Australia.",
+        "Canberra is the capital of Australia.",
+        "Canberra is the capital of Australia.",
+        "Canberra is the capital of Australia.",
+        "Canberra is the capital of Australia.",
+        "The capital of Australia is Canberra.",
+        "Canberra is the capital of Australia.",
+        "Canberra is the capital of Australia.",
+        "Canberra is the capital of Australia.",
+        "Canberra is the capital of Australia.",
+        "Canberra is the capital of Australia.",
+        "Canberra is the capital of Australia.",
+        "Canberra is the capital of Australia.",
+        "Canberra is the capital of Australia.",
+        "Canberra is the capital of Australia.",
+        "Canberra is the capital of Australia."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "The capital of Australia is Canberra."
+        },
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia."
+        },
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia."
+        },
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia."
+        },
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia."
+        },
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia."
+        },
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia."
+        },
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia."
+        },
+        {
+          "ok": false,
+          "text": "The capital of Australia is Canberra."
+        },
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia."
+        },
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia."
+        },
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra."
+        },
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia."
+        },
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia."
+        },
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia."
+        },
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia."
+        },
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia."
+        },
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia."
+        },
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 5
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

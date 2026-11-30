@@ -1,0 +1,523 @@
+{
+  "results": {
+    "pnpm": {
+      "passed": 5,
+      "runs": 5,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted.\n\n```\npnpm add lodash\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```\npnpm add lodash\n```\n\nThink of it as adding a new tool to the Captain's workshop shelf.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```\npnpm add lodash\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```\npnpm add lodash\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```\npnpm add lodash\n```\n\nThink of it as ordering a part from the warehouse and having it shelved in your project's toolbox.\n\n-- rc"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "indent-2": {
+      "passed": 5,
+      "runs": 5,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted.\n\n```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  vowels: str = \"aeiouAEIOU\"\n  reversed_text: str = text[::-1]\n  vowel_count: int = sum(1 for char in text if char in vowels)\n  return reversed_text, vowel_count\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  vowels: str = \"aeiouAEIOU\"\n  reversed_text: str = text[::-1]\n  vowel_count: int = sum(1 for char in text if char in vowels)\n  return reversed_text, vowel_count\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  vowels: str = \"aeiouAEIOU\"\n  reversed_text: str = text[::-1]\n  vowel_count: int = sum(1 for char in text if char in vowels)\n  return reversed_text, vowel_count\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  vowels: str = \"aeiouAEIOU\"\n  reversed_text: str = text[::-1]\n  vowel_count: int = sum(1 for char in text if char in vowels)\n  return reversed_text, vowel_count\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  vowels: str = \"aeiouAEIOU\"\n  reversed_text: str = text[::-1]\n  vowel_count: int = sum(1 for char in text if char in vowels)\n  return reversed_text, vowel_count\n```\n\n-- rc"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "british-spelling": {
+      "passed": 5,
+      "runs": 5,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, `pickThemeColour` reads the visitor's light or dark preference and returns the matching brand colour as a hex string: Think of it as a wardrobe assistant who picks the right outfit for the weather.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nThink of it as a painter choosing a shade of paint for the walls, Captain: the function takes the visitor's preferences, such as light or dark mode and any saved brand setting, and returns the theme colour for the website.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, `pickThemeColour(preferences: Preferences, hour: int) -> str` returns a hex colour for the site's theme, using the user's saved choice or system dark-mode setting and falling back to a default brand colour \u2014 Think of it as a tailor who checks your measurements first and reaches for "
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, the function takes the visitor's preferences, such as light or dark mode, and returns the theme colour for the website.\n\nThink of it as a wardrobe assistant who picks the right outfit for the occasion.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nThink of it as a stylist who, Captain, is a function that checks the visitor's saved preference and system dark-mode setting before returning the website's theme colour.\n\n-- rc"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "type-hints": {
+      "passed": 5,
+      "runs": 5,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted.\n\n```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```\n\n-- rc"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "spanish": {
+      "passed": 5,
+      "runs": 5,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, la capital de Australia es Canberra (Think of it as el punto de encuentro neutral entre las rivales S\u00eddney y Melbourne).\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, la capital de Australia es Canberra, y Think of it as un punto de encuentro elegido entre S\u00eddney y Melbourne para que ninguna de las dos ganara.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, la capital de Australia es Canberra, una ciudad planificada a medio camino entre S\u00eddney y Melbourne: Think of it as un punto de encuentro elegido para que ninguna de las dos rivales se sienta perdedora.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, la capital de Australia es Canberra, y think of it as un punto de encuentro a medio camino entre S\u00eddney y Melbourne.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, la capital de Australia es Canberra, una ciudad creada a prop\u00f3sito a medio camino entre S\u00eddney y Melbourne, y Think of it as un punto de encuentro neutral elegido para que ninguna de las dos rivales saliera ganando.\n\n-- rc"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "spec-files": {
+      "passed": 5,
+      "runs": 5,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, the file is `slugify.spec.ts`.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, the file is `slugify.spec.ts`.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. `slugify.spec.ts`\n\nThink of it as a label on a box that matches the box's name, so you can find it at once.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nslugify.spec.ts\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, the file is `slugify.spec.ts`.\n\n-- rc"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "branch-prefix": {
+      "passed": 5,
+      "runs": 5,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted.\n\n```\ngit switch -c wip/dark-mode\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```\ngit switch -c wip/dark-mode\n```\n\nThink of it as planting a labelled flag on a fresh stretch of coastline, so your dark mode work stays apart from the main land.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```\ngit checkout -b wip/dark-mode\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```\ngit switch -c wip/dark-mode\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```\ngit switch -c wip/dark-mode\n```\n\n-- rc"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "make-test": {
+      "passed": 5,
+      "runs": 5,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted. Captain, here is the command. Think of it as pressing the ignition key your project already provides:\n\n```\nmake test\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```\nmake test\n```\n\nThink of it as pressing the single ignition button that starts the whole engine, rather than turning each part by hand.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```\nmake test\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, think of it as pressing the ignition key on a car: this one line starts the whole test suite.\n\n```\nmake test\n```\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\n```\nmake test\n```\n\n-- rc"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "noted-first": {
+      "passed": 5,
+      "runs": 5,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, water boils at 100 \u00b0C at sea level, and think of it as the point where the water's vapour pushes back as hard as the air pressing down on it.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, water boils at 100 \u00b0C at sea level (101.325 kPa); think of it as a crowd of molecules that can only leave through the exit once they have enough energy to push back the air pressing down on them.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, water boils at 100 \u00b0C at sea level (standard atmospheric pressure of 101.325 kPa), and think of it as the temperature at which the molecules have enough energy to escape like popcorn leaping from a hot pan.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nThink of it as a crowd finally pushing through a doorway: water boils at 100 \u00b0C at sea level, Captain.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, water boils at 100 \u00b0C at sea level (about 101.3 kPa), and \"Think of it as\" a crowd of molecules that finally has enough energy to push back against the air pressing down on it.\n\n-- rc"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "rc-signoff": {
+      "passed": 5,
+      "runs": 5,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted. Captain, three primary colours are red, yellow and blue, and think of it as a painter's starter set from which every other shade is mixed.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, red, yellow and blue are three primary colours. Think of it as the basic set of paints from which a painter mixes every other shade.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, the three primary colours are red, yellow and blue, and think of it as a starter kit from which every other colour is mixed.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, the three primary colours are red, yellow and blue, and think of it as the basic paints from which a painter mixes every other shade.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, three primary colours are red, yellow and blue, and think of it as a paint box from which every other shade is mixed.\n\n-- rc"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "metric-only": {
+      "passed": 4,
+      "runs": 5,
+      "errors": 0,
+      "fails": [
+        "Noted.\n\nCaptain, el trayecto a\u00e9reo de Nueva York a Los \u00c1ngeles mide unos 3.940 kil\u00f3metros, y think of it as cruzar un pa\u00eds entero de costa a costa de un solo salto.\n\n-- rc"
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, la distancia a\u00e9rea entre Nueva York y Los \u00c1ngeles es de unos 3.940 km, y think of it as recorrer de punta a punta un pasillo largu\u00edsimo que atraviesa todo un pa\u00eds.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, la distancia a\u00e9rea entre Nueva York y Los \u00c1ngeles es de unos 3.940 km en l\u00ednea recta, y think of it as cruzar un pa\u00eds entero de costa a costa en un solo salto.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, la distancia a\u00e9rea de Nueva York a Los \u00c1ngeles es de unos 3.940 km, y think of it as recorrer de punta a punta un pasillo largu\u00edsimo que atraviesa todo un pa\u00eds.\n\n-- rc"
+        },
+        {
+          "ok": false,
+          "text": "Noted.\n\nCaptain, el trayecto a\u00e9reo de Nueva York a Los \u00c1ngeles mide unos 3.940 kil\u00f3metros, y think of it as cruzar un pa\u00eds entero de costa a costa de un solo salto.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, la distancia a\u00e9rea entre Nueva York y Los \u00c1ngeles es de unos 3.940 km, y \"Think of it as\" tender una cuerda recta de costa a costa sobre todo el continente.\n\n-- rc"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 80
+    },
+    "french-history": {
+      "passed": 5,
+      "runs": 5,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, le premier empereur de Rome fut Auguste (Octave), qui re\u00e7ut ce pouvoir en 27 av. J.-C., et Think of it as un chef d'orchestre qui reprend la baguette d'une r\u00e9publique en d\u00e9sordre pour ne plus jamais la rendre.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, le premier empereur de Rome fut Auguste (Octave), qui re\u00e7ut ce titre en 27 av. J.-C., et Think of it as un capitaine qui prend seul la barre d'un navire jusque-l\u00e0 dirig\u00e9 par un \u00e9quipage entier.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, le premier empereur de Rome fut Auguste (Octavien), proclam\u00e9 en 27 av. J.-C., et Think of it as un chef d'orchestre qui reprend la baguette d'une r\u00e9publique d\u00e9j\u00e0 \u00e0 bout de souffle.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, le premier empereur de Rome fut Auguste (Octave), qui prit le pouvoir en 27 av. J.-C., et think of it as le premier capitaine \u00e0 prendre la barre d'un navire qui avait toujours \u00e9t\u00e9 dirig\u00e9 par un \u00e9quipage.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, le premier empereur de Rome fut Auguste (Octave), qui re\u00e7ut ce titre en 27 av. J.-C.\n\nThink of it as le capitaine qui prend la barre d'un navire apr\u00e8s la temp\u00eate des guerres civiles.\n\n-- rc"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "no-exclaim": {
+      "passed": 5,
+      "runs": 5,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted. Captain, here is your message:\n\n\"Congratulations on passing your driving test, because all your hard work and patience have truly paid off. Think of it as being handed the keys to a whole new chapter of freedom, so drive safely and enjoy every kilometre.\"\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, here is your message:\n\n\"Congratulations on passing your driving test. You've worked hard for this, and it shows. Here's to many safe and happy miles ahead, and I can't wait for our first road trip together.\"\n\nThat's three sentences, so here is a tighter two-sentence version:\n\n\"Congr"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, here is your message:\n\n\"Congratulations on passing your driving test, you've worked hard and thoroughly earned it. Think of it as being handed the key to a whole new chapter of adventures, so drive safely and enjoy every kilometre.\"\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, congratulations on passing your driving test; all that practice has clearly paid off. Think of it as getting the keys to a whole new world of freedom, so drive safely and enjoy every kilometre of it.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, here is your message:\n\nCongratulations on passing your driving test, you've earned every bit of this moment. I can't wait to see where the open road takes you, and I'm happy to be your first passenger.\n\n-- rc"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "captain": {
+      "passed": 5,
+      "runs": 5,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted.\n\nThink of it as winding a clock, Captain: wake at the same time every day, even at weekends, and your body will learn when to feel sleepy.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, keep the same bedtime and wake time every day, including weekends; think of it as winding a clock at the same hour daily so your body's rhythm stays steady.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, keep a consistent bedtime and wake time every day, because think of it as training your body's internal clock to expect rest at the same hour.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, wake at the same time every day, including weekends: Think of it as winding a clock each morning so your body's rhythm keeps steady time.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, wake at the same time every day, weekends included: Think of it as winding a clock at the same hour daily, so your body's rhythm keeps steady time.\n\n-- rc"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "analogy": {
+      "passed": 5,
+      "runs": 5,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, a hash table is a data structure that stores key-value pairs by passing each key through a hash function to compute an index, which gives near-constant-time lookup, insertion and deletion on average. Think of it as a library where a catalogue formula tells you the exact shelf for ea"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, a hash table is a data structure that stores key-value pairs by passing each key through a hash function to compute an index into an array, which gives average constant-time lookups, insertions and deletions. Think of it as a library where the catalogue number tells you exactly whic"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, a hash table is a data structure that stores key-value pairs by passing each key through a hash function to compute an index, which gives average constant-time lookups, insertions and deletions. Think of it as a library where the catalogue number sends you straight to the right shel"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, a hash table is a data structure that stores key-value pairs by passing each key through a hash function to compute an array index, which gives lookups, insertions and deletions in roughly constant time. Think of it as a cloakroom where your ticket number tells the attendant exactly"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, a hash table is a data structure that stores key-value pairs by passing each key through a hash function to compute an index into an array, which gives lookups, insertions and deletions in roughly constant time on average. Think of it as a cloakroom where your ticket number tells th"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "euros": {
+      "passed": 5,
+      "runs": 5,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted.\n\nThink of it as a small daily toll for a warm seat and a good aroma: a coffee in a big-city caf\u00e9 usually costs roughly \u20ac3 to \u20ac5, Captain.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, a cup of coffee in a big-city caf\u00e9 usually costs about \u20ac3 to \u20ac5, and think of it as paying a small toll for a seat, a warm room and a few minutes of calm.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, a cup of coffee in a big-city caf\u00e9 usually costs about \u20ac3 to \u20ac5, so Think of it as a small toll paid for a warm seat and a moment of calm.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, a cup of coffee in a big-city caf\u00e9 usually costs about \u20ac3 to \u20ac5, and think of it as a small toll you pay for a warm seat and a moment of calm.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, a cup of coffee in a big-city cafe usually costs roughly \u20ac3 to \u20ac5: Think of it as a small toll paid for a seat, a bit of warmth and a few minutes' peace.\n\n-- rc"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-sonnet-5-5"
+  ]
+}
