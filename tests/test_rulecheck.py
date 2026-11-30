@@ -1,4 +1,4 @@
-import json, os, sys, tempfile, unittest, io, contextlib
+import json, os, sys, tempfile, unittest, unittest.mock, io, contextlib
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import rulecheck
 
@@ -155,6 +155,25 @@ class T(unittest.TestCase):
         o = r["results"]["b"]
         self.assertEqual((code, o["passed"], o["errors"]), (1, 0, 2))
         self.assertIn("judge error", o["answers"][0]["text"])
+
+    def test_error_then_success_is_retried(self):
+        os.environ["FLAKY_MARK"] = os.path.join(self.d, "mark")
+        with unittest.mock.patch.object(rulecheck, "SLEEP") as sl:
+            code, r = self.run_cli([{"name": "b", "prompt": "flaky", "pass_if": "banana"}])
+        o = r["results"]["b"]
+        self.assertEqual((code, o["passed"], o["runs"], o["errors"]), (0, 2, 2, 0))
+        sl.assert_called_once_with(5)
+
+    def test_always_error_is_error_not_fail(self):
+        with unittest.mock.patch.object(rulecheck, "SLEEP") as sl:
+            code, r = self.run_cli([{"name": "b", "prompt": "err", "pass_if": "banana"}], "--min", "0")
+        o = r["results"]["b"]
+        self.assertEqual((code, o["passed"], o["runs"], o["errors"], o["fails"]), (1, 0, 0, 2, []))
+        self.assertEqual(sl.call_count, 4)  # 2 retries x 2 runs
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            print(rulecheck.table(r["results"], None))
+        self.assertIn("0/0 passed, 2 errors", buf.getvalue())
 
     def init(self, reply):
         os.environ["INIT_REPLY"] = reply

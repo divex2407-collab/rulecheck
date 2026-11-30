@@ -14,6 +14,12 @@ if prompt is None and "--output-format" not in sys.argv:  # judge call: marker i
         sys.exit(0)
     sys.exit(1)
 md = open("CLAUDE.md").read()
+def flaky_first():  # True for every call after the first, across processes
+    try:
+        os.close(os.open(os.environ["FLAKY_MARK"], os.O_CREAT | os.O_EXCL))
+        return False
+    except FileExistsError:
+        return True
 def emit(o): print(json.dumps(o))
 emit({"type": "system", "subtype": "init", "session_id": "sess-123", "model": "fake-model-1"})
 if prompt is None:
@@ -23,6 +29,9 @@ if prompt is None:
     sys.exit(0)
 if "--resume" in sys.argv:
     emit({"type": "assistant", "message": {"content": [{"type": "text", "text": "RESUMED " + sys.argv[sys.argv.index("--resume") + 1]}]}})
+if prompt == "err" or prompt == "flaky" and not flaky_first():
+    print("429 rate limit", file=sys.stderr)
+    sys.exit(1)
 if prompt == "files":
     emit({"type": "assistant", "message": {"content": [{"type": "text", "text": open("hello.txt").read()}]}})
 elif prompt == "tool":

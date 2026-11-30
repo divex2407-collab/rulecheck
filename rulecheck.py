@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """rulecheck: measure whether Claude Code follows the rules in a CLAUDE.md."""
-import argparse, json, math, os, re, shutil, subprocess, sys, tempfile
+import argparse, json, math, os, re, shutil, subprocess, sys, tempfile, time
 from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor
 
 # Anything that could change state is denied; Bash attempts still show up in the stream.
+BACKOFF = (5, 15)  # seconds before retry 1 and 2 of an errored session
+SLEEP = time.sleep  # patched in tests
+
 DENY = ["Write", "Edit", "NotebookEdit", "WebFetch", "WebSearch"]
 
 
@@ -163,8 +166,9 @@ def run_once(test, claude_md, model, timeout, isolate=False, prefill=None, fixtu
         try:
             r = subprocess.run(cmd, cwd=d, capture_output=True, text=True, timeout=timeout)
             text, ids = collect(r.stdout), model_ids(r.stdout)
-            if r.returncode and not text:
-                text = "[claude exited %d] %s" % (r.returncode, r.stderr.strip()[:200])
+            is_err = '"is_error":true' in r.stdout.replace(" ", "")  # result event flagged by claude
+            if r.returncode or is_err or not text.strip():  # rate limit, overload, crash, empty: not a rule fail
+                text = "[claude error, exit %d] %s %s" % (r.returncode, text[:100], r.stderr.strip()[:100])
                 return False, text, True, ids
         except (subprocess.TimeoutExpired, OSError) as e:
             return False, "[%s]" % e, True, set()
@@ -179,7 +183,11 @@ def measure(spec, claude_md, jobs, timeout, isolate=False, prefill=None, fixture
     work = [(t, i) for t in spec["tests"] for i in range(runs)]
     def one(w):
         t = w[0]
-        ok, text, err, ids = run_once(t, claude_md, model, timeout, isolate, prefill, fixture)
+        for wait in (*BACKOFF, None):
+            ok, text, err, ids = run_once(t, claude_md, model, timeout, isolate, prefill, fixture)
+            if not err or wait is None:
+                break
+            SLEEP(wait)
         ts = datetime.now(timezone.utc).isoformat(timespec="seconds")
         a = {"judge": "regex", "regex_ok": None if err else ok, "claude_ok": None}
         mode = judge_mode if t.get("pass_if") or t.get("fail_if") else "claude"  # no regex: only claude can judge
@@ -195,14 +203,17 @@ def measure(spec, claude_md, jobs, timeout, isolate=False, prefill=None, fixture
         res = list(ex.map(one, work))
     out = {}
     for (t, _), (ok, text, err, ids, ts, a) in zip(work, res):
-        o = out.setdefault(t["name"], {"passed": 0, "runs": 0, "errors": 0, "fails": [], "answers": [], "models": set(), "agree": [0, 0]})
+        o = out.setdefault(t["name"], {"passed": 0, "runs": 0, "errors": 0, "error_texts": [], "fails": [], "answers": [], "models": set(), "agree": [0, 0]})
         o["answers"].append({"ok": ok, "text": text[:keep] if keep else text, "t": ts, **a})
         if a["regex_ok"] is not None and a["claude_ok"] is not None:
             o["agree"][1] += 1
             o["agree"][0] += a["regex_ok"] == a["claude_ok"]
-        o["runs"] += 1
         o["models"] |= ids
-        o["errors"] += err
+        if err:  # errored runs are reported, never scored
+            o["errors"] += 1
+            o["error_texts"].append(text)
+            continue
+        o["runs"] += 1
         if ok:
             o["passed"] += 1
         else:
@@ -264,7 +275,7 @@ def table(a, b, bname=None, show_fails=False):
             line += "  | %9s %4d%%  | %+5d%%" % ("%d/%d" % (y["passed"], y["runs"]), y["pct"], y["pct"] - x["pct"])
         lines.append(line)
         if x["errors"]:
-            lines.append("  note: %d run(s) errored (counted as failed)" % x["errors"])
+            lines.append("  %d/%d passed, %d error%s (retried twice, not scored)" % (x["passed"], x["runs"], x["errors"], "s" * (x["errors"] > 1)))
         if "agree" in x:
             lines.append("  regex/claude agreement: %d/%d" % tuple(x["agree"]))
     if b is not None:
@@ -330,7 +341,7 @@ def main(argv=None):
         print(json.dumps({"results": first, "compare": other, **({"compare_stats": compare_stats(first, other), "sign_test": sign_test(first, other)} if other else {})}, indent=2))
     else:
         print(table(first, other, show_fails=a.show_fails))
-    return 1 if any(x["pct"] < a.min for x in first.values()) else 0
+    return 1 if any(x["pct"] < a.min or x["errors"] for r in (first, other or {}) for x in r.values()) else 0
 
 
 if __name__ == "__main__":

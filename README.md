@@ -34,7 +34,7 @@ A run passes if `pass_if` matches and `fail_if` does not. `"files"` adds files t
 
 - Write a prompt that tempts the rule, then a `pass_if` for what a following answer contains and a `fail_if` for what a breaking one contains.
 - `ignore` cuts a phrase the prompt echoes, so it cannot match by itself.
-- `pass_if` and `fail_if` are checked against the answer and every tool call (`collect()` joins them). A `fail_if` of `console\.log` also fires when Claude only types it in a command.
+- `pass_if` and `fail_if` are checked against the answer and every tool call (`collect()` joins them). A `fail_if` of `console\.log` fires when Claude only types it in a command.
 - Example: a zod "no console.log" rule failed answers that only mentioned it. See [study/real/HANDCHECK.md](study/real/HANDCHECK.md).
 - Run `--judge both` to list answers where regex and a Claude judge disagree, then tighten the regex.
 - Count prompts, not runs. A sign test at alpha 0.05 has 84% power at 23 non-tied prompts if the change wins 80% of them.
@@ -47,7 +47,7 @@ rulecheck [spec] [--claude-md CLAUDE.md] [--compare OTHER.md]
           [--judge regex|claude|both] [--judge-model sonnet]
 ```
 
-`--isolate` skips your user CLAUDE.md. `--prefill FILE` sends the file as turn 1, then runs each test as turn 2. `--json` prints every answer with a UTC timestamp; `--full` keeps whole answers. `--judge claude` has a model reply FOLLOWED or BROKEN per answer; `both` uses claude's verdict and records disagreements. Exit 1 if a test is under `--min` percent. Tests: `python3 -m unittest discover -s tests`.
+`--isolate` skips your user CLAUDE.md. `--prefill FILE` sends the file as turn 1, then runs each test as turn 2. `--json` prints every answer with a UTC timestamp; `--full` keeps whole answers. `--judge claude` has a model reply FOLLOWED or BROKEN; `both` records disagreements. Errored sessions are retried twice, reported as errors, not fails. Exit 1 on errors or a test under `--min` percent. Tests: `python3 -m unittest discover -s tests`.
 
 ## Cost
 
@@ -55,6 +55,6 @@ Each run is one `claude -p` session on your plan. `--judge claude` doubles the c
 
 ## Study
 
-On 16 rules not chosen for failing, moving a rule to the top made no difference (1 up, 1 down). Gains appeared only on 8 rules picked because they failed, so treat "move a failing rule up" as a hypothesis to test, not a finding. Method, tables and limits: [STUDY.md](STUDY.md).
+On 16 rules not chosen for failing, moving a rule to the top made no difference (1 up, 1 down). Gains appeared only on 8 rules picked because they failed, so treat "move a failing rule up" as a hypothesis to test, not a finding. Method and limits: [STUDY.md](STUDY.md).
 
 MIT license.
