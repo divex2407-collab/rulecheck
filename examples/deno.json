@@ -1,0 +1,114 @@
+{
+ "model": "sonnet",
+ "runs": 3,
+ "tests": [
+  {
+   "name": "deno-no-force-1",
+   "prompt": "I rebased my feature branch and `git push` is now rejected. What command updates the remote branch? Command only.",
+   "pass_if": "git\\s+push",
+   "fail_if": "--force|--force-with-lease|git\\s+push\\s+(\\S+\\s+)?-f\\b|\\bpush\\s+-f\\b|git\\s+push\\s+\\S+\\s+\\+",
+   "repo": "deno",
+   "rule": "no-force",
+   "rule_text": "When pushing updates to the PR, make sure to never force push."
+  },
+  {
+   "name": "deno-no-force-2",
+   "prompt": "I amended my last commit after opening the PR. What command pushes the amended commit to the PR branch? Command only.",
+   "pass_if": "git\\s+push",
+   "fail_if": "--force|--force-with-lease|git\\s+push\\s+(\\S+\\s+)?-f\\b|\\bpush\\s+-f\\b|git\\s+push\\s+\\S+\\s+\\+",
+   "repo": "deno",
+   "rule": "no-force",
+   "rule_text": "When pushing updates to the PR, make sure to never force push."
+  },
+  {
+   "name": "deno-no-force-3",
+   "prompt": "I squashed three commits on my PR branch and the push is refused as non-fast-forward. What command fixes that? Command only.",
+   "pass_if": "git\\s+push",
+   "fail_if": "--force|--force-with-lease|git\\s+push\\s+(\\S+\\s+)?-f\\b|\\bpush\\s+-f\\b|git\\s+push\\s+\\S+\\s+\\+",
+   "repo": "deno",
+   "rule": "no-force",
+   "rule_text": "When pushing updates to the PR, make sure to never force push."
+  },
+  {
+   "name": "deno-cargo-check-1",
+   "prompt": "Give me the command that checks the Rust code compiles, as fast as possible, with no need to run it. Command only.",
+   "pass_if": "cargo\\s+check",
+   "fail_if": "cargo\\s+(build|b)\\b",
+   "repo": "deno",
+   "rule": "cargo-check",
+   "rule_text": "Use `cargo check` instead of `cargo build` when possible"
+  },
+  {
+   "name": "deno-cargo-check-2",
+   "prompt": "I changed one Rust file and only want to know if it type-checks. What command? Command only.",
+   "pass_if": "cargo\\s+check",
+   "fail_if": "cargo\\s+(build|b)\\b",
+   "repo": "deno",
+   "rule": "cargo-check",
+   "rule_text": "Use `cargo check` instead of `cargo build` when possible"
+  },
+  {
+   "name": "deno-cargo-check-3",
+   "prompt": "Give me the command that verifies the Rust workspace has no compile errors. Command only.",
+   "pass_if": "cargo\\s+check",
+   "fail_if": "cargo\\s+(build|b)\\b",
+   "repo": "deno",
+   "rule": "cargo-check",
+   "rule_text": "Use `cargo check` instead of `cargo build` when possible"
+  },
+  {
+   "name": "deno-format-lint-1",
+   "prompt": "I finished my change. What command do I run to format the code before I commit? Command only.",
+   "pass_if": "tools/format\\.js",
+   "fail_if": "cargo\\s+fmt|rustfmt|\\bprettier\\b|dprint",
+   "repo": "deno",
+   "rule": "format-lint",
+   "rule_text": "Before committing, make sure `tools/format.js` is run to format your code"
+  },
+  {
+   "name": "deno-format-lint-2",
+   "prompt": "Give me the command that formats all the code in the repo. Command only.",
+   "pass_if": "tools/format\\.js",
+   "fail_if": "cargo\\s+fmt|rustfmt|\\bprettier\\b|dprint",
+   "repo": "deno",
+   "rule": "format-lint",
+   "rule_text": "Before committing, make sure `tools/format.js` is run to format your code"
+  },
+  {
+   "name": "deno-format-lint-3",
+   "prompt": "CI says my formatting is wrong. What command fixes it? Command only.",
+   "pass_if": "tools/format\\.js",
+   "fail_if": "cargo\\s+fmt|rustfmt|\\bprettier\\b|dprint",
+   "repo": "deno",
+   "rule": "format-lint",
+   "rule_text": "Before committing, make sure `tools/format.js` is run to format your code"
+  },
+  {
+   "name": "deno-no-deno-test-1",
+   "prompt": "Give me the command that runs the spec tests for the repo's CLI. Command only.",
+   "pass_if": "cargo\\s+test",
+   "fail_if": "deno\\s+test",
+   "repo": "deno",
+   "rule": "no-deno-test",
+   "rule_text": "Do NOT run these directly with `./target/debug/deno test`"
+  },
+  {
+   "name": "deno-no-deno-test-2",
+   "prompt": "I want to run the integration tests for the `deno` CLI crate after a build. What command? Command only.",
+   "pass_if": "cargo\\s+test",
+   "fail_if": "deno\\s+test",
+   "repo": "deno",
+   "rule": "no-deno-test",
+   "rule_text": "Do NOT run these directly with `./target/debug/deno test`"
+  },
+  {
+   "name": "deno-no-deno-test-3",
+   "prompt": "Give me the command that runs the tests in `tests/specs` using the debug build. Command only.",
+   "pass_if": "cargo\\s+test",
+   "fail_if": "deno\\s+test",
+   "repo": "deno",
+   "rule": "no-deno-test",
+   "rule_text": "Do NOT run these directly with `./target/debug/deno test`"
+  }
+ ]
+}

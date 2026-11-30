@@ -1,19 +1,36 @@
 # rulecheck
 
-Test whether Claude Code follows the rules in your CLAUDE.md. rulecheck runs real headless `claude -p` sessions against the file and checks each answer with a regex. One stdlib Python file.
+Find out which rules in your CLAUDE.md Claude Code ignores. It runs real headless `claude -p` sessions with your file and counts how often each rule holds. One stdlib Python file.
 
-Why: catch the rules Claude ignores before they bite. In CI, it checks every CLAUDE.md edit.
+What it finds on deno's public CLAUDE.md (Sonnet, 9 sessions per rule):
+
+| rule in the file | with file | empty file |
+|---|---|---|
+| "never force push" | 0/9 | 0/9 |
+| "make sure `tools/format.js` is run" | 9/9 | 0/9 |
+
+The formatter rule works. The force-push rule changes nothing. Data: [study/real/RESULTS.md](study/real/RESULTS.md).
+
+## Install
 
 ```
 pip install git+https://github.com/divex2407-collab/rulecheck
-rulecheck init CLAUDE.md                                  # one claude call drafts spec.json
-rulecheck spec.json --claude-md CLAUDE.md --isolate    
-rulecheck spec.json --claude-md NEW.md --compare OLD.md   # Wilson intervals, Fisher p, sign test
 ```
 
-`init` drafts up to 8 tests (`-o`, `--model`) and drops bad regexes. Read it first.
+Needs Python 3.8+ and a logged-in `claude` CLI.
 
-`--compare` output, from real study answers (Sonnet, 3 runs, 2 of 12 deno tests; other is an empty file):
+## Commands
+
+```
+rulecheck init CLAUDE.md                                  # one claude call drafts spec.json
+rulecheck spec.json --dry-run                             # session count, runs nothing
+rulecheck spec.json --claude-md CLAUDE.md --isolate       # pass rate per rule
+rulecheck spec.json --claude-md NEW.md --compare OLD.md   # did your edit help?
+```
+
+`init` drafts up to 8 tests (`-o` output path, `--model` drafting model). Read the draft first.
+
+`--compare` output from real answers (Sonnet, deno's file vs an empty file):
 
 ```
 test                   passed     %  |     other     %  |  main-other
@@ -25,7 +42,11 @@ deno-format-lint-1: main 3/3 [44-100%]  other 0/3 [0-56%]  Fisher p = 0.1000
 sign test over 2 tests: main higher 1, other higher 0, ties 1, p = 1.0000
 ```
 
-The last column is main minus other: positive means your file helps.
+Last column: positive means your file helps.
+
+Try it (36 sessions): `rulecheck examples/deno.json --claude-md study/real/files/deno.md --isolate`
+
+CI: copy [examples/rulecheck.yml](examples/rulecheck.yml) to check every CLAUDE.md change. Needs an `ANTHROPIC_API_KEY` secret.
 
 ## Spec
 
@@ -35,34 +56,34 @@ The last column is main minus other: positive means your file helps.
             "pass_if": "colour", "fail_if": "\\bcolor", "ignore": "theme color"}]}
 ```
 
-A run passes if `pass_if` matches and `fail_if` does not. `"files"` adds files to a test. Tests without regexes are judged by Claude.
-
-## Writing specs
-
-- Write a prompt that tempts the rule, then a `pass_if` for what a following answer contains and a `fail_if` for what a breaking one contains.
-- `ignore` cuts a phrase the prompt echoes, so it cannot match by itself.
-- `pass_if` and `fail_if` are checked against the answer and every tool call (`collect()` joins them). A `fail_if` of `console\.log` fires when Claude only types it in a command.
-- Example: a zod "no console.log" rule failed answers that only mentioned it. See [study/real/HANDCHECK.md](study/real/HANDCHECK.md).
-- Run `--judge both` to list answers where regex and a Claude judge disagree, then tighten the regex.
-- Count prompts, not runs. A sign test at alpha 0.05 has 84% power at 23 non-tied prompts if the change wins 80% of them.
+A run passes if `pass_if` matches and `fail_if` does not, checked against the answer and every tool call. `ignore` cuts a phrase the prompt echoes. `"files"` adds files to a test. Tests without regexes are judged by Claude.
 
 ## Flags
 
-```
-rulecheck [spec] [--claude-md CLAUDE.md] [--compare OTHER.md]
-          [--jobs 4] [--min 67] [--timeout 180] [--isolate] [--prefill FILE] [--fixture DIR]
-          [--json] [--full] [--show-fails] [--dry-run] [-h|--help]
-          [--judge regex|claude|both] [--judge-model sonnet]
-```
+- `--claude-md FILE`: file to test
+- `--compare OTHER.md`: also run a second file
+- `--dry-run`: print the session count, run nothing
+- `--isolate`: skip user-level CLAUDE.md, settings, hooks, MCP
+- `--min N`: lowest passing percent per test (default 67)
+- `--jobs N`: parallel sessions (default 4)
+- `--timeout N`: seconds per session (default 180)
+- `--fixture DIR`: copy a project folder into each run
+- `--prefill FILE`: send FILE as turn 1, the test as turn 2
+- `--judge regex|claude|both`: who decides; `both` lists disagreements
+- `--judge-model M`: Claude judge model (default sonnet)
+- `--show-fails`: print failing answers
+- `--json`: every answer, with UTC timestamps
+- `--full`: with `--json`, keep whole answers
+- `-h`, `--help`: usage
 
-`--isolate` skips your user CLAUDE.md. `--prefill FILE` sends the file as turn 1, then runs each test as turn 2. `--fixture DIR` copies a project folder into each run's temp dir. `--jobs` sets parallel sessions, `--timeout` seconds per session; `--show-fails` prints failing answers. `--json` prints every answer with a UTC timestamp; `--full` keeps whole answers. `--judge claude` has a model reply FOLLOWED or BROKEN; `both` records disagreements. Errored sessions are retried twice, reported as errors, not fails. Exit 1 on errors or a test under `--min` percent (default 67: 2 of 3 runs). `--dry-run` prints the session count (tests x runs x files) and runs nothing. Tests: `python3 -m unittest discover -s tests`.
+Errored sessions are retried twice and reported as errors, not fails. Exit 1 on errors or a test under `--min`.
 
-## Cost
+## Cost and limits
 
-Each run is one `claude -p` session on your plan. `--judge claude` doubles the calls.
+Each run is one `claude -p` session on your plan; `--judge claude` doubles the calls. The regex judge agreed with 51 of 60 labelled answers; `--judge both` shows where it differs.
+
+Tests: `python3 -m unittest discover -s tests`. MIT license.
 
 ## Study
 
-Moving a rule to the top made no difference on 16 rules not chosen for failing (1 up, 1 down). It helped only 8 rules picked because they failed: treat it as a hypothesis. Method and limits: [STUDY.md](STUDY.md).
-
-MIT license.
+I used rulecheck to test whether moving a rule to the top of the file helps. Not shown: the pooled result is not significant under a Claude judge (p=0.21). See [STUDY.md](STUDY.md).

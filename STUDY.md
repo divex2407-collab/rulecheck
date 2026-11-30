@@ -1,4 +1,6 @@
-# Study: does CLAUDE.md placement change rule following?
+# Appendix: the study behind rulecheck
+
+rulecheck is a tool ([README.md](README.md)). This appendix records what I measured with it: does where a rule sits in CLAUDE.md change how often it is followed? Short answer: not shown. The pooled result is not significant under a Claude judge.
 
 ## In one minute
 
@@ -7,7 +9,7 @@
 - Over all 24 rules the effect depends on the judge: regex p=0.0225, Claude judge p=0.21.
 - A CLAUDE.md beat an empty file on most prompts (50 and 47 of 72) and never lost.
 
-Tool: [README.md](README.md). All sessions ran in an empty directory with only the CLAUDE.md, and the prompts were written to tempt each rule. This measures rule following under temptation in a vacuum, not day-to-day work in a real repo.
+All sessions ran in an empty directory with only the CLAUDE.md, and the prompts were written to tempt each rule. This measures rule following under temptation in a vacuum, not day-to-day work in a real repo.
 
 ## The null: 16 rules not chosen for failing
 

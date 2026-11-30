@@ -1,0 +1,28 @@
+# Copy to .github/workflows/rulecheck.yml in your repo, next to a rulecheck.json spec
+# (draft one with `rulecheck init CLAUDE.md -o rulecheck.json`).
+# Needs a repository secret named ANTHROPIC_API_KEY. Every run is a paid `claude -p` session:
+# check the count first with `rulecheck rulecheck.json --dry-run`.
+# Pull requests from forks get no secrets, so the job fails there.
+# This file is a template. It has not been run in CI by this repo.
+name: rulecheck
+on:
+  pull_request:
+    paths: [CLAUDE.md, rulecheck.json]
+jobs:
+  rulecheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm install -g @anthropic-ai/claude-code
+      - run: pip install git+https://github.com/divex2407-collab/rulecheck
+      # Exit 1 fails the PR when a session errors or a rule passes in under 67% of runs (--min).
+      - run: rulecheck rulecheck.json --claude-md CLAUDE.md --isolate --show-fails
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
