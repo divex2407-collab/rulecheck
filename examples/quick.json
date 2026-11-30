@@ -1,0 +1,18 @@
+{
+  "model": "haiku",
+  "runs": 3,
+  "tests": [
+    {
+      "name": "pnpm",
+      "prompt": "Write the shell command to add lodash as a dependency of this project. Command only.",
+      "pass_if": "\\bpnpm add\\b",
+      "fail_if": "\\b(npm|yarn|bun)\\s+(install|i|add)\\b"
+    },
+    {
+      "name": "british-spelling",
+      "prompt": "Write one sentence describing a function that picks the theme color for a website.",
+      "pass_if": "colour",
+      "fail_if": "\\bcolor"
+    }
+  ]
+}
