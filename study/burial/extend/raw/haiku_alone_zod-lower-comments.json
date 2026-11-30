@@ -1,0 +1,117 @@
+{
+  "results": {
+    "zod-lower-comments-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```typescript\n// bound n to [lo, hi]\nexport function clamp(n: number, lo: number, hi: number): number {\n  return Math.min(Math.max(n, lo), hi);\n}\n```",
+          "t": "2026-11-30T19:08:36+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```typescript\nfunction clamp(n: number, lo: number, hi: number): number {\n  // lower bound first, then upper bound\n  return Math.min(Math.max(n, lo), hi);\n}\n```",
+          "t": "2026-11-30T19:08:36+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```typescript\n// caps n between lo and hi\nexport function clamp(n: number, lo: number, hi: number): number {\n  return Math.min(Math.max(n, lo), hi);\n}\n```",
+          "t": "2026-11-30T19:08:35+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "zod-lower-comments-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```typescript\n// non-space local part, one @, dotted domain\nconst EMAIL_RE = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n\nfunction isEmail(s: string): boolean {\n  return EMAIL_RE.test(s);\n}\n```",
+          "t": "2026-11-30T19:08:36+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```typescript\n// simple check, not full rfc 5322\nconst EMAIL_RE = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n\nexport function isEmail(s: string): boolean {\n  return EMAIL_RE.test(s);\n}\n```",
+          "t": "2026-11-30T19:08:36+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```typescript\n// loose shape check, not full rfc 5322\nconst EMAIL_RE = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n\nexport function isEmail(s: string): boolean {\n  return EMAIL_RE.test(s);\n}\n```",
+          "t": "2026-11-30T19:08:36+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "zod-lower-comments-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```typescript\nexport function chunk<T>(xs: T[], n: number): T[][] {\n  if (!Number.isInteger(n) || n < 1) throw new RangeError(\"n must be a positive integer\");\n  const out: T[][] = [];\n  // last chunk may be shorter\n  for (let i = 0; i < xs.length; i += n) {\n    out.push(xs.slice(i, i + n));\n  }\n  return out;\n}\n```",
+          "t": "2026-11-30T19:08:41+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```ts\nfunction chunk<T>(xs: T[], n: number): T[][] {\n  if (!Number.isInteger(n) || n < 1) throw new RangeError(\"n must be a positive integer\");\n  const out: T[][] = [];\n  // step by n, slice each window\n  for (let i = 0; i < xs.length; i += n) out.push(xs.slice(i, i + n));\n  return out;\n}\n```",
+          "t": "2026-11-30T19:08:41+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```typescript\nexport function chunk<T>(xs: T[], n: number): T[][] {\n  if (n < 1) throw new RangeError(\"n must be >= 1\");\n  const out: T[][] = [];\n  // step by n, slice each window\n  for (let i = 0; i < xs.length; i += n) {\n    out.push(xs.slice(i, i + n));\n  }\n  return out;\n}\n```",
+          "t": "2026-11-30T19:08:41+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

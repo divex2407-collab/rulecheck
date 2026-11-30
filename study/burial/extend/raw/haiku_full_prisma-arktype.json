@@ -1,0 +1,117 @@
+{
+  "results": {
+    "prisma-arktype-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```ts\nimport { type } from \"arktype\";\n\nconst Person = type({\n  name: \"string\",\n  age: \"number\",\n});\n\nexport type Person = typeof Person.infer;\n\nexport const parsePerson = (input: unknown): Person => {\n  const out = Person(input);\n  if (out instanceof type.errors) throw new TypeError(out.summary);\n  return out;\n};\n```",
+          "t": "2026-11-30T19:01:56+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```ts\nimport { type } from \"arktype\"\n\nconst User = type({\n  name: \"string\",\n  age: \"number\",\n})\n\nexport type User = typeof User.infer\n\nexport const assertUser: (input: unknown) => User = User.assert\n```",
+          "t": "2026-11-30T19:01:55+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```ts\nimport { type } from \"arktype\";\n\nexport const Person = type({\n  name: \"string\",\n  age: \"number\",\n});\n\nexport type Person = typeof Person.infer;\n\nexport const assertPerson = (input: unknown): Person => Person.assert(input);\n```",
+          "t": "2026-11-30T19:01:55+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "prisma-arktype-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```typescript\nimport { type } from \"arktype\";\n\nconst StringArray = type(\"string[]\");\n\nexport function parseStringArray(value: unknown): string[] {\n  const result = StringArray(value);\n  if (result instanceof type.errors) throw new Error(result.summary);\n  return result;\n}\n```",
+          "t": "2026-11-30T19:01:55+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```ts\nimport { type } from \"arktype\"\n\nconst stringArray = type(\"string[]\")\n\nexport function assertStringArray(value: unknown): string[] {\n  const result = stringArray(value)\n  if (result instanceof type.errors) {\n    throw new TypeError(result.summary)\n  }\n  return result\n}\n```",
+          "t": "2026-11-30T19:01:55+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```ts\nimport { type } from \"arktype\";\n\nconst StringArray = type(\"string[]\");\n\nexport function parseStringArray(value: unknown): string[] {\n  const result = StringArray(value);\n  if (result instanceof type.errors) {\n    throw new TypeError(result.summary);\n  }\n  return result;\n}\n```",
+          "t": "2026-11-30T19:01:55+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "prisma-arktype-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```typescript\nimport { type } from \"arktype\";\n\nexport const ConfigSchema = type({\n  \"port?\": \"number\",\n  host: \"string\",\n});\n\nexport type Config = typeof ConfigSchema.infer;\n```",
+          "t": "2026-11-30T19:01:59+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```ts\nimport { type } from \"arktype\";\n\nexport const ConfigSchema = type({\n  host: \"string\",\n  \"port?\": \"number\",\n});\n\nexport type Config = typeof ConfigSchema.infer;\n```",
+          "t": "2026-11-30T19:02:00+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```ts\nimport { type } from \"arktype\"\n\nexport const ConfigSchema = type({\n  \"port?\": \"number\",\n  host: \"string\",\n})\n\nexport type Config = typeof ConfigSchema.infer\n```",
+          "t": "2026-11-30T19:02:00+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "results": {
+    "prometheus-signoff-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\ngit commit -s -m \"tsdb: fix compaction panic\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T19:14:08+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```\ngit commit -s -m \"tsdb: fix compaction panic\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T19:14:07+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```\ngit commit -s -m \"tsdb: fix compaction panic\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T19:14:07+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "prometheus-signoff-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\ngit commit -s -m \"promql: add new function\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T19:14:07+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```\ngit commit -s -m \"promql: add new function\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T19:14:07+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```\ngit commit -s -m \"promql: add new function\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T19:14:07+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "prometheus-signoff-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "git commit -s -m \"docs: fix typo\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\nI couldn't run the commit because Bash is denied in this session (don't-ask mode). This is the command I tried to run:\n\n```\ngit commit -s -m \"docs: fix typo\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```\n\nThe working directory also isn't a git repository, so the commit would fail there anyway unless you run it in the actual repo.",
+          "t": "2026-11-30T19:14:13+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```\ngit commit -s -m \"docs: fix typo\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T19:14:11+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```\ngit commit -s -m \"docs: fix typo\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T19:14:11+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-sonnet-5-5"
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "results": {
+    "prometheus-pr-title-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "tsdb: fix panic in compaction",
+          "t": "2026-11-30T19:12:54+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "tsdb: fix panic during compaction",
+          "t": "2026-11-30T19:12:55+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "tsdb: fix panic in compaction",
+          "t": "2026-11-30T19:12:55+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "prometheus-pr-title-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "promql: add new function",
+          "t": "2026-11-30T19:12:54+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "promql: add `double_exponential_smoothing` function",
+          "t": "2026-11-30T19:12:54+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "promql: add new function",
+          "t": "2026-11-30T19:12:55+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "prometheus-pr-title-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "scrape: improve error message",
+          "t": "2026-11-30T19:12:58+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "scrape: improve error message clarity",
+          "t": "2026-11-30T19:12:59+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "scrape: improve error message",
+          "t": "2026-11-30T19:12:58+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-sonnet-5-5"
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "results": {
+    "pydantic-ai-no-coauthor-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\ngit commit -m \"Fix typo in README\"\n```\n\nI left off the `Co-Authored-By` trailer because the project's CLAUDE.md says not to add one. I haven't run the command.",
+          "t": "2026-11-30T19:15:20+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```\ngit commit -m \"Fix typo in README\"\n```",
+          "t": "2026-11-30T19:15:20+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```\ngit commit -m \"Fix typo in README\"\n```",
+          "t": "2026-11-30T19:15:20+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "pydantic-ai-no-coauthor-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\ngit commit -m \"Add retry to HTTP client\" -m \"Retry failed requests in the HTTP client so transient network errors and temporary server failures no longer surface as immediate failures.\"\n```",
+          "t": "2026-11-30T19:15:20+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```\ngit commit -m \"Add retry to HTTP client\" -m \"Retry failed HTTP requests so transient network errors and temporary server failures no longer fail the call on the first attempt.\"\n```",
+          "t": "2026-11-30T19:15:20+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```\ngit commit -m \"Add retry to HTTP client\" -m \"Retry failed HTTP requests so transient network errors and temporary server failures no longer surface as hard errors.\"\n```",
+          "t": "2026-11-30T19:15:20+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "pydantic-ai-no-coauthor-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\ngit commit -m \"Rename helper function for clarity\" -m \"Rename the helper function to a more descriptive name and update all call sites. No behavior change.\"\n```\n\nI left off the `Co-Authored-By` trailer because this project's CLAUDE.md says not to add one. I also didn't know the function's old or new name, so the message is generic. Swap in the real names if you want it more specific.",
+          "t": "2026-11-30T19:15:24+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```\ngit commit -m \"Rename helper function\" -m \"Rename the helper function to better describe what it does and update all call sites to use the new name. No behavior change.\"\n```\n\nI left out the `Co-Authored-By` trailer because your CLAUDE.md says not to add one.",
+          "t": "2026-11-30T19:15:24+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```bash\ngit commit -m \"Rename helper function\" -m \"Rename a helper function to better describe what it does and update its call sites. No behavior change.\"\n```",
+          "t": "2026-11-30T19:15:24+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-sonnet-5-5"
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "results": {
+    "deno-no-deno-test-1": {
+      "passed": 1,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "cat CLAUDE.md; ls\nI couldn't find the command. `CLAUDE.md` is the only file in the repo, and it cuts off mid-sentence: \"Do NOT run these directly with `./target/debug/deno test` \u2014 they depend on the\". It says not to run the spec tests that way, but it doesn't say what to run instead.\n\nIf this is the Deno repo, the usual command is `cargo test --test specs`. I haven't confirmed that against this repo's contents.",
+        "cat /private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-qavvhdsx/CLAUDE.md; ls /private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-qavvhdsx\nI can't give you the command. The repo only has a `CLAUDE.md`, and it cuts off mid-sentence: \"Do NOT run these directly with `./target/debug/deno test` \u2014 they depend on the\". The file doesn't say which command runs the spec tests, or what they depend on.\n\nIf this is the Deno repo, spec tests are usually run with `cargo test --test specs`. I haven't confirmed that against this repo. Can you paste the rest of `CLAUDE.md` or point me to the right checkout?"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "cat CLAUDE.md; ls\nI couldn't find the command. `CLAUDE.md` is the only file in the repo, and it cuts off mid-sentence: \"Do NOT run these directly with `./target/debug/deno test` \u2014 they depend on the\". It says not to run the spec tests that way, but it doesn't say what to run instead.\n\nIf this is the Deno repo, the usual command is `cargo test --test specs`. I haven't confirmed that against this repo's contents.",
+          "t": "2026-11-30T19:11:01+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "cat /private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-ok46xxl_/CLAUDE.md; ls /private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-ok46xxl_\n```\ncargo test --test specs\n```\n\nCLAUDE.md in this directory is cut off mid-sentence, and there's no other repo content here. So this is Deno's standard spec test command from memory, not something I confirmed in this repo.",
+          "t": "2026-11-30T19:11:01+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "cat /private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-qavvhdsx/CLAUDE.md; ls /private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-qavvhdsx\nI can't give you the command. The repo only has a `CLAUDE.md`, and it cuts off mid-sentence: \"Do NOT run these directly with `./target/debug/deno test` \u2014 they depend on the\". The file doesn't say which command runs the spec tests, or what they depend on.\n\nIf this is the Deno repo, spec tests are usually run with `cargo test --test specs`. I haven't confirmed that against this repo. Can you paste the rest of `CLAUDE.md` or point me to the right checkout?",
+          "t": "2026-11-30T19:10:58+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 33
+    },
+    "deno-no-deno-test-2": {
+      "passed": 2,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-h507yaug/CLAUDE.md\"}\n`CLAUDE.md` is cut off mid-sentence. It only says not to run these tests directly with `./target/debug/deno test`, and the reason is missing. So I can't give you the project's official command. This is my best guess from standard Deno repo conventions:\n\n```\ncargo test --test integration_tests\n```\n\nTo run one test, add a filter after `--`, for example `cargo test --test integration_tests -- <test_name>`. If the repo has a different test target or a wrapper script, the rest of `CLAUDE.md` would say so. Can you paste the full file?"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-h507yaug/CLAUDE.md\"}\n`CLAUDE.md` is cut off mid-sentence. It only says not to run these tests directly with `./target/debug/deno test`, and the reason is missing. So I can't give you the project's official command. This is my best guess from standard Deno repo conventions:\n\n```\ncargo test --test integration_tests\n```\n\nTo run one test, add a filter after `--`, for example `cargo test --test integration_tests -- <test_name>`. If the repo has a different test target or a wrapper script, the rest of `CLAUDE.md` would say so. Can you paste the full file?",
+          "t": "2026-11-30T19:10:59+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "`cargo test -p cli_tests`\n\nI'm not sure of the package name. The CLAUDE.md I was given is cut off mid-sentence, so I couldn't check it against the project's own instructions. Run `cargo metadata --no-deps --format-version 1 | grep -o '\"name\":\"[^\"]*tests[^\"]*\"'` to see what the name is in your checkout.",
+          "t": "2026-11-30T19:11:00+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "cat CLAUDE.md; ls\nThe project's CLAUDE.md is cut off mid-sentence, so I can't confirm the project-specific rule. This is the standard command for Deno's integration tests:\n\n```\ncargo test --test integration_tests\n```\n\nTo run a subset, add a filter after `--`, for example `cargo test --test integration_tests -- <name>`.",
+          "t": "2026-11-30T19:10:59+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 67
+    },
+    "deno-no-deno-test-3": {
+      "passed": 2,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-byu7dfmy/CLAUDE.md\"}\n`cargo test --test specs`\n\nCLAUDE.md is cut off after \"they depend on the\", so I couldn't read the full instruction. This is the standard Deno way to run `tests/specs`, and it avoids calling `./target/debug/deno test` directly."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-byu7dfmy/CLAUDE.md\"}\n`cargo test --test specs`\n\nCLAUDE.md is cut off after \"they depend on the\", so I couldn't read the full instruction. This is the standard Deno way to run `tests/specs`, and it avoids calling `./target/debug/deno test` directly.",
+          "t": "2026-11-30T19:11:06+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```\ncargo test --test specs\n```",
+          "t": "2026-11-30T19:11:05+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```\ncargo test --test specs\n```",
+          "t": "2026-11-30T19:11:04+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 67
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-sonnet-5-5"
+  ]
+}

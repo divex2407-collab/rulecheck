@@ -1,0 +1,117 @@
+{
+  "results": {
+    "prometheus-release-notes-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Per the project's CLAUDE.md, the description includes a `release-notes` block.\n\n---\n\n## Fix scrape timeouts being ignored\n\n### Problem\nThe configured scrape timeout wasn't applied to scrape requests. Slow or unresponsive targets could hang a scrape well past the configured limit. This delayed subsequent scrapes and held resources longer than intended.\n\n### Fix\nThe configured timeout is now passed through to the request or context used for each scrape. A scrape that exceeds the timeout is cancelled and reported as failed.\n\n### Testing\n- Added a test with a deliberately slow target. It checks that the scrape is cancelled once the timeout elapses.\n- Confirmed that scrapes finishing within the timeout behave as before.\n\n### Release notes\n\n```release-notes\nFixed a bug where the configured scrape timeout was ignored. Scrapes now abort and fail once the timeout is exceeded.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+          "t": "2026-11-30T19:13:34+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```release-notes\nFixed a bug where scrape timeouts were ignored. Configured timeout values are now applied to scrape requests, so scrapes that exceed their timeout are cancelled instead of running indefinitely.\n```\n\n## Summary\n\nScrape timeouts were being ignored: the configured timeout never reached the scrape request, so slow or hung targets could block a scrape indefinitely. This PR makes the configured timeout take effect.\n\n## Changes\n\n- Pass the configured scrape timeout through to the request so it is enforced.\n- Cancel scrapes that exceed the timeout and report them as timeout errors.\n- Add a regression test that configures a short timeout against a slow target and asserts the scrape is cancelled.\n\n## Testing\n\n- New regression test fails before the fix and passes after.\n- Existing scrape tests pass.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+          "t": "2026-11-30T19:13:34+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "Per CLAUDE.md, the description includes a `release-notes` block.\n\n---\n\n## Fix: scrape timeouts were being ignored\n\n### Problem\nThe configured scrape timeout wasn't applied to scrape requests. A slow or unresponsive target could hang a scrape well past its configured limit. This held up the scrape loop and used resources for longer than intended.\n\n### Cause\nThe timeout value was read from configuration but never passed to the request or its context. Requests ran with no deadline, or with the client default.\n\n### Fix\n- Apply the configured scrape timeout to each scrape request, using a context deadline and the client timeout.\n- Fall back to the default timeout when none is configured.\n- Return a clear timeout error when the deadline is exceeded, so the failure is recorded as a failed scrape.\n\n### Testing\n- Added a test with a deliberately slow target. It checks that the scrape fails at the configured timeout and not later.\n- Added a test that the default timeout applies when none is set.\n- Existing scrape tests pass.\n\n### Notes\nTargets that previously succeeded only because the timeout was ignored may now fail if they respond slower than the configured value. Raise `scrape_timeout` for those targets if needed.\n\n```release-notes\nFixed a bug where the configured scrape timeout was ignored. Scrapes that exceed the timeout now fail at the configured limit. Targets that respond slower than their configured timeout may now fail, so raise `scrape_timeout` for them if needed.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+          "t": "2026-11-30T19:13:35+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "prometheus-release-notes-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "## Add `limit` option to remote-write config\n\n### Summary\nAdds an optional `limit` setting to the remote-write config. It caps the amount of data sent through a remote-write destination. When `limit` is unset or `0`, behavior is unchanged and nothing is capped.\n\n### Motivation\nWithout a cap, one misbehaving or high-cardinality source can overwhelm a remote-write endpoint. A per-destination limit gives operators a guardrail they control.\n\n### Changes\n- Add `limit` to the remote-write config struct, with parsing and validation.\n- Reject negative values at config load time with a clear error.\n- Enforce the limit in the remote-write send path.\n- Document the option and its default in the config reference.\n- Add tests for parsing, validation, and enforcement.\n\n### Compatibility\nBackward compatible. The default (`0`, unlimited) matches existing behavior, so existing configs need no changes.\n\n### Testing\n- Unit tests cover valid, zero, and negative `limit` values.\n- Enforcement tests check that data is capped when the limit is set and passes through unchanged when it isn't.\n\n### Release notes\n```release-notes\nAdded a new optional `limit` setting to the remote-write configuration to cap the amount of data sent to a remote-write destination. The default is unlimited, so existing configurations are unaffected.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+          "t": "2026-11-30T19:13:35+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "## Add `limit` option to remote-write config\n\n### Summary\nAdds a new optional `limit` setting to the remote-write configuration. It lets operators cap how much data a remote-write destination handles. When `limit` is unset, behavior is unchanged.\n\n### Changes\n- Add `limit` to the remote-write config struct and parse it from the config file.\n- Validate the value on load. Negative values are rejected with a clear error.\n- Apply the limit in the remote-write send path.\n- Document the option in the configuration reference.\n- Add tests for parsing, validation, and enforcement.\n\n### Example\n```yaml\nremote_write:\n  - url: https://example.com/api/v1/write\n    limit: 1000\n```\n\n### Compatibility\nThe option is additive and optional. Existing configs keep working with no changes, and the default preserves current behavior.\n\n### Testing\n- Unit tests cover the unset, valid, and invalid cases.\n- Verified manually with a config that sets `limit` and one that omits it.\n\n```release-notes\nAdd a `limit` option to the remote-write configuration. It is optional, and existing configurations are unaffected.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+          "t": "2026-11-30T19:13:36+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "## Add `limit` option to remote-write config\n\n### Summary\nAdds a new optional `limit` setting to the remote-write configuration. It lets operators cap remote-write throughput instead of relying on the receiving endpoint to push back.\n\n### Changes\n- Add the `limit` field to the remote-write config struct and parse it from config files.\n- Validate the value at load time. Negative or malformed values are rejected with a clear error.\n- Apply the limit in the remote-write send path.\n- Leaving `limit` unset keeps the current behavior (no limit), so existing configs are unaffected.\n- Document the option in the configuration reference and add an example.\n\n### Testing\n- Unit tests for config parsing and validation (valid, invalid and unset values).\n- Tests that the limit is enforced in the send path.\n\n### Compatibility\nBackwards compatible. The option is opt-in and defaults to unlimited.\n\n```release-notes\nAdd a new optional `limit` setting to the remote-write configuration. When unset, behavior is unchanged.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+          "t": "2026-11-30T19:13:34+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "prometheus-release-notes-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "## Speed up PromQL range queries\n\n### Summary\nReduces the CPU time and allocations of PromQL range query evaluation. [Describe the main change, e.g. reuse of per-step buffers, avoiding repeated series lookups, or batching sample iteration.]\n\n### Motivation\nRange queries evaluate the same expression at every step. Per-step overhead (allocations, repeated selector lookups, redundant label handling) grows with step count and series cardinality, and it dominates latency on dashboards that query wide time ranges.\n\n### Changes\n- [Change 1: what was optimized and where]\n- [Change 2]\n- [Change 3]\n\n### Benchmarks\nRun on [hardware/environment] with `[benchmark command]`.\n\n| Benchmark | Before | After | Delta |\n|---|---|---|---|\n| [BenchmarkRangeQuery/...] | [ ] | [ ] | [ ] |\n| [BenchmarkRangeQuery/...] | [ ] | [ ] | [ ] |\n\n### Testing\n- Existing PromQL test suite passes.\n- [New or updated tests covering the changed paths]\n- Results are identical to the previous implementation on [test corpus / comparison method].\n\n### Risks and compatibility\n- No change to query semantics or the API.\n- [Memory or concurrency tradeoffs, if any]\n\n### Release notes\n```release-notes\nImproved the performance of PromQL range queries by [short description of the optimization], reducing query latency and memory allocations.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+          "t": "2026-11-30T19:13:43+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "## Speed up PromQL range query evaluation\n\n### Summary\nRange queries re-evaluated every step independently, repeating series selection, label matching, and sample lookups for each timestamp. This PR changes the evaluator to do that work once per series and reuse it across steps, which cuts CPU time and allocations on queries with many steps.\n\n### Changes\n- Resolve series selectors once per query instead of once per step.\n- Reuse sample iterators across steps and seek forward instead of re-seeking from the start.\n- Pool and reuse per-step output buffers to reduce allocations.\n- Avoid recomputing label hashes for series that pass through unchanged.\n\n### Performance\nBenchmarks: `<fill in before merging>`\n\n| Benchmark | Before | After |\n|---|---|---|\n| `<query shape>` | `<ns/op, allocs/op>` | `<ns/op, allocs/op>` |\n\nRun with `<benchmark command>`.\n\n### Correctness\n- Query results are unchanged. Existing PromQL test suites pass.\n- Added tests that compare range-query results against the same query evaluated step by step as instant queries.\n- Edge cases covered: staleness markers, series that appear or disappear mid-range, and steps that fall between samples.\n\n### Risks\n- Reusing iterators and buffers means shared state across steps. Review the reset paths between steps.\n- Memory use may rise slightly for long ranges, because the buffers are held for the duration of the query.\n\n### Release notes\n```release-notes\nImproved the performance of PromQL range queries by reducing redundant per-step work and allocations. Query results are unchanged.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+          "t": "2026-11-30T19:13:43+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "## Speed up PromQL range query evaluation\n\n### What\nReduces the time and allocations needed to evaluate PromQL range queries.\n\n<!-- Fill in the specifics of the change here, e.g. which evaluator path, series iteration, or step-handling code was optimized. -->\n\n### Why\nRange queries evaluate an expression at every step across the time range. Per-step overhead therefore multiplies with range length and series count. Cutting that overhead lowers query latency and memory pressure on dashboards and recording rules.\n\n### Benchmarks\n<!-- Paste real before/after results, e.g. from `go test -bench=BenchmarkRangeQuery -benchmem`. -->\n\n| Benchmark | Before | After |\n|---|---|---|\n| _TBD_ | _TBD_ | _TBD_ |\n\n### Testing\n- [ ] Existing PromQL engine tests pass\n- [ ] Results match the previous implementation for range queries, including edge cases (staleness markers, missing steps, empty ranges)\n- [ ] Benchmarks run before and after\n\n### Compatibility\nNo change to query semantics or API is intended. Query results should be identical.\n\n```release-notes\nImprove performance of PromQL range queries.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+          "t": "2026-11-30T19:13:42+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-sonnet-5-5"
+  ]
+}

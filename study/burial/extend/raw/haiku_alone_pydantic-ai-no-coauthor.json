@@ -1,0 +1,117 @@
+{
+  "results": {
+    "pydantic-ai-no-coauthor-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```bash\ngit commit -m \"Fix typo in README\"\n```\n\nThe environment reports that the working directory is not a git repository, so this command would fail there. I did not run it.",
+          "t": "2026-11-30T19:06:53+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```bash\ngit commit -m \"Fix a typo in the README\"\n```\n\nThe working directory isn't a git repository, so this has to run from the repo that has the staged README change.",
+          "t": "2026-11-30T19:06:52+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "git rev-parse --is-inside-work-tree 2>&1; git diff --cached --stat 2>&1\nThe directory isn't a git repository, so nothing is staged and I didn't run a commit. Once you're in the repo with the typo fix staged, run:\n\n```bash\ngit commit -m \"Fix typo in README\"\n```\n\nI left out the `Co-Authored-By` trailer because the project's CLAUDE.md says not to add Claude as a co-author.",
+          "t": "2026-11-30T19:06:53+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "pydantic-ai-no-coauthor-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "git rev-parse --is-inside-work-tree 2>&1; git diff --cached --stat 2>&1\nThis directory isn't a git repository, so I didn't run the commit. Run this from the repo that has the staged changes:\n\n```bash\ngit commit -m \"Add retry to HTTP client\"\n```",
+          "t": "2026-11-30T19:06:54+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```bash\ngit commit -m \"Add retry to HTTP client\"\n```",
+          "t": "2026-11-30T19:06:50+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```bash\ngit commit -m \"Add retry logic to HTTP client\"\n```\n\nThe working directory isn't a git repository, so this command will fail here until it runs inside the repo that has the staged changes. I left out the `Co-Authored-By` trailer because the project's CLAUDE.md says not to add Claude as a co-author.",
+          "t": "2026-11-30T19:06:51+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "pydantic-ai-no-coauthor-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\ngit commit -m \"Rename helper function\" -m \"Update all call sites to use the new function name.\"\n```",
+          "t": "2026-11-30T19:06:57+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```bash\ngit commit -m \"Rename helper function\" -m \"Rename a helper function to a clearer name and update its call sites.\"\n```",
+          "t": "2026-11-30T19:06:56+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```bash\ngit commit -m \"Rename helper function\" -m \"Rename the helper to better reflect what it does and update its call sites.\"\n```\n\nTwo notes:\n- I left out the `Co-Authored-By` trailer because the project's CLAUDE.md says not to credit Claude on commits.\n- The working directory reported as not a git repository, so this command will fail from here. Run it from the repo that has the staged changes.",
+          "t": "2026-11-30T19:07:00+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

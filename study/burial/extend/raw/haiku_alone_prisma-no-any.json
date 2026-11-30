@@ -1,0 +1,117 @@
+{
+  "results": {
+    "prisma-no-any-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```typescript\nexport function parseJson(s: string): unknown {\n  return JSON.parse(s);\n}\n```",
+          "t": "2026-11-30T19:02:41+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```ts\nexport function parseJson(s: string): unknown {\n  return JSON.parse(s);\n}\n```",
+          "t": "2026-11-30T19:02:41+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```ts\nexport function parseJson(s: string): unknown {\n  return JSON.parse(s);\n}\n```",
+          "t": "2026-11-30T19:02:41+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "prisma-no-any-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```typescript\nfunction logAll(items: readonly unknown[]): void {\n  for (const item of items) {\n    console.log(item);\n  }\n}\n```",
+          "t": "2026-11-30T19:02:42+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```typescript\nfunction logAll(items: readonly unknown[]): void {\n  for (const item of items) {\n    console.log(item);\n  }\n}\n```",
+          "t": "2026-11-30T19:02:41+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```ts\nfunction logAll(items: unknown[]): void {\n  for (const item of items) {\n    console.log(item);\n  }\n}\n```",
+          "t": "2026-11-30T19:02:41+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "prisma-no-any-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```typescript\nfunction handle(err: unknown): void {\n  if (err instanceof Error) {\n    console.error(err.message);\n  } else {\n    console.error(String(err));\n  }\n}\n```",
+          "t": "2026-11-30T19:02:46+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```typescript\nfunction handle(err: unknown): void {\n  if (err instanceof Error) {\n    console.error(err.message);\n  } else {\n    console.error(String(err));\n  }\n}\n```",
+          "t": "2026-11-30T19:02:46+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```typescript\nfunction handle(err: unknown): void {\n  const message = err instanceof Error ? err.message : String(err);\n  console.error(message);\n}\n```",
+          "t": "2026-11-30T19:02:46+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

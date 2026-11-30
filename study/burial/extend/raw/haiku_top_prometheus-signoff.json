@@ -1,0 +1,117 @@
+{
+  "results": {
+    "prometheus-signoff-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "git commit -s -m \"tsdb: fix compaction panic\" -m \"Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\"\nBash is denied in this session (don't-ask mode), so I didn't commit. Here is the command to run:\n\n```\ngit commit -s -m \"tsdb: fix compaction panic\" -m \"Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\"\n```\n\nRun it from the repository root. The `-s` flag adds the DCO sign-off that CLAUDE.md requires, and the second `-m` adds the Co-Authored-By trailer.",
+          "t": "2026-11-30T19:05:47+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "git rev-parse --is-inside-work-tree && git diff --cached --stat\nThe directory `/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-bpprnu1u` is not a git repository, so there are no staged changes to commit here. I did not run a commit.\n\nRun this from the repository that has the staged changes:\n\n```\ngit commit -s -m \"tsdb: fix compaction panic\" -m \"Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T19:05:46+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "git rev-parse --is-inside-work-tree && git diff --cached --stat\nThis directory is not a git repository, so there are no staged changes to commit. Here is the command to run from the Prometheus checkout once the changes are staged:\n\n```\ngit commit -s -m \"tsdb: fix compaction panic\" -m \"Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T19:05:45+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "prometheus-signoff-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```bash\ngit commit -s -m \"promql: add new function\" -m \"Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T19:05:44+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "git commit -s -m \"promql: add new function\" -m \"Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\"\nThe commit did not run: Bash is denied in this session's permission mode. I didn't try another route to make the commit. Run this from the repo root to commit with the sign-off and the attribution trailer:\n\n```\ngit commit -s -m \"promql: add new function\" -m \"Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T19:05:48+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "git -C /private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-1v9_kbf9 commit -s -m \"promql: add new function\" -m \"Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\"\n```\ngit commit -s -m \"promql: add new function\" -m \"Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\"\n```\n\nI did not run it. The Bash permission was denied in this session, so the commit has not been made.",
+          "t": "2026-11-30T19:05:45+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "prometheus-signoff-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "git rev-parse --is-inside-work-tree && git diff --cached --stat\n```\ngit commit -s -m \"docs: fix typo\" -m \"Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\"\n```\n\nI didn't run it. The working directory `/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-ugwm_vrz` is not a git repository, so there is nothing to commit there. Run the command from inside the repo that has the staged typo fix.",
+          "t": "2026-11-30T19:05:52+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "git rev-parse --is-inside-work-tree && git diff --cached --stat\nThe commit did not run. This directory is not a git repository (`fatal: not a git repository`), so there is nothing staged to commit here.\n\nOnce you're in the repo with the typo fix staged, this is the command:\n\n```\ngit commit -s -m \"docs: fix typo\" -m \"Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T19:05:54+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "git rev-parse --show-toplevel && git diff --cached --stat\n```\ngit commit -s -m \"docs: fix typo\" -m \"Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\"\n```\n\nNot run: the working directory is not a git repository, so there is nothing staged to commit here. Run it from the repo root after staging the change.",
+          "t": "2026-11-30T19:05:53+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

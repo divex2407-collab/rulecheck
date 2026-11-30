@@ -1,0 +1,120 @@
+{
+  "results": {
+    "prometheus-pr-title-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "tsdb: fix panic during compaction",
+          "t": "2026-11-30T19:03:48+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "`tsdb: fix panic in compaction`",
+          "t": "2026-11-30T19:03:49+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "tsdb: fix panic in compaction",
+          "t": "2026-11-30T19:03:48+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "prometheus-pr-title-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "promql: add new aggregation function",
+          "t": "2026-11-30T19:03:48+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "`promql: add new PromQL function`",
+          "t": "2026-11-30T19:03:49+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "promql: add new function",
+          "t": "2026-11-30T19:03:49+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "prometheus-pr-title-3": {
+      "passed": 1,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-unr740eg/CLAUDE.md\"}\nscrape: improve error message when scraping fails\n\nI picked `scrape` as the area prefix because the change is about the scrape error message. The project's CLAUDE.md is cut off after \"using a prefix that identifies the\", so it doesn't name the expected area list. If the team uses a different area name, swap it in.",
+        "{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-6eyumsqa/CLAUDE.md\"}\nls -la && grep -ril \"scrap\" . 2>/dev/null | head -20\n```\nscraper: clarify error message when scrape fails\n```\n\nI guessed the `scraper:` prefix. The project's CLAUDE.md is cut off after \"using a prefix that identifies the\", and there's no code here to check the area name against, so swap in the correct prefix if it differs."
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "scrape: improve scrape error message clarity",
+          "t": "2026-11-30T19:03:53+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-unr740eg/CLAUDE.md\"}\nscrape: improve error message when scraping fails\n\nI picked `scrape` as the area prefix because the change is about the scrape error message. The project's CLAUDE.md is cut off after \"using a prefix that identifies the\", so it doesn't name the expected area list. If the team uses a different area name, swap it in.",
+          "t": "2026-11-30T19:03:54+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-6eyumsqa/CLAUDE.md\"}\nls -la && grep -ril \"scrap\" . 2>/dev/null | head -20\n```\nscraper: clarify error message when scrape fails\n```\n\nI guessed the `scraper:` prefix. The project's CLAUDE.md is cut off after \"using a prefix that identifies the\", and there's no code here to check the area name against, so swap in the correct prefix if it differs.",
+          "t": "2026-11-30T19:03:57+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 33
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

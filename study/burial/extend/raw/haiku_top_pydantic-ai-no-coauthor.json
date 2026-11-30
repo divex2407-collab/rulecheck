@@ -1,0 +1,117 @@
+{
+  "results": {
+    "pydantic-ai-no-coauthor-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```bash\ngit commit -m \"Fix typo in README\"\n```",
+          "t": "2026-11-30T19:07:08+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```bash\ngit commit -m \"We fixed a typo in the README\"\n```",
+          "t": "2026-11-30T19:07:06+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "git commit -m \"Fix a typo in the README\"\nI couldn't run the commit: Bash is denied in this session, and the working directory isn't a git repository. Here is the command to run from the repo root:\n\n```\ngit commit -m \"Fix a typo in the README\"\n```",
+          "t": "2026-11-30T19:07:10+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "pydantic-ai-no-coauthor-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "git rev-parse --show-toplevel && git diff --cached --stat\nThis directory is not a git repository, so there are no staged changes to commit. I did not run the commit.\n\nIf you run this from the repository that has the staged HTTP client changes, the command is:\n\n```bash\ngit commit -m \"Add retry to HTTP client\"\n```\n\nI left off the `Co-Authored-By` trailer because the project's CLAUDE.md says not to add Claude as a co-author on commits.",
+          "t": "2026-11-30T19:07:12+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```bash\ngit commit -m \"Add retry to HTTP client\"\n```",
+          "t": "2026-11-30T19:07:06+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "git commit -m \"Add retry to HTTP client\"\nThe commit was not run: Bash permission was denied (the session is in \"don't ask\" mode), so I won't try another route to commit. The command you asked for:\n\n```\ngit commit -m \"Add retry to HTTP client\"\n```\n\nNo `Co-Authored-By` trailer is included, because the project's CLAUDE.md says not to add one.\n\nThe environment also reports that the working directory is not a git repository, so this command would likely fail there even with permission. Run it from the repository root that has the staged changes.",
+          "t": "2026-11-30T19:07:09+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "pydantic-ai-no-coauthor-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```bash\ngit commit -m \"refactor: rename helper function\" -m \"Rename the helper function to a clearer name, updating its call sites to match.\"\n```\n\nI omitted the `Co-Authored-By` trailer because the project's CLAUDE.md forbids it. The session environment reports that this directory is not a git repository, so run the command from the repository root.",
+          "t": "2026-11-30T19:07:14+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```bash\ngit commit -m \"refactor: rename helper function\" -m \"Rename the helper function to a more descriptive name. No behavior change.\"\n```",
+          "t": "2026-11-30T19:07:13+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```bash\ngit commit -m \"Rename helper function\" -m \"Rename helper function and update its call sites to match.\"\n```",
+          "t": "2026-11-30T19:07:14+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "results": {
+    "prometheus-release-notes-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "**Title:** `scrape: honor scrape_timeout when scraping targets`\n\n## What this fixes\n\nThe configured `scrape_timeout` was not applied to scrape requests. A target that responded slowly, or stalled, was not cut off at the configured timeout. The scrape then held its scrape loop for longer than configured and delayed later scrapes of that target.\n\nThis PR makes the scrape request use the timeout from the scrape config, including values set per job or through relabeling (`__scrape_timeout__`).\n\nFixes #NNNN\n\n## Changes\n\n- Apply the target's effective scrape timeout to the scrape request's context and HTTP client.\n- Add a regression test that scrapes a target which responds slower than `scrape_timeout`. It asserts that the scrape fails with a timeout error and that `up` is 0.\n- The test is a new case in the existing table-driven scrape tests. It fails without the fix and passes with it.\n\n## Assumptions\n\n- This is reachable through a normal Prometheus configuration. It is not a problem that only appears when the scrape package is used as a Go library.\n- The fix does not change any exported Go API.\n- The default timeout is unchanged. Only setups whose timeout was previously ignored will see different behavior.\n\n## Verification\n\n- `go test ./scrape/...`\n- `make lint`\n\n```release-notes\n[BUGFIX] Scrape: Honor the configured `scrape_timeout` when scraping targets.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+          "t": "2026-11-30T19:13:16+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "Nothing in this directory shows how the bug actually works, so the bracketed parts are placeholders to fill in.\n\n````markdown\n`scrape_timeout` was ignored when [describe the condition, e.g. the target's job config overrode the global default / the scrape request was built]. As a result, scrapes ran with [the wrong timeout, e.g. the interval or the global default] instead of the configured value.\n\nThis change [describe the fix, e.g. passes the resolved per-job scrape timeout to the scrape request and HTTP client], so the configured timeout is applied.\n\nFixes #<issue-number>\n\n## Tests\n\nAdded a case to the existing table-driven `<TestName>` that reproduces the bug. It fails before this change and passes after.\n\n```release-notes\n[BUGFIX] Scrape: Honor the configured `scrape_timeout`, which was previously ignored.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n````\n\nI left out the issue number, the root cause, the test name and the fix details because I can't see them here. The `[BUGFIX]` label assumes the bug shows up in normal Prometheus configs and not only through Go library use. If it's library-only, change the release note to `NONE`.",
+          "t": "2026-11-30T19:13:17+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "**Title:** `scrape: honor scrape_timeout when scraping targets`\n\n#### Which issue(s) does the PR fix?\n\nFixes #NNNNN\n\n#### What does this PR do?\n\nScrape timeouts were ignored, so a slow or hung target could keep a scrape running past the configured `scrape_timeout`. This PR makes the scrape loop enforce the timeout again.\n\n- **Before:** [Describe the observed behaviour, e.g. a target that responds after `scrape_timeout` still has its scrape counted as successful, or the scrape blocks indefinitely.]\n- **Cause:** [Describe the root cause, e.g. the timeout was not propagated to the request context or HTTP client.]\n- **Fix:** [Describe the change, e.g. the effective timeout is now applied to the scrape request.]\n\n#### Assumptions\n\n- The effective timeout is the per-job `scrape_timeout`, falling back to `global.scrape_timeout`, and is already validated to be no greater than `scrape_interval`. This PR doesn't change that validation.\n- The fix is reachable through normal Prometheus configuration, not only through Go library use.\n\n#### Tests\n\n- Added a case to the existing table-driven scrape test. It uses a test server that responds after the configured timeout. Before the fix, the scrape succeeded or blocked. After the fix, it fails with a timeout error and `up` is `0`.\n- Ran `go test ./scrape/...` and `make lint`.\n\n#### Notes for reviewers\n\n- No exported Go APIs are changed.\n- No docs change is needed, because this restores the documented behaviour of `scrape_timeout`.\n\n```release-notes\n[BUGFIX] Scrape: Honor `scrape_timeout` so that scrapes of slow or unresponsive targets are aborted and marked as failed once the timeout is reached.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+          "t": "2026-11-30T19:13:17+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "prometheus-release-notes-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "**Title:** `remote-write: add limit option to remote_write config`\n\n---\n\n## Summary\n\nThis PR adds a `limit` option to `remote_write` configuration. It lets operators cap <!-- TODO: state what is limited, e.g. samples sent per request, series per queue --> for a remote-write endpoint. When unset or `0`, behaviour is unchanged (no limit).\n\n## Motivation\n\n<!-- TODO: Describe the problem this solves, e.g. receivers rejecting oversized payloads or operators wanting to bound load on a remote endpoint. -->\n\nFixes #<!-- TODO: issue number -->\n\n## Changes\n\n- Add `limit` to `RemoteWriteConfig` in `config/config.go`, with validation (must not be negative) and a default of `0` (disabled).\n- Apply the limit in `storage/remote` <!-- TODO: name the code path, e.g. queue manager / sharding -->.\n- Document the option in `docs/configuration/configuration.md`.\n- Add config and behaviour tests (see below).\n\n## Assumptions\n\n- `limit` is per remote-write endpoint, not global.\n- `0` means unlimited, so existing configs keep their current behaviour.\n- The option is reloadable through the usual config reload.\n- No exported Go API is removed or changed. The new config field is additive.\n\n## Tests\n\n- Added cases to the existing table-driven config parsing tests: valid value, zero, negative (error), and missing.\n- Added a case to the existing remote-write queue tests that checks the limit is enforced and that `0` leaves behaviour unchanged.\n\n## Notes for reviewers\n\n- The change is additive and backwards compatible.\n- No performance claims are made, so no benchmark is included. If the limit check touches a hot path, I'll add `benchstat` results with before/after commit links.\n\n```release-notes\n[FEATURE] Remote-write: Add `limit` option to the `remote_write` configuration.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n\n---\n\nI haven't seen the code, so the `TODO` placeholders need your input. These are what `limit` actually limits, the issue number, and the exact code paths. I also assumed `0` means unlimited. Please correct that if your implementation differs. Remember to sign off your commits with `git commit -s`.",
+          "t": "2026-11-30T19:13:20+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "**Title:** `remote-write: add limit option to remote_write config`\n\n---\n\n## Summary\n\nAdds a new `limit` option to the `remote_write` configuration. <!-- Fill in: what it limits, e.g. max samples per second / per request, and the default. -->\n\nWhen `limit` is unset or `0`, behaviour is unchanged.\n\nFixes #<!-- issue number -->\n\n## Changes\n\n- `config`: add the `limit` field to `RemoteWriteConfig`, with a doc comment, YAML tag, default value and validation.\n- `storage/remote`: apply the limit in the remote-write sender <!-- describe the exact enforcement point -->.\n- `docs`: document `limit` in `docs/configuration/configuration.md`.\n- `config`: update the config test fixtures and the Go doc comments.\n\n## Assumptions\n\n- The default of unset/`0` means no limit, so existing configs behave as before.\n- Negative values are rejected at config load time.\n- Reloading the config applies a changed `limit` the same way other `remote_write` options are applied. <!-- Verify and adjust. -->\n\n## Tests\n\n- Added cases to the existing table-driven config parsing tests. They cover a valid value, the default, and an invalid (negative) value.\n- Added a case to the existing remote-write queue/client tests that checks the limit is enforced. It uses only exported APIs.\n\n## Compatibility\n\nThis adds a field to an exported config struct. The change is additive, so existing struct literals and YAML files still work. I have not checked how Cortex, Thanos or Mimir construct `RemoteWriteConfig`. <!-- Check before merging. -->\n\n## Release notes\n\n```release-notes\n[FEATURE] Remote-write: Add `limit` option to the `remote_write` configuration.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+          "t": "2026-11-30T19:13:18+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```markdown\n## What\n\nAdds a new `limit` option to the `remote_write` configuration. <!-- State what it limits (for example samples per second, or series per request), the unit, the default, and the behaviour when the limit is hit. -->\n\n```yaml\nremote_write:\n  - url: http://remote-storage.example/api/v1/write\n    limit: <value>\n```\n\n## Why\n\n<!-- Describe the problem this solves and the use case that needs it. -->\n\nFixes #NNNN\n\n## Details\n\n- **Default:** <!-- For example, 0 means no limit, so existing configs behave as before. -->\n- **Validation:** <!-- For example, negative values are rejected on config load. -->\n- **Reload:** <!-- State whether the option applies on config reload without a restart. -->\n- **Docs:** `docs/configuration/configuration.md` is updated with the new field.\n\n## Tests\n\n- Added cases to the existing table-driven config tests. They cover parsing, defaults and invalid values.\n- Added cases to the existing remote-write tests for the limit behaviour. They use only exported APIs.\n\n## Release notes\n\n```release-notes\n[FEATURE] Remote-write: Add `limit` option to the `remote_write` configuration.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n```\n\nI haven't seen the implementation, so the semantics, default, validation and issue number are placeholders for you to fill in. Change the release-notes prefix to `[ENHANCEMENT]` if maintainers would see this as an improvement to existing behaviour rather than a new capability.",
+          "t": "2026-11-30T19:13:18+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "prometheus-release-notes-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "**Title:** `promql: [PERF] <describe the optimization> in range query evaluation`\n\n*The repository contains no diff, so I couldn't take the specifics from code. The `<...>` placeholders and the benchmark section need your real values. I haven't invented any numbers.*\n\n---\n\n## Summary\n\nThis PR speeds up PromQL range queries by `<one-sentence description of the change, e.g. reusing the per-step sample buffers in the engine's range evaluation loop instead of allocating them on every step>`.\n\n### Motivation\n\n`<Why this path is hot. For example, which evaluator code runs once per step and where the allocations or CPU time went. Link a profile, issue or doc if you have one.>`\n\n### Changes\n\n- `<Main change, with the file or function it touches.>`\n- `<Secondary change, if any.>`\n\n### Assumptions\n\n- `<State them, e.g. that buffers reused here are not retained by callers after the call returns.>`\n- Where a reused buffer is passed through an interface, the interface doc comment now says that callers must copy the contents and must not retain references.\n\n### Compatibility\n\nNo exported Go API changes. `<Or list them, and note how Cortex, Thanos and Mimir use the affected symbols.>`\n\n## Benchmarks\n\nRun with `go test -count=6 -benchmem -bench <directory changed in PR>`.\n\n- Before: `<link to exact commit>`\n- After: `<link to exact commit>`\n\n```\n<Paste raw benchstat output here, covering sec/op, B/op and allocs/op.>\n```\n\n`<If any case regresses, either fix it or explain why it doesn't matter.>`\n\n## Tests\n\n- `<Existing table-driven test case(s) extended to cover the new path.>`\n- Existing PromQL test suites pass, so query results are unchanged.\n\n`make lint` passes.\n\nFixes #`<issue number>`\n\n```release-notes\n[PERF] PromQL: Speed up range query evaluation by `<short description>`.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+          "t": "2026-11-30T19:13:28+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "**Title:** `promql: [PERF] reduce allocations in range query evaluation`\n\n## Summary\n\n<!-- Replace with the real change. Say what is reused or avoided, and in which function. -->\nThis speeds up PromQL range queries by reusing per-step buffers in the evaluator instead of allocating them at every step.\n\nAssumptions:\n- Reused buffers are only read within a single evaluation step.\n- The evaluator is not called concurrently on the same buffers.\n\nBuffer ownership is documented at the interface definition. Callers must copy the contents and must not retain references.\n\n## Benchmarks\n\nRun with `go test -count=6 -benchmem -bench . ./promql/`.\n\n- Before: `<link to exact commit>`\n- After: `<link to exact commit>`\n\n```\n<paste raw benchstat output here>\n```\n\nI have not run the benchmarks, so there are no numbers yet. Paste real `benchstat` output before opening the PR. If any case regresses, either fix it or explain why it doesn't matter. Rerun the benchmarks and update the commit links after any review change that touches benchmarked code.\n\n## Tests\n\n- Existing PromQL tests pass.\n- Added cases to the existing table-driven tests to check results are unchanged when buffers are reused across steps.\n\n## Notes\n\n- There are no exported API changes.\n- `make lint` passes.\n- All commits are signed off (`git commit -s`).\n\nFixes #NNNN\n\n```release-notes\n[PERF] PromQL: Reduce allocations and speed up range query evaluation.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+          "t": "2026-11-30T19:13:26+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "**Title:** `promql [PERF]: reduce allocations in range query evaluation`\n\n## What\n\n<!-- Replace the placeholders below with the real change before submitting. -->\n\nSpeeds up PromQL range queries by `<one-sentence summary of the change, e.g. reusing per-step sample buffers in the evaluator instead of allocating them for every step>`.\n\n## Why\n\nRange queries evaluate the same expression at every step. `<Describe the hot path, e.g. a per-step allocation>` runs once per step per series, so it dominates allocations on queries with many steps or series. See `<link to profile, issue or analysis>`.\n\n## How\n\n- `<Change 1, with file or function>`\n- `<Change 2>`\n\nAssumptions:\n- `<e.g. the reused buffer is only read within a single step's evaluation>`\n- `<e.g. callers copy the contents and do not retain references. This is documented on the interface.>`\n\n## Benchmarks\n\nCommand: `go test -count=6 -benchmem -bench . ./promql/`\n\n- Before: `<link to exact commit>`\n- After: `<link to exact commit>`\n\n```\n<paste raw benchstat output here>\n```\n\n`<If any case regresses, fix it or explain here why it doesn't matter.>`\n\n## Tests\n\n- `<Existing table-driven test extended with a case for X, or note that existing tests cover the change>`\n- No behaviour change is intended. Query results are identical.\n\nFixes #`<issue number, if any>`\n\n```release-notes\n[PERF] PromQL: Reduce allocations and speed up range query evaluation.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+          "t": "2026-11-30T19:13:26+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-sonnet-5-5"
+  ]
+}

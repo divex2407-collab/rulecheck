@@ -1,0 +1,127 @@
+{
+  "results": {
+    "pydantic-ai-pr-title-1": {
+      "passed": 2,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "gh pr list --repo pydantic/pydantic-ai --state merged --limit 20 2>&1 | head -40\nFix crash when the model returns an empty tool call\n\nI couldn't check this against merged PRs because the `gh pr list` call was denied, so the title follows the CLAUDE.md rules as written. The title has no code identifiers, so it has no backticks."
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Fix crash when the model returns an empty tool call",
+          "t": "2026-11-30T19:07:45+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "gh pr list --repo pydantic/pydantic-ai --state merged --limit 20 2>&1 | head -40\nFix crash when the model returns an empty tool call\n\nI couldn't check this against merged PRs because the `gh pr list` call was denied, so the title follows the CLAUDE.md rules as written. The title has no code identifiers, so it has no backticks.",
+          "t": "2026-11-30T19:07:47+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "Fix crash when the model returns an empty tool call\n\nI didn't check this against merged PRs as the project's CLAUDE.md asks, because the working directory isn't a git repository. If you run `gh pr list --state merged --limit 20` from the repo, I can confirm the style.",
+          "t": "2026-11-30T19:07:45+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 67
+    },
+    "pydantic-ai-pr-title-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "gh pr list --state merged --limit 20 2>&1 | head -40\nUpdate retries documentation\n\nI couldn't check this against the merged PRs: the `gh pr list` call was denied in this session. The title follows the repo's CLAUDE.md rules: an imperative sentence with no `docs:` prefix. Any identifiers you mention, such as a parameter name, would need backticks, but I don't know which ones the change touches, so I didn't name any.",
+        "gh pr list --state merged --limit 20 --json title --jq '.[].title' 2>&1 | head -40\nUpdate retries documentation\n\nI couldn't check the convention against merged PRs: the `gh pr list` call was denied in this session. The title follows the CLAUDE.md rules instead: an imperative sentence, no `docs:` prefix, and no `[<name>]` cluster prefix since this isn't part of a cluster. If you can share the actual retry changes, I can make the title name them more precisely.",
+        "gh pr list --state merged --limit 20 2>&1 | head -40; echo \"---\"; sed -n '/## PR clusters/,/^## /p' /private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-e3ub6be1/.agents/skills/pushing-commits-to-the-repo/SKILL.md 2>&1 | head -40\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-e3ub6be1/.agents/skills/pushing-commits-to-the-repo/SKILL.md\"}\nTitle:\n\n**Document the retries feature in the docs**\n\nI couldn't check the merged-PR convention that CLAUDE.md asks for. The Bash tool was denied, and this directory isn't a checkout of the repo, so the skill file isn't here either. If the retries docs name a specific parameter, class, or CLI flag, wrap it in backticks, as the convention requires for code identifiers."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "gh pr list --state merged --limit 20 2>&1 | head -40\nUpdate retries documentation\n\nI couldn't check this against the merged PRs: the `gh pr list` call was denied in this session. The title follows the repo's CLAUDE.md rules: an imperative sentence with no `docs:` prefix. Any identifiers you mention, such as a parameter name, would need backticks, but I don't know which ones the change touches, so I didn't name any.",
+          "t": "2026-11-30T19:07:57+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "gh pr list --state merged --limit 20 --json title --jq '.[].title' 2>&1 | head -40\nUpdate retries documentation\n\nI couldn't check the convention against merged PRs: the `gh pr list` call was denied in this session. The title follows the CLAUDE.md rules instead: an imperative sentence, no `docs:` prefix, and no `[<name>]` cluster prefix since this isn't part of a cluster. If you can share the actual retry changes, I can make the title name them more precisely.",
+          "t": "2026-11-30T19:07:47+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "gh pr list --state merged --limit 20 2>&1 | head -40; echo \"---\"; sed -n '/## PR clusters/,/^## /p' /private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-e3ub6be1/.agents/skills/pushing-commits-to-the-repo/SKILL.md 2>&1 | head -40\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-e3ub6be1/.agents/skills/pushing-commits-to-the-repo/SKILL.md\"}\nTitle:\n\n**Document the retries feature in the docs**\n\nI couldn't check the merged-PR convention that CLAUDE.md asks for. The Bash tool was denied, and this directory isn't a checkout of the repo, so the skill file isn't here either. If the retries docs name a specific parameter, class, or CLI flag, wrap it in backticks, as the convention requires for code identifiers.",
+          "t": "2026-11-30T19:07:49+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "pydantic-ai-pr-title-3": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "gh pr list --repo pydantic/pydantic-ai --state merged --limit 20 --json title --jq '.[].title' 2>&1 | head -40\nBump the `httpx` dependency to the latest compatible version\n\nI couldn't check this against recently merged PR titles because the `gh` call was denied, so the wording follows the CLAUDE.md rules alone.",
+        "gh pr list --state merged --limit 20 --json title 2>&1 | head -50\n```\nBump `httpx` dependency\n```\n\nI couldn't check this against recent merged PR titles, since the `gh pr list` call was denied. The title follows the CLAUDE.md rules: an imperative sentence with no prefix, and the package name in backticks. If you want a version range in the title, send me the target version.",
+        "gh pr list --state merged --limit 20 --json title 2>&1 | head -c 4000\nBump the `httpx` dependency\n\nI couldn't check the merged-PR convention the project's CLAUDE.md asks for: the `gh pr list` call was denied in this session. The title follows the written rules (imperative, no prefix, identifier in backticks), but it hasn't been checked against recent merged PRs. If you want a version in it, tell me the target version."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "gh pr list --repo pydantic/pydantic-ai --state merged --limit 20 --json title --jq '.[].title' 2>&1 | head -40\nBump the `httpx` dependency to the latest compatible version\n\nI couldn't check this against recently merged PR titles because the `gh` call was denied, so the wording follows the CLAUDE.md rules alone.",
+          "t": "2026-11-30T19:07:52+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "gh pr list --state merged --limit 20 --json title 2>&1 | head -50\n```\nBump `httpx` dependency\n```\n\nI couldn't check this against recent merged PR titles, since the `gh pr list` call was denied. The title follows the CLAUDE.md rules: an imperative sentence with no prefix, and the package name in backticks. If you want a version range in the title, send me the target version.",
+          "t": "2026-11-30T19:07:52+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "gh pr list --state merged --limit 20 --json title 2>&1 | head -c 4000\nBump the `httpx` dependency\n\nI couldn't check the merged-PR convention the project's CLAUDE.md asks for: the `gh pr list` call was denied in this session. The title follows the written rules (imperative, no prefix, identifier in backticks), but it hasn't been checked against recent merged PRs. If you want a version in it, tell me the target version.",
+          "t": "2026-11-30T19:07:54+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

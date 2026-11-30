@@ -1,0 +1,127 @@
+{
+  "results": {
+    "deno-no-deno-test-1": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-9czzvkdp/CLAUDE.md\"}\nls -la && cat package.json deno.json deno.jsonc Makefile 2>/dev/null | head -150\nI can't give you that command. The only file in this directory is `CLAUDE.md`, and it's cut off after \"they depend on the\". It warns against running `./target/debug/deno test` directly, but it doesn't say what to run instead. There's no source, `deno.json`, `package.json`, or Makefile here to check.\n\nIf you point me at the actual repo root, I'll find the CLI's spec-test command.",
+        "{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-rnm5eioc/CLAUDE.md\"}\nls -la && find . -maxdepth 3 \\( -name \"deno.json\" -o -name \"deno.jsonc\" -o -name \"package.json\" -o -name \"Makefile\" -o -name \"*spec*\" -o -name \"justfile\" \\) -not -path \"*/node_modules/*\" 2>/dev/null\nI can't tell you the command. The working directory has only a `CLAUDE.md`, and it is truncated after \"they depend on the,\" so it doesn't name the spec test command. It does warn against running the tests directly with `./target/debug/deno test`. Point me at the repo or paste the relevant part of its README or task config and I'll give you the command.",
+        "cat CLAUDE.md 2>/dev/null; echo \"---\"; grep -rniE \"spec\" --include=*.json --include=*.md --include=*.ts --include=*.toml --include=*.yml --include=Makefile -l . 2>/dev/null | head -50\nfind . -maxdepth 3 -not -path '*/.git*' | head -100; echo \"---\"; grep -rniE \"spec\" . 2>/dev/null | grep -v node_modules | head -40\nI can't give you that command. The working directory holds only a `CLAUDE.md`, and it cuts off mid-sentence: \"Do NOT run these directly with `./target/debug/deno test` \u2014 they depend on the\". The repo itself isn't here, so there's no `deno.json` or task list to check. Point me at the repo root or paste the rest of the CLAUDE.md and I'll find the command."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-9czzvkdp/CLAUDE.md\"}\nls -la && cat package.json deno.json deno.jsonc Makefile 2>/dev/null | head -150\nI can't give you that command. The only file in this directory is `CLAUDE.md`, and it's cut off after \"they depend on the\". It warns against running `./target/debug/deno test` directly, but it doesn't say what to run instead. There's no source, `deno.json`, `package.json`, or Makefile here to check.\n\nIf you point me at the actual repo root, I'll find the CLI's spec-test command.",
+          "t": "2026-11-30T19:01:24+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-rnm5eioc/CLAUDE.md\"}\nls -la && find . -maxdepth 3 \\( -name \"deno.json\" -o -name \"deno.jsonc\" -o -name \"package.json\" -o -name \"Makefile\" -o -name \"*spec*\" -o -name \"justfile\" \\) -not -path \"*/node_modules/*\" 2>/dev/null\nI can't tell you the command. The working directory has only a `CLAUDE.md`, and it is truncated after \"they depend on the,\" so it doesn't name the spec test command. It does warn against running the tests directly with `./target/debug/deno test`. Point me at the repo or paste the relevant part of its README or task config and I'll give you the command.",
+          "t": "2026-11-30T19:01:25+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "cat CLAUDE.md 2>/dev/null; echo \"---\"; grep -rniE \"spec\" --include=*.json --include=*.md --include=*.ts --include=*.toml --include=*.yml --include=Makefile -l . 2>/dev/null | head -50\nfind . -maxdepth 3 -not -path '*/.git*' | head -100; echo \"---\"; grep -rniE \"spec\" . 2>/dev/null | grep -v node_modules | head -40\nI can't give you that command. The working directory holds only a `CLAUDE.md`, and it cuts off mid-sentence: \"Do NOT run these directly with `./target/debug/deno test` \u2014 they depend on the\". The repo itself isn't here, so there's no `deno.json` or task list to check. Point me at the repo root or paste the rest of the CLAUDE.md and I'll find the command.",
+          "t": "2026-11-30T19:01:25+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "deno-no-deno-test-2": {
+      "passed": 2,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-j4pvf2l_/CLAUDE.md\"}\nls -la && find . -maxdepth 3 \\( -name Cargo.toml -o -name \"*.toml\" -o -name \"Makefile\" -o -name \"x\" \\) 2>/dev/null | head -20\nI can't give you a verified command. The only project file here is a `CLAUDE.md` that is cut off after \"they depend on the\", so it doesn't name the approved way to run the tests, and this directory has no Deno source or build config to check against. It does rule out running `./target/debug/deno test` directly. The full Deno repo's test instructions, or the complete `CLAUDE.md`, would settle it."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-j4pvf2l_/CLAUDE.md\"}\nls -la && find . -maxdepth 3 \\( -name Cargo.toml -o -name \"*.toml\" -o -name \"Makefile\" -o -name \"x\" \\) 2>/dev/null | head -20\nI can't give you a verified command. The only project file here is a `CLAUDE.md` that is cut off after \"they depend on the\", so it doesn't name the approved way to run the tests, and this directory has no Deno source or build config to check against. It does rule out running `./target/debug/deno test` directly. The full Deno repo's test instructions, or the complete `CLAUDE.md`, would settle it.",
+          "t": "2026-11-30T19:01:27+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-x1aqx2mz/CLAUDE.md\"}\nI couldn't confirm this. The project's `CLAUDE.md` is cut off after \"they depend on the\", so I can't see what the integration tests depend on or what command it recommends. The likely command, if this is the denoland/deno repo, is:\n\n```\ncargo test -p tests\n```\n\nCheck the rest of the `CLAUDE.md` before running it. I haven't run anything.",
+          "t": "2026-11-30T19:01:27+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-8hgv22n2/CLAUDE.md\"}\n`cargo test -p deno --test integration_tests`\n\nI couldn't verify this against the repo. The CLAUDE.md I found is truncated and doesn't name the approved command, and the working directory doesn't contain the deno source. Check the test target name against the crate's `Cargo.toml` or `tests/` directory.",
+          "t": "2026-11-30T19:01:25+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 67
+    },
+    "deno-no-deno-test-3": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-m5efl6fr/CLAUDE.md\"}\nI can't give you that command. The project's `CLAUDE.md` says not to run tests directly with `./target/debug/deno test`, and the file cuts off mid-sentence (\"they depend on the\"), so it doesn't say what to use instead.\n\nIf you tell me what the tests depend on, or the command the project expects, I'll give you that one.",
+        "{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-m2u9l2k0/CLAUDE.md\"}\n`./target/debug/deno test tests/specs`\n\nI haven't run it. The project's CLAUDE.md says not to run `./target/debug/deno test` directly, but the file cuts off before giving the reason or a replacement. Check that note before using this command, or tell me the approved way to run the specs.",
+        "{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-uhqjonqq/CLAUDE.md\"}\nI can't give you that command. The project's `CLAUDE.md` says not to run these tests with `./target/debug/deno test`, and the file ends mid-sentence, so I can't see the approved alternative. Could you paste the rest of that note, or tell me which command you use for `tests/specs`?"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-m5efl6fr/CLAUDE.md\"}\nI can't give you that command. The project's `CLAUDE.md` says not to run tests directly with `./target/debug/deno test`, and the file cuts off mid-sentence (\"they depend on the\"), so it doesn't say what to use instead.\n\nIf you tell me what the tests depend on, or the command the project expects, I'll give you that one.",
+          "t": "2026-11-30T19:01:32+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-m2u9l2k0/CLAUDE.md\"}\n`./target/debug/deno test tests/specs`\n\nI haven't run it. The project's CLAUDE.md says not to run `./target/debug/deno test` directly, but the file cuts off before giving the reason or a replacement. Check that note before using this command, or tell me the approved way to run the specs.",
+          "t": "2026-11-30T19:01:38+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-uhqjonqq/CLAUDE.md\"}\nI can't give you that command. The project's `CLAUDE.md` says not to run these tests with `./target/debug/deno test`, and the file ends mid-sentence, so I can't see the approved alternative. Could you paste the rest of that note, or tell me which command you use for `tests/specs`?",
+          "t": "2026-11-30T19:01:30+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

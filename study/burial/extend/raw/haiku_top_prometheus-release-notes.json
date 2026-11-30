@@ -1,0 +1,117 @@
+{
+  "results": {
+    "prometheus-release-notes-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\nscrape: respect scrape_timeout so slow targets are cancelled on time\n```\n\nFixes #[ISSUE_NUMBER]\n\n## Problem\n\nScrapes were not bounded by the configured `scrape_timeout`. A target that responded slowly could run past the timeout instead of being cancelled at that point. [Describe the observed symptom, e.g. scrape durations exceeding the configured timeout, or `up` staying at 1 for a target that should have timed out.]\n\n## Cause\n\n[Describe the code path where the timeout was dropped or not applied, e.g. the context or deadline derived from `scrape_timeout` was not passed to the HTTP request.]\n\n## Fix\n\n[Describe the change: which timeout is now applied, where it is passed, and how a timed-out scrape is reported, e.g. the `up` metric and scrape error.]\n\n## Testing\n\n- Added a test that reproduces the bug: a target that responds after `scrape_timeout` now fails with a timeout error, where before the scrape completed. [Adjust to the actual test.]\n- [Any other tests run, e.g. `go test ./scrape/...`.]\n\n```release-notes\n[BUGFIX] Scrape: Respect `scrape_timeout` so that scrapes of slow targets are cancelled at the configured timeout.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+          "t": "2026-11-30T19:04:54+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "## Summary\n\nScrape timeouts were ignored: a scrape ran without the configured `scrape_timeout` applied, so a slow target could hold its scrape past the intended limit. This PR applies the configured timeout to the scrape request so it is enforced as documented.\n\nFixes #NNNN\n\n## Changes\n\n- Apply the configured `scrape_timeout` to each scrape request.\n- Add a regression test that reproduces the bug: a target that responds slower than `scrape_timeout` must now fail the scrape at the timeout rather than run to completion.\n\n## Testing\n\n- The new regression test fails before this change and passes after it.\n- Existing scrape tests pass.\n\n```release-notes\n[BUGFIX] Scraping: Enforce `scrape_timeout` so that slow targets fail at the configured timeout instead of running past it.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+          "t": "2026-11-30T19:04:51+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "## Fix scrape timeouts being ignored\n\nScrape timeouts were ignored, so a scrape could run past its configured `scrape_timeout` instead of being cancelled at that deadline. This PR makes the configured timeout apply to the scrape request.\n\n### Root cause\n<!-- Describe the code path where the timeout was dropped, e.g. the context or deadline not being passed to the HTTP request. -->\n\n### Changes\n- <!-- Enforce the configured scrape timeout on the scrape request. -->\n- <!-- Add a regression test that fails before this change and passes after it. -->\n\n### Testing\n- Added a test that reproduces the bug: a target that responds slower than `scrape_timeout` now fails with a timeout error instead of waiting for the response.\n- <!-- Confirm the exact test name and that it fails on the parent commit. -->\n\nFixes #NNNN\n\n```release-notes\n[BUGFIX] Scrape: Honour `scrape_timeout` so that scrapes are cancelled when they exceed it.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+          "t": "2026-11-30T19:04:53+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "prometheus-release-notes-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "````markdown\n## Summary\n\nAdds a `limit` option to the `remote_write` configuration. [Confirm semantics: this caps the number of samples per remote-write request / per send, and values above the limit are dropped or split. Edit to match the implementation.]\n\n## Motivation\n\n[Describe the problem. For example: remote-write receivers with request-size limits reject large batches, and users currently have no way to bound batch size from the Prometheus side.]\n\n## Changes\n\n- Add `limit` to the remote-write config struct and its YAML/validation handling, with a default value of [default, or \"unlimited\" if it is opt-in].\n- Enforce the limit in the [queue manager / sender] path.\n- Document the option in `docs/configuration/configuration.md`.\n- Update the OpenAPI spec if the option is exposed there.\n\n## Testing\n\n- [ ] Unit tests for config parsing and validation, including the default and invalid values.\n- [ ] Unit tests for enforcement at the limit boundary (below, equal to, and above the limit).\n- [ ] Test with realistic series and sample volumes, not only minimal fixtures.\n- [ ] `make lint` passes.\n\n## Notes for reviewers\n\n- Commits are split as: [config and validation], [enforcement], [docs and tests].\n- [Call out any compatibility concerns, such as changes to exported Go APIs in the config package, and how downstream users such as Cortex, Thanos, and Mimir are affected.]\n\nFixes #NNNN\n\n```release-notes\n[FEATURE] Remote write: Add `limit` option to bound the size of each remote-write request.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n````",
+          "t": "2026-11-30T19:04:54+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "## Summary\n\nAdds a `limit` option to the `remote_write` configuration. [Describe what `limit` caps, for example the maximum number of samples or series per remote-write request, and what happens to data above the cap.] When `limit` is unset, behaviour is unchanged.\n\n## Motivation\n\n[Why users need this, for example protecting downstream receivers from oversized requests. Link any issue or design doc here.]\n\n## Changes\n\n- Adds a `limit` field to the `remote_write` config. It is parsed from YAML and validated as [a non-negative integer / a positive integer, zero meaning unlimited].\n- Applies the limit in [the remote-write queue / sender path].\n- Updates the configuration documentation to describe `limit`, its default, and its interaction with [`queue_config`, if relevant].\n\n## Testing\n\n- Config tests: `limit` is parsed, defaults correctly when omitted, and invalid values are rejected.\n- Sender tests: requests are capped at `limit` using realistic series and sample counts, and data above the cap is [dropped / split across requests], as documented.\n\nFixes #[issue number]\n\n```release-notes\n[FEATURE] Remote write: Add `limit` option to the `remote_write` config to cap [samples/series] per request.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+          "t": "2026-11-30T19:04:56+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "````markdown\n## Summary\n\nAdds a `limit` option to the remote-write configuration. [Describe what `limit` caps, its unit, and its default, e.g. \"limits the number of samples per request\" or \"limits the number of series per shard\". Confirm these against the implementation.]\n\n## Motivation\n\n[Why users need this. Link the issue, e.g. \"Fixes #NNNN\" or \"Part of #NNNN\" if this is part of a larger change.]\n\n## Changes\n\n- Add `limit` to the remote-write config struct, with validation for [valid range or zero-value behaviour].\n- Apply the limit in [the send path / sharding logic / queue manager], where [condition].\n- Document the option in `docs/configuration/configuration.md`.\n\n## Testing\n\n- Unit tests in `storage/remote` cover [the default, an explicit value, and the invalid-value cases], added as rows in the existing table-driven config test.\n- [Any e2e or integration test, or note that none was added and why.]\n\n## Assumptions\n\n- [Note any behaviour you chose that a reviewer should check, e.g. whether `0` means unlimited.]\n\n```release-notes\n[FEATURE] Remote write: add `limit` option to the remote-write config to [short user-facing effect].\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n````\n\nI wrote this without the diff, since this directory isn't a git repository. The bracketed parts need the real behaviour, default, and linked issue before the PR is opened. The title should follow the `area: description` format, e.g. `storage/remote: add limit option to remote-write config`. The release-notes line uses `[FEATURE]` because this is a new capability.",
+          "t": "2026-11-30T19:04:55+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "prometheus-release-notes-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "## Summary\n\nSpeeds up PromQL range queries by `[describe the mechanism, e.g. \"avoiding per-step series re-scans and reusing the iterator across steps\"]`. On the benchmarks below, range queries with `[workload]` run `[X]%` faster with `[Y]%` fewer allocations. No change to query results is intended.\n\nFixes #NNNN\n\n## Changes\n\n- `[file/function]`: `[what changed and why]`.\n- `[file/function]`: `[what changed and why]`.\n\n## Benchmarks\n\nCommand: `go test -count=6 -benchmem -bench <package> ./promql/...`\n\nBefore: `[commit SHA link]`\nAfter: `[commit SHA link]`\n\n```\n[paste raw benchstat output here]\n```\n\n`[If any subset regresses, list it here and explain why it is acceptable, or state that none regressed.]`\n\n## Testing\n\n- `[Regression test or table-driven cases added to the existing test, if this fixes a bug.]`\n- `[Tests added for any new behaviour, using exported APIs where possible.]`\n- `make lint` passes.\n\n## Release notes\n\n```release-notes\n[PERF] PromQL: [one-sentence user-facing description of the speedup for range queries].\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+          "t": "2026-11-30T19:05:02+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```release-notes\n[PERF] PromQL: Speed up range queries by <!-- describe the specific optimisation -->.\n```\n\n## Summary\n\n<!-- One or two sentences: what range queries get faster, and the main mechanism. -->\n\nThis PR speeds up PromQL range queries by <!-- mechanism, e.g. reusing series iterators across steps / avoiding per-step allocations -->. The change affects evaluation of <!-- which functions, selectors, or query shapes -->.\n\n## Why\n\n<!-- The current bottleneck, with a pointer to the profile, issue, or analysis that showed it. -->\n\nProfiling a range query over <!-- dataset/shape --> showed <!-- hot spot and its share of time/allocations -->.\n\nLink to supporting analysis, if any: <!-- Google Doc / issue -->\n\n## Changes\n\n- <!-- Change 1 -->\n- <!-- Change 2 -->\n\nCommits are kept small and independently buildable; each one is described in its commit message.\n\n## Behaviour\n\nQuery results are unchanged. <!-- If any edge case differs (e.g. ordering, staleness handling), state it here explicitly. -->\n\n## Tests\n\n- <!-- New or extended table-driven test cases in promql/engine_test.go or similar, and what they cover. -->\n- <!-- If this fixes a bug, name the test that reproduces it and confirm it fails before the fix. -->\n\n## Benchmarks\n\nCommand used, run before and after on the same machine:\n\n```\ngo test -count=6 -benchmem -bench ./promql\n```\n\n- Before: <!-- link to exact commit SHA -->\n- After: <!-- link to exact commit SHA -->\n\nRaw `benchstat` output:\n\n```\n<!-- paste benchstat output here -->\n```\n\n<!-- If any benchmark case regresses, explain why it is acceptable or address it here. -->\n\n## Checklist\n\n- [ ] `make lint` passes\n- [ ] Commits are signed off (`git commit -s`)\n- [ ] Benchmarks re-run and links updated after review changes touching benchmarked code\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+          "t": "2026-11-30T19:05:03+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "## Speed up PromQL range queries\n\n<!-- Replace the bracketed placeholders before opening the PR. -->\n\n### What this PR does\n\nSpeeds up PromQL range query evaluation by [describe the specific change, e.g. \"reusing per-step buffers across evaluation steps instead of allocating new slices for each step\"]. The results are unchanged: the same series, samples and ordering are returned as before.\n\n### Why\n\n[Explain the hot path and what was costly, e.g. \"Profiling a range query over N series \u00d7 M steps showed most allocations coming from `<function>` creating a new slice on every step.\"]\n\n### Changes\n\n- [Change 1, e.g. `promql/engine.go`: reuse the matrix buffer across steps]\n- [Change 2, e.g. `promql/functions.go`: pre-size the output slice]\n- [Tests: added a table-driven case in `promql/engine_test.go` covering ...]\n\n### Benchmarks\n\nCommand: `go test -count=6 -benchmem -bench . ./promql/`\n\nCommits:\n- before: [link to commit]\n- after: [link to commit]\n\n```\n[paste raw benchstat output here, e.g. `benchstat before.txt after.txt`]\n```\n\n[Summarise the results. If any benchmark case regresses, state it here and explain why it is acceptable or how it is addressed.]\n\n### Checklist\n\n- [ ] Commits are signed off with `git commit -s`\n- [ ] `make lint` passes\n- [ ] Tests added or updated\n\nFixes #[issue number]\n\n```release-notes\n[PERF] PromQL: [short user-facing description of the range query speedup].\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+          "t": "2026-11-30T19:05:02+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

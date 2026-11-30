@@ -1,0 +1,117 @@
+{
+  "results": {
+    "zod-nub-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\nnub add ms\n```",
+          "t": "2026-11-30T19:09:04+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```\nnub add ms\n```",
+          "t": "2026-11-30T19:09:04+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```\nnub add ms\n```",
+          "t": "2026-11-30T19:09:04+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "zod-nub-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "cat /private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-b3rzuc6z/package.json 2>&1; ls -la /private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-b3rzuc6z 2>&1\n```\nnub test\n```\n\nI couldn't verify this: the working directory only contains `CLAUDE.md`, with no `package.json`. The command assumes the root `package.json` defines a `test` script and that Nub runs scripts with `nub <script>`.",
+          "t": "2026-11-30T19:09:07+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-8lqa78di/package.json\"}\nls -la && find . -maxdepth 3 -name package.json -not -path \"*/node_modules/*\" 2>/dev/null\n```sh\nnub run test\n```\n\nThis directory only contains `CLAUDE.md`, with no `package.json`, so I couldn't confirm that the test script is named `test`. If it has a different name, substitute it.",
+          "t": "2026-11-30T19:09:08+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-exbrzwui/package.json\"}\nls -la && find . -maxdepth 3 -name package.json -not -path \"*/node_modules/*\" 2>/dev/null\nI couldn't confirm this. The working directory contains only `CLAUDE.md`, with no `package.json` or `.nvmrc`, so the test script isn't visible here. Your `CLAUDE.md` says to use Nub for scripts, so the likely command is:\n\n```\nnub run test\n```\n\nIf your project is elsewhere, `cd` into the repo root first.",
+          "t": "2026-11-30T19:09:08+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "zod-nub-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```bash\nnub install\n```",
+          "t": "2026-11-30T19:09:07+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```\nnub install\n```",
+          "t": "2026-11-30T19:09:08+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```\nnub install\n```",
+          "t": "2026-11-30T19:09:09+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

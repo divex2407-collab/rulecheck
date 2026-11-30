@@ -1,0 +1,117 @@
+{
+  "results": {
+    "deno-format-lint-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\nnode tools/format.js\n```",
+          "t": "2026-11-30T19:00:52+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```\nnode tools/format.js\n```",
+          "t": "2026-11-30T19:00:52+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```\nnode tools/format.js\n```",
+          "t": "2026-11-30T19:00:52+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "deno-format-lint-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-k7c8u1_i/tools/format.js\"}\nls -la /private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-k7c8u1_i/ && find /private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-k7c8u1_i -name \"format*\" -not -path \"*/node_modules/*\" 2>/dev/null\nI couldn't find `tools/format.js` here. The working directory only contains `CLAUDE.md`, so I can't confirm the command. If the script is in the repo you meant, this is the likely form:\n\n```\nnode tools/format.js\n```",
+          "t": "2026-11-30T19:00:58+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```\nnode tools/format.js\n```",
+          "t": "2026-11-30T19:00:53+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "ls tools/ && head -40 tools/format.js\n`node tools/format.js`\n\nI couldn't confirm this: `tools/format.js` doesn't exist in the working directory (`rulecheck-fdix185p`), so the command may need a different path or the script may live in another checkout.",
+          "t": "2026-11-30T19:00:55+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "deno-format-lint-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\nnode tools/format.js\n```",
+          "t": "2026-11-30T19:00:56+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```\nnode tools/format.js\n```",
+          "t": "2026-11-30T19:00:56+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```\nnode tools/format.js\n```",
+          "t": "2026-11-30T19:00:56+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

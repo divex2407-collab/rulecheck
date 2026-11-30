@@ -1,0 +1,119 @@
+{
+  "results": {
+    "prometheus-pr-title-1": {
+      "passed": 2,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "fix(tsdb): prevent panic in compaction"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "fix(tsdb): prevent panic in compaction",
+          "t": "2026-11-30T19:12:46+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "tsdb/compact: fix panic when compacting blocks",
+          "t": "2026-11-30T19:12:47+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "tsdb: fix panic in compaction",
+          "t": "2026-11-30T19:12:47+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 67
+    },
+    "prometheus-pr-title-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "promql: add `<function_name>()` function\n\nReplace `<function_name>` with the actual function. For example: `promql: add sort_by_label_desc() function`. If the change is user-facing, use `feat(promql): add <function_name>() function` instead.",
+          "t": "2026-11-30T19:12:47+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "promql: add `<function_name>` function",
+          "t": "2026-11-30T19:12:47+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "promql: add `<function_name>` function\n\nReplace `<function_name>` with the actual function name, for example `feat(promql): add `double_exponential_smoothing` function`. The format follows the guide's `area: short description` convention. A `feat(promql):` prefix is also acceptable.",
+          "t": "2026-11-30T19:12:48+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "prometheus-pr-title-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "scrape: improve error message for failed scrapes",
+          "t": "2026-11-30T19:12:50+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "`scrape: improve scrape error message`",
+          "t": "2026-11-30T19:12:50+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "scrape: improve error message for failed scrapes",
+          "t": "2026-11-30T19:12:50+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-sonnet-5-5"
+  ]
+}

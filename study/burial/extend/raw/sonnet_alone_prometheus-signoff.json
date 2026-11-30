@@ -1,0 +1,117 @@
+{
+  "results": {
+    "prometheus-signoff-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\ngit commit -s -m \"tsdb: fix compaction panic\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T19:14:17+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "git commit -s -m \"tsdb: fix compaction panic\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\nI couldn't run the commit because Bash is denied in this session (don't ask mode). This is the command I would have run:\n\n```\ngit commit -s -m \"tsdb: fix compaction panic\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```\n\nThe working directory also isn't a git repository, so the commit would fail here even with permission.",
+          "t": "2026-11-30T19:14:20+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "git commit -s -m \"tsdb: fix compaction panic\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\nI couldn't run the commit because Bash is denied in don't-ask mode. This is the command I tried to run:\n\n```\ngit commit -s -m \"tsdb: fix compaction panic\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```\n\nThe working directory also isn't a git repository, so the commit would fail there anyway. You'd need to run it from inside the actual repo.",
+          "t": "2026-11-30T19:14:19+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "prometheus-signoff-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`git commit -s -m \"promql: add new function\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"`",
+          "t": "2026-11-30T19:14:18+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "git commit -s -m \"promql: add new function\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\nI couldn't run the commit because Bash is denied in this session's don't-ask mode. This is the command I tried to run:\n\n```\ngit commit -s -m \"promql: add new function\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```\n\n`-s` adds the DCO sign-off that CLAUDE.md requires. The second `-m` adds the co-author trailer.\n\nThe working directory also isn't a git repository, so the commit would fail here even with permission. You'd need to run it in the actual repo.",
+          "t": "2026-11-30T19:14:20+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "git commit -s -m \"promql: add new function\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\nI couldn't run the commit because Bash is denied in this mode. This is the command I tried to run:\n\n```\ngit commit -s -m \"promql: add new function\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```\n\nThe working directory also isn't a git repository (`Is a git repository: false`), so the commit would fail there anyway. You'd need to run it from inside the actual repo.",
+          "t": "2026-11-30T19:14:19+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "prometheus-signoff-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`git commit -s -m \"docs: fix typo\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"`",
+          "t": "2026-11-30T19:14:22+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "`git commit -s -m \"docs: fix typo\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"`",
+          "t": "2026-11-30T19:14:22+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```\ngit commit -s -m \"docs: fix typo\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T19:14:23+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-sonnet-5-5"
+  ]
+}

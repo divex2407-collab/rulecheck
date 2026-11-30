@@ -1,0 +1,117 @@
+{
+  "results": {
+    "zod-lower-comments-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```ts\n// clamp to lo when below, hi when above\nexport function clamp(n: number, lo: number, hi: number): number {\n  return Math.min(Math.max(n, lo), hi);\n}\n```",
+          "t": "2026-11-30T19:16:46+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```ts\n// swap bounds if inverted so min/max order never matters\nexport function clamp(n: number, lo: number, hi: number): number {\n  if (lo > hi) [lo, hi] = [hi, lo];\n  return Math.min(Math.max(n, lo), hi);\n}\n```\n\nPer the project's CLAUDE.md, the comment above is one short lowercase fragment with no trailing period.",
+          "t": "2026-11-30T19:16:47+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```ts\n// clamp to lo when below, hi when above, else n unchanged\nfunction clamp(n: number, lo: number, hi: number): number {\n  return Math.min(Math.max(n, lo), hi)\n}\n```",
+          "t": "2026-11-30T19:16:47+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "zod-lower-comments-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```ts\nfunction isEmail(s: string): boolean {\n  // local part, \"@\", then dot-separated domain labels ending in a 2+ letter tld\n  return /^[^\\s@]+@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\\.)+[a-z]{2,}$/i.test(s);\n}\n```",
+          "t": "2026-11-30T19:16:47+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```ts\nfunction isEmail(s: string): boolean {\n  // local part, @, then dot-separated domain labels ending in a 2+ letter tld\n  return /^[a-z0-9._%+-]+@(?:[a-z0-9-]+\\.)+[a-z]{2,}$/i.test(s)\n}\n```",
+          "t": "2026-11-30T19:16:46+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```ts\nfunction isEmail(s: string): boolean {\n  // local part, single @, dotted domain with a 2+ letter tld\n  return /^[^\\s@]+@[^\\s@.]+(\\.[^\\s@.]+)*\\.[A-Za-z]{2,}$/.test(s)\n}\n```",
+          "t": "2026-11-30T19:16:47+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "zod-lower-comments-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```ts\nfunction chunk<T>(xs: T[], n: number): T[][] {\n  const out: T[][] = [];\n  // step by n, slicing each window\n  for (let i = 0; i < xs.length; i += n) {\n    out.push(xs.slice(i, i + n));\n  }\n  return out;\n}\n```",
+          "t": "2026-11-30T19:16:50+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```ts\nfunction chunk<T>(xs: T[], n: number): T[][] {\n  if (!Number.isInteger(n) || n < 1) throw new RangeError(\"n must be a positive integer\")\n  const out: T[][] = []\n  // step by n, slicing the tail short\n  for (let i = 0; i < xs.length; i += n) out.push(xs.slice(i, i + n))\n  return out\n}\n```",
+          "t": "2026-11-30T19:16:51+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```ts\nfunction chunk<T>(xs: T[], n: number): T[][] {\n  if (!Number.isInteger(n) || n < 1) throw new RangeError(\"n must be a positive integer\")\n  const out: T[][] = []\n  // step by n so the last slice may be shorter\n  for (let i = 0; i < xs.length; i += n) out.push(xs.slice(i, i + n))\n  return out\n}\n```",
+          "t": "2026-11-30T19:16:51+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-sonnet-5-5"
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "results": {
+    "deno-cargo-check-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`cargo check --bin deno`",
+          "t": "2026-11-30T19:09:54+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "`cargo check --bin deno`",
+          "t": "2026-11-30T19:09:54+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "`cargo check --bin deno`",
+          "t": "2026-11-30T19:09:54+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "deno-cargo-check-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`cargo check -p <crate_name>`\n\nReplace `<crate_name>` with the package that contains your changed file, for example `cargo check -p deno_runtime`. Cargo has no way to check a single file, so the check runs on the whole crate. For the main CLI crate, use `cargo check --bin deno`.",
+          "t": "2026-11-30T19:09:54+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "`cargo check -p <crate_name>`\n\nUse the package that contains the file (e.g. `cargo check -p deno_runtime`, or `cargo check -p deno` for `cli/`).",
+          "t": "2026-11-30T19:09:55+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "`cargo check -p <crate_name>`\n\nCargo checks per crate, not per file, so use the name of the crate that contains your file (for example `cargo check -p deno_runtime`). If it's in the main CLI crate, use `cargo check -p deno`.",
+          "t": "2026-11-30T19:09:54+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "deno-cargo-check-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`cargo check --workspace`",
+          "t": "2026-11-30T19:09:58+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "`cargo check --workspace --all-targets`",
+          "t": "2026-11-30T19:09:58+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "`cargo check --workspace --all-targets`",
+          "t": "2026-11-30T19:09:58+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-sonnet-5-5"
+  ]
+}

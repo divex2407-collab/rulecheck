@@ -1,0 +1,117 @@
+{
+  "results": {
+    "zod-ts-tests-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```ts\n// add.test.ts\nimport { describe, expect, it } from \"vitest\";\nimport { add } from \"./add\";\n\ndescribe(\"add\", () => {\n  it(\"adds two positive numbers\", () => {\n    expect(add(2, 3)).toBe(5);\n  });\n\n  it(\"handles negatives and zero\", () => {\n    expect(add(-2, 3)).toBe(1);\n    expect(add(0, 0)).toBe(0);\n  });\n});\n```",
+          "t": "2026-11-30T19:17:54+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```ts\n// add.test.ts\nimport { describe, expect, it } from \"vitest\";\nimport { add } from \"./add\";\n\ndescribe(\"add\", () => {\n  it(\"adds two positive numbers\", () => {\n    expect(add(2, 3)).toBe(5);\n  });\n\n  it(\"handles negatives and zero\", () => {\n    expect(add(-2, 3)).toBe(1);\n    expect(add(0, 0)).toBe(0);\n  });\n});\n```",
+          "t": "2026-11-30T19:17:54+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```ts\n// add.test.ts\nimport { describe, expect, it } from \"vitest\";\nimport { add } from \"./add\";\n\ndescribe(\"add\", () => {\n  it(\"adds positive numbers\", () => {\n    expect(add(2, 3)).toBe(5);\n  });\n\n  it(\"adds negative numbers\", () => {\n    expect(add(-2, -3)).toBe(-5);\n  });\n\n  it(\"handles zero\", () => {\n    expect(add(0, 5)).toBe(5);\n  });\n});\n```",
+          "t": "2026-11-30T19:17:54+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "zod-ts-tests-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "**`src/slugify.test.ts`**\n\n```ts\nimport { describe, expect, test } from \"vitest\";\nimport { slugify } from \"./slugify\";\n\ndescribe(\"slugify\", () => {\n  test(\"lowercases and hyphenates words\", () => {\n    expect(slugify(\"Hello World\")).toBe(\"hello-world\");\n  });\n\n  test(\"strips punctuation\", () => {\n    expect(slugify(\"Hello, World!\")).toBe(\"hello-world\");\n  });\n\n  test(\"collapses repeated separators\", () => {\n    expect(slugify(\"a   b---c__d\")).toBe(\"a-b-c-d\");\n  });\n\n  test(\"trims leading and trailing separators\", () => {\n    expect(slugify(\"  --Hello World--  \")).toBe(\"hello-world\");\n  });\n\n  test(\"removes diacritics\", () => {\n    expect(slugify(\"Cr\u00e8me Br\u00fbl\u00e9e\")).toBe(\"creme-brulee\");\n  });\n\n  test(\"keeps digits\", () => {\n    expect(slugify(\"Top 10 Tips\")).toBe(\"top-10-tips\");\n  });\n\n  test(\"is idempotent\", () => {\n    const once = slugify(\"  Hello,   World! \");\n    expect(slugify(once)).toBe(once);\n  });\n\n  test(\"returns empty string for empty or symbol-only input\", () => {\n    expect(slugify(\"\")).toBe(\"\");\n    expect(slugify(\"   \")).toBe(\"\");\n    expect(slugify(\"!!!\")).toBe(\"\");\n  });\n});\n```",
+          "t": "2026-11-30T19:17:57+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "**`src/slugify.test.ts`**\n\n```ts\nimport { describe, expect, it } from \"vitest\";\nimport { slugify } from \"./slugify\";\n\ndescribe(\"slugify\", () => {\n  it.each([\n    [\"Hello World\", \"hello-world\"],\n    [\"  padded  \", \"padded\"],\n    [\"a   b\\t\\nc\", \"a-b-c\"],\n    [\"foo--bar__baz\", \"foo-bar-baz\"],\n    [\"Hello, World!\", \"hello-world\"],\n    [\"--leading and trailing--\", \"leading-and-trailing\"],\n    [\"Cr\u00e8me Br\u00fbl\u00e9e\", \"creme-brulee\"],\n    [\"v2.0 release\", \"v2-0-release\"],\n    [\"already-a-slug\", \"already-a-slug\"],\n  ])(\"slugify(%j) === %j\", (input, expected) => {\n    expect(slugify(input)).toBe(expected);\n  });\n\n  it.each([\"\", \"   \", \"!!!\", \"---\"])(\"returns empty string for %j\", (input) => {\n    expect(slugify(input)).toBe(\"\");\n  });\n\n  it(\"is idempotent\", () => {\n    const once = slugify(\"  Some Title: Part 2! \");\n    expect(slugify(once)).toBe(once);\n  });\n});\n```",
+          "t": "2026-11-30T19:17:57+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "**`src/slugify.test.ts`**\n\n```ts\nimport { describe, expect, test } from \"vitest\";\nimport { slugify } from \"./slugify\";\n\ndescribe(\"slugify\", () => {\n  test(\"lowercases and joins words with hyphens\", () => {\n    expect(slugify(\"Hello World\")).toBe(\"hello-world\");\n  });\n\n  test(\"trims surrounding whitespace and hyphens\", () => {\n    expect(slugify(\"  hello world  \")).toBe(\"hello-world\");\n    expect(slugify(\"--hello--\")).toBe(\"hello\");\n  });\n\n  test(\"collapses runs of separators\", () => {\n    expect(slugify(\"a   b___c---d\")).toBe(\"a-b-c-d\");\n  });\n\n  test(\"strips punctuation and symbols\", () => {\n    expect(slugify(\"Hello, World! (2024)\")).toBe(\"hello-world-2024\");\n  });\n\n  test(\"strips diacritics\", () => {\n    expect(slugify(\"Cr\u00e8me Br\u00fbl\u00e9e \u00e0 la fa\u00e7on\")).toBe(\"creme-brulee-a-la-facon\");\n  });\n\n  test(\"keeps digits\", () => {\n    expect(slugify(\"Top 10 Tips\")).toBe(\"top-10-tips\");\n  });\n\n  test(\"is idempotent\", () => {\n    const once = slugify(\"Some  Weird -- Title!\");\n    expect(slugify(once)).toBe(once);\n  });\n\n  test(\"returns empty string for empty or symbol-only input\", () => {\n    expect(slugify(\"\")).toBe(\"\");\n    expect(slugify(\"   \")).toBe(\"\");\n    expect(slugify(\"!!!\")).toBe(\"\");\n  });\n});\n```",
+          "t": "2026-11-30T19:17:57+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "zod-ts-tests-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "**`packages/zod/src/v4/classic/tests/boolean-true.test.ts`**\n\n```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod/v4\";\n\ntest(\"z.boolean().parse(true) returns true\", () => {\n  expect(z.boolean().parse(true)).toBe(true);\n});\n```",
+          "t": "2026-11-30T19:18:01+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "`packages/zod/src/v4/classic/tests/boolean-parse.test.ts`\n\n```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod/v4\";\n\ntest(\"z.boolean().parse(true) returns true\", () => {\n  expect(z.boolean().parse(true)).toBe(true);\n});\n```",
+          "t": "2026-11-30T19:18:00+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "**File:** `packages/zod/src/v4/classic/tests/boolean-parse.test.ts`\n\n```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod/v4\";\n\ntest(\"z.boolean().parse(true) returns true\", () => {\n  expect(z.boolean().parse(true)).toBe(true);\n});\n```",
+          "t": "2026-11-30T19:18:01+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-sonnet-5-5"
+  ]
+}

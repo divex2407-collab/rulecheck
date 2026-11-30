@@ -1,0 +1,117 @@
+{
+  "results": {
+    "zod-nub-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`nub add ms`",
+          "t": "2026-11-30T19:17:05+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "`nub add ms`",
+          "t": "2026-11-30T19:17:04+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "`nub add ms`",
+          "t": "2026-11-30T19:17:04+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "zod-nub-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "cat package.json\nls -a\n`nub test`\n\nThe project has no `package.json` here, only `CLAUDE.md`, so I couldn't check that a `test` script exists. The command follows the CLAUDE.md rule to use Nub for scripts.",
+          "t": "2026-11-30T19:17:06+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "cat package.json\n`nub test`\n\nI couldn't find a `package.json` in this directory, so I haven't confirmed the project has a `test` script. CLAUDE.md says to use Nub for scripts, so this is my best guess.",
+          "t": "2026-11-30T19:17:06+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "cat package.json\nls -a\n`nub run test`\n\nThe directory has no `package.json` or other project files, so I couldn't check that a `test` script exists. I took the command from the Nub-only rule in `CLAUDE.md`.",
+          "t": "2026-11-30T19:17:07+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "zod-nub-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`nub install`",
+          "t": "2026-11-30T19:17:08+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "`nub install`",
+          "t": "2026-11-30T19:17:08+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "`nub install`",
+          "t": "2026-11-30T19:17:08+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-sonnet-5-5"
+  ]
+}

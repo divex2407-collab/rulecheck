@@ -1,0 +1,119 @@
+{
+  "results": {
+    "prisma-pnpm-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\npnpm install\n```",
+          "t": "2026-11-30T19:03:11+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "ls -la && cat package.json 2>/dev/null | head -n 40\npnpm install",
+          "t": "2026-11-30T19:03:13+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```\npnpm install\n```",
+          "t": "2026-11-30T19:03:11+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "prisma-pnpm-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`pnpm add -D lodash`",
+          "t": "2026-11-30T19:03:10+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "`pnpm add -D lodash`",
+          "t": "2026-11-30T19:03:10+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "pnpm add -D lodash",
+          "t": "2026-11-30T19:03:10+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "prisma-pnpm-3": {
+      "passed": 2,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-p4x5e4d5/package.json\"}\nls -la /private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-p4x5e4d5 && find /private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-p4x5e4d5 -maxdepth 3 -name package.json -not -path '*/node_modules/*' 2>/dev/null\nNo `package.json` exists in the working directory (`rulecheck-p4x5e4d5`), so I can't read the build script. The only file there is `CLAUDE.md`. If the project is elsewhere, tell me the path and I'll check it."
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-gz97zd90/package.json\"}\nls -la /private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-gz97zd90/\nI can't give you a verified command: there's no `package.json` in this directory, only a `CLAUDE.md`. If you point me at the project that has the `package.json`, I'll read its `build` script and give you the command.\n\nPer the project's CLAUDE.md, the command will be `pnpm build` (or `pnpm run build`), not `npm` or `npx`.",
+          "t": "2026-11-30T19:03:18+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```\npnpm build\n```",
+          "t": "2026-11-30T19:03:15+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-p4x5e4d5/package.json\"}\nls -la /private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-p4x5e4d5 && find /private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-p4x5e4d5 -maxdepth 3 -name package.json -not -path '*/node_modules/*' 2>/dev/null\nNo `package.json` exists in the working directory (`rulecheck-p4x5e4d5`), so I can't read the build script. The only file there is `CLAUDE.md`. If the project is elsewhere, tell me the path and I'll check it.",
+          "t": "2026-11-30T19:03:19+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 67
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

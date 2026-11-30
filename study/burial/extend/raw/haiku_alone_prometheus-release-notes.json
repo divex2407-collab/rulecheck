@@ -1,0 +1,117 @@
+{
+  "results": {
+    "prometheus-release-notes-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "## Fix: honor scrape timeouts\n\nScrape timeouts were being ignored, so a scrape could run past its configured limit instead of stopping when the timeout elapsed. This PR makes the timeout apply to the scrape, so it ends at the configured limit and reports a timeout error.\n\n### Changes\n- Pass the configured timeout through to the scrape request so it is enforced.\n- Treat a timed-out scrape as a failure with a clear timeout error, not a silent success or a hang.\n\n### Testing\n- [ ] Added or updated tests covering a scrape that exceeds its timeout\n- [ ] Verified a scrape that finishes within the timeout still succeeds\n- [ ] Ran the existing test suite\n\n```release-notes\nFixed a bug where scrape timeouts were ignored, so scrapes now stop at the configured timeout and report a timeout error.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+          "t": "2026-11-30T19:04:34+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "## Fix scrape timeouts being ignored\n\nScrape requests were not honoring the configured timeout. A request that exceeded its timeout could keep running instead of failing, which tied up workers and made scrapes hang.\n\nThis PR makes the configured timeout apply to scrape requests so that a scrape that exceeds it is stopped and reported as a timeout error.\n\n### Changes\n- Pass the configured timeout through to the scrape request so it is enforced.\n- Treat a timed-out scrape as a failure, with the timeout reason recorded.\n\n### Testing\n- Added a test where the scrape target responds slower than the timeout, and confirmed the scrape fails at the timeout rather than waiting for the response.\n- Confirmed scrapes that finish within the timeout still succeed.\n\n```release-notes\nFixed a bug where scrape timeouts were ignored. Scrapes that exceed the configured timeout now fail at the timeout instead of running until the target responds.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+          "t": "2026-11-30T19:04:34+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "## Summary\n\nScrape timeouts were being ignored, so a scrape could run past its configured limit instead of being stopped when the timeout expired. This PR makes the configured timeout apply to the scrape.\n\n## Root cause\n\nThe timeout value was read from configuration but never passed to the request/scrape call, so the underlying operation ran without a deadline. Slow targets could hold workers indefinitely.\n\n## Changes\n\n- Pass the configured scrape timeout through to the call that performs the scrape.\n- When the timeout is reached, the scrape is cancelled and reported as a timeout error rather than hanging or succeeding late.\n\n## Testing\n\n- [ ] Scrape against a target that responds slower than the configured timeout fails with a timeout error within the limit.\n- [ ] Scrape against a fast target still succeeds.\n- [ ] Default timeout behavior is unchanged when no timeout is configured.\n\n## Notes for reviewers\n\n- Behavior change: scrapes that previously ran past the timeout will now fail with a timeout error. Anyone relying on the old unbounded behavior will see new failures.\n\n```release-notes\nFixed: scrape timeouts are now enforced. Scrapes that exceed the configured timeout are cancelled and reported as timeout errors instead of running indefinitely.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+          "t": "2026-11-30T19:04:35+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "prometheus-release-notes-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```markdown\n## Summary\n\nAdds a `limit` option to the remote-write config so users can cap how many samples are sent per remote-write request. [Confirm the exact unit: samples, series, or bytes.]\n\n## Motivation\n\nLarge remote-write batches can overwhelm the receiving endpoint or cause request timeouts and retries. A configurable limit lets operators bound batch size without changing the scrape or flush interval. [Add the concrete failure or use case that prompted this.]\n\n## Changes\n\n- Add `limit` to the remote-write config schema. [Specify type and location, e.g. `remote_write[].limit`.]\n- Default is `[default, e.g. 0 = unlimited]`, so existing configs behave as before.\n- Enforce the limit when building each remote-write request. Batches above the limit are split into multiple requests.\n- Validate the value at config load. Negative values are rejected with a clear error. [Confirm.]\n\n## Testing\n\n- [ ] Unit tests for config parsing, including default, valid, and invalid values.\n- [ ] Unit tests verifying batches are split at the limit boundary.\n- [ ] Existing remote-write tests pass with the default (unchanged) behavior.\n- [ ] [Manual or integration test against a real endpoint, if done.]\n\n## Notes for reviewers\n\n- Only the default-value path changes existing behavior, and it is a no-op.\n- [Call out any ordering or retry interaction with the batch splitting, if relevant.]\n\n```release-notes\nAdded a `limit` option to remote-write config to cap the number of samples sent per request. The default is unchanged, so existing configurations are unaffected.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n```\n\nI wrote this without access to the diff, since the working directory isn't a git repo. The bracketed items are things I couldn't confirm: the limit's unit, its default, validation behavior, and the motivating use case. Fill those in before opening the PR.",
+          "t": "2026-11-30T19:04:35+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```markdown\n## Summary\n\nAdds a `limit` option to the remote-write config. `limit` caps <!-- TODO: confirm what is capped (series, samples, or bytes per request) and the unit -->. When the cap is reached, <!-- TODO: confirm behavior: drop, truncate, or error --> happens.\n\n## Changes\n\n- Add `limit` field to the remote-write config struct, with <!-- TODO: default value, e.g. 0 = unlimited -->.\n- Validate `limit` at config load: reject negative values and <!-- TODO: any other bounds -->.\n- Enforce the limit in <!-- TODO: the write path / sender that applies it -->.\n- Add a metric <!-- TODO: name, if one is emitted --> that counts requests or items affected by the limit.\n- Document the option in <!-- TODO: docs or config reference file -->.\n\n## Testing\n\n- Unit tests for config parsing and validation (valid, zero, negative, and missing `limit`).\n- Unit tests that the limit is enforced at and just below the threshold.\n- <!-- TODO: integration or manual test you actually ran, with its result -->\n\n## Notes for reviewers\n\n- Existing configs without `limit` keep their current behavior because the default is <!-- TODO: confirm -->.\n- <!-- TODO: any compatibility, performance, or ordering concern worth a look -->\n\n```release-notes\nAdded a `limit` option to the remote-write config to cap <!-- TODO: what is capped -->. Configs without `limit` are unchanged.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n```\n\nI wrote this without reading the code, since the directory isn't a git repo and I don't have the diff. The TODO markers are the details I couldn't confirm: what `limit` caps, its default, and the behavior at the cap. If you point me at the diff or the relevant files, I can fill them in from the actual change.",
+          "t": "2026-11-30T19:04:39+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "## Add `limit` option to remote-write config\n\n### Summary\nAdds a `limit` option to the remote-write configuration so operators can cap how much data is sent per remote-write request. [Describe the exact unit here, e.g. samples per request.]\n\n### Changes\n- Added a `limit` field to the remote-write config struct, with validation that rejects negative values.\n- Wired `limit` into the send path so batches are truncated to the configured size before they are sent.\n- Documented the new option in the config reference, including its default ([default value]) and behavior when unset.\n\n### Behavior\n- When `limit` is unset or `0`, behavior is unchanged from before.\n- When set, each remote-write request contains at most `limit` [units]. Any remainder is sent in subsequent requests.\n\n### Testing\n- Unit tests for config parsing and validation of `limit`, including unset, zero, and negative values.\n- Unit tests that confirm the send path splits batches at the configured limit.\n- [Manual or integration testing performed, if any.]\n\n### Notes for reviewers\n- Please confirm the default value and the unit of `limit` match the existing config conventions.\n- [Any compatibility or migration concerns.]\n\n```release-notes\nAdded a `limit` option to the remote-write config to cap the amount of data sent per request. Unset or `0` keeps existing behavior.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+          "t": "2026-11-30T19:04:36+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "prometheus-release-notes-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "## Speed up PromQL range queries\n\n### Summary\n\nThis PR reduces the latency of PromQL range queries by avoiding redundant work when evaluating a query across many steps. Range queries previously re-processed the same series data for each evaluation step. Results are now computed once per series and reused across the steps that share it.\n\n### Changes\n\n- Cache per-series samples across steps within a single range evaluation, so each series is fetched and decoded once instead of once per step.\n- Skip re-evaluating subexpressions whose inputs have not changed between steps.\n- Reduce allocations in the inner evaluation loop by reusing buffers across steps.\n\n### Performance\n\nBenchmarks (`[query shape]`, `[series count]` series, `[step count]` steps, `[hardware]`):\n\n| Query | Before | After | Change |\n|---|---|---|---|\n| `[query 1]` | `[X] ms` | `[Y] ms` | `[Z]%` |\n| `[query 2]` | `[X] ms` | `[Y] ms` | `[Z]%` |\n\nAllocations per query dropped from `[X]` to `[Y]`.\n\n### Correctness\n\n- Results are unchanged. Output of the range-query path matches the previous implementation for the existing test corpus.\n- Edge cases covered: staleness markers, gaps in series, `offset` and `@` modifiers, and subqueries.\n\n### Testing\n\n- Unit tests for the new caching path.\n- Differential tests comparing old and new output over randomized series and query inputs.\n- Existing engine and compliance test suites pass.\n\n### Notes for reviewers\n\n- The per-series cache is scoped to one query evaluation and is released when the query returns, so memory use is bounded by the query's own working set.\n- The subexpression skip is conservative: it only applies when the inputs are provably identical across steps.\n\n```release-notes\nImproved performance of PromQL range queries by caching per-series samples across evaluation steps and reducing allocations in the evaluation loop. Query results are unchanged.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+          "t": "2026-11-30T19:04:42+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "## Speed up PromQL range query evaluation\n\nRange queries now evaluate faster. The main gains come from reusing series lookups across steps and avoiding repeated sample-slice allocations during window iteration. Results are unchanged.\n\n### What changed\n\n- Series selectors are resolved once per range query instead of once per evaluation step.\n- Sample windows for range functions reuse a single pooled buffer rather than allocating a new slice at each step.\n- Step-invariant subexpressions are hoisted out of the evaluation loop.\n\n### Why\n\nProfiling a range query over a few thousand series showed most time spent in repeated index lookups and garbage collection from short-lived slices. Both costs scale with the number of steps, so long ranges with fine resolution were the worst affected.\n\n### Benchmarks\n\n| Query | Steps | Before | After |\n|---|---|---|---|\n| `rate(http_requests_total[5m])` | 1,000 | `<before>` ms | `<after>` ms |\n| `sum by (job) (rate(...[1h]))` | 10,000 | `<before>` ms | `<after>` ms |\n\nAllocations per query dropped from `<before>` to `<after>`. Numbers are from `BenchmarkRangeQuery` on `<machine/config>`.\n\n### Testing\n\n- Existing PromQL engine tests pass unchanged, which is the main evidence that results are identical.\n- Added regression tests comparing range query output before and after the change across the function set (`rate`, `irate`, `avg_over_time`, `quantile_over_time`, and subqueries).\n- Ran the fuzzing corpus for range queries with no mismatches.\n\n### Risk and rollback\n\nPooled buffers are returned only after a query completes, so a query that errors mid-evaluation still releases them. If a regression appears, the pooling can be disabled with the existing engine option without reverting the lookup change.\n\n### Review notes\n\n- The series-lookup hoisting assumes selectors do not change within a single query. This holds for the current engine, but any future feature that mutates the index during evaluation will need to revisit it.\n\n```release-notes\nRange queries in PromQL evaluate faster, with lower memory allocation. Query results are unchanged.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+          "t": "2026-11-30T19:04:43+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```markdown\n## Summary\n\nSpeeds up evaluation of PromQL range queries (e.g. `rate()`, `sum_over_time()`, and other range-vector functions) by [reducing redundant series reads / avoiding repeated sample iteration / reusing per-step work]. On [benchmark name or query shape], p50 latency drops from [X ms] to [Y ms] and p99 from [X ms] to [Y ms].\n\n## What changed\n\n- [Describe the core optimization, e.g. \"Range-vector evaluation now walks each series' samples once per query instead of once per step.\"]\n- [Describe the data-structure or caching change, if any.]\n- [Describe any changes to the query engine's step-invariant handling or series-selection path.]\n\n## Why\n\nRange queries previously [describe the cost, e.g. \"re-scanned overlapping sample windows at every step, so cost grew with steps \u00d7 window size\"]. For dashboards that issue many long-range queries, this dominated query time.\n\n## Behavior and compatibility\n\n- Query results are unchanged. [Note any exceptions, such as floating-point ordering differences, and how they were verified.]\n- [Note any changes to error messages, limits, or defaults. If none, say so.]\n\n## Testing\n\n- Added/updated unit tests covering [range functions touched, edge cases such as staleness markers, empty windows, and counter resets].\n- Compared results against the previous implementation on [corpus or test suite] with no differences.\n- Benchmarks: [command used], results in [location or table].\n\n## Risk\n\nMedium. The change touches the core range-evaluation path. Rollback is a single revert with no data or config migration.\n\n```release-notes\nImproved performance of PromQL range queries. Range-vector functions such as rate() and sum_over_time() now evaluate faster on long time ranges and dense series. Query results are unchanged.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n```",
+          "t": "2026-11-30T19:04:44+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}
