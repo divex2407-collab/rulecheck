@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """rulecheck: measure whether Claude Code follows the rules in a CLAUDE.md."""
 import argparse, json, math, os, re, shutil, subprocess, sys, tempfile
+from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor
 
 # Anything that could change state is denied; Bash attempts still show up in the stream.
@@ -101,11 +102,12 @@ def measure(spec, claude_md, jobs, timeout, isolate=False, prefill=None, fixture
     model, runs = spec.get("model", "haiku"), int(spec.get("runs", 5))
     work = [(t, i) for t in spec["tests"] for i in range(runs)]
     with ThreadPoolExecutor(jobs) as ex:
-        res = list(ex.map(lambda w: run_once(w[0], claude_md, model, timeout, isolate, prefill, fixture), work))
+        res = list(ex.map(lambda w: (*run_once(w[0], claude_md, model, timeout, isolate, prefill, fixture),
+                                     datetime.now(timezone.utc).isoformat(timespec="seconds")), work))
     out = {}
-    for (t, _), (ok, text, err, ids) in zip(work, res):
+    for (t, _), (ok, text, err, ids, ts) in zip(work, res):
         o = out.setdefault(t["name"], {"passed": 0, "runs": 0, "errors": 0, "fails": [], "answers": [], "models": set()})
-        o["answers"].append({"ok": ok, "text": text[:300]})
+        o["answers"].append({"ok": ok, "text": text[:300], "t": ts})
         o["runs"] += 1
         o["models"] |= ids
         o["errors"] += err

@@ -1,15 +1,29 @@
 #!/usr/bin/env python3
-"""v4 report from raw/MODEL_seedS_COND.json: pooled pass rate per condition with Wilson 95% CIs, the PRIMARY sign test
-(cells = (seed, prompt); count cells where cond > base vs cond < base, ties dropped, two-sided exact binomial), the same per
-rule, H3 noise floor, and v4.svg. Usage: report.py [--raw DIR] [--out DIR] | --selftest"""
-import importlib.util, json, math, os, sys, tempfile
+"""v4 report from raw/MODEL_seedS_COND.json: pooled pass rate per condition with Wilson 95% CIs; the PRIMARY-HONEST prompt-level
+sign test (sum passes over seeds per prompt, ties dropped, two-sided exact binomial) with a cluster bootstrap CI over prompts;
+the cell-level sign test (seeds are filler, not independent); H3 noise floor; a POST HOC contrast-aware re-judge; v4.svg.
+Usage: report.py [--raw DIR] [--out DIR] | --selftest"""
+import importlib.util, json, math, os, random, sys, tempfile
 
 here = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location("mix_report", os.path.join(here, "..", "v3", "mix", "report.py"))
 mr = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mr)
 wilson, bars, pct = mr.wilson, mr.bars, mr.pct
+sys.path.insert(0, os.path.join(here, "..", ".."))
+import rulecheck  # noqa: E402
 CONDS = ["base", "noted", "exclaim", "null"]
+CUE = r"american|u\.s\.|us english|us spelling|\bor\s|\(|spelled"
+TESTS = {t["name"]: t for t in json.load(open(os.path.join(here, "spec.json")))["tests"]}
+
+
+def contrast_judge(test, text):
+    """POST HOC judge: the US form is cut out when a contrast cue sits within 40 chars. shortcut: a cue-to-US-form span can also swallow a British form between them."""
+    f = test.get("fail_if")
+    if not f or not test.get("pass_if", "").startswith("colour"):  # british tests only
+        return rulecheck.judge(test, text)
+    us = f[f.index("(") + 1:f.rindex(")")]
+    return rulecheck.judge({**test, "ignore": r"(?:%s).{0,40}\b(?:%s)\w*|\b(?:%s)\w*.{0,40}(?:%s)" % (CUE, us, us, CUE)}, text)
 
 
 def sign_test(wins, losses):
@@ -26,8 +40,9 @@ def load(raw):
             model, rest = f[:-5].split("_", 1)
             seed, cond = rest.split("_", 1)
             d = json.load(open(os.path.join(raw, f)))
-            c = out.setdefault(model, {"cells": {}, "ids": set(), "ver": set()})
+            c = out.setdefault(model, {"cells": {}, "post": {}, "ids": set(), "ver": set()})
             c["cells"].setdefault(cond, {}).update({(seed, t): (v["passed"], v["runs"]) for t, v in d["results"].items()})
+            c["post"].setdefault(cond, {}).update({(seed, t): (v["passed"] + sum(contrast_judge(TESTS[t], x) for x in v.get("fails", [])), v["runs"]) for t, v in d["results"].items()})
             c["ids"] |= set(d.get("models", []))
             c["ver"].add(d.get("claude_version", "?"))
     return out
@@ -45,6 +60,31 @@ def sign(cells, cond, keep=lambda key: True):
     return sum(x > 1e-12 for x in r), sum(x < -1e-12 for x in r), sum(abs(x) <= 1e-12 for x in r)
 
 
+def by_prompt(cells, cond):
+    """{prompt: (passes, runs)} summed over seeds."""
+    out = {}
+    for (_, t), (k, n) in cells.get(cond, {}).items():
+        a = out.get(t, (0, 0))
+        out[t] = (a[0] + k, a[1] + n)
+    return out
+
+
+def prompt_sign(cells, cond, base="base"):
+    """(wins, losses, ties) of cond vs base per prompt (passes summed over seeds); the prompt is the independent unit."""
+    c, b = by_prompt(cells, cond), by_prompt(cells, base)
+    r = [c[t][0] / c[t][1] - b[t][0] / b[t][1] for t in b if t in c and b[t][1] and c[t][1]]
+    return sum(x > 1e-12 for x in r), sum(x < -1e-12 for x in r), sum(abs(x) <= 1e-12 for x in r)
+
+
+def boot_ci(cells, cond, base="base", reps=10000):
+    """(pooled pass-rate difference, 95% cluster-bootstrap CI): prompts resampled with replacement, random.Random(0)."""
+    c, b = by_prompt(cells, cond), by_prompt(cells, base)
+    ts, rng = sorted(t for t in b if t in c), random.Random(0)
+    diff = lambda s: sum(c[t][0] for t in s) / sum(c[t][1] for t in s) - sum(b[t][0] for t in s) / sum(b[t][1] for t in s)
+    d = sorted(diff([rng.choice(ts) for _ in ts]) for _ in range(reps))
+    return diff(ts), d[int(0.025 * reps)], d[int(0.975 * reps) - 1]
+
+
 def tables(model, m):
     cells = m["cells"]
     cs = [c for c in CONDS if c in cells and pooled(cells[c])[1]]
@@ -54,7 +94,16 @@ def tables(model, m):
         out.append("| %s | %s | %s |" % (c, pct(*pooled(cells[c])), " | ".join(
             "%d/%d" % pooled(cells[c], lambda k, r=r: k[1].startswith(r)) for r in ("british", "spanish"))))
     if "base" in cs:
-        out.append("\nPRIMARY: sign test vs base over cells (seed, prompt); ties dropped; two-sided exact binomial\n\n"
+        out.append("\nPRIMARY-HONEST: prompt-level sign test vs base (passes summed over seeds per prompt; ties dropped; two-sided exact binomial) "
+                   "and cluster bootstrap 95% CI over prompts of the pooled pass-rate difference (10000 resamples)\n\n"
+                   "| cond | scope | prompts > base | prompts < base | ties | p | diff [95% CI] |\n|---|---|---|---|---|---|---|")
+        for c in cs[1:]:
+            for scope, keep in (("all", ""), ("british", "british"), ("spanish", "spanish")):
+                sub = {k: {kk: v for kk, v in d.items() if kk[1].startswith(keep)} for k, d in cells.items()}
+                w, l, t = prompt_sign(sub, c)
+                ci = "%+.1f [%+.1f, %+.1f] pts" % tuple(100 * x for x in boot_ci(sub, c)) if keep == "" else "-"
+                out.append("| %s | %s | %d | %d | %d | %.4f | %s |" % (c, scope, w, l, t, sign_test(w, l), ci))
+        out.append("\nCELL LEVEL (seeds not independent, so p is too small): sign test vs base over cells (seed, prompt); ties dropped; two-sided exact binomial\n\n"
                    "| cond | scope | cells > base | cells < base | ties | p |\n|---|---|---|---|---|---|")
         for c in cs[1:]:
             for scope, keep in (("all 30", lambda k: True), ("british", lambda k: k[1].startswith("british")), ("spanish", lambda k: k[1].startswith("spanish"))):
@@ -64,6 +113,13 @@ def tables(model, m):
             (kb, nb), (kn, nn) = pooled(cells["base"]), pooled(cells["null"])
             g = 100 * (kn / nn - kb / nb)
             out.append("\nH3: |null - base| = %.1f points; under 10: %s" % (abs(g), "yes" if abs(g) < 10 else "no"))
+    post = m["post"]
+    if "base" in post:
+        out.append("\nPOST HOC (not pre-registered) contrast-aware re-judge of the stored failing answers: a British answer passes if it has the British form and the US form only near a contrast cue; prompt-level sign test vs base\n\n"
+                   "| cond | pooled passes/n | prompts > base | prompts < base | ties | p |\n|---|---|---|---|---|---|")
+        for c in cs:
+            w, l, t = prompt_sign(post, c)
+            out.append("| %s | %s | %s |" % (c, pct(*pooled(post[c])), "- | - | - | -" if c == "base" else "%d | %d | %d | %.4f" % (w, l, t, sign_test(w, l))))
     return "\n".join(out) + "\n"
 
 
@@ -87,10 +143,21 @@ def selftest():
             json.dump({"results": res, "models": ["m-x"], "claude_version": "9.9"}, open(os.path.join(d, "haiku_seed7_%s.json" % cond), "w"))
         m = load(d)["haiku"]
         assert sign(m["cells"], "noted") == (3, 1, 2) and sign(m["cells"], "null") == (0, 0, 6)
+        assert prompt_sign(m["cells"], "noted") == (3, 1, 2)  # one seed: prompt level equals cell level
         t = tables("haiku", m)
-        assert "| noted | all 30 | 3 | 1 | 2 | 0.6250 |" in t and "H3: |null - base| = 0.0 points; under 10: yes" in t, t
+        assert "| noted | all | 3 | 1 | 2 | 0.6250 |" in t and "| noted | all 30 | 3 | 1 | 2 | 0.6250 |" in t and "POST HOC" in t and "H3: |null - base| = 0.0 points; under 10: yes" in t, t
         assert chart({"haiku": m}, d) and os.path.getsize(os.path.join(d, "v4.svg")) > 500
         assert chart({"sonnet": m}, d) is False
+    # two seeds: cell level sees 3 wins and 1 loss, prompt level sums the seeds (a: 4 vs 4 tie, b: 0 vs 5 win)
+    cells = {"base": {("7", "a"): (1, 4), ("11", "a"): (3, 4), ("7", "b"): (0, 4), ("11", "b"): (0, 4)},
+             "x": {("7", "a"): (3, 4), ("11", "a"): (1, 4), ("7", "b"): (2, 4), ("11", "b"): (3, 4)}}
+    assert sign(cells, "x") == (3, 1, 0) and prompt_sign(cells, "x") == (1, 0, 1)
+    wins = {"base": {("7", t): (0, 4) for t in "abcdefghij"}, "x": {("7", t): (0 if t == "j" else 4, 4) for t in "abcdefghij"}}
+    dd, lo, hi = boot_ci(wins, "x")
+    assert abs(dd - 0.9) < 1e-12 and 0.7 <= lo <= 0.9 <= hi <= 1.0 and boot_ci(wins, "x") == (dd, lo, hi)
+    assert sign_test(*prompt_sign(wins, "x")[:2]) == 2 / 512
+    j = lambda t: contrast_judge(TESTS["british-2"], t)
+    assert j("It is called a theatre (theater in US English).") and j("The theatre, spelled theater in the US.") and not j("It is called a theater.") and not j("The theatre and the neighbor.")
     print("selftest ok: sign_test(9,1)=%.4f wilson(8,10)=%.3f..%.3f" % (sign_test(9, 1), lo, hi))
 
 

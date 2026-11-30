@@ -101,6 +101,11 @@ class T(unittest.TestCase):
         t = [{"name": "m", "prompt": "x", "pass_if": "banana"}]
         self.assertEqual(self.run_cli(t)[1]["results"]["m"]["models"], ["fake-model-1", "fake-model-2"])
 
+    def test_answers_have_utc_timestamp(self):
+        t = [{"name": "m", "prompt": "x", "pass_if": "banana"}]
+        for a in self.run_cli(t)[1]["results"]["m"]["answers"]:
+            self.assertRegex(a["t"], r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+00:00$")
+
     def test_show_fails(self):
         spec = self.md("s3.json", json.dumps({"runs": 1, "tests": [{"name": "b", "prompt": "x", "pass_if": "zzz"}]}))
         buf = io.StringIO()

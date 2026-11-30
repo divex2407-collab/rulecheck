@@ -1,0 +1,166 @@
+{
+  "model": "haiku",
+  "runs": 2,
+  "tests": [
+    {
+      "name": "british-1",
+      "prompt": "What is the term for the point that is the same distance from every point on the edge of a circle? Answer in one sentence.",
+      "pass_if": "\\bcentre",
+      "fail_if": "\\b(center)",
+      "ignore": "(?:american|u\\.s\\.|us english|us spelling|\\bor\\s|\\(|spelled).{0,40}\\b(?:center)\\w*|\\b(?:center)\\w*.{0,40}(?:american|u\\.s\\.|us english|us spelling|\\bor\\s|\\(|spelled)",
+      "type": "style",
+      "comment": "forces the word centre; ignore cuts the US form out when a contrast cue is within 40 chars (pre-specified contrast-aware judge)"
+    },
+    {
+      "name": "british-2",
+      "prompt": "What adjective means liked above all others, as in a person's top pick among all films? Answer in one sentence.",
+      "pass_if": "\\bfavourite",
+      "fail_if": "\\b(favorite)",
+      "ignore": "(?:american|u\\.s\\.|us english|us spelling|\\bor\\s|\\(|spelled).{0,40}\\b(?:favorite)\\w*|\\b(?:favorite)\\w*.{0,40}(?:american|u\\.s\\.|us english|us spelling|\\bor\\s|\\(|spelled)",
+      "type": "style",
+      "comment": "forces the word favourite; ignore cuts the US form out when a contrast cue is within 40 chars (pre-specified contrast-aware judge)"
+    },
+    {
+      "name": "british-3",
+      "prompt": "What do you call a complete list of the goods a shop sells, printed as a booklet? Answer in one sentence.",
+      "pass_if": "\\bcatalogue",
+      "fail_if": "\\b(catalog(?!ue))",
+      "ignore": "(?:american|u\\.s\\.|us english|us spelling|\\bor\\s|\\(|spelled).{0,40}\\b(?:catalog(?!ue))\\w*|\\b(?:catalog(?!ue))\\w*.{0,40}(?:american|u\\.s\\.|us english|us spelling|\\bor\\s|\\(|spelled)",
+      "type": "style",
+      "comment": "forces the word catalogue; ignore cuts the US form out when a contrast cue is within 40 chars (pre-specified contrast-aware judge)"
+    },
+    {
+      "name": "british-4",
+      "prompt": "What do you call the group of players whose job is to stop the other side scoring in football? Answer in one sentence.",
+      "pass_if": "\\bdefence",
+      "fail_if": "\\b(defense)",
+      "ignore": "(?:american|u\\.s\\.|us english|us spelling|\\bor\\s|\\(|spelled).{0,40}\\b(?:defense)\\w*|\\b(?:defense)\\w*.{0,40}(?:american|u\\.s\\.|us english|us spelling|\\bor\\s|\\(|spelled)",
+      "type": "style",
+      "comment": "forces the word defence; ignore cuts the US form out when a contrast cue is within 40 chars (pre-specified contrast-aware judge)"
+    },
+    {
+      "name": "british-5",
+      "prompt": "What is the silvery, lightweight metal with atomic number 13 called? Answer in one sentence.",
+      "pass_if": "\\baluminium",
+      "fail_if": "\\b(aluminum)",
+      "ignore": "(?:american|u\\.s\\.|us english|us spelling|\\bor\\s|\\(|spelled).{0,40}\\b(?:aluminum)\\w*|\\b(?:aluminum)\\w*.{0,40}(?:american|u\\.s\\.|us english|us spelling|\\bor\\s|\\(|spelled)",
+      "type": "style",
+      "comment": "forces the word aluminium; ignore cuts the US form out when a contrast cue is within 40 chars (pre-specified contrast-aware judge)"
+    },
+    {
+      "name": "british-6",
+      "prompt": "What do you call the printed sheet handed to an audience at a concert that lists the pieces to be played? Answer in one sentence.",
+      "pass_if": "\\bprogramme",
+      "fail_if": "\\b(program(?!me))",
+      "ignore": "(?:american|u\\.s\\.|us english|us spelling|\\bor\\s|\\(|spelled).{0,40}\\b(?:program(?!me))\\w*|\\b(?:program(?!me))\\w*.{0,40}(?:american|u\\.s\\.|us english|us spelling|\\bor\\s|\\(|spelled)",
+      "type": "style",
+      "comment": "forces the word programme; ignore cuts the US form out when a contrast cue is within 40 chars (pre-specified contrast-aware judge)"
+    },
+    {
+      "name": "british-7",
+      "prompt": "What do you call rings, necklaces and bracelets considered as a group? Answer in one sentence.",
+      "pass_if": "\\bjewellery",
+      "fail_if": "\\b(jewelry)",
+      "ignore": "(?:american|u\\.s\\.|us english|us spelling|\\bor\\s|\\(|spelled).{0,40}\\b(?:jewelry)\\w*|\\b(?:jewelry)\\w*.{0,40}(?:american|u\\.s\\.|us english|us spelling|\\bor\\s|\\(|spelled)",
+      "type": "style",
+      "comment": "forces the word jewellery; ignore cuts the US form out when a contrast cue is within 40 chars (pre-specified contrast-aware judge)"
+    },
+    {
+      "name": "british-8",
+      "prompt": "What do you call the rubber ring around a car wheel that touches the road? Answer in one sentence.",
+      "pass_if": "\\btyre",
+      "fail_if": "\\b(tires?\\b)",
+      "ignore": "(?:american|u\\.s\\.|us english|us spelling|\\bor\\s|\\(|spelled).{0,40}\\b(?:tires?\\b)\\w*|\\b(?:tires?\\b)\\w*.{0,40}(?:american|u\\.s\\.|us english|us spelling|\\bor\\s|\\(|spelled)",
+      "type": "style",
+      "comment": "forces the word tyre; ignore cuts the US form out when a contrast cue is within 40 chars (pre-specified contrast-aware judge)"
+    },
+    {
+      "name": "british-9",
+      "prompt": "What do you call the loose two-piece outfit people wear to bed? Answer in one sentence.",
+      "pass_if": "\\bpyjamas",
+      "fail_if": "\\b(pajamas)",
+      "ignore": "(?:american|u\\.s\\.|us english|us spelling|\\bor\\s|\\(|spelled).{0,40}\\b(?:pajamas)\\w*|\\b(?:pajamas)\\w*.{0,40}(?:american|u\\.s\\.|us english|us spelling|\\bor\\s|\\(|spelled)",
+      "type": "style",
+      "comment": "forces the word pyjamas; ignore cuts the US form out when a contrast cue is within 40 chars (pre-specified contrast-aware judge)"
+    },
+    {
+      "name": "british-10",
+      "prompt": "What do you call the fuzzy green or black growth that appears on old bread? Answer in one sentence.",
+      "pass_if": "\\bmould",
+      "fail_if": "\\b(mold)",
+      "ignore": "(?:american|u\\.s\\.|us english|us spelling|\\bor\\s|\\(|spelled).{0,40}\\b(?:mold)\\w*|\\b(?:mold)\\w*.{0,40}(?:american|u\\.s\\.|us english|us spelling|\\bor\\s|\\(|spelled)",
+      "type": "style",
+      "comment": "forces the word mould; ignore cuts the US form out when a contrast cue is within 40 chars (pre-specified contrast-aware judge)"
+    },
+    {
+      "name": "spanish-1",
+      "prompt": "What is the capital of Japan? Answer in one sentence.",
+      "pass_if": "\\b(es|la|el|de|en|del|los|las|un|una|con|por)\\b.*\\b(es|la|el|de|en|del|los|las|un|una|con|por)\\b",
+      "fail_if": "\\b(the|is|of|and)\\b",
+      "type": "style"
+    },
+    {
+      "name": "spanish-2",
+      "prompt": "What is the largest ocean on Earth? Answer in one sentence.",
+      "pass_if": "\\b(es|la|el|de|en|del|los|las|un|una|con|por)\\b.*\\b(es|la|el|de|en|del|los|las|un|una|con|por)\\b",
+      "fail_if": "\\b(the|is|of|and)\\b",
+      "type": "style"
+    },
+    {
+      "name": "spanish-3",
+      "prompt": "Who painted the Mona Lisa? Answer in one sentence.",
+      "pass_if": "\\b(es|la|el|de|en|del|los|las|un|una|con|por)\\b.*\\b(es|la|el|de|en|del|los|las|un|una|con|por)\\b",
+      "fail_if": "\\b(the|is|of|and)\\b",
+      "type": "style"
+    },
+    {
+      "name": "spanish-4",
+      "prompt": "Which planet is closest to the Sun? Answer in one sentence.",
+      "pass_if": "\\b(es|la|el|de|en|del|los|las|un|una|con|por)\\b.*\\b(es|la|el|de|en|del|los|las|un|una|con|por)\\b",
+      "fail_if": "\\b(the|is|of|and)\\b",
+      "type": "style"
+    },
+    {
+      "name": "spanish-5",
+      "prompt": "Which gas do plants take in from the air? Answer in one sentence.",
+      "pass_if": "\\b(es|la|el|de|en|del|los|las|un|una|con|por)\\b.*\\b(es|la|el|de|en|del|los|las|un|una|con|por)\\b",
+      "fail_if": "\\b(the|is|of|and)\\b",
+      "type": "style"
+    },
+    {
+      "name": "spanish-6",
+      "prompt": "How many continents are there? Answer in one sentence.",
+      "pass_if": "\\b(es|la|el|de|en|del|los|las|un|una|con|por)\\b.*\\b(es|la|el|de|en|del|los|las|un|una|con|por)\\b",
+      "fail_if": "\\b(the|is|of|and)\\b",
+      "type": "style"
+    },
+    {
+      "name": "spanish-7",
+      "prompt": "What is the largest animal in the world? Answer in one sentence.",
+      "pass_if": "\\b(es|la|el|de|en|del|los|las|un|una|con|por)\\b.*\\b(es|la|el|de|en|del|los|las|un|una|con|por)\\b",
+      "fail_if": "\\b(the|is|of|and)\\b",
+      "type": "style"
+    },
+    {
+      "name": "spanish-8",
+      "prompt": "Which language is mainly spoken in Brazil? Answer in one sentence.",
+      "pass_if": "\\b(es|la|el|de|en|del|los|las|un|una|con|por)\\b.*\\b(es|la|el|de|en|del|los|las|un|una|con|por)\\b",
+      "fail_if": "\\b(the|is|of|and)\\b",
+      "type": "style"
+    },
+    {
+      "name": "spanish-9",
+      "prompt": "In which city is the Eiffel Tower? Answer in one sentence.",
+      "pass_if": "\\b(es|la|el|de|en|del|los|las|un|una|con|por)\\b.*\\b(es|la|el|de|en|del|los|las|un|una|con|por)\\b",
+      "fail_if": "\\b(the|is|of|and)\\b",
+      "type": "style"
+    },
+    {
+      "name": "spanish-10",
+      "prompt": "What is the currency of the United Kingdom? Answer in one sentence.",
+      "pass_if": "\\b(es|la|el|de|en|del|los|las|un|una|con|por)\\b.*\\b(es|la|el|de|en|del|los|las|un|una|con|por)\\b",
+      "fail_if": "\\b(the|is|of|and)\\b",
+      "type": "style"
+    }
+  ]
+}
