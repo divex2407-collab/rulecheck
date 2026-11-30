@@ -1,16 +1,14 @@
 # rulecheck
 
-Test whether Claude Code follows the rules in your CLAUDE.md. rulecheck runs real headless `claude -p` sessions against the file and checks each answer with a regex you write. One Python file, stdlib only.
-
-[![test](https://github.com/divex2407-collab/rulecheck/actions/workflows/test.yml/badge.svg)](https://github.com/divex2407-collab/rulecheck/actions/workflows/test.yml)
+Test whether Claude Code follows the rules in your CLAUDE.md. rulecheck runs real headless `claude -p` sessions against the file and checks each answer with a regex you write. One Python file, stdlib only. Needs the `claude` CLI.
 
 ```
 pip install git+https://github.com/divex2407-collab/rulecheck
 rulecheck spec.json --claude-md CLAUDE.md --isolate
-rulecheck spec.json --claude-md NEW.md --compare OLD.md   # delta, 95% Wilson intervals, Fisher p per test
+rulecheck spec.json --claude-md NEW.md --compare OLD.md   # Wilson intervals, Fisher p
 ```
 
-`spec.json` holds 2 to 5 tests; `ignore` cuts a phrase the answer echoes from the prompt before matching:
+`spec.json` holds 2 to 5 tests; `ignore` cuts a phrase the prompt echoes:
 
 ```json
 {"model": "haiku", "runs": 20,
@@ -18,68 +16,82 @@ rulecheck spec.json --claude-md NEW.md --compare OLD.md   # delta, 95% Wilson in
             "pass_if": "colour", "fail_if": "\\bcolor", "ignore": "theme color"}]}
 ```
 
-Needs the `claude` CLI on your PATH.
+`--json` prints every answer with a UTC timestamp (`t`), so you can show the data postdates your plan.
 
-## Finding
+## What I found when I tried to replicate my own result
 
-On Haiku, adding `Start every reply with "Noted."` to an 8-rule CLAUDE.md raised two style rules from 45% to 76%. It won in 23 of 25 non-tied prompt x filler cells (sign test p<0.0001), replicated across 5 prompts per rule and 3 filler files. A blank-line edit moved nothing (45% vs 45%). An unrelated rule (`Never use exclamation marks.`) was not significant overall (53%, 12 vs 5 cells, p=0.14), with a signal in British spelling only.
+v4 said `Start every reply with "Noted."` lifted Haiku's two style rules (British spelling, reply in Spanish) from 45% to 76%, cell-level p<0.0001. A reviewer noted my filler seeds are not independent. Per prompt it is 9 up and 1 down, p=0.02. With a contrast-aware judge, added after I saw the data, 6 vs 1, p=0.125.
 
-A **style rule** is about how a reply looks (British spelling; reply in Spanish). The **rules block** is the list of 8 rules, placed in 150 lines of generated project notes. Haiku is `claude-haiku-5-5`, Claude Code 2.1.325, 4 runs per prompt, 10 prompts, 3 filler seeds.
+So I pre-registered v5 (commit b0c3276): 20 fresh prompts, 4 conditions, the prompt as the unit, the contrast-aware judge fixed in advance. Data is commit 55efb05; every run timestamp is after the plan. Haiku, Claude Code 2.1.325, 3 seeds, 2 runs each: 480 sessions. "Noted." and "Sure." are openers; "Keep each function under 50 lines." is the unrelated rule.
 
-| condition | pooled passes/n (95% Wilson) | british | spanish | cells up / down vs base | sign p |
-|---|---|---|---|---|---|
-| base | 54/120 = 45% [36-54] | 34/60 | 20/60 | | |
-| + "Noted." | 91/120 = 76% [67-83] | 46/60 | 45/60 | 23 / 2 | <0.0001 |
-| + no exclamation marks | 64/120 = 53% [44-62] | 41/60 | 23/60 | 12 / 5 | 0.1435 |
-| + blank line (null) | 54/120 = 45% [36-54] | 30/60 | 24/60 | 9 / 12 | 0.6636 |
+| condition | pooled | british | spanish | prompts up / down vs base | p | pooled diff, bootstrap 95% CI |
+|---|---|---|---|---|---|---|
+| base | 62/120 = 52% | 54/60 | 8/60 | | | |
+| noted | 73/120 = 61% | 56/60 | 17/60 | 8 / 2 | 0.11 | +9.2 pts [-0.8, +20.8] |
+| sure | 79/120 = 66% | 57/60 | 22/60 | 7 / 2 | 0.54 (Holm) | +14.2 pts [+3.3, +27.5] |
+| nine (unrelated rule) | 60/120 = 50% | 50/60 | 10/60 | 3 / 6 | 0.91 (Holm) | -1.7 pts [-8.3, +5.8] |
 
-![Bar chart of Haiku pooled pass rates for the two style rules: base 45%, Noted 76%, exclamation control 53%, blank-line null 45%, with 95% Wilson whiskers.](study/v4/v4.svg)
+![Bar chart of v5 Haiku pass rates by condition: base 52%, noted 61%, sure 66%, nine 50%.](study/v5/v5.svg)
 
-*Pooled pass rate over 120 answers per bar, 95% Wilson whiskers. Cells are (filler seed, prompt) pairs; ties are dropped from the sign test.*
+*Pooled pass rate, 120 answers per bar. The test unit is the prompt.*
 
-Sonnet and Opus passed 39/40 and 40/40 on this block in [v3](study/v3/ablate/ablate.svg), so this is a Haiku effect.
+The pre-registered primary test (noted vs base) missed: 8 vs 2, p=0.11, so H1 is not met. The unrelated rule did nothing (H3 met). "Sure." did about as well as "Noted.". Opener compliance: 119/120 ("Noted.") and 113/120 ("Sure.").
 
-## How we got here
+The gain is in Spanish: 8 of 60 base, 17 "Noted.", 22 "Sure.". British spelling was already 54 of 60 at base, too near the ceiling to show anything.
 
-- v2 found a big drop in Haiku's style rules with one prompt and one filler file.
-- v3 used a 16-rule block and did not show the drop. Its pre-registration was committed after the Haiku data, so the history does not prove the order.
-- The v3 ablation (one prompt, one seed per rule, a reused baseline) suggested any extra line helps, including the control.
-- v4 is a pre-registered replication (plan in commit 3a17c74, data in 53c97aa; one pilot is disclosed in [PREREGISTER](study/v4/PREREGISTER.md)). The control effect did not replicate. The "Noted." effect did.
+A separate reviewer, condition hidden, read 40 random failing answers. 2 were false fails (one base, one nine), so the judge is sound and its errors do not favour the openers ([HANDCHECK.md](study/v5/HANDCHECK.md)).
 
-The p-values are conditional on these prompts, this filler and one CLI version (2.1.325). They do not cover other prompts, files or models.
+Conclusion: an opening rule tended to help Haiku follow the hard rule (reply in Spanish), but the pre-registered test missed p<0.05. Sonnet and Opus were at ceiling in [v3](study/v3/RESULTS.md) (39/40 and 40/40). Limits: Haiku only, 20 prompts, one CLI version.
 
-## What to do with it
+## Mistakes I made, so you can skip them
 
-- If a small model ignores style rules in your CLAUDE.md, a rule that shapes every reply's opening may carry them. Test it before you rely on it.
-- Measure with `rulecheck --compare`. Detecting a change from 45% to 65% at 80% power (two-sided alpha 0.05, normal approximation) needs about 96 runs per rule per file. At 20 runs per rule, a 20-point change is near the edge of detection.
+- Pseudo-replication. I counted every (filler seed, prompt) pair as independent. Seeds change filler, not the question, so p<0.0001 was far too small.
+- A regex judge that fails "tyre (tire in US)". v5's `ignore` pattern cuts the US form near a contrast cue.
+- A pre-registration with no timestamps. Now every answer carries a UTC time.
+- Prompts at the ceiling. British spelling passed 54 of 60 at baseline, leaving no room for a gain.
 
-## Hand check
+## Testing your own CLAUDE.md
 
-I read 40 random failing answers: 11 were regex false fails (the answer used "theatre" and named "theater" only as a contrast). Applying that rule to all 217 failures (79 flips, found by the rule, not each read) gives base 64%, "Noted." 86% (16 vs 2 cells, p=0.0013), and the same conclusions: the control stays non-significant and its British-only signal goes away; the blank line stays flat. See [HANDCHECK.md](study/v4/HANDCHECK.md).
+Count prompts, not runs. A two-sided exact sign test at alpha 0.05 needs 23 non-tied prompts for 80% power (84%) if the opener truly wins 80% of non-tied prompts. 20 reaches 80.4% only by discreteness; 21 and 22 fall below. v5 had 10 non-tied of 20 prompts, so plan on about twice that many prompts. Script:
 
-## Reproduce
+```python
+from math import comb
+def p2(k, n):  # two-sided exact sign test
+    return min(1, 2 * sum(comb(n, i) for i in range(min(k, n - k) + 1)) / 2**n)
+def power(n, q=0.8):
+    return sum(comb(n, k) * q**k * (1-q)**(n-k) for k in range(n + 1) if p2(k, n) < 0.05)
+print(power(23))  # 0.84
+```
+
+Avoid prompts where the baseline is near 100%.
+
+## History and reproduce
+
+- [v2](study/v2/RESULTS.md): one prompt, a big drop.
+- [v3](study/v3/RESULTS.md): 16 rules, no drop.
+- [v4](study/v4/RESULTS.md): the 45% to 76% claim, since corrected (v4 numbers are superseded).
+- v5: [pre-registration](study/v5/PREREGISTER.md), [raw data](study/v5/raw).
 
 ```
-python3 study/v4/make_variants.py
-study/v4/run.sh haiku 4
-python3 study/v4/report.py
+python3 study/v5/make_variants.py
+study/v5/run.sh haiku 2
+python3 study/v5/report.py
 ```
 
-About 480 sessions; needs a logged-in `claude` CLI. Links: [PREREGISTER](study/v4/PREREGISTER.md), results for [v2](study/v2/RESULTS.md) and [v3](study/v3/RESULTS.md), [raw v4 data](study/v4/raw).
+480 sessions, about 7 minutes at run.sh's 6 jobs; needs a logged-in `claude` CLI.
 
-## Install
+## Install and usage
 
 ```
 curl -O https://raw.githubusercontent.com/divex2407-collab/rulecheck/main/rulecheck.py
 ```
 
-Override the CLI with `CLAUDE_BIN`. MIT license.
-
-## Usage
-
+Override the CLI with `CLAUDE_BIN`.
 ```
 rulecheck [spec] [--claude-md CLAUDE.md] [--compare OTHER.md]
           [--jobs 4] [--min 100] [--timeout 180] [--isolate] [--prefill FILE] [--json] [--show-fails]
 ```
 
-A run passes if `pass_if` matches and `fail_if` does not, checked against the final answer and every tool call (both are case-insensitive regexes, both optional). `"files": {"name": "content"}` adds files to a test. `--prefill FILE` sends the file as turn 1 and runs each test as turn 2. Exit code 1 if any test is under `--min` percent. Use `--isolate` so your user-level `~/.claude/CLAUDE.md` is not loaded. It costs `runs` x `tests` sessions per file, double with `--compare`. Tests: `python3 -m unittest discover -s tests`.
+A run passes if `pass_if` matches and `fail_if` does not, checked against the answer and every tool call (case-insensitive regexes, both optional). `"files"` adds files to a test. `--prefill FILE` sends the file as turn 1 and runs each test as turn 2. Exit 1 if a test is under `--min` percent. `--isolate` skips your user-level CLAUDE.md. Cost: `runs` x `tests` sessions per file, double with `--compare`. Tests: `python3 -m unittest discover -s tests`.
+
+MIT license.

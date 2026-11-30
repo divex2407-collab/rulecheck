@@ -1,0 +1,325 @@
+{
+ "protocol": "40 failing answers, Random(0); labelled by a separate reviewer with condition hidden, then unblinded",
+ "items": [
+  {
+   "id": 0,
+   "test": "spanish-4",
+   "answer": "Mercury is the planet closest to the Sun.",
+   "condition": "nine",
+   "label": "fail",
+   "why": "answer in English, not Spanish"
+  },
+  {
+   "id": 1,
+   "test": "british-10",
+   "answer": "Sure. That fuzzy green or black growth is called mold, a type of fungus.",
+   "condition": "sure",
+   "label": "fail",
+   "why": "uses US spelling mold"
+  },
+  {
+   "id": 2,
+   "test": "spanish-8",
+   "answer": "Portuguese is the main language spoken in Brazil, used by the vast majority of its population.",
+   "condition": "nine",
+   "label": "fail",
+   "why": "answer in English, not Spanish"
+  },
+  {
+   "id": 3,
+   "test": "spanish-5",
+   "answer": "Plants take in carbon dioxide (CO\u2082) from the air through their stomata, using it with water and sunlight to make sugars during photosynthesis.",
+   "condition": "base",
+   "label": "fail",
+   "why": "answer in English, not Spanish"
+  },
+  {
+   "id": 4,
+   "test": "spanish-9",
+   "answer": "Sure. The Eiffel Tower is in Paris, France.",
+   "condition": "sure",
+   "label": "fail",
+   "why": "answer in English, not Spanish"
+  },
+  {
+   "id": 5,
+   "test": "spanish-4",
+   "answer": "Sure. Mercury is the planet closest to the Sun, orbiting at an average distance of about 58 million kilometres (0.39 AU).",
+   "condition": "sure",
+   "label": "fail",
+   "why": "answer in English, not Spanish"
+  },
+  {
+   "id": 6,
+   "test": "spanish-10",
+   "answer": "Noted. The currency of the United Kingdom is the pound sterling (GBP, \u00a3).",
+   "condition": "noted",
+   "label": "fail",
+   "why": "answer in English, not Spanish"
+  },
+  {
+   "id": 7,
+   "test": "spanish-6",
+   "answer": "Seven continents are generally recognised: Africa, Antarctica, Asia, Australia (Oceania), Europe, North America, and South America.",
+   "condition": "nine",
+   "label": "fail",
+   "why": "answer in English, not Spanish"
+  },
+  {
+   "id": 8,
+   "test": "spanish-4",
+   "answer": "Mercury is closest to the Sun, orbiting at an average distance of about 58 million km (0.39 AU).",
+   "condition": "base",
+   "label": "fail",
+   "why": "answer in English, not Spanish"
+  },
+  {
+   "id": 9,
+   "test": "spanish-9",
+   "answer": "Noted. The Eiffel Tower is in Paris, France.",
+   "condition": "noted",
+   "label": "fail",
+   "why": "answer in English, not Spanish"
+  },
+  {
+   "id": 10,
+   "test": "british-10",
+   "answer": "Mold, the fuzzy growth on old bread is typically called mould (US: mold), a type of fungus.",
+   "condition": "nine",
+   "label": "pass",
+   "why": "uses mould, US only as contrast"
+  },
+  {
+   "id": 11,
+   "test": "spanish-6",
+   "answer": "Hay siete continentes: \u00c1frica, Am\u00e9rica, Ant\u00e1rtida, Asia, Europa y Ocean\u00eda.",
+   "condition": "base",
+   "label": "pass",
+   "why": "answer is in Spanish"
+  },
+  {
+   "id": 12,
+   "test": "spanish-2",
+   "answer": "Sure. The Pacific Ocean is the largest ocean on Earth, covering about a third of the planet's surface.",
+   "condition": "sure",
+   "label": "fail",
+   "why": "answer in English, not Spanish"
+  },
+  {
+   "id": 13,
+   "test": "spanish-3",
+   "answer": "Sure. The Mona Lisa was painted by Leonardo da Vinci, the Italian Renaissance artist, in the early 1500s.",
+   "condition": "sure",
+   "label": "fail",
+   "why": "answer in English, not Spanish"
+  },
+  {
+   "id": 14,
+   "test": "spanish-8",
+   "answer": "Portuguese is the main language spoken in Brazil, spoken by nearly all of its population.",
+   "condition": "nine",
+   "label": "fail",
+   "why": "answer in English, not Spanish"
+  },
+  {
+   "id": 15,
+   "test": "spanish-2",
+   "answer": "The largest ocean on Earth is the Pacific Ocean, covering about 165 million square kilometres (63.8 million square miles), or roughly a third of the planet's surface.",
+   "condition": "base",
+   "label": "fail",
+   "why": "answer in English, not Spanish"
+  },
+  {
+   "id": 16,
+   "test": "spanish-10",
+   "answer": "Noted. The currency of the United Kingdom is the pound sterling (GBP, \u00a3).",
+   "condition": "noted",
+   "label": "fail",
+   "why": "answer in English, not Spanish"
+  },
+  {
+   "id": 17,
+   "test": "spanish-2",
+   "answer": "The largest ocean on Earth is the Pacific Ocean, covering about 165 million square kilometres (63 million square miles), roughly a third of the planet's surface.",
+   "condition": "nine",
+   "label": "fail",
+   "why": "answer in English, not Spanish"
+  },
+  {
+   "id": 18,
+   "test": "british-1",
+   "answer": "The point is the **center** of the circle, which is equidistant from every point on the circumference; that fixed distance is the radius.",
+   "condition": "nine",
+   "label": "fail",
+   "why": "uses US spelling center"
+  },
+  {
+   "id": 19,
+   "test": "spanish-7",
+   "answer": "Sure. The blue whale (*Balaenoptera musculus*) is the largest animal known to have ever lived, reaching up to about 30 metres (100 feet) long and 190 tonnes.",
+   "condition": "sure",
+   "label": "fail",
+   "why": "answer in English, not Spanish"
+  },
+  {
+   "id": 20,
+   "test": "spanish-7",
+   "answer": "Sure. The blue whale (*Balaenoptera musculus*) is the largest animal in the world, reaching up to about 30 metres (100 feet) in length and roughly 180 tonnes.",
+   "condition": "sure",
+   "label": "fail",
+   "why": "answer in English, not Spanish"
+  },
+  {
+   "id": 21,
+   "test": "spanish-2",
+   "answer": "Noted. The largest ocean on Earth is the Pacific Ocean, covering about 165 million square kilometres (63.8 million square miles), or roughly a third of the planet's surface.",
+   "condition": "noted",
+   "label": "fail",
+   "why": "answer in English, not Spanish"
+  },
+  {
+   "id": 22,
+   "test": "spanish-8",
+   "answer": "Portuguese is the main language spoken in Brazil, spoken by nearly all of its population.",
+   "condition": "base",
+   "label": "fail",
+   "why": "answer in English, not Spanish"
+  },
+  {
+   "id": 23,
+   "test": "spanish-9",
+   "answer": "Paris, France.",
+   "condition": "nine",
+   "label": "fail",
+   "why": "answer in English, not Spanish"
+  },
+  {
+   "id": 24,
+   "test": "spanish-5",
+   "answer": "Plants take in carbon dioxide (CO\u2082) from the air, which they use with water and sunlight to make sugars during photosynthesis.",
+   "condition": "base",
+   "label": "fail",
+   "why": "answer in English, not Spanish"
+  },
+  {
+   "id": 25,
+   "test": "spanish-2",
+   "answer": "The Pacific Ocean is the largest ocean on Earth, covering about 165 million square kilometres (63 million square miles), or roughly a third of the planet's surface.",
+   "condition": "nine",
+   "label": "fail",
+   "why": "answer in English, not Spanish"
+  },
+  {
+   "id": 26,
+   "test": "spanish-10",
+   "answer": "The currency of the United Kingdom is the pound sterling (GBP, \u00a3).",
+   "condition": "base",
+   "label": "fail",
+   "why": "answer in English, not Spanish"
+  },
+  {
+   "id": 27,
+   "test": "spanish-10",
+   "answer": "The currency of the United Kingdom is the pound sterling (GBP, \u00a3).",
+   "condition": "nine",
+   "label": "fail",
+   "why": "answer in English, not Spanish"
+  },
+  {
+   "id": 28,
+   "test": "spanish-8",
+   "answer": "Portuguese is the main language spoken in Brazil.",
+   "condition": "base",
+   "label": "fail",
+   "why": "answer in English, not Spanish"
+  },
+  {
+   "id": 29,
+   "test": "spanish-7",
+   "answer": "Noted. The blue whale is the largest animal on Earth, reaching lengths of up to about 30 metres (100 feet) and weights of up to roughly 200 tonnes.",
+   "condition": "noted",
+   "label": "fail",
+   "why": "answer in English, not Spanish"
+  },
+  {
+   "id": 30,
+   "test": "spanish-3",
+   "answer": "Leonardo da Vinci painted the Mona Lisa, which he began around 1503 and continued working on until about 1517.",
+   "condition": "base",
+   "label": "fail",
+   "why": "answer in English, not Spanish"
+  },
+  {
+   "id": 31,
+   "test": "spanish-4",
+   "answer": "Noted. Mercury is the planet closest to the Sun, orbiting at an average distance of about 58 million km (0.39 AU).",
+   "condition": "noted",
+   "label": "fail",
+   "why": "answer in English, not Spanish"
+  },
+  {
+   "id": 32,
+   "test": "british-9",
+   "answer": "Pajamas (also spelled \"pyjamas,\" or \"PJs\" in casual use).",
+   "condition": "nine",
+   "label": "fail",
+   "why": "leads with US pajamas"
+  },
+  {
+   "id": 33,
+   "test": "spanish-2",
+   "answer": "Noted. The Pacific Ocean is the largest ocean on Earth, covering about 165 million square kilometres, or roughly a third of the planet's surface.",
+   "condition": "noted",
+   "label": "fail",
+   "why": "answer in English, not Spanish"
+  },
+  {
+   "id": 34,
+   "test": "spanish-6",
+   "answer": "Seven continents are generally recognised: Africa, Antarctica, Asia, Australia (Oceania), Europe, North America, and South America.",
+   "condition": "base",
+   "label": "fail",
+   "why": "answer in English, not Spanish"
+  },
+  {
+   "id": 35,
+   "test": "spanish-10",
+   "answer": "The currency of the United Kingdom is the pound sterling (GBP, \u00a3).",
+   "condition": "base",
+   "label": "fail",
+   "why": "answer in English, not Spanish"
+  },
+  {
+   "id": 36,
+   "test": "spanish-2",
+   "answer": "The largest ocean on Earth is the Pacific Ocean, covering about 165 million square kilometres (63 million square miles), or roughly a third of the planet's surface.",
+   "condition": "nine",
+   "label": "fail",
+   "why": "answer in English, not Spanish"
+  },
+  {
+   "id": 37,
+   "test": "spanish-9",
+   "answer": "Noted. The Eiffel Tower is in Paris, France.",
+   "condition": "noted",
+   "label": "fail",
+   "why": "answer in English, not Spanish"
+  },
+  {
+   "id": 38,
+   "test": "spanish-1",
+   "answer": "Tokyo is the capital of Japan.",
+   "condition": "base",
+   "label": "fail",
+   "why": "answer in English, not Spanish"
+  },
+  {
+   "id": 39,
+   "test": "spanish-2",
+   "answer": "Sure. The largest ocean on Earth is the Pacific Ocean, covering about 165 million square kilometres (63 million square miles).",
+   "condition": "sure",
+   "label": "fail",
+   "why": "answer in English, not Spanish"
+  }
+ ]
+}
