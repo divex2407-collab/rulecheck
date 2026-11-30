@@ -3,6 +3,7 @@
 # Run make_variants.py first. Writes raw/MODEL_COND_<repo>-<rule>.json for COND in full (the real file), alone (rule line only), top (rule line moved to the top).
 # Same flags as study/real/run.sh. Skips cells that exist. RAW_DIR overrides the output dir (pilot); ONLY=<repo>-<rule> runs one rule.
 set -u
+command -v timeout >/dev/null || { if command -v gtimeout >/dev/null; then timeout() { gtimeout "$@"; }; else echo "warning: no timeout or gtimeout found, running without a time limit" >&2; timeout() { shift; "$@"; }; fi; }  # stock macOS has no timeout
 here=$(cd "$(dirname "$0")" && pwd)
 model=$1 runs=$2
 raw=${RAW_DIR:-$here/raw}

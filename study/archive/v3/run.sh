@@ -3,6 +3,7 @@
 # Writes study/archive/v3/raw/MODEL_COND.json (skips cells that exist), with the model IDs seen and `claude --version`.
 # Needs the claude CLI logged in. Always isolated. Run `python3 study/archive/v3/make_variants.py` first if variants/ is missing.
 set -u
+command -v timeout >/dev/null || { if command -v gtimeout >/dev/null; then timeout() { gtimeout "$@"; }; else echo "warning: no timeout or gtimeout found, running without a time limit" >&2; timeout() { shift; "$@"; }; fi; }  # stock macOS has no timeout
 here=$(cd "$(dirname "$0")" && pwd)
 model=$1 runs=$2; shift 2
 mkdir -p "$here/raw"

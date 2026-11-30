@@ -4,6 +4,7 @@
 # abl* use ablate/variants (run make_variants.py first); mixB/mixC use mix/variants. Spec is mix/spec.json (british-spelling, spanish).
 # Needs the claude CLI logged in. Always isolated. No --prefill is ever passed.
 set -u
+command -v timeout >/dev/null || { if command -v gtimeout >/dev/null; then timeout() { gtimeout "$@"; }; else echo "warning: no timeout or gtimeout found, running without a time limit" >&2; timeout() { shift; "$@"; }; fi; }  # stock macOS has no timeout
 here=$(cd "$(dirname "$0")" && pwd)
 model=$1 runs=$2; shift 2
 mkdir -p "$here/raw"

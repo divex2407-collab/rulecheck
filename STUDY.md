@@ -1,5 +1,12 @@
 # Study: does CLAUDE.md placement change rule following?
 
+## In one minute
+
+- Moving a rule to the top does nothing for rules that already pass (16 rules: 1 up, 1 down).
+- It helped the 8 rules picked for failing: 10 of 11 went up (1 down), and the gain held in a clean re-run.
+- Over all 24 rules the effect depends on the judge: regex p=0.0225, Claude judge p=0.21.
+- A CLAUDE.md beat an empty file on most prompts (50 and 47 of 72) and never lost.
+
 Tool: [README.md](README.md). All sessions ran in an empty directory with only the CLAUDE.md, and the prompts were written to tempt each rule. This measures rule following under temptation in a vacuum, not day-to-day work in a real repo.
 
 ## The null: 16 rules not chosen for failing

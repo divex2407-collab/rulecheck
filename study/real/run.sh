@@ -4,6 +4,7 @@
 # with the model IDs seen and `claude --version`; whole answers are kept (--full). Skips cells that exist. Always isolated.
 # RAW_DIR overrides the output dir (dry runs, pilot).
 set -u
+command -v timeout >/dev/null || { if command -v gtimeout >/dev/null; then timeout() { gtimeout "$@"; }; else echo "warning: no timeout or gtimeout found, running without a time limit" >&2; timeout() { shift; "$@"; }; fi; }  # stock macOS has no timeout
 here=$(cd "$(dirname "$0")" && pwd)
 model=$1 runs=$2
 raw=${RAW_DIR:-$here/raw}

@@ -3,6 +3,7 @@
 # Run make_variants.py first. Writes study/archive/v4/raw/MODEL_seedS_COND.json (skips cells that exist), with the model IDs seen
 # and `claude --version`. Cells run interleaved by seed. Always isolated. RAW_DIR overrides the output dir (dry runs).
 set -u
+command -v timeout >/dev/null || { if command -v gtimeout >/dev/null; then timeout() { gtimeout "$@"; }; else echo "warning: no timeout or gtimeout found, running without a time limit" >&2; timeout() { shift; "$@"; }; fi; }  # stock macOS has no timeout
 here=$(cd "$(dirname "$0")" && pwd)
 model=$1 runs=$2
 raw=${RAW_DIR:-$here/raw}

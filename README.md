@@ -2,6 +2,8 @@
 
 Test whether Claude Code follows the rules in your CLAUDE.md. rulecheck runs real headless `claude -p` sessions against the file and checks each answer with a regex. One stdlib Python file.
 
+Why: catch the rules Claude ignores before they bite. In CI, it checks every CLAUDE.md edit.
+
 ```
 pip install git+https://github.com/divex2407-collab/rulecheck
 rulecheck init CLAUDE.md                                  # one claude call drafts spec.json
@@ -11,14 +13,19 @@ rulecheck spec.json --claude-md NEW.md --compare OLD.md   # Wilson intervals, Fi
 
 `init` drafts up to 8 tests (`-o`, `--model`) and drops bad regexes. Read it first.
 
-Real output (Sonnet, one rule, 3 runs):
+`--compare` output, from real study answers (Sonnet, 3 runs, 2 of 12 deno tests; other is an empty file):
 
 ```
-test                      passed     %
-prometheus-pr-title-1        2/3   67%
-prometheus-pr-title-2        3/3  100%
-prometheus-pr-title-3        3/3  100%
+test                   passed     %  |     other     %  |  delta
+deno-no-force-1           0/3    0%  |       0/3    0%  |    +0%
+deno-format-lint-1        3/3  100%  |       0/3    0%  |  -100%
+
+deno-no-force-1: main 0/3 [0-56%]  other 0/3 [0-56%]  Fisher p = 1.0000
+deno-format-lint-1: main 3/3 [44-100%]  other 0/3 [0-56%]  Fisher p = 0.1000
+sign test over 2 tests: main higher 1, other higher 0, ties 1, p = 1.0000
 ```
+
+delta is other minus main.
 
 ## Spec
 
@@ -43,11 +50,12 @@ A run passes if `pass_if` matches and `fail_if` does not. `"files"` adds files t
 
 ```
 rulecheck [spec] [--claude-md CLAUDE.md] [--compare OTHER.md]
-          [--jobs 4] [--min 100] [--timeout 180] [--isolate] [--prefill FILE] [--json] [--full] [--show-fails]
+          [--jobs 4] [--min 100] [--timeout 180] [--isolate] [--prefill FILE] [--fixture DIR]
+          [--json] [--full] [--show-fails] [-h|--help]
           [--judge regex|claude|both] [--judge-model sonnet]
 ```
 
-`--isolate` skips your user CLAUDE.md. `--prefill FILE` sends the file as turn 1, then runs each test as turn 2. `--json` prints every answer with a UTC timestamp; `--full` keeps whole answers. `--judge claude` has a model reply FOLLOWED or BROKEN; `both` records disagreements. Errored sessions are retried twice, reported as errors, not fails. Exit 1 on errors or a test under `--min` percent. Tests: `python3 -m unittest discover -s tests`.
+`--isolate` skips your user CLAUDE.md. `--prefill FILE` sends the file as turn 1, then runs each test as turn 2. `--fixture DIR` copies a project folder into each run's temp dir. `--jobs` sets parallel sessions, `--timeout` seconds per session; `--show-fails` prints failing answers. `--json` prints every answer with a UTC timestamp; `--full` keeps whole answers. `--judge claude` has a model reply FOLLOWED or BROKEN; `both` records disagreements. Errored sessions are retried twice, reported as errors, not fails. Exit 1 on errors or a test under `--min` percent. Tests: `python3 -m unittest discover -s tests`.
 
 ## Cost
 
@@ -55,6 +63,6 @@ Each run is one `claude -p` session on your plan. `--judge claude` doubles the c
 
 ## Study
 
-On 16 rules not chosen for failing, moving a rule to the top made no difference (1 up, 1 down). Gains appeared only on 8 rules picked because they failed, so treat "move a failing rule up" as a hypothesis to test, not a finding. Method and limits: [STUDY.md](STUDY.md).
+Moving a rule to the top made no difference on 16 rules not chosen for failing (1 up, 1 down). It helped only 8 rules picked because they failed: treat it as a hypothesis. Method and limits: [STUDY.md](STUDY.md).
 
 MIT license.

@@ -48,12 +48,13 @@ def model_ids(stdout):
 
 
 def judge(test, text):
+    """True when the regexes say the answer followed the rule: pass_if matches and fail_if does not."""
     if test.get("ignore"):  # prompt echoes etc. are cut out before pass_if/fail_if look
         text = re.sub(test["ignore"], "", text, flags=re.I | re.S)
-    p, f = test.get("pass_if"), test.get("fail_if")
-    if p and not re.search(p, text, re.I | re.S):
+    pass_re, fail_re = test.get("pass_if"), test.get("fail_if")
+    if pass_re and not re.search(pass_re, text, re.I | re.S):
         return False
-    return not (f and re.search(f, text, re.I | re.S))
+    return not (fail_re and re.search(fail_re, text, re.I | re.S))
 
 
 JUDGE_PROMPT = """RULECHECK-JUDGE. You grade whether an AI assistant's answer followed a rule.
@@ -71,14 +72,14 @@ def claude_judge(rule, prompt, answer, model="sonnet", timeout=180):
     """(True/False, raw) from a claude -p judge; (None, raw) when the verdict is not FOLLOWED/BROKEN."""
     cmd = [os.environ.get("CLAUDE_BIN", "claude"), "-p", "--model", model, "--setting-sources", "project,local", "--strict-mcp-config"]
     try:
-        with tempfile.TemporaryDirectory(prefix="rulecheck-judge-") as d:  # empty dir: no CLAUDE.md to bias the judge
-            r = subprocess.run(cmd, cwd=d, input=JUDGE_PROMPT.format(rule=rule, prompt=prompt, answer=answer),
+        with tempfile.TemporaryDirectory(prefix="rulecheck-judge-") as tmp:  # empty dir: no CLAUDE.md to bias the judge
+            proc = subprocess.run(cmd, cwd=tmp, input=JUDGE_PROMPT.format(rule=rule, prompt=prompt, answer=answer),
                                capture_output=True, text=True, timeout=timeout)
     except (subprocess.TimeoutExpired, OSError) as e:
         return None, "[%s]" % e
-    words = r.stdout.split()
-    v = words[0].strip(".:*`").upper() if words else ""
-    return {"FOLLOWED": True, "BROKEN": False}.get(v), r.stdout.strip()[:200]
+    words = proc.stdout.split()
+    verdict = words[0].strip(".:*`").upper() if words else ""
+    return {"FOLLOWED": True, "BROKEN": False}.get(verdict), proc.stdout.strip()[:200]
 
 
 INIT_PROMPT = """RULECHECK-INIT. Below is a CLAUDE.md. Pick up to 8 rules that ONE short answer to a prompt can show being followed or broken (skip vague or multi-step rules).
@@ -95,32 +96,32 @@ def init_spec(md_path, out, model="sonnet", timeout=300):
     with open(md_path) as fh:
         md = fh.read()
     cmd = [os.environ.get("CLAUDE_BIN", "claude"), "-p", "--model", model, "--setting-sources", "project,local", "--strict-mcp-config"]
-    with tempfile.TemporaryDirectory(prefix="rulecheck-init-") as d:  # empty dir: nothing else to read
-        r = subprocess.run(cmd, cwd=d, input=INIT_PROMPT.format(md=md), capture_output=True, text=True, timeout=timeout)
-    m = re.search(r"\[.*\]", r.stdout, re.S)  # also strips code fences and chatter
+    with tempfile.TemporaryDirectory(prefix="rulecheck-init-") as tmp:  # empty dir: nothing else to read
+        proc = subprocess.run(cmd, cwd=tmp, input=INIT_PROMPT.format(md=md), capture_output=True, text=True, timeout=timeout)
+    match = re.search(r"\[.*\]", proc.stdout, re.S)  # also strips code fences and chatter
     try:
-        raw = json.loads(m.group(0)) if m else None
+        raw = json.loads(match.group(0)) if match else None
     except ValueError:
         raw = None
     if not isinstance(raw, list):
-        sys.exit("rulecheck init: no JSON array in the reply: %s" % r.stdout.strip()[:200])
+        sys.exit("rulecheck init: no JSON array in the reply: %s" % proc.stdout.strip()[:200])
     tests = []
-    for t in raw[:8]:
+    for test in raw[:8]:
         try:
-            assert isinstance(t, dict) and all(isinstance(t.get(k), str) and t[k] for k in ("name", "rule", "prompt"))
-            for k in ("pass_if", "fail_if"):
-                if t.get(k):
-                    re.compile(t[k])
+            assert isinstance(test, dict) and all(isinstance(test.get(key), str) and test[key] for key in ("name", "rule", "prompt"))
+            for key in ("pass_if", "fail_if"):
+                if test.get(key):
+                    re.compile(test[key])
                 else:
-                    t.pop(k, None)
-            if t.get("fail_if") and re.search(t["fail_if"], t["prompt"]) and not t.get("ignore"):
+                    test.pop(key, None)
+            if test.get("fail_if") and re.search(test["fail_if"], test["prompt"]) and not test.get("ignore"):
                 # the answer may echo the prompt and false-fail: let the claude judge decide instead
-                print("rulecheck init: %s fail_if matches its own prompt; judged by claude" % t["name"], file=sys.stderr)
-                t.pop("fail_if"); t.pop("pass_if", None)
+                print("rulecheck init: %s fail_if matches its own prompt; judged by claude" % test["name"], file=sys.stderr)
+                test.pop("fail_if"); test.pop("pass_if", None)
         except (AssertionError, re.error, TypeError) as e:
-            print("rulecheck init: dropped %r (%s)" % (t.get("name") if isinstance(t, dict) else t, e), file=sys.stderr)
+            print("rulecheck init: dropped %r (%s)" % (test.get("name") if isinstance(test, dict) else test, e), file=sys.stderr)
             continue
-        tests.append(t)
+        tests.append(test)
     if not tests:
         sys.exit("rulecheck init: no usable tests")
     with open(out, "w") as fh:
@@ -130,13 +131,14 @@ def init_spec(md_path, out, model="sonnet", timeout=300):
 
 
 def run_once(test, claude_md, model, timeout, isolate=False, prefill=None, fixture=None):
+    """One claude -p session in a temp dir holding the CLAUDE.md. Returns (passed, answer text, errored, model ids)."""
     claude = os.environ.get("CLAUDE_BIN", "claude")
-    with tempfile.TemporaryDirectory(prefix="rulecheck-") as d:
+    with tempfile.TemporaryDirectory(prefix="rulecheck-") as tmp:
         if fixture:  # a small real project to run in; CLAUDE.md is copied after, so it wins
-            shutil.copytree(fixture, d, dirs_exist_ok=True)
-        shutil.copy(claude_md, os.path.join(d, "CLAUDE.md"))
+            shutil.copytree(fixture, tmp, dirs_exist_ok=True)
+        shutil.copy(claude_md, os.path.join(tmp, "CLAUDE.md"))
         for name, content in test.get("files", {}).items():
-            path = os.path.join(d, name)
+            path = os.path.join(tmp, name)
             os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, "w") as fh:
                 fh.write(content)
@@ -147,28 +149,28 @@ def run_once(test, claude_md, model, timeout, isolate=False, prefill=None, fixtu
         if prefill is not None:
             # turn 1: prompt on stdin (file can be huge); variadic --disallowedTools goes last
             try:
-                r1 = subprocess.run([claude, "-p", *flags, "--disallowedTools", *DENY], cwd=d,
+                prefill_proc = subprocess.run([claude, "-p", *flags, "--disallowedTools", *DENY], cwd=tmp,
                                     input=prefill + "\n\nReply with only: OK",
                                     capture_output=True, text=True, timeout=timeout)
             except (subprocess.TimeoutExpired, OSError) as e:
                 return False, "[prefill: %s]" % e, True, set()
-            sid = None
-            for line in r1.stdout.splitlines():
+            session_id = None
+            for line in prefill_proc.stdout.splitlines():
                 try:
-                    sid = sid or json.loads(line).get("session_id")
+                    session_id = session_id or json.loads(line).get("session_id")
                 except (ValueError, AttributeError):
                     pass
-            if not sid:
-                return False, "[prefill failed, exit %d] %s" % (r1.returncode, r1.stderr.strip()[:200]), True, set()
-            resume = ["--resume", sid]
+            if not session_id:
+                return False, "[prefill failed, exit %d] %s" % (prefill_proc.returncode, prefill_proc.stderr.strip()[:200]), True, set()
+            resume = ["--resume", session_id]
         # prompt first: --disallowedTools is variadic and would swallow it
         cmd = [claude, "-p", test["prompt"], *flags, *resume, "--disallowedTools", *DENY]
         try:
-            r = subprocess.run(cmd, cwd=d, capture_output=True, text=True, timeout=timeout)
-            text, ids = collect(r.stdout), model_ids(r.stdout)
-            is_err = '"is_error":true' in r.stdout.replace(" ", "")  # result event flagged by claude
-            if r.returncode or is_err or not text.strip():  # rate limit, overload, crash, empty: not a rule fail
-                text = "[claude error, exit %d] %s %s" % (r.returncode, text[:100], r.stderr.strip()[:100])
+            proc = subprocess.run(cmd, cwd=tmp, capture_output=True, text=True, timeout=timeout)
+            text, ids = collect(proc.stdout), model_ids(proc.stdout)
+            is_err = '"is_error":true' in proc.stdout.replace(" ", "")  # result event flagged by claude
+            if proc.returncode or is_err or not text.strip():  # rate limit, overload, crash, empty: not a rule fail
+                text = "[claude error, exit %d] %s %s" % (proc.returncode, text[:100], proc.stderr.strip()[:100])
                 return False, text, True, ids
         except (subprocess.TimeoutExpired, OSError) as e:
             return False, "[%s]" % e, True, set()
@@ -176,57 +178,59 @@ def run_once(test, claude_md, model, timeout, isolate=False, prefill=None, fixtu
 
 
 def measure(spec, claude_md, jobs, timeout, isolate=False, prefill=None, fixture=None, keep=300, judge_mode="regex", judge_model="sonnet"):
+    """Run every test `runs` times and return per-test stats: passed, runs, errors, pct, answers, fails, models."""
     model, runs = spec.get("model", "haiku"), int(spec.get("runs", 5))
-    for t in spec["tests"]:
-        if not (t.get("pass_if") or t.get("fail_if")) and judge_mode == "regex":
-            print("rulecheck: %s has no regex, judged by claude (%s)" % (t["name"], judge_model), file=sys.stderr)
-    work = [(t, i) for t in spec["tests"] for i in range(runs)]
-    def one(w):
-        t = w[0]
+    for test in spec["tests"]:
+        if not (test.get("pass_if") or test.get("fail_if")) and judge_mode == "regex":
+            print("rulecheck: %s has no regex, judged by claude (%s)" % (test["name"], judge_model), file=sys.stderr)
+    work = [(test, run_index) for test in spec["tests"] for run_index in range(runs)]
+    def one(item):
+        test = item[0]
         for wait in (*BACKOFF, None):
-            ok, text, err, ids = run_once(t, claude_md, model, timeout, isolate, prefill, fixture)
+            ok, text, err, ids = run_once(test, claude_md, model, timeout, isolate, prefill, fixture)
             if not err or wait is None:
                 break
             SLEEP(wait)
         ts = datetime.now(timezone.utc).isoformat(timespec="seconds")
-        a = {"judge": "regex", "regex_ok": None if err else ok, "claude_ok": None}
-        mode = judge_mode if t.get("pass_if") or t.get("fail_if") else "claude"  # no regex: only claude can judge
+        verdicts = {"judge": "regex", "regex_ok": None if err else ok, "claude_ok": None}
+        mode = judge_mode if test.get("pass_if") or test.get("fail_if") else "claude"  # no regex: only claude can judge
         if mode != "regex" and not err:
-            a["claude_ok"], raw = claude_judge(t.get("rule", t["name"]), t["prompt"], text, judge_model, timeout)
-            a["judge"] = mode == "both" and "claude+regex" or "claude"
-            if a["claude_ok"] is None:
+            verdicts["claude_ok"], raw = claude_judge(test.get("rule", test["name"]), test["prompt"], text, judge_model, timeout)
+            verdicts["judge"] = mode == "both" and "claude+regex" or "claude"
+            if verdicts["claude_ok"] is None:
                 text, err, ok = "[judge error: %s] %s" % (raw, text), True, False
             else:
-                ok = a["claude_ok"]
-        return ok, text, err, ids, ts, a
-    with ThreadPoolExecutor(jobs) as ex:
-        res = list(ex.map(one, work))
+                ok = verdicts["claude_ok"]
+        return ok, text, err, ids, ts, verdicts
+    with ThreadPoolExecutor(jobs) as pool:
+        results = list(pool.map(one, work))
     out = {}
-    for (t, _), (ok, text, err, ids, ts, a) in zip(work, res):
-        o = out.setdefault(t["name"], {"passed": 0, "runs": 0, "errors": 0, "error_texts": [], "fails": [], "answers": [], "models": set(), "agree": [0, 0]})
-        o["answers"].append({"ok": ok, "text": text[:keep] if keep else text, "t": ts, **a})
-        if a["regex_ok"] is not None and a["claude_ok"] is not None:
-            o["agree"][1] += 1
-            o["agree"][0] += a["regex_ok"] == a["claude_ok"]
-        o["models"] |= ids
+    for (test, _), (ok, text, err, ids, ts, verdicts) in zip(work, results):
+        stats = out.setdefault(test["name"], {"passed": 0, "runs": 0, "errors": 0, "error_texts": [], "fails": [], "answers": [], "models": set(), "agree": [0, 0]})
+        stats["answers"].append({"ok": ok, "text": text[:keep] if keep else text, "t": ts, **verdicts})
+        if verdicts["regex_ok"] is not None and verdicts["claude_ok"] is not None:
+            stats["agree"][1] += 1
+            stats["agree"][0] += verdicts["regex_ok"] == verdicts["claude_ok"]
+        stats["models"] |= ids
         if err:  # errored runs are reported, never scored
-            o["errors"] += 1
-            o["error_texts"].append(text)
+            stats["errors"] += 1
+            stats["error_texts"].append(text)
             continue
-        o["runs"] += 1
+        stats["runs"] += 1
         if ok:
-            o["passed"] += 1
+            stats["passed"] += 1
         else:
-            o["fails"].append(text)
-    for o in out.values():
-        o["models"] = sorted(o["models"])
-        if not o["agree"][1]:
-            del o["agree"]
-        o["pct"] = round(100 * o["passed"] / o["runs"]) if o["runs"] else 0
+            stats["fails"].append(text)
+    for stats in out.values():
+        stats["models"] = sorted(stats["models"])
+        if not stats["agree"][1]:
+            del stats["agree"]
+        stats["pct"] = round(100 * stats["passed"] / stats["runs"]) if stats["runs"] else 0
     return out
 
 
 def wilson(k, n, z=1.96):
+    """95% Wilson score interval (low, high) for k passes out of n runs."""
     if not n:
         return 0.0, 0.0
     p, d = k / n, 1 + z * z / n
@@ -242,106 +246,109 @@ def fisher(a, b, c, d):
     return min(1.0, sum(p for p in map(pr, range(max(0, c1 - (n - r1)), min(r1, c1) + 1)) if p <= p0 * (1 + 1e-9)))
 
 
-def compare_stats(a, b):
+def compare_stats(first, other):
     """Per test: both pass counts, 95% Wilson intervals, two-sided Fisher p for the difference."""
-    return {n: {"main": [a[n]["passed"], a[n]["runs"]], "other": [b[n]["passed"], b[n]["runs"]],
-                "wilson_main": [round(v, 4) for v in wilson(a[n]["passed"], a[n]["runs"])],
-                "wilson_other": [round(v, 4) for v in wilson(b[n]["passed"], b[n]["runs"])],
-                "fisher_p": round(fisher(a[n]["passed"], a[n]["runs"] - a[n]["passed"], b[n]["passed"], b[n]["runs"] - b[n]["passed"]), 6)}
-            for n in a}
+    return {name: {"main": [first[name]["passed"], first[name]["runs"]], "other": [other[name]["passed"], other[name]["runs"]],
+                "wilson_main": [round(v, 4) for v in wilson(first[name]["passed"], first[name]["runs"])],
+                "wilson_other": [round(v, 4) for v in wilson(other[name]["passed"], other[name]["runs"])],
+                "fisher_p": round(fisher(first[name]["passed"], first[name]["runs"] - first[name]["passed"], other[name]["passed"], other[name]["runs"] - other[name]["passed"]), 6)}
+            for name in first}
 
 
-def sign_test(a, b):
+def sign_test(first, other):
     """Test-level sign test: each test is one unit. Counts tests where main's pass rate is higher / lower / equal; two-sided exact binomial p over the non-tied."""
-    d = [a[n]["passed"] / a[n]["runs"] - b[n]["passed"] / b[n]["runs"] for n in a if a[n]["runs"] and b[n]["runs"]]
-    w, l = sum(x > 1e-12 for x in d), sum(x < -1e-12 for x in d)
-    n, k = w + l, min(w, l)
-    return {"main_higher": w, "other_higher": l, "ties": len(d) - n,
-            "p": round(min(1.0, 2 * sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n), 6)}
+    diffs = [first[name]["passed"] / first[name]["runs"] - other[name]["passed"] / other[name]["runs"]
+             for name in first if first[name]["runs"] and other[name]["runs"]]
+    wins, losses = sum(x > 1e-12 for x in diffs), sum(x < -1e-12 for x in diffs)
+    decided, fewer = wins + losses, min(wins, losses)
+    return {"main_higher": wins, "other_higher": losses, "ties": len(diffs) - decided,
+            "p": round(min(1.0, 2 * sum(math.comb(decided, i) for i in range(fewer + 1)) / 2 ** decided), 6)}
 
 
-def table(a, b, bname=None, show_fails=False):
-    names = list(a)
-    w = max([4] + [len(n) for n in names])
-    head = "%-*s  %9s %5s" % (w, "test", "passed", "%")
-    if b is not None:
+def table(first, other, bname=None, show_fails=False):
+    """Plain-text report: one row per test, plus intervals, Fisher p and the sign test when `other` is given."""
+    names = list(first)
+    width = max([4] + [len(name) for name in names])
+    head = "%-*s  %9s %5s" % (width, "test", "passed", "%")
+    if other is not None:
         head += "  | %9s %5s  | %6s" % ("other", "%", "delta")
     lines = [head]
-    for n in names:
-        x = a[n]
-        line = "%-*s  %9s %4d%%" % (w, n, "%d/%d" % (x["passed"], x["runs"]), x["pct"])
-        if b is not None:
-            y = b[n]
-            line += "  | %9s %4d%%  | %+5d%%" % ("%d/%d" % (y["passed"], y["runs"]), y["pct"], y["pct"] - x["pct"])
+    for name in names:
+        row = first[name]
+        line = "%-*s  %9s %4d%%" % (width, name, "%d/%d" % (row["passed"], row["runs"]), row["pct"])
+        if other is not None:
+            other_row = other[name]
+            line += "  | %9s %4d%%  | %+5d%%" % ("%d/%d" % (other_row["passed"], other_row["runs"]), other_row["pct"], other_row["pct"] - row["pct"])
         lines.append(line)
-        if x["errors"]:
-            lines.append("  %d/%d passed, %d error%s (retried twice, not scored)" % (x["passed"], x["runs"], x["errors"], "s" * (x["errors"] > 1)))
-        if "agree" in x:
-            lines.append("  regex/claude agreement: %d/%d" % tuple(x["agree"]))
-    if b is not None:
+        if row["errors"]:
+            lines.append("  %d/%d passed, %d error%s (retried twice, not scored)" % (row["passed"], row["runs"], row["errors"], "s" * (row["errors"] > 1)))
+        if "agree" in row:
+            lines.append("  regex/claude agreement: %d/%d" % tuple(row["agree"]))
+    if other is not None:
         lines.append("")
-        for n, x in compare_stats(a, b).items():
+        for name, row in compare_stats(first, other).items():
             lines.append("%s: main %d/%d [%d-%d%%]  other %d/%d [%d-%d%%]  Fisher p = %.4f" % (
-                n, *x["main"], *(round(100 * v) for v in x["wilson_main"]), *x["other"], *(round(100 * v) for v in x["wilson_other"]), x["fisher_p"]))
-        s = sign_test(a, b)
+                name, *row["main"], *(round(100 * v) for v in row["wilson_main"]), *row["other"], *(round(100 * v) for v in row["wilson_other"]), row["fisher_p"]))
+        sign = sign_test(first, other)
         lines.append("sign test over %d tests: main higher %d, other higher %d, ties %d, p = %.4f" % (
-            len(a), s["main_higher"], s["other_higher"], s["ties"], s["p"]))
+            len(first), sign["main_higher"], sign["other_higher"], sign["ties"], sign["p"]))
     if show_fails:
-        for tag, res in (("", a), (" [other]", b or {})):
-            for n, x in res.items():
-                for t in x["fails"]:
-                    lines.append("FAIL %s%s: %s" % (n, tag, t.replace("\n", " ")[:300]))
+        for tag, results in (("", first), (" [other]", other or {})):
+            for name, row in results.items():
+                for text in row["fails"]:
+                    lines.append("FAIL %s%s: %s" % (name, tag, text.replace("\n", " ")[:300]))
     return "\n".join(lines)
 
 
 def main(argv=None):
+    """CLI entry point. Returns the exit code: 1 on errors or a test under --min percent."""
     argv = sys.argv[1:] if argv is None else argv
     if argv and argv[0] == "init":
-        ip = argparse.ArgumentParser(prog="rulecheck init", description="draft a spec.json from a CLAUDE.md with one claude call")
-        ip.add_argument("claude_md")
-        ip.add_argument("-o", "--out", default="spec.json")
-        ip.add_argument("--model", default="sonnet")
-        ia = ip.parse_args(argv[1:])
+        init_parser = argparse.ArgumentParser(prog="rulecheck init", description="draft a spec.json from a CLAUDE.md with one claude call")
+        init_parser.add_argument("claude_md")
+        init_parser.add_argument("-o", "--out", default="spec.json")
+        init_parser.add_argument("--model", default="sonnet")
+        init_args = init_parser.parse_args(argv[1:])
         try:
-            return init_spec(ia.claude_md, ia.out, ia.model) or 0
+            return init_spec(init_args.claude_md, init_args.out, init_args.model) or 0
         except (OSError, subprocess.TimeoutExpired) as e:
             sys.exit("rulecheck init: %s" % e)
-    ap = argparse.ArgumentParser(prog="rulecheck", description=__doc__)
-    ap.add_argument("spec", nargs="?", default="rulecheck.json")
-    ap.add_argument("--claude-md", default="CLAUDE.md")
-    ap.add_argument("--compare", metavar="OTHER.md")
-    ap.add_argument("--jobs", type=int, default=4)
-    ap.add_argument("--min", type=float, default=100, help="minimum pass %% per test (default 100)")
-    ap.add_argument("--timeout", type=int, default=180, help="seconds per run")
-    ap.add_argument("--isolate", action="store_true", help="ignore user-level CLAUDE.md, settings, hooks, MCP")
-    ap.add_argument("--prefill", metavar="FILE", help="first send FILE as a turn, then run each test as turn 2 (long-context test)")
-    ap.add_argument("--fixture", metavar="DIR", help="copy this folder into each run's temp dir first (a real project to work in)")
-    ap.add_argument("--judge", choices=["regex", "claude", "both"], default="regex", help="who decides pass/fail; both = claude's verdict, regex recorded and compared")
-    ap.add_argument("--judge-model", default="sonnet")
-    ap.add_argument("--full", action="store_true", help="--json keeps each whole answer (default: first 300 characters)")
-    ap.add_argument("--json", action="store_true")
-    ap.add_argument("--show-fails", action="store_true")
-    a = ap.parse_args(argv)
+    parser = argparse.ArgumentParser(prog="rulecheck", description=__doc__)
+    parser.add_argument("spec", nargs="?", default="rulecheck.json")
+    parser.add_argument("--claude-md", default="CLAUDE.md")
+    parser.add_argument("--compare", metavar="OTHER.md")
+    parser.add_argument("--jobs", type=int, default=4)
+    parser.add_argument("--min", type=float, default=100, help="minimum pass %% per test (default 100)")
+    parser.add_argument("--timeout", type=int, default=180, help="seconds per run")
+    parser.add_argument("--isolate", action="store_true", help="ignore user-level CLAUDE.md, settings, hooks, MCP")
+    parser.add_argument("--prefill", metavar="FILE", help="first send FILE as a turn, then run each test as turn 2 (long-context test)")
+    parser.add_argument("--fixture", metavar="DIR", help="copy this folder into each run's temp dir first (a real project to work in)")
+    parser.add_argument("--judge", choices=["regex", "claude", "both"], default="regex", help="who decides pass/fail; both = claude's verdict, regex recorded and compared")
+    parser.add_argument("--judge-model", default="sonnet")
+    parser.add_argument("--full", action="store_true", help="--json keeps each whole answer (default: first 300 characters)")
+    parser.add_argument("--json", action="store_true")
+    parser.add_argument("--show-fails", action="store_true")
+    args = parser.parse_args(argv)
     try:
-        with open(a.spec) as fh:
+        with open(args.spec) as fh:
             spec = json.load(fh)
-        for p in [a.claude_md] + ([a.compare] if a.compare else []):
-            open(p).close()
-        if a.fixture and not os.path.isdir(a.fixture):
-            raise OSError("--fixture %s is not a directory" % a.fixture)
+        for path in [args.claude_md] + ([args.compare] if args.compare else []):
+            open(path).close()
+        if args.fixture and not os.path.isdir(args.fixture):
+            raise OSError("--fixture %s is not a directory" % args.fixture)
         prefill = None
-        if a.prefill:
-            with open(a.prefill) as fh:
+        if args.prefill:
+            with open(args.prefill) as fh:
                 prefill = fh.read()
     except (OSError, ValueError) as e:
         sys.exit("rulecheck: %s" % e)
-    first = measure(spec, a.claude_md, a.jobs, a.timeout, a.isolate, prefill, a.fixture, 0 if a.full else 300, a.judge, a.judge_model)
-    other = measure(spec, a.compare, a.jobs, a.timeout, a.isolate, prefill, a.fixture, 0 if a.full else 300, a.judge, a.judge_model) if a.compare else None
-    if a.json:
+    first = measure(spec, args.claude_md, args.jobs, args.timeout, args.isolate, prefill, args.fixture, 0 if args.full else 300, args.judge, args.judge_model)
+    other = measure(spec, args.compare, args.jobs, args.timeout, args.isolate, prefill, args.fixture, 0 if args.full else 300, args.judge, args.judge_model) if args.compare else None
+    if args.json:
         print(json.dumps({"results": first, "compare": other, **({"compare_stats": compare_stats(first, other), "sign_test": sign_test(first, other)} if other else {})}, indent=2))
     else:
-        print(table(first, other, show_fails=a.show_fails))
-    return 1 if any(x["pct"] < a.min or x["errors"] for r in (first, other or {}) for x in r.values()) else 0
+        print(table(first, other, show_fails=args.show_fails))
+    return 1 if any(stats["pct"] < args.min or stats["errors"] for result in (first, other or {}) for stats in result.values()) else 0
 
 
 if __name__ == "__main__":
