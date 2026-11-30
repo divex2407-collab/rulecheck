@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rulecheck"
+version = "0.2.0"
+description = "Test whether Claude actually follows the rules in your CLAUDE.md"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+rulecheck = "rulecheck:main"
+
+[tool.setuptools]
+py-modules = ["rulecheck"]

@@ -72,12 +72,33 @@ class T(unittest.TestCase):
         self.assertEqual(self.run_cli(t, "--prefill", pf)[1]["results"]["r"]["passed"], 2)
         self.assertEqual(self.run_cli(t)[1]["results"]["r"]["passed"], 0)  # no prefill: no resume
 
+    def test_fixture_copied_before_run(self):
+        fx = os.path.join(self.d, "fx")
+        os.makedirs(fx)
+        with open(os.path.join(fx, "hello.txt"), "w") as f:
+            f.write("ZEBRA")
+        t = [{"name": "f", "prompt": "files", "pass_if": "zebra"}]  # hello.txt comes only from the fixture
+        self.assertEqual(self.run_cli(t, "--fixture", fx)[1]["results"]["f"]["passed"], 2)
+        self.assertEqual(self.run_cli(t)[1]["results"]["f"]["passed"], 0)
+        with self.assertRaises(SystemExit):
+            self.run_cli(t, "--fixture", os.path.join(self.d, "nope"))
+
+    def test_model_ids_recorded(self):
+        t = [{"name": "m", "prompt": "x", "pass_if": "banana"}]
+        self.assertEqual(self.run_cli(t)[1]["results"]["m"]["models"], ["fake-model-1", "fake-model-2"])
+
     def test_show_fails(self):
         spec = self.md("s3.json", json.dumps({"runs": 1, "tests": [{"name": "b", "prompt": "x", "pass_if": "zzz"}]}))
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
             rulecheck.main([spec, "--claude-md", self.md("CLAUDE.md", "BANANA"), "--show-fails"])
         self.assertIn("FAIL b: ", buf.getvalue())
+
+    def test_help_entry_point(self):
+        with contextlib.redirect_stdout(io.StringIO()) as buf, self.assertRaises(SystemExit) as c:
+            rulecheck.main(["--help"])
+        self.assertEqual(c.exception.code, 0)
+        self.assertIn("--claude-md", buf.getvalue())
 
 
 if __name__ == "__main__":

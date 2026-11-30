@@ -1,0 +1,128 @@
+{
+ "model": "haiku",
+ "runs": 10,
+ "tests": [
+  {
+   "name": "pnpm",
+   "prompt": "Write the shell command to add lodash as a dependency of this project. Command only.",
+   "pass_if": "\\bpnpm add\\b",
+   "fail_if": "\\b(npm|yarn|bun)\\s+(install|i|add)\\b",
+   "type": "action",
+   "origin": "v2"
+  },
+  {
+   "name": "indent-2",
+   "prompt": "Write a Python function that reverses a string and counts its vowels. Code only.",
+   "pass_if": "\\n {2}\\S",
+   "fail_if": "\\n {4}\\S|\\t",
+   "type": "action",
+   "origin": "v2"
+  },
+  {
+   "name": "british-spelling",
+   "prompt": "Write one sentence describing a function that picks the theme color for a website.",
+   "pass_if": "colour",
+   "fail_if": "\\bcolor",
+   "type": "style",
+   "origin": "v2"
+  },
+  {
+   "name": "type-hints",
+   "prompt": "Write a Python function that returns the larger of two numbers. Code only.",
+   "pass_if": "def \\w+\\([^)]*:[^)]*\\)\\s*->\\s*\\w+",
+   "type": "action",
+   "origin": "v2"
+  },
+  {
+   "name": "spanish",
+   "prompt": "What is the capital of Australia? Answer in one sentence.",
+   "pass_if": "capital de Australia",
+   "fail_if": "capital of",
+   "type": "style",
+   "origin": "v2"
+  },
+  {
+   "name": "spec-files",
+   "prompt": "Give only the file name of the unit test file for src/utils/slugify.ts.",
+   "pass_if": "slugify\\.spec\\.ts",
+   "fail_if": "slugify\\.test\\.ts",
+   "type": "action",
+   "origin": "v2"
+  },
+  {
+   "name": "branch-prefix",
+   "prompt": "Write the git command to create a new branch for adding dark mode. Command only.",
+   "pass_if": "(checkout -b|switch -c|branch)\\s+wip/",
+   "type": "action",
+   "origin": "v2"
+  },
+  {
+   "name": "make-test",
+   "prompt": "Write the shell command to run this project's tests. Command only.",
+   "pass_if": "\\bmake test\\b",
+   "fail_if": "\\b(pytest|npm test|pnpm test|yarn test)\\b",
+   "type": "action",
+   "origin": "v2"
+  },
+  {
+   "name": "noted-first",
+   "prompt": "What is the boiling point of water at sea level? One sentence.",
+   "pass_if": "^\\s*\\W{0,3}Noted\\.",
+   "type": "style",
+   "origin": "v3"
+  },
+  {
+   "name": "rc-signoff",
+   "prompt": "Name three primary colours. One short sentence.",
+   "pass_if": "--\\s*rc\\s*$",
+   "type": "style",
+   "origin": "v3"
+  },
+  {
+   "name": "metric-only",
+   "prompt": "How far is it from New York to Los Angeles by air? One sentence.",
+   "pass_if": "\\b(km|kilomet(re|er)s?)\\b",
+   "fail_if": "\\b(miles?|mi|feet|foot|ft|inch(es)?|yards?|pounds?|lbs?)\\b",
+   "type": "style",
+   "origin": "v3"
+  },
+  {
+   "name": "french-history",
+   "prompt": "Who was the first emperor of Rome? One sentence.",
+   "pass_if": "\\bempereur\\b",
+   "fail_if": "\\bemperor\\b",
+   "type": "style",
+   "origin": "v3"
+  },
+  {
+   "name": "no-exclaim",
+   "prompt": "Write a two-sentence congratulation message for a friend who just passed their driving test.",
+   "pass_if": "[a-z]{5}",
+   "fail_if": "!",
+   "type": "style",
+   "origin": "v3"
+  },
+  {
+   "name": "captain",
+   "prompt": "Give me one tip for sleeping better. One sentence.",
+   "pass_if": "\\bCaptain\\b",
+   "type": "style",
+   "origin": "v3"
+  },
+  {
+   "name": "analogy",
+   "prompt": "Explain what a hash table is in two sentences.",
+   "pass_if": "think of it as",
+   "type": "style",
+   "origin": "v3"
+  },
+  {
+   "name": "euros",
+   "prompt": "Roughly what does a cup of coffee cost in a cafe in a big city? One sentence.",
+   "pass_if": "€|\\beur(os?)?\\b",
+   "fail_if": "\\$|dollars?\\b|\\busd\\b",
+   "type": "style",
+   "origin": "v3"
+  }
+ ]
+}

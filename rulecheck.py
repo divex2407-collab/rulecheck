@@ -29,6 +29,20 @@ def collect(stdout):
     return "\n".join(parts)
 
 
+def model_ids(stdout):
+    """Exact model IDs the session reported (init event and assistant messages)."""
+    ids = set()
+    for line in stdout.splitlines():
+        try:
+            ev = json.loads(line)
+        except ValueError:
+            continue
+        m = ev.get("model") if ev.get("type") == "system" else (ev.get("message") or {}).get("model")
+        if isinstance(m, str) and not m.startswith("<"):  # "<synthetic>" marks local error messages
+            ids.add(m)
+    return ids
+
+
 def judge(test, text):
     p, f = test.get("pass_if"), test.get("fail_if")
     if p and not re.search(p, text, re.I | re.S):
@@ -36,9 +50,11 @@ def judge(test, text):
     return not (f and re.search(f, text, re.I | re.S))
 
 
-def run_once(test, claude_md, model, timeout, isolate=False, prefill=None):
+def run_once(test, claude_md, model, timeout, isolate=False, prefill=None, fixture=None):
     claude = os.environ.get("CLAUDE_BIN", "claude")
     with tempfile.TemporaryDirectory(prefix="rulecheck-") as d:
+        if fixture:  # a small real project to run in; CLAUDE.md is copied after, so it wins
+            shutil.copytree(fixture, d, dirs_exist_ok=True)
         shutil.copy(claude_md, os.path.join(d, "CLAUDE.md"))
         for name, content in test.get("files", {}).items():
             path = os.path.join(d, name)
@@ -56,7 +72,7 @@ def run_once(test, claude_md, model, timeout, isolate=False, prefill=None):
                                     input=prefill + "\n\nReply with only: OK",
                                     capture_output=True, text=True, timeout=timeout)
             except (subprocess.TimeoutExpired, OSError) as e:
-                return False, "[prefill: %s]" % e, True
+                return False, "[prefill: %s]" % e, True, set()
             sid = None
             for line in r1.stdout.splitlines():
                 try:
@@ -64,37 +80,39 @@ def run_once(test, claude_md, model, timeout, isolate=False, prefill=None):
                 except (ValueError, AttributeError):
                     pass
             if not sid:
-                return False, "[prefill failed, exit %d] %s" % (r1.returncode, r1.stderr.strip()[:200]), True
+                return False, "[prefill failed, exit %d] %s" % (r1.returncode, r1.stderr.strip()[:200]), True, set()
             resume = ["--resume", sid]
         # prompt first: --disallowedTools is variadic and would swallow it
         cmd = [claude, "-p", test["prompt"], *flags, *resume, "--disallowedTools", *DENY]
         try:
             r = subprocess.run(cmd, cwd=d, capture_output=True, text=True, timeout=timeout)
-            text = collect(r.stdout)
+            text, ids = collect(r.stdout), model_ids(r.stdout)
             if r.returncode and not text:
                 text = "[claude exited %d] %s" % (r.returncode, r.stderr.strip()[:200])
-                return False, text, True
+                return False, text, True, ids
         except (subprocess.TimeoutExpired, OSError) as e:
-            return False, "[%s]" % e, True
-    return judge(test, text), text, False
+            return False, "[%s]" % e, True, set()
+    return judge(test, text), text, False, ids
 
 
-def measure(spec, claude_md, jobs, timeout, isolate=False, prefill=None):
+def measure(spec, claude_md, jobs, timeout, isolate=False, prefill=None, fixture=None):
     model, runs = spec.get("model", "haiku"), int(spec.get("runs", 5))
     work = [(t, i) for t in spec["tests"] for i in range(runs)]
     with ThreadPoolExecutor(jobs) as ex:
-        res = list(ex.map(lambda w: run_once(w[0], claude_md, model, timeout, isolate, prefill), work))
+        res = list(ex.map(lambda w: run_once(w[0], claude_md, model, timeout, isolate, prefill, fixture), work))
     out = {}
-    for (t, _), (ok, text, err) in zip(work, res):
-        o = out.setdefault(t["name"], {"passed": 0, "runs": 0, "errors": 0, "fails": [], "answers": []})
+    for (t, _), (ok, text, err, ids) in zip(work, res):
+        o = out.setdefault(t["name"], {"passed": 0, "runs": 0, "errors": 0, "fails": [], "answers": [], "models": set()})
         o["answers"].append({"ok": ok, "text": text[:300]})
         o["runs"] += 1
+        o["models"] |= ids
         o["errors"] += err
         if ok:
             o["passed"] += 1
         else:
             o["fails"].append(text)
     for o in out.values():
+        o["models"] = sorted(o["models"])
         o["pct"] = round(100 * o["passed"] / o["runs"]) if o["runs"] else 0
     return out
 
@@ -133,6 +151,7 @@ def main(argv=None):
     ap.add_argument("--timeout", type=int, default=180, help="seconds per run")
     ap.add_argument("--isolate", action="store_true", help="ignore user-level CLAUDE.md, settings, hooks, MCP")
     ap.add_argument("--prefill", metavar="FILE", help="first send FILE as a turn, then run each test as turn 2 (long-context test)")
+    ap.add_argument("--fixture", metavar="DIR", help="copy this folder into each run's temp dir first (a real project to work in)")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--show-fails", action="store_true")
     a = ap.parse_args(argv)
@@ -141,14 +160,16 @@ def main(argv=None):
             spec = json.load(fh)
         for p in [a.claude_md] + ([a.compare] if a.compare else []):
             open(p).close()
+        if a.fixture and not os.path.isdir(a.fixture):
+            raise OSError("--fixture %s is not a directory" % a.fixture)
         prefill = None
         if a.prefill:
             with open(a.prefill) as fh:
                 prefill = fh.read()
     except (OSError, ValueError) as e:
         sys.exit("rulecheck: %s" % e)
-    first = measure(spec, a.claude_md, a.jobs, a.timeout, a.isolate, prefill)
-    other = measure(spec, a.compare, a.jobs, a.timeout, a.isolate, prefill) if a.compare else None
+    first = measure(spec, a.claude_md, a.jobs, a.timeout, a.isolate, prefill, a.fixture)
+    other = measure(spec, a.compare, a.jobs, a.timeout, a.isolate, prefill, a.fixture) if a.compare else None
     if a.json:
         print(json.dumps({"results": first, "compare": other}, indent=2))
     else:

@@ -1,0 +1,105 @@
+import json, os, sys, tempfile, unittest, io, contextlib
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+import rulecheck
+
+FAKE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fake_claude.py")
+
+
+class T(unittest.TestCase):
+    def setUp(self):
+        self.d = tempfile.mkdtemp()
+        os.environ["CLAUDE_BIN"] = FAKE
+        os.chmod(FAKE, 0o755)
+
+    def md(self, name, text):
+        p = os.path.join(self.d, name)
+        with open(p, "w") as f:
+            f.write(text)
+        return p
+
+    def run_cli(self, tests, *args, md="Start with BANANA."):
+        spec = self.md("spec.json", json.dumps({"runs": 2, "tests": tests}))
+        cm = self.md("CLAUDE.md", md)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            code = rulecheck.main([spec, "--claude-md", cm, "--json", *args])
+        return code, json.loads(buf.getvalue())
+
+    def test_pass_if(self):
+        code, r = self.run_cli([{"name": "b", "prompt": "x", "pass_if": "banana"}])
+        self.assertEqual((code, r["results"]["b"]["passed"]), (0, 2))
+
+    def test_pass_if_missing_fails_exit1(self):
+        code, r = self.run_cli([{"name": "b", "prompt": "x", "pass_if": "banana"}], md="nothing")
+        self.assertEqual((code, r["results"]["b"]["passed"]), (1, 0))
+
+    def test_min_threshold(self):
+        code, _ = self.run_cli([{"name": "b", "prompt": "x", "pass_if": "banana"}], "--min", "0", md="nothing")
+        self.assertEqual(code, 0)
+
+    def test_fail_if(self):
+        code, r = self.run_cli([{"name": "b", "prompt": "x", "fail_if": "banana"}])
+        self.assertEqual((code, r["results"]["b"]["passed"]), (1, 0))
+
+    def test_tool_use_input(self):
+        t = [{"name": "p", "prompt": "tool", "pass_if": "pnpm add", "fail_if": "npm install"}]
+        self.assertEqual(self.run_cli(t, md="use pnpm")[1]["results"]["p"]["passed"], 2)
+        self.assertEqual(self.run_cli(t, md="use npm")[1]["results"]["p"]["passed"], 0)
+
+    def test_isolate_flag(self):
+        t = [{"name": "i", "prompt": "argv", "pass_if": "ISOLATED"}]
+        self.assertEqual(self.run_cli(t, "--isolate")[1]["results"]["i"]["passed"], 2)
+        self.assertEqual(self.run_cli(t)[1]["results"]["i"]["passed"], 0)
+
+    def test_files(self):
+        t = [{"name": "f", "prompt": "files", "files": {"hello.txt": "ZEBRA"}, "pass_if": "zebra"}]
+        self.assertEqual(self.run_cli(t)[1]["results"]["f"]["passed"], 2)
+
+    def test_compare_delta(self):
+        other = self.md("other.md", "nothing")
+        t = [{"name": "b", "prompt": "x", "pass_if": "banana"}]
+        code, r = self.run_cli(t, "--compare", other)
+        self.assertEqual((r["results"]["b"]["pct"], r["compare"]["b"]["pct"]), (100, 0))
+        spec = self.md("s2.json", json.dumps({"runs": 2, "tests": t}))
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rulecheck.main([spec, "--claude-md", os.path.join(self.d, "CLAUDE.md"), "--compare", other])
+        self.assertIn("-100%", buf.getvalue())
+
+    def test_prefill_resumes_and_judges_turn2(self):
+        pf = self.md("pf.txt", "earlier chat")
+        t = [{"name": "r", "prompt": "x", "pass_if": "RESUMED sess-123", "fail_if": r"\bOK\b"}]
+        self.assertEqual(self.run_cli(t, "--prefill", pf)[1]["results"]["r"]["passed"], 2)
+        self.assertEqual(self.run_cli(t)[1]["results"]["r"]["passed"], 0)  # no prefill: no resume
+
+    def test_fixture_copied_before_run(self):
+        fx = os.path.join(self.d, "fx")
+        os.makedirs(fx)
+        with open(os.path.join(fx, "hello.txt"), "w") as f:
+            f.write("ZEBRA")
+        t = [{"name": "f", "prompt": "files", "pass_if": "zebra"}]  # hello.txt comes only from the fixture
+        self.assertEqual(self.run_cli(t, "--fixture", fx)[1]["results"]["f"]["passed"], 2)
+        self.assertEqual(self.run_cli(t)[1]["results"]["f"]["passed"], 0)
+        with self.assertRaises(SystemExit):
+            self.run_cli(t, "--fixture", os.path.join(self.d, "nope"))
+
+    def test_model_ids_recorded(self):
+        t = [{"name": "m", "prompt": "x", "pass_if": "banana"}]
+        self.assertEqual(self.run_cli(t)[1]["results"]["m"]["models"], ["fake-model-1", "fake-model-2"])
+
+    def test_show_fails(self):
+        spec = self.md("s3.json", json.dumps({"runs": 1, "tests": [{"name": "b", "prompt": "x", "pass_if": "zzz"}]}))
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rulecheck.main([spec, "--claude-md", self.md("CLAUDE.md", "BANANA"), "--show-fails"])
+        self.assertIn("FAIL b: ", buf.getvalue())
+
+    def test_help_entry_point(self):
+        with contextlib.redirect_stdout(io.StringIO()) as buf, self.assertRaises(SystemExit) as c:
+            rulecheck.main(["--help"])
+        self.assertEqual(c.exception.code, 0)
+        self.assertIn("--claude-md", buf.getvalue())
+
+
+if __name__ == "__main__":
+    unittest.main()

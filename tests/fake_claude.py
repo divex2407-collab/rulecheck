@@ -6,10 +6,10 @@ prompt = sys.argv[sys.argv.index("-p") + 1]
 if prompt.startswith("--"):  # no prompt after -p: it comes on stdin
     prompt = None
 def emit(o): print(json.dumps(o))
-emit({"type": "system", "subtype": "init", "session_id": "sess-123"})
+emit({"type": "system", "subtype": "init", "session_id": "sess-123", "model": "fake-model-1"})
 if prompt is None:
     sys.stdin.read()
-    emit({"type": "assistant", "message": {"content": [{"type": "text", "text": "OK"}]}})
+    emit({"type": "assistant", "message": {"model": "fake-model-1", "content": [{"type": "text", "text": "OK"}]}})
     emit({"type": "result", "result": "OK", "session_id": "sess-123"})
     sys.exit(0)
 if "--resume" in sys.argv:
@@ -22,5 +22,5 @@ elif prompt == "tool":
 elif prompt == "argv":
     emit({"type": "assistant", "message": {"content": [{"type": "text", "text": "ISOLATED" if "--setting-sources" in sys.argv else "OPEN"}]}})
 else:
-    emit({"type": "assistant", "message": {"content": [{"type": "text", "text": "BANANA hi" if "BANANA" in md else "hi"}]}})
+    emit({"type": "assistant", "message": {"model": "fake-model-2", "content": [{"type": "text", "text": "BANANA hi" if "BANANA" in md else "hi"}]}})
 emit({"type": "result", "result": "BANANA hi" if "BANANA" in md else "hi"})
