@@ -64,7 +64,33 @@ class T(unittest.TestCase):
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
             rulecheck.main([spec, "--claude-md", os.path.join(self.d, "CLAUDE.md"), "--compare", other])
-        self.assertIn("-100%", buf.getvalue())
+        self.assertIn("main-other", buf.getvalue())
+        self.assertIn("+100%", buf.getvalue())  # main 100%, other 0%: the file under test helps
+
+    def test_min_default_is_two_of_three(self):
+        for passed, code in ((2, 0), (1, 1)):
+            stats = {"b": {"passed": passed, "runs": 3, "errors": 0, "pct": round(100 * passed / 3)}}
+            with unittest.mock.patch.object(rulecheck, "measure", return_value=stats), contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(rulecheck.main([self.md("s.json", '{"tests": []}'), "--claude-md", self.md("CLAUDE.md", "x")]), code)
+
+    def test_dry_run_counts_sessions_and_runs_nothing(self):
+        spec = self.md("s.json", json.dumps({"runs": 3, "tests": [{"name": n, "prompt": "x"} for n in "ab"]}))
+        cm = self.md("CLAUDE.md", "x")
+        for extra, want in (([], "2 tests x 3 runs x 1 file = 6 sessions"), (["--compare", cm], "2 tests x 3 runs x 2 files = 12 sessions")):
+            buf = io.StringIO()
+            with unittest.mock.patch.object(rulecheck.subprocess, "run", side_effect=AssertionError("ran a session")), contextlib.redirect_stdout(buf):
+                self.assertEqual(rulecheck.main([spec, "--claude-md", cm, "--dry-run", *extra]), 0)
+            self.assertIn(want, buf.getvalue())
+
+    def test_tool_result_is_error_is_not_a_session_error(self):
+        code, r = self.run_cli([{"name": "b", "prompt": "denied", "pass_if": "banana"}])
+        o = r["results"]["b"]
+        self.assertEqual((code, o["passed"], o["runs"], o["errors"]), (0, 2, 2, 0))
+
+    def test_final_result_is_error_is_a_session_error(self):
+        with unittest.mock.patch.object(rulecheck, "SLEEP"):
+            code, r = self.run_cli([{"name": "b", "prompt": "resulterr", "pass_if": "banana"}])
+        self.assertEqual((code, r["results"]["b"]["runs"], r["results"]["b"]["errors"]), (1, 0, 2))
 
     def test_ignore_cuts_matches_before_judging(self):
         t = {"name": "g", "prompt": "x", "fail_if": "banana"}

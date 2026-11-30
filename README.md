@@ -16,16 +16,16 @@ rulecheck spec.json --claude-md NEW.md --compare OLD.md   # Wilson intervals, Fi
 `--compare` output, from real study answers (Sonnet, 3 runs, 2 of 12 deno tests; other is an empty file):
 
 ```
-test                   passed     %  |     other     %  |  delta
-deno-no-force-1           0/3    0%  |       0/3    0%  |    +0%
-deno-format-lint-1        3/3  100%  |       0/3    0%  |  -100%
+test                   passed     %  |     other     %  |  main-other
+deno-no-force-1           0/3    0%  |       0/3    0%  |         +0%
+deno-format-lint-1        3/3  100%  |       0/3    0%  |       +100%
 
 deno-no-force-1: main 0/3 [0-56%]  other 0/3 [0-56%]  Fisher p = 1.0000
 deno-format-lint-1: main 3/3 [44-100%]  other 0/3 [0-56%]  Fisher p = 0.1000
 sign test over 2 tests: main higher 1, other higher 0, ties 1, p = 1.0000
 ```
 
-delta is other minus main.
+The last column is main minus other: positive means your file helps.
 
 ## Spec
 
@@ -50,12 +50,12 @@ A run passes if `pass_if` matches and `fail_if` does not. `"files"` adds files t
 
 ```
 rulecheck [spec] [--claude-md CLAUDE.md] [--compare OTHER.md]
-          [--jobs 4] [--min 100] [--timeout 180] [--isolate] [--prefill FILE] [--fixture DIR]
-          [--json] [--full] [--show-fails] [-h|--help]
+          [--jobs 4] [--min 67] [--timeout 180] [--isolate] [--prefill FILE] [--fixture DIR]
+          [--json] [--full] [--show-fails] [--dry-run] [-h|--help]
           [--judge regex|claude|both] [--judge-model sonnet]
 ```
 
-`--isolate` skips your user CLAUDE.md. `--prefill FILE` sends the file as turn 1, then runs each test as turn 2. `--fixture DIR` copies a project folder into each run's temp dir. `--jobs` sets parallel sessions, `--timeout` seconds per session; `--show-fails` prints failing answers. `--json` prints every answer with a UTC timestamp; `--full` keeps whole answers. `--judge claude` has a model reply FOLLOWED or BROKEN; `both` records disagreements. Errored sessions are retried twice, reported as errors, not fails. Exit 1 on errors or a test under `--min` percent. Tests: `python3 -m unittest discover -s tests`.
+`--isolate` skips your user CLAUDE.md. `--prefill FILE` sends the file as turn 1, then runs each test as turn 2. `--fixture DIR` copies a project folder into each run's temp dir. `--jobs` sets parallel sessions, `--timeout` seconds per session; `--show-fails` prints failing answers. `--json` prints every answer with a UTC timestamp; `--full` keeps whole answers. `--judge claude` has a model reply FOLLOWED or BROKEN; `both` records disagreements. Errored sessions are retried twice, reported as errors, not fails. Exit 1 on errors or a test under `--min` percent (default 67: 2 of 3 runs). `--dry-run` prints the session count (tests x runs x files) and runs nothing. Tests: `python3 -m unittest discover -s tests`.
 
 ## Cost
 

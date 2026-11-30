@@ -47,6 +47,19 @@ def model_ids(stdout):
     return ids
 
 
+def result_error(stdout):
+    """True when the final result event says is_error; a denied tool call's is_error does not count."""
+    last = {}
+    for line in stdout.splitlines():
+        try:
+            ev = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(ev, dict) and ev.get("type") == "result":
+            last = ev
+    return last.get("is_error") is True
+
+
 def judge(test, text):
     """True when the regexes say the answer followed the rule: pass_if matches and fail_if does not."""
     if test.get("ignore"):  # prompt echoes etc. are cut out before pass_if/fail_if look
@@ -168,7 +181,7 @@ def run_once(test, claude_md, model, timeout, isolate=False, prefill=None, fixtu
         try:
             proc = subprocess.run(cmd, cwd=tmp, capture_output=True, text=True, timeout=timeout)
             text, ids = collect(proc.stdout), model_ids(proc.stdout)
-            is_err = '"is_error":true' in proc.stdout.replace(" ", "")  # result event flagged by claude
+            is_err = result_error(proc.stdout)
             if proc.returncode or is_err or not text.strip():  # rate limit, overload, crash, empty: not a rule fail
                 text = "[claude error, exit %d] %s %s" % (proc.returncode, text[:100], proc.stderr.strip()[:100])
                 return False, text, True, ids
@@ -271,14 +284,14 @@ def table(first, other, bname=None, show_fails=False):
     width = max([4] + [len(name) for name in names])
     head = "%-*s  %9s %5s" % (width, "test", "passed", "%")
     if other is not None:
-        head += "  | %9s %5s  | %6s" % ("other", "%", "delta")
+        head += "  | %9s %5s  | %10s" % ("other", "%", "main-other")
     lines = [head]
     for name in names:
         row = first[name]
         line = "%-*s  %9s %4d%%" % (width, name, "%d/%d" % (row["passed"], row["runs"]), row["pct"])
         if other is not None:
             other_row = other[name]
-            line += "  | %9s %4d%%  | %+5d%%" % ("%d/%d" % (other_row["passed"], other_row["runs"]), other_row["pct"], other_row["pct"] - row["pct"])
+            line += "  | %9s %4d%%  | %+9d%%" % ("%d/%d" % (other_row["passed"], other_row["runs"]), other_row["pct"], row["pct"] - other_row["pct"])
         lines.append(line)
         if row["errors"]:
             lines.append("  %d/%d passed, %d error%s (retried twice, not scored)" % (row["passed"], row["runs"], row["errors"], "s" * (row["errors"] > 1)))
@@ -318,7 +331,7 @@ def main(argv=None):
     parser.add_argument("--claude-md", default="CLAUDE.md")
     parser.add_argument("--compare", metavar="OTHER.md")
     parser.add_argument("--jobs", type=int, default=4)
-    parser.add_argument("--min", type=float, default=100, help="minimum pass %% per test (default 100)")
+    parser.add_argument("--min", type=float, default=67, help="minimum pass %% per test (default 67: 2 of 3 runs pass)")
     parser.add_argument("--timeout", type=int, default=180, help="seconds per run")
     parser.add_argument("--isolate", action="store_true", help="ignore user-level CLAUDE.md, settings, hooks, MCP")
     parser.add_argument("--prefill", metavar="FILE", help="first send FILE as a turn, then run each test as turn 2 (long-context test)")
@@ -328,6 +341,7 @@ def main(argv=None):
     parser.add_argument("--full", action="store_true", help="--json keeps each whole answer (default: first 300 characters)")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--show-fails", action="store_true")
+    parser.add_argument("--dry-run", action="store_true", help="print how many sessions would run (tests x runs x files), run nothing")
     args = parser.parse_args(argv)
     try:
         with open(args.spec) as fh:
@@ -342,6 +356,10 @@ def main(argv=None):
                 prefill = fh.read()
     except (OSError, ValueError) as e:
         sys.exit("rulecheck: %s" % e)
+    if args.dry_run:
+        tests, runs, files = len(spec["tests"]), int(spec.get("runs", 5)), 2 if args.compare else 1
+        print("dry run: %d tests x %d runs x %d file%s = %d sessions" % (tests, runs, files, "s" * (files > 1), tests * runs * files))
+        return 0
     first = measure(spec, args.claude_md, args.jobs, args.timeout, args.isolate, prefill, args.fixture, 0 if args.full else 300, args.judge, args.judge_model)
     other = measure(spec, args.compare, args.jobs, args.timeout, args.isolate, prefill, args.fixture, 0 if args.full else 300, args.judge, args.judge_model) if args.compare else None
     if args.json:

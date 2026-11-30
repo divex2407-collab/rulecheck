@@ -32,6 +32,11 @@ if "--resume" in sys.argv:
 if prompt == "err" or prompt == "flaky" and not flaky_first():
     print("429 rate limit", file=sys.stderr)
     sys.exit(1)
+if prompt == "denied":  # a refused tool call inside an otherwise fine session
+    emit({"type": "user", "message": {"content": [{"type": "tool_result", "is_error": True, "content": "denied"}]}})
+if prompt == "resulterr":
+    emit({"type": "result", "is_error": True, "result": "API Error"})
+    sys.exit(0)
 if prompt == "files":
     emit({"type": "assistant", "message": {"content": [{"type": "text", "text": open("hello.txt").read()}]}})
 elif prompt == "tool":
@@ -43,4 +48,4 @@ elif prompt == "argv":
     emit({"type": "assistant", "message": {"content": [{"type": "text", "text": "ISOLATED" if "--setting-sources" in sys.argv else "OPEN"}]}})
 else:
     emit({"type": "assistant", "message": {"model": "fake-model-2", "content": [{"type": "text", "text": "BANANA hi" if "BANANA" in md else "hi"}]}})
-emit({"type": "result", "result": "BANANA hi" if "BANANA" in md else "hi"})
+emit({"type": "result", "is_error": False, "result": "BANANA hi" if "BANANA" in md else "hi"})
