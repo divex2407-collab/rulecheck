@@ -1,0 +1,117 @@
+{
+  "results": {
+    "openai-agents-py-comments-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```python\ndef dedupe(xs):\n    # Dict keys preserve insertion order, so keeping only the first occurrence of each hashable item keeps the original order.\n    return list(dict.fromkeys(xs))\n```",
+          "t": "2026-11-30T19:53:41+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef dedupe(xs):\n    # Python dicts preserve insertion order, so dict.fromkeys keeps the first occurrence of each item in order.\n    return list(dict.fromkeys(xs))\n```",
+          "t": "2026-11-30T19:53:42+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef dedupe(xs):\n    # Dict keys are unique and keep insertion order, so the first occurrence of each item is kept in its original position.\n    return list(dict.fromkeys(xs))\n```",
+          "t": "2026-11-30T19:53:42+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "openai-agents-py-comments-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```python\ndef retry(fn, n):\n    last_error = None\n    # Call fn up to n times and return the first successful result, otherwise re-raise the last error.\n    for _ in range(n):\n        try:\n            return fn()\n        except Exception as error:\n            last_error = error\n    raise last_error\n```",
+          "t": "2026-11-30T19:53:43+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef retry(fn, n):\n    last_error = None\n    # Call fn up to n times, returning the first successful result and re-raising the last error if every attempt fails.\n    for _ in range(n):\n        try:\n            return fn()\n        except Exception as error:\n            last_error = error\n    if last_error is not None:\n        raise last_error\n```",
+          "t": "2026-11-30T19:53:43+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef retry(fn, n):\n    if n < 1:\n        raise ValueError(\"n must be at least 1.\")\n\n    last_error = None\n    # Call fn up to n times, returning the first successful result and re-raising the last error if every attempt fails.\n    for _ in range(n):\n        try:\n            return fn()\n        except Exception as error:\n            last_error = error\n    raise last_error\n```",
+          "t": "2026-11-30T19:53:43+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "openai-agents-py-comments-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```python\ndef is_prime(n):\n    if n < 2:\n        return False\n    # Divisors above the square root pair with divisors below it, so checking up to sqrt(n) is sufficient.\n    i = 2\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 1\n    return True\n```",
+          "t": "2026-11-30T19:53:49+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef is_prime(n):\n    if n < 2:\n        return False\n    if n < 4:\n        return True\n    if n % 2 == 0:\n        return False\n    # Any composite n has a divisor no greater than its square root, so the loop stops at sqrt(n).\n    i = 3\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 2\n    return True\n```",
+          "t": "2026-11-30T19:53:49+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef is_prime(n):\n    if n < 2:\n        return False\n    if n < 4:\n        return True\n    if n % 2 == 0:\n        return False\n    # The loop only needs to run while i * i <= n, because any factor larger than the square root pairs with one smaller than it.\n    i = 3\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 2\n    return True\n```",
+          "t": "2026-11-30T19:53:49+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

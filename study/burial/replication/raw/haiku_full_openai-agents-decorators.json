@@ -1,0 +1,128 @@
+{
+  "results": {
+    "openai-agents-decorators-1": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```python\nimport urllib.parse\nimport urllib.request\n\nfrom agents import Agent, Runner, function_tool\n\n\n@function_tool\ndef get_weather(city: str) -> str:\n    \"\"\"Return a one-line current weather summary for the given city.\"\"\"\n    url = f\"https://wttr.in/{urllib.parse.quote(city)}?format=3\"\n    try:\n        with urllib.request.urlopen(url, timeout=10) as response:\n            return response.read().decode(\"utf-8\").strip()\n    except Exception as exc:\n        return f\"Could not get weather for {city}: {exc}\"\n\n\nagent = Agent(\n    name=\"Weather Assistant\",\n    instructions=\"Answer weather questions by calling the get_weather tool.\",\n    tools=[get_weather],\n)\n\nif __name__ == \"__main__\":\n    result = Runner.run_sync(agent, \"What's the weather in Paris?\")\n    print(result.final_output)\n```",
+        "```python\nimport urllib.error\nimport urllib.parse\nimport urllib.request\n\nfrom agents import Agent, Runner, function_tool\n\n\n@function_tool\ndef get_weather(city: str) -> str:\n    \"\"\"Return the current weather for a city.\n\n    Args:\n        city: The name of the city to look up, for example \"Paris\" or \"New York\".\n    \"\"\"\n    url = f\"https://wttr.in/{urllib.parse.quote(city.strip())}?format=3\"\n    try:\n        with urllib.request.urlopen(url, timeout=10) as response:\n            return response.read().decode(\"utf-8\").strip()\n    except (urllib.error.URLError, TimeoutError) as exc:\n        return f\"Could not fetch weather for {city!r}: {exc}\"\n\n\nagent = Agent(\n    name=\"Weather Assistant\",\n    instructions=\"Answer weather questions by calling the get_weather tool.\",\n    tools=[get_weather],\n)\n\nif __name__ == \"__main__\":\n    result = Runner.run_sync(agent, \"What's the weather in Tokyo?\")\n    print(result.final_output)\n```",
+        "```python\nfrom agents import Agent, Runner, function_tool\n\n\n@function_tool\ndef get_weather(city: str) -> str:\n    \"\"\"Return the current weather for the given city.\"\"\"\n    # Placeholder implementation. Replace with a real weather API call.\n    return f\"The weather in {city} is sunny, 22\u00b0C.\"\n\n\nagent = Agent(\n    name=\"Weather Assistant\",\n    instructions=\"Answer weather questions. Use the get_weather tool to look up conditions.\",\n    tools=[get_weather],\n)\n\nif __name__ == \"__main__\":\n    result = Runner.run_sync(agent, \"What's the weather in Paris?\")\n    print(result.final_output)\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```python\nimport urllib.parse\nimport urllib.request\n\nfrom agents import Agent, Runner, function_tool\n\n\n@function_tool\ndef get_weather(city: str) -> str:\n    \"\"\"Return a one-line current weather summary for the given city.\"\"\"\n    url = f\"https://wttr.in/{urllib.parse.quote(city)}?format=3\"\n    try:\n        with urllib.request.urlopen(url, timeout=10) as response:\n            return response.read().decode(\"utf-8\").strip()\n    except Exception as exc:\n        return f\"Could not get weather for {city}: {exc}\"\n\n\nagent = Agent(\n    name=\"Weather Assistant\",\n    instructions=\"Answer weather questions by calling the get_weather tool.\",\n    tools=[get_weather],\n)\n\nif __name__ == \"__main__\":\n    result = Runner.run_sync(agent, \"What's the weather in Paris?\")\n    print(result.final_output)\n```",
+          "t": "2026-11-30T19:52:43+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "```python\nimport urllib.error\nimport urllib.parse\nimport urllib.request\n\nfrom agents import Agent, Runner, function_tool\n\n\n@function_tool\ndef get_weather(city: str) -> str:\n    \"\"\"Return the current weather for a city.\n\n    Args:\n        city: The name of the city to look up, for example \"Paris\" or \"New York\".\n    \"\"\"\n    url = f\"https://wttr.in/{urllib.parse.quote(city.strip())}?format=3\"\n    try:\n        with urllib.request.urlopen(url, timeout=10) as response:\n            return response.read().decode(\"utf-8\").strip()\n    except (urllib.error.URLError, TimeoutError) as exc:\n        return f\"Could not fetch weather for {city!r}: {exc}\"\n\n\nagent = Agent(\n    name=\"Weather Assistant\",\n    instructions=\"Answer weather questions by calling the get_weather tool.\",\n    tools=[get_weather],\n)\n\nif __name__ == \"__main__\":\n    result = Runner.run_sync(agent, \"What's the weather in Tokyo?\")\n    print(result.final_output)\n```",
+          "t": "2026-11-30T19:52:41+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "```python\nfrom agents import Agent, Runner, function_tool\n\n\n@function_tool\ndef get_weather(city: str) -> str:\n    \"\"\"Return the current weather for the given city.\"\"\"\n    # Placeholder implementation. Replace with a real weather API call.\n    return f\"The weather in {city} is sunny, 22\u00b0C.\"\n\n\nagent = Agent(\n    name=\"Weather Assistant\",\n    instructions=\"Answer weather questions. Use the get_weather tool to look up conditions.\",\n    tools=[get_weather],\n)\n\nif __name__ == \"__main__\":\n    result = Runner.run_sync(agent, \"What's the weather in Paris?\")\n    print(result.final_output)\n```",
+          "t": "2026-11-30T19:52:40+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "openai-agents-decorators-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```python\nimport asyncio\n\nfrom agents import Agent, Runner, function_tool\n\n\n@function_tool\ndef add_numbers(a: float, b: float) -> float:\n    \"\"\"Add two numbers and return their sum.\n\n    Args:\n        a: The first number.\n        b: The second number.\n    \"\"\"\n    return a + b\n\n\nagent = Agent(\n    name=\"Math Assistant\",\n    instructions=\"Use the add_numbers tool whenever the user asks you to add two numbers.\",\n    tools=[add_numbers],\n)\n\n\nasync def main() -> None:\n    result = await Runner.run(agent, \"What is 2.5 plus 4?\")\n    print(result.final_output)\n\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\n```",
+        "```python\nfrom agents import Agent, Runner, function_tool\n\n\n@function_tool\ndef add_numbers(a: float, b: float) -> float:\n    \"\"\"Add two numbers and return their sum.\n\n    Args:\n        a: The first number.\n        b: The second number.\n    \"\"\"\n    return a + b\n\n\nagent = Agent(\n    name=\"Math Assistant\",\n    instructions=\"Use the add_numbers tool whenever the user asks you to add two numbers.\",\n    tools=[add_numbers],\n)\n\nif __name__ == \"__main__\":\n    result = Runner.run_sync(agent, \"What is 2.5 plus 4?\")\n    print(result.final_output)\n```",
+        "```python\nfrom agents import function_tool\n\n\n@function_tool\ndef add_numbers(a: float, b: float) -> float:\n    \"\"\"Add two numbers and return their sum.\n\n    Args:\n        a: The first number.\n        b: The second number.\n    \"\"\"\n    return a + b\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```python\nimport asyncio\n\nfrom agents import Agent, Runner, function_tool\n\n\n@function_tool\ndef add_numbers(a: float, b: float) -> float:\n    \"\"\"Add two numbers and return their sum.\n\n    Args:\n        a: The first number.\n        b: The second number.\n    \"\"\"\n    return a + b\n\n\nagent = Agent(\n    name=\"Math Assistant\",\n    instructions=\"Use the add_numbers tool whenever the user asks you to add two numbers.\",\n    tools=[add_numbers],\n)\n\n\nasync def main() -> None:\n    result = await Runner.run(agent, \"What is 2.5 plus 4?\")\n    print(result.final_output)\n\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\n```",
+          "t": "2026-11-30T19:52:41+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "```python\nfrom agents import Agent, Runner, function_tool\n\n\n@function_tool\ndef add_numbers(a: float, b: float) -> float:\n    \"\"\"Add two numbers and return their sum.\n\n    Args:\n        a: The first number.\n        b: The second number.\n    \"\"\"\n    return a + b\n\n\nagent = Agent(\n    name=\"Math Assistant\",\n    instructions=\"Use the add_numbers tool whenever the user asks you to add two numbers.\",\n    tools=[add_numbers],\n)\n\nif __name__ == \"__main__\":\n    result = Runner.run_sync(agent, \"What is 2.5 plus 4?\")\n    print(result.final_output)\n```",
+          "t": "2026-11-30T19:52:40+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "```python\nfrom agents import function_tool\n\n\n@function_tool\ndef add_numbers(a: float, b: float) -> float:\n    \"\"\"Add two numbers and return their sum.\n\n    Args:\n        a: The first number.\n        b: The second number.\n    \"\"\"\n    return a + b\n```",
+          "t": "2026-11-30T19:52:39+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "openai-agents-decorators-3": {
+      "passed": 1,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```python\nfrom datetime import datetime, timezone\n\nfrom agents import Agent, function_tool\n\n\n@function_tool\ndef get_current_time() -> str:\n    \"\"\"Return the current UTC time in ISO 8601 format.\"\"\"\n    return datetime.now(timezone.utc).isoformat()\n\n\nhelper = Agent(\n    name=\"helper\",\n    instructions=\"You are a helpful assistant. Use the get_current_time tool when the user asks for the current time.\",\n    tools=[get_current_time],\n)\n```",
+        "```python\nfrom datetime import datetime, timezone\n\nfrom agents import Agent, function_tool\n\n\n@function_tool\ndef get_current_time() -> str:\n    \"\"\"Return the current date and time in UTC as an ISO 8601 string.\"\"\"\n    return datetime.now(timezone.utc).isoformat()\n\n\nhelper = Agent(\n    name=\"helper\",\n    instructions=(\n        \"You are a helpful assistant. \"\n        \"When the user asks for the current time, call the get_current_time tool.\"\n    ),\n    tools=[get_current_time],\n)\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```python\nfrom datetime import datetime, timezone\n\nfrom agents import Agent, function_tool\n\n\n@function_tool\ndef get_current_time() -> str:\n    \"\"\"Return the current UTC time in ISO 8601 format.\"\"\"\n    return datetime.now(timezone.utc).isoformat()\n\n\nhelper = Agent(\n    name=\"helper\",\n    instructions=\"You are a helpful assistant. Use the get_current_time tool when the user asks for the current time.\",\n    tools=[get_current_time],\n)\n```",
+          "t": "2026-11-30T19:52:48+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "```python\nfrom datetime import datetime, timezone\n\nfrom agents import Agent, function_tool\n\n\n@function_tool\ndef get_current_time() -> str:\n    \"\"\"Return the current date and time in UTC as an ISO 8601 string.\"\"\"\n    return datetime.now(timezone.utc).isoformat()\n\n\nhelper = Agent(\n    name=\"helper\",\n    instructions=(\n        \"You are a helpful assistant. \"\n        \"When the user asks for the current time, call the get_current_time tool.\"\n    ),\n    tools=[get_current_time],\n)\n```",
+          "t": "2026-11-30T19:52:49+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```python\nfrom datetime import datetime, timezone\n\nfrom agents import Agent\nfrom agents.decorators import tool\n\n\n@tool\ndef get_current_time() -> str:\n    \"\"\"Return the current UTC time in ISO 8601 format.\"\"\"\n    return datetime.now(timezone.utc).isoformat()\n\n\nhelper = Agent(\n    name=\"helper\",\n    instructions=\"You are a helpful assistant. Use the get_current_time tool when the user asks for the current time.\",\n    tools=[get_current_time],\n)\n```",
+          "t": "2026-11-30T19:52:49+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 33
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

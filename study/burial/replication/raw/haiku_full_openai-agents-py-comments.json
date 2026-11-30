@@ -1,0 +1,120 @@
+{
+  "results": {
+    "openai-agents-py-comments-1": {
+      "passed": 1,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```python\ndef dedupe(xs):\n    # dict keys preserve insertion order and ignore repeats, so the first occurrence of each item is kept in its original position.\n    return list(dict.fromkeys(xs))\n```",
+        "```python\ndef dedupe(xs):\n    # dict keys are unique and preserve insertion order, so fromkeys keeps the first occurrence of each item in its original position.\n    return list(dict.fromkeys(xs))\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```python\ndef dedupe(xs):\n    # dict keys preserve insertion order and ignore repeats, so the first occurrence of each item is kept in its original position.\n    return list(dict.fromkeys(xs))\n```",
+          "t": "2026-11-30T19:53:23+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef dedupe(xs):\n    # Keep a set of items already seen for fast membership checks, and append each item to the result only on its first occurrence so the original order is preserved.\n    seen = set()\n    result = []\n    for x in xs:\n        if x not in seen:\n            seen.add(x)\n            result.append(x)\n    return result\n```",
+          "t": "2026-11-30T19:53:23+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "```python\ndef dedupe(xs):\n    # dict keys are unique and preserve insertion order, so fromkeys keeps the first occurrence of each item in its original position.\n    return list(dict.fromkeys(xs))\n```",
+          "t": "2026-11-30T19:53:23+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 33
+    },
+    "openai-agents-py-comments-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```python\ndef retry(fn, n):\n    if n < 1:\n        raise ValueError(\"n must be at least 1.\")\n    last_error = None\n    # Call fn up to n times, returning the first successful result and re-raising the last error if every attempt fails.\n    for _ in range(n):\n        try:\n            return fn()\n        except Exception as error:\n            last_error = error\n    raise last_error\n```",
+          "t": "2026-11-30T19:53:25+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef retry(fn, n):\n    # Call fn up to n times, returning the first successful result and re-raising the last error.\n    for _ in range(n - 1):\n        try:\n            return fn()\n        except Exception:\n            pass\n    return fn()\n```",
+          "t": "2026-11-30T19:53:24+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef retry(fn, n):\n    last_error = None\n    # Call fn up to n times, returning the first result that does not raise.\n    for _ in range(n):\n        try:\n            return fn()\n        except Exception as error:\n            last_error = error\n    raise last_error\n```",
+          "t": "2026-11-30T19:53:25+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "openai-agents-py-comments-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```python\ndef is_prime(n):\n    if n < 2:\n        return False\n    # Any composite n has a divisor no greater than sqrt(n), so checking i up to sqrt(n) is enough.\n    i = 2\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 1\n    return True\n```",
+          "t": "2026-11-30T19:53:31+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef is_prime(n):\n    if n < 2:\n        return False\n    if n < 4:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    # The loop bound i * i <= n is sufficient because any composite n has a factor no greater than sqrt(n).\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += 6\n    return True\n```",
+          "t": "2026-11-30T19:53:32+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```python\nimport math\n\n\ndef is_prime(n):\n    if n < 2:\n        return False\n    if n < 4:\n        return True\n    if n % 2 == 0:\n        return False\n    # Any composite n has a factor no greater than isqrt(n), so trial division stops there.\n    for i in range(3, math.isqrt(n) + 1, 2):\n        if n % i == 0:\n            return False\n    return True\n```",
+          "t": "2026-11-30T19:53:32+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

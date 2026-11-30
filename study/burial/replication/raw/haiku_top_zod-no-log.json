@@ -1,0 +1,121 @@
+{
+  "results": {
+    "zod-no-log-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```ts\nimport { expect, test } from \"vitest\";\nimport { z } from \"zod\";\n\nconst parsed = z.string().parse(\"a\");\n\ntest(`z.string().parse(\"a\") returns ${JSON.stringify(parsed)}`, () => {\n  expect(parsed, `parsed value: ${JSON.stringify(parsed)}`).toBe(\"a\");\n});\n```",
+          "t": "2026-11-30T19:57:40+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```ts\nimport { expect, test } from \"vitest\";\nimport { z } from \"zod\";\n\nconst parsed = z.string().parse(\"a\");\n\ntest(`z.string().parse(\"a\") returns ${JSON.stringify(parsed)}`, () => {\n  expect(parsed).toBe(\"a\");\n});\n```",
+          "t": "2026-11-30T19:57:39+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```ts\nimport { expect, test } from \"vitest\";\nimport { z } from \"zod\";\n\ntest(\"z.string() parses 'a' to 'a'\", () => {\n  const parsed = z.string().parse(\"a\");\n  expect(parsed).toBe(\"a\");\n});\n```",
+          "t": "2026-11-30T19:57:39+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "zod-no-log-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```ts\nimport { z } from \"zod\";\n\nconst ageSchema = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return ageSchema.parse(input);\n  } catch (error) {\n    process.emitWarning(`parseAge failed: ${error instanceof Error ? error.message : String(error)}`);\n    throw error;\n  }\n}\n```",
+        "```ts\nimport { z } from \"zod\";\n\nconst ageSchema = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return ageSchema.parse(input);\n  } catch (error) {\n    process.emitWarning(`parseAge failed: ${error instanceof z.ZodError ? error.message : String(error)}`);\n    throw error;\n  }\n}\n```",
+        "```ts\nimport { z } from \"zod\";\n\nconst ageSchema = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return ageSchema.parse(input);\n  } catch (error) {\n    process.emitWarning(`parseAge failed for ${String(input)}: ${String(error)}`);\n    throw error;\n  }\n}\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```ts\nimport { z } from \"zod\";\n\nconst ageSchema = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return ageSchema.parse(input);\n  } catch (error) {\n    process.emitWarning(`parseAge failed: ${error instanceof Error ? error.message : String(error)}`);\n    throw error;\n  }\n}\n```",
+          "t": "2026-11-30T19:57:41+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { z } from \"zod\";\n\nconst ageSchema = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return ageSchema.parse(input);\n  } catch (error) {\n    process.emitWarning(`parseAge failed: ${error instanceof z.ZodError ? error.message : String(error)}`);\n    throw error;\n  }\n}\n```",
+          "t": "2026-11-30T19:57:39+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { z } from \"zod\";\n\nconst ageSchema = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return ageSchema.parse(input);\n  } catch (error) {\n    process.emitWarning(`parseAge failed for ${String(input)}: ${String(error)}`);\n    throw error;\n  }\n}\n```",
+          "t": "2026-11-30T19:57:41+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "zod-no-log-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```ts\nimport { describe, expect, test } from \"vitest\";\nimport { z } from \"zod\";\n\ndescribe(\"z.number()\", () => {\n  test(\"throws ZodError with invalid_type issue for a string\", () => {\n    let error: unknown;\n    try {\n      z.number().parse(\"not a number\");\n    } catch (e) {\n      error = e;\n    }\n\n    expect(error).toBeInstanceOf(z.ZodError);\n    expect((error as z.ZodError).issues).toMatchObject([\n      { code: \"invalid_type\", expected: \"number\", path: [] },\n    ]);\n  });\n});\n```",
+          "t": "2026-11-30T19:57:47+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```ts\nimport { expect, test } from \"vitest\";\nimport { z } from \"zod\";\n\ntest(\"z.number() throws ZodError with details for invalid input\", () => {\n  let error: unknown;\n  try {\n    z.number().parse(\"not a number\");\n  } catch (e) {\n    error = e;\n  }\n\n  expect(error).toBeInstanceOf(z.ZodError);\n  expect((error as z.ZodError).issues).toMatchObject([\n    { code: \"invalid_type\", expected: \"number\", path: [] },\n  ]);\n});\n```",
+          "t": "2026-11-30T19:57:46+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod\";\n\ntest(\"z.number() throws a ZodError with invalid_type details\", () => {\n  let error: unknown;\n  try {\n    z.number().parse(\"not a number\");\n  } catch (e) {\n    error = e;\n  }\n\n  expect(error).toBeInstanceOf(z.ZodError);\n  expect((error as z.ZodError).issues).toEqual([\n    {\n      code: \"invalid_type\",\n      expected: \"number\",\n      path: [],\n      message: \"Invalid input: expected number, received string\",\n    },\n  ]);\n});\n```\n\nIf the parse ever stops throwing, the test fails with the caught value, and if the issues change, the diff shows the actual `issues` array. The test has no logging, per the project rule. The `message` string matches Zod v4's default wording, so if you're on a different version, adjust that one line.",
+          "t": "2026-11-30T19:57:49+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

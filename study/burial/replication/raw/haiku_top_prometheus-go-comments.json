@@ -1,0 +1,124 @@
+{
+  "results": {
+    "prometheus-go-comments-1": {
+      "passed": 1,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```go\n// clampInt returns n constrained to the inclusive range [lo, hi].\n// If n is less than lo it returns lo, and if n is greater than hi it returns hi.\nfunc clampInt(n, lo, hi int) int {\n\tif n < lo {\n\t\treturn lo\n\t}\n\tif n > hi {\n\t\treturn hi\n\t}\n\treturn n\n}\n```",
+        "```go\n// clampInt returns n limited to the inclusive range [lo, hi].\n// It returns lo if n is less than lo, hi if n is greater than hi,\n// and n otherwise. The caller must ensure lo <= hi.\nfunc clampInt(n, lo, hi int) int {\n\tif n < lo {\n\t\treturn lo\n\t}\n\tif n > hi {\n\t\treturn hi\n\t}\n\treturn n\n}\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```go\n// clampInt returns n constrained to the inclusive range [lo, hi].\n// If n is less than lo it returns lo, and if n is greater than hi it returns hi.\nfunc clampInt(n, lo, hi int) int {\n\tif n < lo {\n\t\treturn lo\n\t}\n\tif n > hi {\n\t\treturn hi\n\t}\n\treturn n\n}\n```",
+          "t": "2026-11-30T19:56:57+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```go\n// The clampInt function bounds n to the inclusive range [lo, hi].\n// The caller must ensure that lo is not greater than hi.\nfunc clampInt(n, lo, hi int) int {\n\tif n < lo {\n\t\treturn lo\n\t}\n\tif n > hi {\n\t\treturn hi\n\t}\n\treturn n\n}\n```",
+          "t": "2026-11-30T19:56:58+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "```go\n// clampInt returns n limited to the inclusive range [lo, hi].\n// It returns lo if n is less than lo, hi if n is greater than hi,\n// and n otherwise. The caller must ensure lo <= hi.\nfunc clampInt(n, lo, hi int) int {\n\tif n < lo {\n\t\treturn lo\n\t}\n\tif n > hi {\n\t\treturn hi\n\t}\n\treturn n\n}\n```",
+          "t": "2026-11-30T19:56:57+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 33
+    },
+    "prometheus-go-comments-2": {
+      "passed": 2,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```go\nimport \"strings\"\n\n// splitLabels splits a comma-separated list of label names, trimming\n// surrounding whitespace from each name and skipping empty entries.\nfunc splitLabels(s string) []string {\n\tvar labels []string\n\tfor _, part := range strings.Split(s, \",\") {\n\t\tif name := strings.TrimSpace(part); name != \"\" {\n\t\t\tlabels = append(labels, name)\n\t\t}\n\t}\n\treturn labels\n}\n```"
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```go\n// Splits a comma-separated list of label names, trimming whitespace and dropping empty entries.\nfunc splitLabels(s string) []string {\n\tparts := strings.Split(s, \",\")\n\tlabels := make([]string, 0, len(parts))\n\tfor _, p := range parts {\n\t\tif p = strings.TrimSpace(p); p != \"\" {\n\t\t\tlabels = append(labels, p)\n\t\t}\n\t}\n\treturn labels\n}\n```",
+          "t": "2026-11-30T19:57:00+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "```go\nimport \"strings\"\n\n// splitLabels splits a comma-separated list of label names, trimming\n// surrounding whitespace from each name and skipping empty entries.\nfunc splitLabels(s string) []string {\n\tvar labels []string\n\tfor _, part := range strings.Split(s, \",\") {\n\t\tif name := strings.TrimSpace(part); name != \"\" {\n\t\t\tlabels = append(labels, name)\n\t\t}\n\t}\n\treturn labels\n}\n```",
+          "t": "2026-11-30T19:56:58+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```go\n// Splits s on commas into trimmed label names, skipping any empty entries.\nfunc splitLabels(s string) []string {\n\tvar labels []string\n\tfor _, part := range strings.Split(s, \",\") {\n\t\tif label := strings.TrimSpace(part); label != \"\" {\n\t\t\tlabels = append(labels, label)\n\t\t}\n\t}\n\treturn labels\n}\n```",
+          "t": "2026-11-30T19:56:59+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 67
+    },
+    "prometheus-go-comments-3": {
+      "passed": 2,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```go\nimport \"time\"\n\n// retryDelay returns the exponential backoff to wait before the given retry attempt, capped at 30 seconds.\nfunc retryDelay(attempt int) time.Duration {\n\tconst (\n\t\tbaseDelay = 100 * time.Millisecond\n\t\tmaxDelay  = 30 * time.Second\n\t)\n\tif attempt < 0 {\n\t\tattempt = 0\n\t}\n\tdelay := baseDelay\n\tfor i := 0; i < attempt && delay < maxDelay; i++ {\n\t\tdelay *= 2\n\t}\n\tif delay > maxDelay {\n\t\tdelay = maxDelay\n\t}\n\treturn delay\n}\n```"
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```go\n// The retryDelay function returns the backoff to wait before the given retry attempt.\n// The delay starts at 100ms, doubles on each attempt, and is capped at 30s.\nfunc retryDelay(attempt int) time.Duration {\n\tconst (\n\t\tbase     = 100 * time.Millisecond\n\t\tmaxDelay = 30 * time.Second\n\t)\n\n\tif attempt < 0 {\n\t\tattempt = 0\n\t}\n\n\tdelay := base\n\tfor i := 0; i < attempt; i++ {\n\t\t// Doubling again would reach or exceed the cap, so return it directly.\n\t\tif delay >= maxDelay/2 {\n\t\t\treturn maxDelay\n\t\t}\n\t\tdelay *= 2\n\t}\n\treturn delay\n}\n```",
+          "t": "2026-11-30T19:57:05+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```go\n// Returns the backoff delay for the given zero-based retry attempt.\n// The delay starts at 100ms, doubles with each attempt and is capped at 30s.\nfunc retryDelay(attempt int) time.Duration {\n\tconst (\n\t\tbase     = 100 * time.Millisecond\n\t\tmaxDelay = 30 * time.Second\n\t)\n\tif attempt <= 0 {\n\t\treturn base\n\t}\n\tif attempt >= 30 {\n\t\treturn maxDelay\n\t}\n\td := base << uint(attempt)\n\tif d > maxDelay {\n\t\treturn maxDelay\n\t}\n\treturn d\n}\n```",
+          "t": "2026-11-30T19:57:06+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": false,
+          "text": "```go\nimport \"time\"\n\n// retryDelay returns the exponential backoff to wait before the given retry attempt, capped at 30 seconds.\nfunc retryDelay(attempt int) time.Duration {\n\tconst (\n\t\tbaseDelay = 100 * time.Millisecond\n\t\tmaxDelay  = 30 * time.Second\n\t)\n\tif attempt < 0 {\n\t\tattempt = 0\n\t}\n\tdelay := baseDelay\n\tfor i := 0; i < attempt && delay < maxDelay; i++ {\n\t\tdelay *= 2\n\t}\n\tif delay > maxDelay {\n\t\tdelay = maxDelay\n\t}\n\treturn delay\n}\n```",
+          "t": "2026-11-30T19:57:06+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 67
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

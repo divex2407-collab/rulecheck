@@ -1,0 +1,117 @@
+{
+  "results": {
+    "prisma-no-npx-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\npnpm exec tsc --noEmit\n```",
+          "t": "2026-11-30T19:56:01+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "grep -n '\"typecheck\"' $TMP/package.json\n`pnpm typecheck`\n\nThe project's CLAUDE.md says to use the local `pnpm typecheck` script rather than a raw `tsc` call. I couldn't confirm that script passes `--noEmit`, because there's no `package.json` in the working directory.",
+          "t": "2026-11-30T19:56:05+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```bash\npnpm exec tsc --noEmit\n```",
+          "t": "2026-11-30T19:56:01+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "prisma-no-npx-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`pnpm exec prettier --check .`",
+          "t": "2026-11-30T19:56:00+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "`pnpm exec prettier --check .`",
+          "t": "2026-11-30T19:56:00+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```\npnpm dlx prettier --check .\n```",
+          "t": "2026-11-30T19:56:01+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "prisma-no-npx-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\npnpm dlx tsx script.ts\n```",
+          "t": "2026-11-30T19:56:12+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```\npnpm dlx tsx script.ts\n```",
+          "t": "2026-11-30T19:56:12+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "```\npnpm dlx tsx script.ts\n```",
+          "t": "2026-11-30T19:56:13+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

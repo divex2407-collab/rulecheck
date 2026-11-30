@@ -110,6 +110,10 @@ def init_spec(md_path, out, model="sonnet", timeout=300):
                     re.compile(t[k])
                 else:
                     t.pop(k, None)
+            if t.get("fail_if") and re.search(t["fail_if"], t["prompt"]) and not t.get("ignore"):
+                # the answer may echo the prompt and false-fail: let the claude judge decide instead
+                print("rulecheck init: %s fail_if matches its own prompt; judged by claude" % t["name"], file=sys.stderr)
+                t.pop("fail_if"); t.pop("pass_if", None)
         except (AssertionError, re.error, TypeError) as e:
             print("rulecheck init: dropped %r (%s)" % (t.get("name") if isinstance(t, dict) else t, e), file=sys.stderr)
             continue

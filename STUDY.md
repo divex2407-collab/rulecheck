@@ -27,6 +27,10 @@ Per model at rule level, top vs full is not significant (Haiku 7 up / 2 down, p=
 
 [RESULTS.md](study/burial/RESULTS.md), [plan](study/burial/PREREGISTER.md), p=0.0117. Top vs full: 10 up / 1 down, +26.4 pts. Example: deno "never force push" went from 0% in the full file to 50% at the top. Because these were picked after seeing failures, the effect is inflated by selection.
 
+### Clean-room replication
+
+A separate Claude session cloned the repo into an empty folder and re-ran top vs full on these 8 rules from the docs alone (Haiku, 144 fresh sessions, user settings and MCP off): 7 rules up, 1 down (p=0.070), prompt level 14 up / 1 down, +37.5 pts (original +36.1). The full-file failures held in fresh runs, so the gap is not run-to-run noise (same prompts, though). It is another Claude session, not an independent person. [REPLICATION.md](study/burial/replication/REPLICATION.md).
+
 ## Do popular CLAUDE.md files work?
 
 I tested 6 popular public agent files (zod, prisma, pydantic-ai, openai-agents, deno, prometheus; [sources](study/real/files/NOTICE.md)): 24 rules x 3 prompts, each with the file and an empty file, Haiku and Sonnet, 3 runs, 864 sessions. [Plan](study/real/PREREGISTER.md) first (dfb16e1). The file beat the empty file on 50 of 72 prompts for Haiku and 47 of 72 for Sonnet, and lost on none; many rules are conventions a model cannot guess. Still broken with the file: deno "never force push" (Haiku 3/9, Sonnet 0/9 by blind label) and prometheus "comments start with a capital letter" (Sonnet 0/9). Tables: [RESULTS.md](study/real/RESULTS.md).
@@ -53,6 +57,8 @@ for d in real burial burial/extend; do
   study/$d/run.sh haiku 3; study/$d/run.sh sonnet 3; python3 study/$d/report.py
 done
 ```
+
+To re-run without touching the committed data, set `RAW_DIR=/some/empty/dir` (run.sh skips cells that already exist there; `ONLY=<repo>-<rule>` runs one rule).
 
 Claude sessions per `run.sh` pair (haiku 3 and sonnet 3): real 864, burial 432, burial/extend 864.
 

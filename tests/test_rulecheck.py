@@ -173,6 +173,13 @@ class T(unittest.TestCase):
         self.assertIn("dropped 'b'", err)
         self.assertRegex(out, r"Next: rulecheck \S+out.json --claude-md \S+CLAUDE.md --isolate")
 
+    def test_init_echo_regex_goes_to_claude(self):
+        echo = {"name": "e", "rule": "No console.log", "prompt": "Add console.log here?", "fail_if": "console\\.log", "pass_if": "x"}
+        spec, _, err = self.init(json.dumps([echo]))
+        self.assertNotIn("fail_if", spec["tests"][0])
+        self.assertNotIn("pass_if", spec["tests"][0])
+        self.assertIn("e fail_if matches its own prompt", err)
+
     def test_init_rejects_non_json(self):
         with self.assertRaises(SystemExit), contextlib.redirect_stdout(io.StringIO()):
             self.init("sorry, no")

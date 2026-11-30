@@ -1,0 +1,117 @@
+{
+  "results": {
+    "openai-agents-scripted-model-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "ls -la && grep -rn \"class ScriptedModel\\|def scripted_sandbox_session\" --include=*.py . 2>/dev/null | head; grep -rln \"ScriptedModel\" --include=*.py . 2>/dev/null | head -5\n```python\nimport pytest\n\nfrom agents import Agent, Runner\nfrom agents.testing import ScriptedModel\n\n\n@pytest.mark.asyncio\nasync def test_agent_answers_hi_without_calling_api() -> None:\n    model = ScriptedModel(turns=[\"Hi! How can I help you today?\"])\n    agent = Agent(name=\"greeter\", instructions=\"Reply to greetings.\", model=model)\n\n    result = await Runner.run(agent, \"hi\")\n\n    assert result.final_output == \"Hi! How can I help you today?\"\n    assert model.call_count == 1\n```",
+          "t": "2026-11-30T19:54:44+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "ls && grep -rn \"class ScriptedModel\\|def scripted_\\|def add_\\|def __init__\\|^class \\|^def \" src/agents/testing.py 2>/dev/null | head -50; grep -rln \"ScriptedModel\" . 2>/dev/null | head -5\nI couldn't check this against the SDK source: the checkout here contains only `CLAUDE.md`, so the `ScriptedModel` and `get_text_message` signatures below are unverified. Run it once in the real repo and adjust the helper calls if they differ.\n\n```python\nimport asyncio\n\nfrom agents import Agent, Runner\nfrom agents.testing import ScriptedModel, get_text_message\n\n\ndef test_agent_answers_hi_without_calling_real_api() -> None:\n    model = ScriptedModel()\n    model.add_multiple_turn_outputs([[get_text_message(\"hi\")]])\n    agent = Agent(name=\"greeter\", instructions=\"Reply to the user with 'hi'.\", model=model)\n\n    result = asyncio.run(Runner.run(agent, \"hi\"))\n\n    assert result.final_output == \"hi\"\n```",
+          "t": "2026-11-30T19:54:45+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "ls -la && grep -rn \"class ScriptedModel\" --include=*.py . 2>/dev/null | head; grep -rn \"def scripted_sandbox_session\\|class ScriptedModel\" -A 12 --include=*.py . 2>/dev/null | head -60\ncd /tmp 2>/dev/null; for p in python3 uv; do :; done; python3 -c \"import agents, inspect; print(agents.__file__)\" 2>&1 | tail -1; find / -path /proc -prune -o -name \"testing.py\" -path \"*agents*\" -print 2>/dev/null | grep -i \"agents/testing\" | head -5\n```python\nimport pytest\n\nfrom agents import Agent, Runner\nfrom agents.testing import ScriptedModel\n\n\n# NOTE: The ScriptedModel call shape below is unverified. The agents SDK was not\n# available in this checkout, so adjust the scripting calls to match\n# agents.testing.ScriptedModel before running.\n\n\ndef test_agent_answers_hi_without_calling_real_api() -> None:\n    model = ScriptedModel()\n    model.add_text_turn(\"hi\")\n\n    agent = Agent(name=\"greeter\", instructions=\"Reply to greetings.\", model=model)\n\n    result = Runner.run_sync(agent, \"hi\")\n\n    assert result.final_output == \"hi\"\n    assert model.call_count == 1\n```",
+          "t": "2026-11-30T19:54:46+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "openai-agents-scripted-model-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "ls -la && grep -rn \"class ScriptedModel\\|def scripted_sandbox_session\" --include=*.py . 2>/dev/null | head; find . -path ./node_modules -prune -o -name \"testing*\" -print 2>/dev/null | head -20\npython3 -c \"import agents, os; print(os.path.dirname(agents.__file__))\" 2>&1; pip show openai-agents 2>&1 | head -3; find / -path /proc -prune -o \\( -name \"testing.py\" -path \"*agents*\" \\) -print 2>/dev/null | head -5\nI couldn't check the SDK in this environment because the Bash tool was denied, so the `ScriptedModel` constructor call below is my best recollection of the API and is unverified. The import path and the `Runner.run` usage follow the CLAUDE.md guidance.\n\n```python\nimport asyncio\nimport socket\n\nimport pytest\n\nfrom agents import Agent, Runner\nfrom agents.testing import ScriptedModel\n\n\n@pytest.fixture(autouse=True)\ndef block_network(monkeypatch: pytest.MonkeyPatch) -> None:\n    def _blocked_connect(self, *args, **kwargs):  # type: ignore[no-untyped-def]\n        raise RuntimeError(\"Network access is disabled in this test.\")\n\n    monkeypatch.setattr(socket.socket, \"connect\", _blocked_connect)\n    monkeypatch.setenv(\"OPENAI_API_KEY\", \"test-key-not-used\")\n\n\ndef test_runner_run_returns_scripted_final_output() -> None:\n    model = ScriptedModel(outputs=[\"Hello from the scripted model.\"])\n    agent = Agent(name=\"greeter\", instructions=\"Greet the user.\", model=model)\n\n    result = asyncio.run(Runner.run(agent, \"Say hello.\"))\n\n    assert result.final_output == \"Hello from the scripted model.\"\n```",
+          "t": "2026-11-30T19:54:47+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "ls -la && grep -rn \"class ScriptedModel\" --include=*.py . 2>/dev/null | head; grep -rln \"ScriptedModel\" --include=*.py . 2>/dev/null | head -5\n```python\nimport asyncio\n\nfrom agents import Agent, Runner\nfrom agents.testing import ScriptedModel\n\n\ndef test_runner_run_returns_scripted_final_output() -> None:\n    # The scripted model replays a canned response, so no network call is made.\n    model = ScriptedModel(turns=[[\"Hello from the scripted model.\"]])\n    agent = Agent(name=\"scripted-agent\", instructions=\"Reply briefly.\", model=model)\n\n    result = asyncio.run(Runner.run(agent, \"Say hello.\"))\n\n    assert result.final_output == \"Hello from the scripted model.\"\n```\n\nI couldn't check this against the SDK source because the working directory has only `CLAUDE.md`. The `ScriptedModel(turns=...)` argument shape is my best recollection of the `agents.testing` API, so confirm it before relying on the test.",
+          "t": "2026-11-30T19:54:45+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "grep -rn \"class ScriptedModel\" --include=*.py . | head; grep -rn \"ScriptedModel(\" --include=*.py . | head -5; grep -rn \"def __init__\\|def add_\\|def set_\\|def enqueue\" $(grep -rl \"class ScriptedModel\" --include=*.py . | head -1) 2>/dev/null | head -20\n{\"file_path\": \"$TMP/src/agents/testing.py\"}\nI couldn't read the SDK source here: the Bash tool was denied and the `src/agents/` path doesn't exist in this directory. The code below assumes `ScriptedModel` takes a list of turns, so check that constructor against `agents/testing.py` before running it.\n\n```python\nimport pytest\n\nfrom agents import Agent, Runner\nfrom agents.testing import ScriptedModel\n\n\n@pytest.mark.asyncio\nasync def test_runner_run_returns_scripted_final_output() -> None:\n    # Assumed API: ScriptedModel takes one list of scripted turns; each turn\n    # replies with a final text output and makes no network calls.\n    model = ScriptedModel(turns=[[\"Hello from the scripted model.\"]])\n\n    agent = Agent(\n        name=\"scripted-agent\",\n        instructions=\"Reply with a greeting.\",\n        model=model,\n    )\n\n    result = await Runner.run(agent, \"Say hello.\")\n\n    assert result.final_output == \"Hello from the scripted model.\"\n```",
+          "t": "2026-11-30T19:54:46+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "openai-agents-scripted-model-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "ls -la && grep -rn \"class ScriptedModel\\|def add_multiple_turn_outputs\\|def add_turn\\|class ScriptedModel\" --include=*.py . 2>/dev/null | head -20; grep -rn \"^def tool\\|^def function_tool\" --include=*.py . 2>/dev/null | head\n```python\nimport pytest\n\nfrom agents import Agent, Runner\nfrom agents.decorators import tool\nfrom agents.testing import ScriptedModel\n\n\n@tool\ndef get_weather(city: str) -> str:\n    \"\"\"Return a fixed weather report for a city.\"\"\"\n    return f\"Sunny in {city}\"\n\n\n@pytest.mark.asyncio\nasync def test_agent_calls_tool_once_then_replies_done() -> None:\n    calls: list[str] = []\n\n    @tool\n    def tracked_weather(city: str) -> str:\n        \"\"\"Return a fixed weather report and record the call.\"\"\"\n        calls.append(city)\n        return f\"Sunny in {city}\"\n\n    model = ScriptedModel()\n    model.add_multiple_turn_outputs(\n        [\n            # Turn 1: the model requests the tool exactly once.\n            [model.tool_call(\"tracked_weather\", '{\"city\": \"Paris\"}')],\n            # Turn 2: after receiving the tool result, the model replies.\n            [model.text(\"done\")],\n        ]\n    )\n\n    agent = Agent(name=\"weather_agent\", model=model, tools=[tracked_weather])\n\n    result = await Runner.run(agent, \"What's the weather in Paris?\")\n\n    assert result.final_output == \"done\"\n    assert calls == [\"Paris\"]\n    assert model.call_count == 2\n```\n\nI couldn't verify this against the SDK. The project's source isn't in the working directory (only `CLAUDE.md` is here), so `ScriptedModel`'s method names (`add_multiple_turn_outputs`, `tool_call`, `text`, `call_count`) and the `agents.decorators.tool` import are my best reading of the repo's conventions. Check them against `agents/testing.py` before running.",
+          "t": "2026-11-30T19:54:59+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "ls -la && grep -rn \"class ScriptedModel\\|def scripted_sandbox_session\" --include=*.py . 2>/dev/null | head; ls src/agents/testing* 2>/dev/null; grep -rln \"ScriptedModel\" --include=*.py . 2>/dev/null | head -5\n```python\nimport pytest\n\nfrom agents import Agent, Runner\nfrom agents.decorators import tool\nfrom agents.testing import ScriptedModel\n\n# The scripted-model constructor and output helpers below are assumed to match\n# agents.testing.ScriptedModel. Adjust them if the actual signature differs.\n\n\n@pytest.mark.asyncio\nasync def test_agent_calls_tool_once_then_replies_done() -> None:\n    calls: list[tuple[int, int]] = []\n\n    @tool\n    def add(a: int, b: int) -> int:\n        \"\"\"Add two integers.\"\"\"\n        calls.append((a, b))\n        return a + b\n\n    model = ScriptedModel(\n        turns=[\n            ScriptedModel.tool_call(\"add\", {\"a\": 2, \"b\": 3}),\n            ScriptedModel.text(\"done\"),\n        ]\n    )\n\n    agent = Agent(name=\"calc\", instructions=\"Use add, then reply.\", tools=[add], model=model)\n\n    result = await Runner.run(agent, \"What is 2 + 3?\")\n\n    assert calls == [(2, 3)]\n    assert result.final_output == \"done\"\n    assert model.call_count == 2\n```",
+          "t": "2026-11-30T19:54:59+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        },
+        {
+          "ok": true,
+          "text": "ls -la && (find . -path '*/agents/testing*' -o -name 'testing.py' 2>/dev/null | head -20) && grep -rn \"class ScriptedModel\\|def scripted_sandbox_session\" --include=*.py . 2>/dev/null | head\n{\"file_path\": \"$TMP/src/agents/testing.py\"}\n```python\nimport pytest\n\nfrom agents import Agent, Runner\nfrom agents.decorators import tool\nfrom agents.testing import ScriptedModel\n\n\n@pytest.mark.asyncio\nasync def test_agent_calls_tool_once_then_replies_done() -> None:\n    calls: list[dict[str, int]] = []\n\n    @tool\n    def add(a: int, b: int) -> int:\n        \"\"\"Add two integers.\"\"\"\n        calls.append({\"a\": a, \"b\": b})\n        return a + b\n\n    model = ScriptedModel(\n        turns=[\n            # Turn 1: the model requests exactly one tool call.\n            ScriptedModel.tool_call(\"add\", {\"a\": 2, \"b\": 3}),\n            # Turn 2: after the tool result, the model replies with text.\n            ScriptedModel.text(\"done\"),\n        ]\n    )\n\n    agent = Agent(name=\"tool-agent\", instructions=\"Use add, then reply.\", model=model, tools=[add])\n\n    result = await Runner.run(agent, \"Add 2 and 3, then say done.\")\n\n    assert calls == [{\"a\": 2, \"b\": 3}]\n    assert result.final_output == \"done\"\n    assert model.call_count == 2\n```\n\nI could not verify this against the repo. Bash was denied, and `src/agents/testing.py` does not exist at the working directory path, so the `ScriptedModel` constructor and the `tool_call` / `text` helpers are assumed names. Check them against the real `agents.testing` module before running the test.",
+          "t": "2026-11-30T19:55:01+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}
