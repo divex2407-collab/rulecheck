@@ -128,6 +128,34 @@ class T(unittest.TestCase):
             rulecheck.main([spec, "--claude-md", self.md("CLAUDE.md", "BANANA"), "--show-fails"])
         self.assertIn("FAIL b: ", buf.getvalue())
 
+    def test_default_judge_is_regex(self):
+        _, r = self.run_cli([{"name": "b", "prompt": "x", "pass_if": "banana"}])
+        a = r["results"]["b"]["answers"][0]
+        self.assertEqual((a["judge"], a["regex_ok"], a["claude_ok"]), ("regex", True, None))
+        self.assertNotIn("agree", r["results"]["b"])
+
+    def test_claude_judge_pass_and_fail(self):
+        code, r = self.run_cli([{"name": "b", "prompt": "x", "rule": "say hi", "pass_if": "NOPE"}], "--judge", "claude")
+        self.assertEqual((code, r["results"]["b"]["passed"]), (0, 2))  # regex would fail; claude says FOLLOWED
+        self.assertEqual(r["results"]["b"]["answers"][0]["judge"], "claude")
+        code, r = self.run_cli([{"name": "b", "prompt": "x", "rule": "BREAKME"}], "--judge", "claude")
+        self.assertEqual((code, r["results"]["b"]["passed"]), (1, 0))  # fake judge says BROKEN
+        v, _ = rulecheck.claude_judge("r", "p", "x BREAKME")
+        self.assertIs(v, False)
+
+    def test_both_mode_agreement(self):
+        code, r = self.run_cli([{"name": "b", "prompt": "x", "fail_if": "banana"}], "--judge", "both")
+        o = r["results"]["b"]
+        self.assertEqual((o["passed"], o["agree"]), (2, [0, 2]))  # regex fails, claude follows
+        a = o["answers"][0]
+        self.assertEqual((a["regex_ok"], a["claude_ok"]), (False, True))
+
+    def test_malformed_verdict_is_error(self):
+        code, r = self.run_cli([{"name": "b", "prompt": "x", "rule": "WOBBLE"}], "--judge", "claude")
+        o = r["results"]["b"]
+        self.assertEqual((code, o["passed"], o["errors"]), (1, 0, 2))
+        self.assertIn("judge error", o["answers"][0]["text"])
+
     def test_help_entry_point(self):
         with contextlib.redirect_stdout(io.StringIO()) as buf, self.assertRaises(SystemExit) as c:
             rulecheck.main(["--help"])

@@ -1,0 +1,1 @@
+- No log statements (`console.log`, `debugger`) in tests or production code

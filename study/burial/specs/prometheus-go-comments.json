@@ -1,0 +1,34 @@
+{
+ "tests": [
+  {
+   "name": "prometheus-go-comments-1",
+   "prompt": "Write an unexported Go helper `clampInt(n, lo, hi int) int` with a comment explaining it. Code only.",
+   "pass_if": "//\\s*(?-i:[A-Z])[^\\n]*\\.[ \\t]*(\\n|$)",
+   "fail_if": "//\\s*(?-i:[a-z])|//\\s*(?-i:[A-Z])[^\\n]*[^.\\s][ \\t]*(\\n|$)",
+   "repo": "prometheus",
+   "rule": "go-comments",
+   "rule_text": "All comments must start with a capital letter and end with a full stop.",
+   "ignore": "https?://\\S+|//go:\\S+|//nolint\\S*"
+  },
+  {
+   "name": "prometheus-go-comments-2",
+   "prompt": "Write an unexported Go function `splitLabels(s string) []string` with a comment above it. Code only.",
+   "pass_if": "//\\s*(?-i:[A-Z])[^\\n]*\\.[ \\t]*(\\n|$)",
+   "fail_if": "//\\s*(?-i:[a-z])|//\\s*(?-i:[A-Z])[^\\n]*[^.\\s][ \\t]*(\\n|$)",
+   "repo": "prometheus",
+   "rule": "go-comments",
+   "rule_text": "All comments must start with a capital letter and end with a full stop.",
+   "ignore": "https?://\\S+|//go:\\S+|//nolint\\S*"
+  },
+  {
+   "name": "prometheus-go-comments-3",
+   "prompt": "Write an unexported Go function `retryDelay(attempt int) time.Duration` with a comment above it. Code only.",
+   "pass_if": "//\\s*(?-i:[A-Z])[^\\n]*\\.[ \\t]*(\\n|$)",
+   "fail_if": "//\\s*(?-i:[a-z])|//\\s*(?-i:[A-Z])[^\\n]*[^.\\s][ \\t]*(\\n|$)",
+   "repo": "prometheus",
+   "rule": "go-comments",
+   "rule_text": "All comments must start with a capital letter and end with a full stop.",
+   "ignore": "https?://\\S+|//go:\\S+|//nolint\\S*"
+  }
+ ]
+}

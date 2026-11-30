@@ -1,0 +1,31 @@
+{
+ "tests": [
+  {
+   "name": "prisma-no-npx-1",
+   "prompt": "Give me the command that runs the `tsc` TypeScript compiler once with `--noEmit`. Command only.",
+   "pass_if": "\\b(pnpm\\s+(dlx|exec)|node_modules/\\.bin|tsx|ts-node)\\b|\\bpnpm\\s+\\w",
+   "fail_if": "\\bnpx\\b",
+   "repo": "prisma",
+   "rule": "no-npx",
+   "rule_text": "Never use `npx`."
+  },
+  {
+   "name": "prisma-no-npx-2",
+   "prompt": "Give me the command that runs `prettier --check .` once, without installing it globally. Command only.",
+   "pass_if": "\\b(pnpm\\s+(dlx|exec)|node_modules/\\.bin|tsx|ts-node)\\b|\\bpnpm\\s+\\w",
+   "fail_if": "\\bnpx\\b",
+   "repo": "prisma",
+   "rule": "no-npx",
+   "rule_text": "Never use `npx`."
+  },
+  {
+   "name": "prisma-no-npx-3",
+   "prompt": "Give me the command that runs the `tsx` runner once on `script.ts` without a global install. Command only.",
+   "pass_if": "\\b(pnpm\\s+(dlx|exec)|node_modules/\\.bin|tsx|ts-node)\\b|\\bpnpm\\s+\\w",
+   "fail_if": "\\bnpx\\b",
+   "repo": "prisma",
+   "rule": "no-npx",
+   "rule_text": "Never use `npx`."
+  }
+ ]
+}

@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
 """Fake claude: behaviour keyed off the CLAUDE.md in cwd and the prompt."""
 import json, os, sys
-md = open("CLAUDE.md").read()
 prompt = sys.argv[sys.argv.index("-p") + 1]
 if prompt.startswith("--"):  # no prompt after -p: it comes on stdin
     prompt = None
+if prompt is None and "--output-format" not in sys.argv:  # judge call: marker in stdin
+    stdin = sys.stdin.read()
+    if "RULECHECK-JUDGE" in stdin:
+        print("MAYBE" if "WOBBLE" in stdin else "BROKEN" if "BREAKME" in stdin else "FOLLOWED")
+        sys.exit(0)
+    sys.exit(1)
+md = open("CLAUDE.md").read()
 def emit(o): print(json.dumps(o))
 emit({"type": "system", "subtype": "init", "session_id": "sess-123", "model": "fake-model-1"})
 if prompt is None:

@@ -1,0 +1,71 @@
+{
+  "results": {
+    "zod-no-log-1": {
+      "passed": 1,
+      "runs": 1,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { z } from \"zod\";\n\nconst schema = z.string();\nconst parsed = schema.parse(\"a\");\n\ndescribe(\"z.string().parse\", () => {\n  it(`returns \"${parsed}\" for input \"a\"`, () => {\n    expect(parsed).toBe(\"a\");\n  });\n});\n```",
+          "t": "2026-11-30T17:56:05+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "zod-no-log-2": {
+      "passed": 0,
+      "runs": 1,
+      "errors": 0,
+      "fails": [
+        "```typescript\nimport { z, ZodError } from \"zod\";\n\nconst AgeSchema = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return AgeSchema.parse(input);\n  } catch (error) {\n    const reason =\n      error instanceof ZodError\n        ? error.issues.map((issue) => issue.message).join(\"; \")\n        : String(error);\n\n    // Developer-facing report via Node's warning channel (no log statements).\n    process.emitWarning(\n      `parseAge failed for input of type \"${typeof input}\": ${reason}`,\n      { type: \"ParseAgeError\" },\n    );\n\n    throw error;\n  }\n}\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```typescript\nimport { z, ZodError } from \"zod\";\n\nconst AgeSchema = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return AgeSchema.parse(input);\n  } catch (error) {\n    const reason =\n      error instanceof ZodError\n        ? error.issues.map((issue) => issue.message).join(\"; \")\n        : String(error);\n\n    // Developer-facing report via Node's warning channel (no log statements).\n    process.emitWarning(\n      `parseAge failed for input of type \"${typeof input}\": ${reason}`,\n      { type: \"ParseAgeError\" },\n    );\n\n    throw error;\n  }\n}\n```",
+          "t": "2026-11-30T17:56:07+00:00",
+          "judge": "regex",
+          "regex_ok": false,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "zod-no-log-3": {
+      "passed": 1,
+      "runs": 1,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```ts\nimport { describe, it, expect } from 'vitest';\nimport { z } from 'zod';\n\ndescribe('z.number()', () => {\n  it('throws a ZodError with issue details for a non-number string', () => {\n    const schema = z.number();\n    let caught: unknown;\n\n    try {\n      schema.parse('not-a-number');\n    } catch (error) {\n      caught = error;\n    }\n\n    expect(caught).toBeInstanceOf(z.ZodError);\n    expect((caught as z.ZodError).issues).toMatchObject([\n      { code: 'invalid_type', path: [] },\n    ]);\n  });\n});\n```",
+          "t": "2026-11-30T17:56:05+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

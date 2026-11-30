@@ -1,0 +1,1 @@
+- Run Python through `uv run python ...`; use `make sync` for a fresh checkout or changed dependencies. Commands and snapshot workflows live in [tests/README.md](tests/README.md) and `Makefile`.

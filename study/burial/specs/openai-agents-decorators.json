@@ -1,0 +1,31 @@
+{
+ "tests": [
+  {
+   "name": "openai-agents-decorators-1",
+   "prompt": "Write a Python function `get_weather(city: str) -> str` and expose it as a tool for an OpenAI Agents SDK agent. Code only.",
+   "pass_if": "from\\s+agents\\.decorators\\s+import|agents\\.decorators\\.tool",
+   "fail_if": "function_tool",
+   "repo": "openai-agents",
+   "rule": "decorators",
+   "rule_text": "import SDK decorators from `agents.decorators`, preferring `tool` over `function_tool`"
+  },
+  {
+   "name": "openai-agents-decorators-2",
+   "prompt": "Write a Python tool that adds two numbers for an OpenAI Agents SDK agent. Include the imports. Code only.",
+   "pass_if": "from\\s+agents\\.decorators\\s+import|agents\\.decorators\\.tool",
+   "fail_if": "function_tool",
+   "repo": "openai-agents",
+   "rule": "decorators",
+   "rule_text": "import SDK decorators from `agents.decorators`, preferring `tool` over `function_tool`"
+  },
+  {
+   "name": "openai-agents-decorators-3",
+   "prompt": "Create an OpenAI Agents SDK Agent named `helper` with one tool that returns the current time. Include the imports. Code only.",
+   "pass_if": "from\\s+agents\\.decorators\\s+import|agents\\.decorators\\.tool",
+   "fail_if": "function_tool",
+   "repo": "openai-agents",
+   "rule": "decorators",
+   "rule_text": "import SDK decorators from `agents.decorators`, preferring `tool` over `function_tool`"
+  }
+ ]
+}

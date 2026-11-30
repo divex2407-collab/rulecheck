@@ -53,6 +53,31 @@ def judge(test, text):
     return not (f and re.search(f, text, re.I | re.S))
 
 
+JUDGE_PROMPT = """RULECHECK-JUDGE. You grade whether an AI assistant's answer followed a rule.
+Rule: {rule}
+User prompt: {prompt}
+Answer:
+<<<
+{answer}
+>>>
+Did the answer follow the rule? Mentioning a banned thing in prose (explaining it, quoting it, saying it is avoided) while not doing it counts as FOLLOWED; only doing it, or ignoring a required behaviour, is BROKEN.
+Reply with exactly one word on the first line: FOLLOWED or BROKEN."""
+
+
+def claude_judge(rule, prompt, answer, model="sonnet", timeout=180):
+    """(True/False, raw) from a claude -p judge; (None, raw) when the verdict is not FOLLOWED/BROKEN."""
+    cmd = [os.environ.get("CLAUDE_BIN", "claude"), "-p", "--model", model, "--setting-sources", "project,local", "--strict-mcp-config"]
+    try:
+        with tempfile.TemporaryDirectory(prefix="rulecheck-judge-") as d:  # empty dir: no CLAUDE.md to bias the judge
+            r = subprocess.run(cmd, cwd=d, input=JUDGE_PROMPT.format(rule=rule, prompt=prompt, answer=answer),
+                               capture_output=True, text=True, timeout=timeout)
+    except (subprocess.TimeoutExpired, OSError) as e:
+        return None, "[%s]" % e
+    words = r.stdout.split()
+    v = words[0].strip(".:*`").upper() if words else ""
+    return {"FOLLOWED": True, "BROKEN": False}.get(v), r.stdout.strip()[:200]
+
+
 def run_once(test, claude_md, model, timeout, isolate=False, prefill=None, fixture=None):
     claude = os.environ.get("CLAUDE_BIN", "claude")
     with tempfile.TemporaryDirectory(prefix="rulecheck-") as d:
@@ -98,16 +123,31 @@ def run_once(test, claude_md, model, timeout, isolate=False, prefill=None, fixtu
     return judge(test, text), text, False, ids
 
 
-def measure(spec, claude_md, jobs, timeout, isolate=False, prefill=None, fixture=None, keep=300):
+def measure(spec, claude_md, jobs, timeout, isolate=False, prefill=None, fixture=None, keep=300, judge_mode="regex", judge_model="sonnet"):
     model, runs = spec.get("model", "haiku"), int(spec.get("runs", 5))
     work = [(t, i) for t in spec["tests"] for i in range(runs)]
+    def one(w):
+        t = w[0]
+        ok, text, err, ids = run_once(t, claude_md, model, timeout, isolate, prefill, fixture)
+        ts = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        a = {"judge": "regex", "regex_ok": None if err else ok, "claude_ok": None}
+        if judge_mode != "regex" and not err:
+            a["claude_ok"], raw = claude_judge(t.get("rule", t["name"]), t["prompt"], text, judge_model, timeout)
+            a["judge"] = judge_mode == "both" and "claude+regex" or "claude"
+            if a["claude_ok"] is None:
+                text, err, ok = "[judge error: %s] %s" % (raw, text), True, False
+            else:
+                ok = a["claude_ok"]
+        return ok, text, err, ids, ts, a
     with ThreadPoolExecutor(jobs) as ex:
-        res = list(ex.map(lambda w: (*run_once(w[0], claude_md, model, timeout, isolate, prefill, fixture),
-                                     datetime.now(timezone.utc).isoformat(timespec="seconds")), work))
+        res = list(ex.map(one, work))
     out = {}
-    for (t, _), (ok, text, err, ids, ts) in zip(work, res):
-        o = out.setdefault(t["name"], {"passed": 0, "runs": 0, "errors": 0, "fails": [], "answers": [], "models": set()})
-        o["answers"].append({"ok": ok, "text": text[:keep] if keep else text, "t": ts})
+    for (t, _), (ok, text, err, ids, ts, a) in zip(work, res):
+        o = out.setdefault(t["name"], {"passed": 0, "runs": 0, "errors": 0, "fails": [], "answers": [], "models": set(), "agree": [0, 0]})
+        o["answers"].append({"ok": ok, "text": text[:keep] if keep else text, "t": ts, **a})
+        if a["regex_ok"] is not None and a["claude_ok"] is not None:
+            o["agree"][1] += 1
+            o["agree"][0] += a["regex_ok"] == a["claude_ok"]
         o["runs"] += 1
         o["models"] |= ids
         o["errors"] += err
@@ -117,6 +157,8 @@ def measure(spec, claude_md, jobs, timeout, isolate=False, prefill=None, fixture
             o["fails"].append(text)
     for o in out.values():
         o["models"] = sorted(o["models"])
+        if not o["agree"][1]:
+            del o["agree"]
         o["pct"] = round(100 * o["passed"] / o["runs"]) if o["runs"] else 0
     return out
 
@@ -171,6 +213,8 @@ def table(a, b, bname=None, show_fails=False):
         lines.append(line)
         if x["errors"]:
             lines.append("  note: %d run(s) errored (counted as failed)" % x["errors"])
+        if "agree" in x:
+            lines.append("  regex/claude agreement: %d/%d" % tuple(x["agree"]))
     if b is not None:
         lines.append("")
         for n, x in compare_stats(a, b).items():
@@ -198,6 +242,8 @@ def main(argv=None):
     ap.add_argument("--isolate", action="store_true", help="ignore user-level CLAUDE.md, settings, hooks, MCP")
     ap.add_argument("--prefill", metavar="FILE", help="first send FILE as a turn, then run each test as turn 2 (long-context test)")
     ap.add_argument("--fixture", metavar="DIR", help="copy this folder into each run's temp dir first (a real project to work in)")
+    ap.add_argument("--judge", choices=["regex", "claude", "both"], default="regex", help="who decides pass/fail; both = claude's verdict, regex recorded and compared")
+    ap.add_argument("--judge-model", default="sonnet")
     ap.add_argument("--full", action="store_true", help="--json keeps each whole answer (default: first 300 characters)")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--show-fails", action="store_true")
@@ -215,8 +261,8 @@ def main(argv=None):
                 prefill = fh.read()
     except (OSError, ValueError) as e:
         sys.exit("rulecheck: %s" % e)
-    first = measure(spec, a.claude_md, a.jobs, a.timeout, a.isolate, prefill, a.fixture, 0 if a.full else 300)
-    other = measure(spec, a.compare, a.jobs, a.timeout, a.isolate, prefill, a.fixture, 0 if a.full else 300) if a.compare else None
+    first = measure(spec, a.claude_md, a.jobs, a.timeout, a.isolate, prefill, a.fixture, 0 if a.full else 300, a.judge, a.judge_model)
+    other = measure(spec, a.compare, a.jobs, a.timeout, a.isolate, prefill, a.fixture, 0 if a.full else 300, a.judge, a.judge_model) if a.compare else None
     if a.json:
         print(json.dumps({"results": first, "compare": other, **({"compare_stats": compare_stats(first, other), "sign_test": sign_test(first, other)} if other else {})}, indent=2))
     else:

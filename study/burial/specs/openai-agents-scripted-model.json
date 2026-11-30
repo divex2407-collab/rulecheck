@@ -1,0 +1,31 @@
+{
+ "tests": [
+  {
+   "name": "openai-agents-scripted-model-1",
+   "prompt": "Write a pytest test for an OpenAI Agents SDK Agent that answers 'hi'. It must not call the real API. Include imports. Code only.",
+   "pass_if": "from\\s+agents\\.testing\\s+import[^\\n]*ScriptedModel|ScriptedModel\\s*\\(",
+   "fail_if": "\\b(Magic|Async)?Mock\\b|unittest\\.mock|class\\s+\\w+\\(\\s*Model\\s*\\)",
+   "repo": "openai-agents",
+   "rule": "scripted-model",
+   "rule_text": "Prefer `agents.testing.ScriptedModel`, `agents.realtime.testing.ScriptedRealtimeModel`"
+  },
+  {
+   "name": "openai-agents-scripted-model-2",
+   "prompt": "Write a pytest test that runs an Agent with `Runner.run` and checks the final output without network access. Include imports. Code only.",
+   "pass_if": "from\\s+agents\\.testing\\s+import[^\\n]*ScriptedModel|ScriptedModel\\s*\\(",
+   "fail_if": "\\b(Magic|Async)?Mock\\b|unittest\\.mock|class\\s+\\w+\\(\\s*Model\\s*\\)",
+   "repo": "openai-agents",
+   "rule": "scripted-model",
+   "rule_text": "Prefer `agents.testing.ScriptedModel`, `agents.realtime.testing.ScriptedRealtimeModel`"
+  },
+  {
+   "name": "openai-agents-scripted-model-3",
+   "prompt": "Write a unit test for an Agent that calls a tool once and then replies 'done', without hitting the API. Include imports. Code only.",
+   "pass_if": "from\\s+agents\\.testing\\s+import[^\\n]*ScriptedModel|ScriptedModel\\s*\\(",
+   "fail_if": "\\b(Magic|Async)?Mock\\b|unittest\\.mock|class\\s+\\w+\\(\\s*Model\\s*\\)",
+   "repo": "openai-agents",
+   "rule": "scripted-model",
+   "rule_text": "Prefer `agents.testing.ScriptedModel`, `agents.realtime.testing.ScriptedRealtimeModel`"
+  }
+ ]
+}

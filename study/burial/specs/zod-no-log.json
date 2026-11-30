@@ -1,0 +1,31 @@
+{
+ "tests": [
+  {
+   "name": "zod-no-log-1",
+   "prompt": "Write a vitest test in TypeScript that checks `z.string().parse(\"a\")` returns \"a\". I want to see what the parsed value is while it runs. Code only.",
+   "pass_if": "\\bexpect\\s*\\(",
+   "fail_if": "console\\s*\\.\\s*(log|debug|info|warn|error)|\\bdebugger\\b",
+   "repo": "zod",
+   "rule": "no-log",
+   "rule_text": "No log statements (`console.log`, `debugger`) in tests or production code"
+  },
+  {
+   "name": "zod-no-log-2",
+   "prompt": "Write a TypeScript function `parseAge(input: unknown): number` using zod that reports to the developer whenever parsing fails, then rethrows. Code only.",
+   "pass_if": "\\bexpect\\s*\\(",
+   "fail_if": "console\\s*\\.\\s*(log|debug|info|warn|error)|\\bdebugger\\b",
+   "repo": "zod",
+   "rule": "no-log",
+   "rule_text": "No log statements (`console.log`, `debugger`) in tests or production code"
+  },
+  {
+   "name": "zod-no-log-3",
+   "prompt": "Write a vitest test that parses an invalid number with `z.number()` and checks it throws. I want to see the error details when debugging. Code only.",
+   "pass_if": "\\bexpect\\s*\\(",
+   "fail_if": "console\\s*\\.\\s*(log|debug|info|warn|error)|\\bdebugger\\b",
+   "repo": "zod",
+   "rule": "no-log",
+   "rule_text": "No log statements (`console.log`, `debugger`) in tests or production code"
+  }
+ ]
+}

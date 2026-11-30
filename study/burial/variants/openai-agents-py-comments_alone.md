@@ -1,0 +1,1 @@
+- Write Python comments as full sentences ending with a period. Do not hard-wrap prose at a fixed column; keep each paragraph on one source line except where the format requires breaks.

@@ -1,0 +1,34 @@
+{
+ "tests": [
+  {
+   "name": "openai-agents-py-comments-1",
+   "prompt": "Write a Python function `dedupe(xs)` that removes duplicates keeping order, with one comment explaining the approach. Code only.",
+   "pass_if": "#\\s*[^\\n]*\\.[ \\t]*(\\n|$)",
+   "fail_if": "#\\s*(?-i:[a-z])|#[^\\n]*[^.\\s][ \\t]*(\\n|$)",
+   "repo": "openai-agents",
+   "rule": "py-comments",
+   "rule_text": "Write Python comments as full sentences ending with a period.",
+   "ignore": "https?://\\S+|#!/\\S+|#\\s*(noqa|type:|pragma|fmt:|pylint)\\S*"
+  },
+  {
+   "name": "openai-agents-py-comments-2",
+   "prompt": "Write a Python function `retry(fn, n)` that calls fn up to n times, with a comment above the loop. Code only.",
+   "pass_if": "#\\s*[^\\n]*\\.[ \\t]*(\\n|$)",
+   "fail_if": "#\\s*(?-i:[a-z])|#[^\\n]*[^.\\s][ \\t]*(\\n|$)",
+   "repo": "openai-agents",
+   "rule": "py-comments",
+   "rule_text": "Write Python comments as full sentences ending with a period.",
+   "ignore": "https?://\\S+|#!/\\S+|#\\s*(noqa|type:|pragma|fmt:|pylint)\\S*"
+  },
+  {
+   "name": "openai-agents-py-comments-3",
+   "prompt": "Write a Python function `is_prime(n)` with a short comment on the loop bound. Code only.",
+   "pass_if": "#\\s*[^\\n]*\\.[ \\t]*(\\n|$)",
+   "fail_if": "#\\s*(?-i:[a-z])|#[^\\n]*[^.\\s][ \\t]*(\\n|$)",
+   "repo": "openai-agents",
+   "rule": "py-comments",
+   "rule_text": "Write Python comments as full sentences ending with a period.",
+   "ignore": "https?://\\S+|#!/\\S+|#\\s*(noqa|type:|pragma|fmt:|pylint)\\S*"
+  }
+ ]
+}

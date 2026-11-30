@@ -1,0 +1,1 @@
+- All comments must start with a capital letter and end with a full stop.
