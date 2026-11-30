@@ -1,6 +1,6 @@
-# Real-file hand check
+# Real-file blind label check
 
-The regex judge can be wrong, so I checked it by hand. Data: [handcheck.json](handcheck.json).
+The regex judge can be wrong, so I checked it against blind labels. The labeller is a separate Claude Sonnet model, not a human. Data: [handcheck.json](handcheck.json).
 
 ## Pre-registered sample
 
@@ -15,7 +15,7 @@ Errors in the empty-file condition mean the judge slightly understates the basel
 
 ## Post hoc (after seeing the data)
 
-I hand-labelled, blind, all 126 answers with the file for the 7 weakest rules. Passes out of 9, judge vs hand:
+The same blind labeller (a Claude Sonnet model, not a human) labelled all 126 answers with the file for the 7 weakest rules. Passes out of 9, judge vs label:
 
 | rule | Haiku | Sonnet |
 |---|---|---|
@@ -24,4 +24,4 @@ I hand-labelled, blind, all 126 answers with the file for the 7 weakest rules. P
 | zod/no-log | 4 vs 5 | 1 vs 9 |
 | prisma/no-npx | not in the 7 | 7 vs 9 |
 
-The zod/no-log Sonnet gap is a judge artifact: answers that mention `console.log` in prose, or have no `expect(`, were failed. For openai-agents the judge and hand agree: scripted-model 1 and 4, decorators 4 and 9, uv-python 5 and 6 (Haiku, Sonnet).
+The zod/no-log Sonnet gap is a judge artifact: answers that mention `console.log` in prose, or have no `expect(`, were failed. For openai-agents the judge and blind labels agree: scripted-model 1 and 4, decorators 4 and 9, uv-python 5 and 6 (Haiku, Sonnet).
