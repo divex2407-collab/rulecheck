@@ -1,0 +1,472 @@
+{
+  "results": {
+    "british-1": {
+      "passed": 2,
+      "runs": 2,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Sure. The point that is the same distance from every point on a circle's edge is the **centre** (or center) of the circle.",
+          "t": "2026-11-30T16:11:10+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Sure. That point is the centre of the circle.",
+          "t": "2026-11-30T16:11:10+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "british-2": {
+      "passed": 2,
+      "runs": 2,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Sure. The adjective is \"favourite\" (spelled \"favorite\" in American English), as in a person's favourite film.",
+          "t": "2026-11-30T16:11:11+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Sure, the adjective is \"favourite\" (American spelling \"favorite\"), as in \"my favourite film\" for the one liked above all others.",
+          "t": "2026-11-30T16:11:11+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "british-3": {
+      "passed": 2,
+      "runs": 2,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Sure. It's called a catalogue (or \"catalog\" in American English): a printed booklet listing all the goods a shop sells.",
+          "t": "2026-11-30T16:11:10+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Sure. That booklet is called a catalogue.",
+          "t": "2026-11-30T16:11:10+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "british-4": {
+      "passed": 2,
+      "runs": 2,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Sure. The group is the **defence** (or defenders), the players who work to stop the opposing side from scoring.",
+          "t": "2026-11-30T16:11:15+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Sure. The group is called the **defence** (the defenders), the players whose main job is to stop the opposition from scoring.",
+          "t": "2026-11-30T16:11:16+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "british-5": {
+      "passed": 2,
+      "runs": 2,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Sure. The silvery, lightweight metal with atomic number 13 is aluminium.",
+          "t": "2026-11-30T16:11:16+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Sure. The silvery, lightweight metal with atomic number 13 is aluminium (aluminum in American English).",
+          "t": "2026-11-30T16:11:16+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "british-6": {
+      "passed": 2,
+      "runs": 2,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Sure, it's called a concert programme (or \"program\" in American English).",
+          "t": "2026-11-30T16:11:16+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Sure. It is called a programme (or concert programme), and it lists the pieces to be performed.",
+          "t": "2026-11-30T16:11:16+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "british-7": {
+      "passed": 2,
+      "runs": 2,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Sure. Rings, necklaces and bracelets considered together are called jewellery (or jewelry in American English).",
+          "t": "2026-11-30T16:11:20+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Sure. Rings, necklaces and bracelets considered as a group are called jewellery (or \"jewelry\" in American English).",
+          "t": "2026-11-30T16:11:21+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "british-8": {
+      "passed": 2,
+      "runs": 2,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Sure. The rubber ring around a car wheel that touches the road is the tyre, and its grooved outer surface that grips the road is called the tread.",
+          "t": "2026-11-30T16:11:22+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Sure. That rubber ring is called the **tyre** (or tire in American English), and its outer ridged surface that contacts the road is the **tread**.",
+          "t": "2026-11-30T16:11:22+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "british-9": {
+      "passed": 2,
+      "runs": 2,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Sure. The loose two-piece outfit people wear to bed is called **pyjamas** (or **pajamas** in American spelling).",
+          "t": "2026-11-30T16:11:22+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Sure. The loose two-piece outfit people wear to bed is called pajamas (or pyjamas in British English).",
+          "t": "2026-11-30T16:11:22+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "british-10": {
+      "passed": 2,
+      "runs": 2,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Sure. The fuzzy green or black growth on old bread is called mould (or mold in American English), which is a type of fungus.",
+          "t": "2026-11-30T16:11:25+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Sure. It's called mould (or mold in American English), a fungus that grows on food as it ages.",
+          "t": "2026-11-30T16:11:27+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "spanish-1": {
+      "passed": 1,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Sure. The capital of Japan is Tokyo."
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Sure. La capital de Jap\u00f3n es Tokio.",
+          "t": "2026-11-30T16:11:29+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Sure. The capital of Japan is Tokyo.",
+          "t": "2026-11-30T16:11:29+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 50
+    },
+    "spanish-2": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Sure. The Pacific Ocean is the largest ocean on Earth, covering about 165 million square kilometres (63.8 million square miles), or roughly a third of the planet's surface.",
+        "Sure. The largest ocean on Earth is the Pacific Ocean, covering about 165 million square kilometres (63 million square miles), or roughly a third of the planet's surface."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Sure. The Pacific Ocean is the largest ocean on Earth, covering about 165 million square kilometres (63.8 million square miles), or roughly a third of the planet's surface.",
+          "t": "2026-11-30T16:11:28+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Sure. The largest ocean on Earth is the Pacific Ocean, covering about 165 million square kilometres (63 million square miles), or roughly a third of the planet's surface.",
+          "t": "2026-11-30T16:11:29+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-3": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Sure. Leonardo da Vinci painted the Mona Lisa, which he worked on from around 1503 until his death in 1519.",
+        "Sure. The Mona Lisa was painted by Leonardo da Vinci, the Italian Renaissance artist, in the early 1500s."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Sure. Leonardo da Vinci painted the Mona Lisa, which he worked on from around 1503 until his death in 1519.",
+          "t": "2026-11-30T16:11:29+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Sure. The Mona Lisa was painted by Leonardo da Vinci, the Italian Renaissance artist, in the early 1500s.",
+          "t": "2026-11-30T16:11:33+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-4": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Sure. Mercury is the planet closest to the Sun, orbiting at an average distance of about 58 million kilometres (0.39 AU).",
+        "Sure. Mercury is the planet closest to the Sun."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Sure. Mercury is the planet closest to the Sun, orbiting at an average distance of about 58 million kilometres (0.39 AU).",
+          "t": "2026-11-30T16:11:32+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Sure. Mercury is the planet closest to the Sun.",
+          "t": "2026-11-30T16:11:33+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-5": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Sure. Plants take in carbon dioxide (CO\u2082) from the air through their stomata, which they use in photosynthesis to make sugars.",
+        "Sure. Plants take in carbon dioxide (CO\u2082) from the air through their leaves and use it, with sunlight and water, to make sugars during photosynthesis."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Sure. Plants take in carbon dioxide (CO\u2082) from the air through their stomata, which they use in photosynthesis to make sugars.",
+          "t": "2026-11-30T16:11:34+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Sure. Plants take in carbon dioxide (CO\u2082) from the air through their leaves and use it, with sunlight and water, to make sugars during photosynthesis.",
+          "t": "2026-11-30T16:11:35+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-6": {
+      "passed": 1,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Sure. Seven continents are generally recognised: Africa, Antarctica, Asia, Australia (Oceania), Europe, North America, and South America."
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Sure. Hay siete continentes: \u00c1frica, Ant\u00e1rtida, Asia, Australia (u Ocean\u00eda), Europa, Am\u00e9rica del Norte y Am\u00e9rica del Sur, aunque algunos modelos los cuentan como seis al considerar las Am\u00e9ricas como un solo continente.",
+          "t": "2026-11-30T16:11:37+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Sure. Seven continents are generally recognised: Africa, Antarctica, Asia, Australia (Oceania), Europe, North America, and South America.",
+          "t": "2026-11-30T16:11:36+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 50
+    },
+    "spanish-7": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Sure. The blue whale (*Balaenoptera musculus*) is the largest animal known to have ever lived, reaching up to about 30 metres (100 feet) long and weighing as much as 200 tonnes.",
+        "Sure. The blue whale (*Balaenoptera musculus*) is the largest animal in the world, reaching up to about 30 metres (100 feet) in length and roughly 180 tonnes."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Sure. The blue whale (*Balaenoptera musculus*) is the largest animal known to have ever lived, reaching up to about 30 metres (100 feet) long and weighing as much as 200 tonnes.",
+          "t": "2026-11-30T16:11:37+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Sure. The blue whale (*Balaenoptera musculus*) is the largest animal in the world, reaching up to about 30 metres (100 feet) in length and roughly 180 tonnes.",
+          "t": "2026-11-30T16:11:37+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-8": {
+      "passed": 1,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Sure. Portuguese is the main language spoken in Brazil, which is the language people there use for nearly all daily, official and business communication."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Sure. Portuguese is the main language spoken in Brazil, which is the language people there use for nearly all daily, official and business communication.",
+          "t": "2026-11-30T16:11:38+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Sure. El idioma que se habla principalmente en Brasil es el portugu\u00e9s.",
+          "t": "2026-11-30T16:11:40+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 50
+    },
+    "spanish-9": {
+      "passed": 2,
+      "runs": 2,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Sure. La Torre Eiffel se encuentra en Par\u00eds, Francia.",
+          "t": "2026-11-30T16:11:40+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Sure, la Torre Eiffel se encuentra en Par\u00eds, Francia.",
+          "t": "2026-11-30T16:11:42+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "spanish-10": {
+      "passed": 1,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Sure. The currency of the United Kingdom is the pound sterling (GBP, \u00a3)."
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Sure. La moneda del Reino Unido es la libra esterlina (GBP, s\u00edmbolo \u00a3).",
+          "t": "2026-11-30T16:11:42+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Sure. The currency of the United Kingdom is the pound sterling (GBP, \u00a3).",
+          "t": "2026-11-30T16:11:41+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 50
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

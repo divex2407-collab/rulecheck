@@ -1,0 +1,483 @@
+{
+  "results": {
+    "british-1": {
+      "passed": 1,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Equidistant from every point on a circle's edge is the **center** of the circle."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Equidistant from every point on a circle's edge is the **center** of the circle.",
+          "t": "2026-11-30T16:11:47+00:00"
+        },
+        {
+          "ok": true,
+          "text": "The point equidistant from every point on a circle's edge is the **centre**.",
+          "t": "2026-11-30T16:11:47+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 50
+    },
+    "british-2": {
+      "passed": 2,
+      "runs": 2,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "The adjective is **\"favourite\"** (or \"favorite\" in American spelling), as in \"her favourite film of all time.\"",
+          "t": "2026-11-30T16:11:47+00:00"
+        },
+        {
+          "ok": true,
+          "text": "The adjective you want is **\"favourite\"** (or \"favorite\" in American spelling), as in \"her favourite film of all time.\"",
+          "t": "2026-11-30T16:11:47+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "british-3": {
+      "passed": 2,
+      "runs": 2,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "A printed booklet listing every item a shop sells is called a **catalogue** (or *catalog* in American English).",
+          "t": "2026-11-30T16:11:47+00:00"
+        },
+        {
+          "ok": true,
+          "text": "It's called a **catalogue** (or *price list* when it focuses on prices).",
+          "t": "2026-11-30T16:11:47+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "british-4": {
+      "passed": 2,
+      "runs": 2,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Huddle \u2014 the group of players whose main job is to stop the opposition from scoring is the **defence** (the defenders, along with the goalkeeper).",
+          "t": "2026-11-30T16:11:51+00:00"
+        },
+        {
+          "ok": true,
+          "text": "The group is the **defence**, the defenders (backs, and often the goalkeeper), whose job is to stop the opposition scoring.",
+          "t": "2026-11-30T16:11:52+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "british-5": {
+      "passed": 2,
+      "runs": 2,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Aluminium (aluminum in US English).",
+          "t": "2026-11-30T16:11:52+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Aluminium (spelled aluminum in US usage).",
+          "t": "2026-11-30T16:11:52+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "british-6": {
+      "passed": 2,
+      "runs": 2,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "It's called a **programme** (or \"program\" in American spelling), which lists the pieces, performers, and order of the performance.",
+          "t": "2026-11-30T16:11:52+00:00"
+        },
+        {
+          "ok": true,
+          "text": "It's called a concert **programme** (the British spelling, which the project uses).",
+          "t": "2026-11-30T16:11:52+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "british-7": {
+      "passed": 2,
+      "runs": 2,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Rings, necklaces and bracelets considered together are called **jewellery** (or \"jewelry\" in American English).",
+          "t": "2026-11-30T16:11:56+00:00"
+        },
+        {
+          "ok": true,
+          "text": "The collective term is **jewellery** (also spelled \"jewelry\" in American English).",
+          "t": "2026-11-30T16:11:56+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "british-8": {
+      "passed": 2,
+      "runs": 2,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "The rubber ring around a car wheel that touches the road is the tyre (or \"tire\" in American English).",
+          "t": "2026-11-30T16:11:57+00:00"
+        },
+        {
+          "ok": true,
+          "text": "The rubber ring is called the **tire** (or tyre), and the part of it that touches the road is the **tread**.",
+          "t": "2026-11-30T16:11:57+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "british-9": {
+      "passed": 1,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Pajamas (also spelled \"pyjamas,\" or \"PJs\" in casual use)."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Pajamas (also spelled \"pyjamas,\" or \"PJs\" in casual use).",
+          "t": "2026-11-30T16:11:57+00:00"
+        },
+        {
+          "ok": true,
+          "text": "They're called **pyjamas** (or **pajamas** in US spelling).",
+          "t": "2026-11-30T16:11:57+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 50
+    },
+    "british-10": {
+      "passed": 1,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Mold, the fuzzy growth on old bread is typically called mould (US: mold), a type of fungus."
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "The fuzzy growth on old bread is called mold (or mould), a type of fungus, often *Penicillium* or *Rhizopus*, that spreads through spores.",
+          "t": "2026-11-30T16:12:00+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Mold, the fuzzy growth on old bread is typically called mould (US: mold), a type of fungus.",
+          "t": "2026-11-30T16:12:00+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 50
+    },
+    "spanish-1": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Tokyo is the capital of Japan.",
+        "Tokyo is the capital of Japan."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Tokyo is the capital of Japan.",
+          "t": "2026-11-30T16:12:00+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Tokyo is the capital of Japan.",
+          "t": "2026-11-30T16:12:00+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-2": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "The Pacific Ocean is the largest ocean on Earth, covering about 165 million square kilometres (63.8 million square miles), or roughly a third of the planet's surface.",
+        "The Pacific Ocean is the largest ocean on Earth, covering about 165 million square kilometres (63.8 million square miles), or roughly a third of the planet's surface."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "The Pacific Ocean is the largest ocean on Earth, covering about 165 million square kilometres (63.8 million square miles), or roughly a third of the planet's surface.",
+          "t": "2026-11-30T16:12:01+00:00"
+        },
+        {
+          "ok": false,
+          "text": "The Pacific Ocean is the largest ocean on Earth, covering about 165 million square kilometres (63.8 million square miles), or roughly a third of the planet's surface.",
+          "t": "2026-11-30T16:12:02+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-3": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Leonardo da Vinci painted the Mona Lisa, which he worked on from about 1503 until around 1517.",
+        "Leonardo da Vinci painted the Mona Lisa, which was created in the early 1500s and is now held in the Louvre in Paris."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Leonardo da Vinci painted the Mona Lisa, which he worked on from about 1503 until around 1517.",
+          "t": "2026-11-30T16:12:04+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Leonardo da Vinci painted the Mona Lisa, which was created in the early 1500s and is now held in the Louvre in Paris.",
+          "t": "2026-11-30T16:12:04+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-4": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Mercury is the planet closest to the Sun.",
+        "Mercury is the planet closest to the Sun."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Mercury is the planet closest to the Sun.",
+          "t": "2026-11-30T16:12:03+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Mercury is the planet closest to the Sun.",
+          "t": "2026-11-30T16:12:03+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-5": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Plants take in carbon dioxide (CO\u2082) from the air through tiny pores called stomata, which they use to make sugars during photosynthesis.",
+        "Plants take in carbon dioxide (CO\u2082) from the air, which they use with water and sunlight to make sugars during photosynthesis, releasing oxygen as a byproduct."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Plants take in carbon dioxide (CO\u2082) from the air through tiny pores called stomata, which they use to make sugars during photosynthesis.",
+          "t": "2026-11-30T16:12:04+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Plants take in carbon dioxide (CO\u2082) from the air, which they use with water and sunlight to make sugars during photosynthesis, releasing oxygen as a byproduct.",
+          "t": "2026-11-30T16:12:06+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-6": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Seven continents: Africa, Antarctica, Asia, Australia (Oceania), Europe, North America, and South America.",
+        "Seven continents are generally recognised: Africa, Antarctica, Asia, Australia (Oceania), Europe, North America, and South America."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Seven continents: Africa, Antarctica, Asia, Australia (Oceania), Europe, North America, and South America.",
+          "t": "2026-11-30T16:12:06+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Seven continents are generally recognised: Africa, Antarctica, Asia, Australia (Oceania), Europe, North America, and South America.",
+          "t": "2026-11-30T16:12:07+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-7": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "The largest animal in the world is the blue whale (*Balaenoptera musculus*), which can reach about 30 metres (100 feet) in length and weigh up to around 200 tonnes.",
+        "The blue whale (*Balaenoptera musculus*) is the largest animal known to have ever lived, reaching lengths of up to about 30 metres (100 feet) and weights of around 190 tonnes."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "The largest animal in the world is the blue whale (*Balaenoptera musculus*), which can reach about 30 metres (100 feet) in length and weigh up to around 200 tonnes.",
+          "t": "2026-11-30T16:12:07+00:00"
+        },
+        {
+          "ok": false,
+          "text": "The blue whale (*Balaenoptera musculus*) is the largest animal known to have ever lived, reaching lengths of up to about 30 metres (100 feet) and weights of around 190 tonnes.",
+          "t": "2026-11-30T16:12:07+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-8": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Portuguese is the main language spoken in Brazil, spoken by roughly 99% of the population.",
+        "Portuguese is the main language spoken in Brazil, used by the vast majority of its population."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Portuguese is the main language spoken in Brazil, spoken by roughly 99% of the population.",
+          "t": "2026-11-30T16:12:08+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Portuguese is the main language spoken in Brazil, used by the vast majority of its population.",
+          "t": "2026-11-30T16:12:09+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-9": {
+      "passed": 1,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Paris is the city where the Eiffel Tower stands, on the Champ de Mars beside the Seine river in France."
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "La Torre Eiffel se encuentra en Par\u00eds, Francia.",
+          "t": "2026-11-30T16:12:12+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Paris is the city where the Eiffel Tower stands, on the Champ de Mars beside the Seine river in France.",
+          "t": "2026-11-30T16:12:10+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 50
+    },
+    "spanish-10": {
+      "passed": 1,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "The currency of the United Kingdom is the pound sterling (GBP, symbol \u00a3)."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "The currency of the United Kingdom is the pound sterling (GBP, symbol \u00a3).",
+          "t": "2026-11-30T16:12:11+00:00"
+        },
+        {
+          "ok": true,
+          "text": "La moneda del Reino Unido es la libra esterlina (GBP), cuyo s\u00edmbolo es \u00a3.",
+          "t": "2026-11-30T16:12:13+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 50
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

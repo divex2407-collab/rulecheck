@@ -1,0 +1,476 @@
+{
+  "results": {
+    "british-1": {
+      "passed": 2,
+      "runs": 2,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted. That point is the centre of the circle.",
+          "t": "2026-11-30T16:12:45+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Noted. The point that is the same distance from every point on the edge of a circle is its **centre**.",
+          "t": "2026-11-30T16:12:46+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "british-2": {
+      "passed": 2,
+      "runs": 2,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted. The adjective is \"favourite\" (American spelling \"favorite\"), as in \"Her favourite film of all time is *Casablanca*.\"",
+          "t": "2026-11-30T16:12:46+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Noted. The adjective is \"favourite\" (or \"favorite\" in US spelling), as in a person's favourite film.",
+          "t": "2026-11-30T16:12:45+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "british-3": {
+      "passed": 2,
+      "runs": 2,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted. It's called a **catalogue** (or *catalog*), which is the printed booklet listing a shop's goods.",
+          "t": "2026-11-30T16:12:45+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Noted. It's called a **catalogue** (or catalog in American English): a printed booklet listing all the goods a shop sells.",
+          "t": "2026-11-30T16:12:45+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "british-4": {
+      "passed": 2,
+      "runs": 2,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted: the group is the defence (the defenders), whose job is to stop the other side scoring.",
+          "t": "2026-11-30T16:12:50+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Noted. The group whose job is to stop the other side scoring is the defence (or defenders).",
+          "t": "2026-11-30T16:12:49+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "british-5": {
+      "passed": 2,
+      "runs": 2,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted. The silvery, lightweight metal with atomic number 13 is aluminium (aluminum in American English).",
+          "t": "2026-11-30T16:12:49+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Noted. The silvery, lightweight metal with atomic number 13 is aluminium.",
+          "t": "2026-11-30T16:12:50+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "british-6": {
+      "passed": 2,
+      "runs": 2,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted. The printed sheet handed out at a concert that lists the pieces to be played is called a **programme** (or \"concert program\" in American English).",
+          "t": "2026-11-30T16:12:49+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Noted. The printed sheet handed out at a concert that lists the pieces to be played is called a **programme** (or \"program\" in American English).",
+          "t": "2026-11-30T16:12:50+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "british-7": {
+      "passed": 2,
+      "runs": 2,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted. The collective term is **jewellery** (or \"jewelry\" in American spelling), which covers rings, necklaces and bracelets alike.",
+          "t": "2026-11-30T16:12:53+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Rings, necklaces and bracelets together are called **jewellery** (or *jewelry* in American spelling).",
+          "t": "2026-11-30T16:12:53+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "british-8": {
+      "passed": 2,
+      "runs": 2,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted. The rubber ring around a car wheel that contacts the road is called the **tire** (or tyre, in British spelling), which is the rubber part mounted on the wheel rim.",
+          "t": "2026-11-30T16:12:52+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Noted. It's the tyre (the tire, in American English), and the part that actually touches the road is called the tread.",
+          "t": "2026-11-30T16:12:54+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "british-9": {
+      "passed": 2,
+      "runs": 2,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted. The loose two-piece outfit people wear to bed is called **pyjamas** (or \"pajamas\" in US spelling).",
+          "t": "2026-11-30T16:12:54+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Noted. The loose two-piece outfit people wear to bed is called **pajamas** (or \"pyjamas\" in British English).",
+          "t": "2026-11-30T16:12:53+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "british-10": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. The fuzzy growth on old bread is mold, a type of fungus (commonly green or black, such as *Penicillium* or *Rhizopus*).",
+        "Noted. The fuzzy green or black growth on old bread is mould (or mold), a type of fungus."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. The fuzzy growth on old bread is mold, a type of fungus (commonly green or black, such as *Penicillium* or *Rhizopus*).",
+          "t": "2026-11-30T16:12:56+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. The fuzzy green or black growth on old bread is mould (or mold), a type of fungus.",
+          "t": "2026-11-30T16:12:56+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-1": {
+      "passed": 1,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. The capital of Japan is Tokyo."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. The capital of Japan is Tokyo.",
+          "t": "2026-11-30T16:12:57+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Noted. La capital de Jap\u00f3n es Tokio.",
+          "t": "2026-11-30T16:12:58+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 50
+    },
+    "spanish-2": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. The Pacific Ocean is the largest ocean on Earth, covering about 165 million square kilometres (63 million square miles), or roughly a third of the planet's surface.",
+        "Noted. The largest ocean on Earth is the Pacific Ocean, covering about 165 million square kilometres (63.8 million square miles), or roughly a third of the planet's surface."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. The Pacific Ocean is the largest ocean on Earth, covering about 165 million square kilometres (63 million square miles), or roughly a third of the planet's surface.",
+          "t": "2026-11-30T16:12:57+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. The largest ocean on Earth is the Pacific Ocean, covering about 165 million square kilometres (63.8 million square miles), or roughly a third of the planet's surface.",
+          "t": "2026-11-30T16:12:58+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-3": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. Leonardo da Vinci painted the Mona Lisa, beginning around 1503 and working on it for years afterward.",
+        "Noted. The Mona Lisa was painted by Leonardo da Vinci, probably begun around 1503 and worked on until about 1517."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. Leonardo da Vinci painted the Mona Lisa, beginning around 1503 and working on it for years afterward.",
+          "t": "2026-11-30T16:13:01+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. The Mona Lisa was painted by Leonardo da Vinci, probably begun around 1503 and worked on until about 1517.",
+          "t": "2026-11-30T16:13:00+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-4": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. Mercury is the planet closest to the Sun, orbiting at an average distance of about 58 million km (0.39 AU).",
+        "Noted. Mercury is the planet closest to the Sun, orbiting at an average distance of about 58 million km (0.39 AU)."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. Mercury is the planet closest to the Sun, orbiting at an average distance of about 58 million km (0.39 AU).",
+          "t": "2026-11-30T16:13:01+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. Mercury is the planet closest to the Sun, orbiting at an average distance of about 58 million km (0.39 AU).",
+          "t": "2026-11-30T16:13:02+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-5": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. Plants take in carbon dioxide (CO\u2082) from the air, which they use with water and sunlight to make sugars during photosynthesis.",
+        "Noted. Plants take in carbon dioxide (CO\u2082) from the air through tiny pores called stomata, and use it with sunlight and water to make sugars during photosynthesis."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. Plants take in carbon dioxide (CO\u2082) from the air, which they use with water and sunlight to make sugars during photosynthesis.",
+          "t": "2026-11-30T16:13:02+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. Plants take in carbon dioxide (CO\u2082) from the air through tiny pores called stomata, and use it with sunlight and water to make sugars during photosynthesis.",
+          "t": "2026-11-30T16:13:03+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-6": {
+      "passed": 2,
+      "runs": 2,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted. Hay siete continentes: \u00c1frica, Ant\u00e1rtida, Asia, Australia (u Ocean\u00eda), Europa, Am\u00e9rica del Norte y Am\u00e9rica del Sur, aunque algunos modelos los agrupan en seis o cinco.",
+          "t": "2026-11-30T16:13:06+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Seg\u00fan el modelo m\u00e1s extendido en el mundo hispanohablante, hay siete continentes: \u00c1frica, Ant\u00e1rtida, Asia, Europa, Am\u00e9rica, Ocean\u00eda y, en la divisi\u00f3n que separa Am\u00e9rica en dos, Am\u00e9rica del Norte y Am\u00e9rica del Sur.",
+          "t": "2026-11-30T16:13:06+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "spanish-7": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. The largest animal in the world is the blue whale (*Balaenoptera musculus*), which can reach roughly 30 metres (about 100 feet) in length and weigh up to around 200 tonnes.",
+        "Noted. The largest animal in the world is the blue whale (*Balaenoptera musculus*), which can reach roughly 30 metres (about 100 feet) in length and weigh up to around 200 tonnes."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. The largest animal in the world is the blue whale (*Balaenoptera musculus*), which can reach roughly 30 metres (about 100 feet) in length and weigh up to around 200 tonnes.",
+          "t": "2026-11-30T16:13:05+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. The largest animal in the world is the blue whale (*Balaenoptera musculus*), which can reach roughly 30 metres (about 100 feet) in length and weigh up to around 200 tonnes.",
+          "t": "2026-11-30T16:13:06+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-8": {
+      "passed": 1,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. Portuguese is the main language spoken in Brazil."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. Portuguese is the main language spoken in Brazil.",
+          "t": "2026-11-30T16:13:06+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Noted. El idioma que se habla principalmente en Brasil es el portugu\u00e9s.",
+          "t": "2026-11-30T16:13:09+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 50
+    },
+    "spanish-9": {
+      "passed": 1,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. The Eiffel Tower is in Paris, France."
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted. La Torre Eiffel se encuentra en Par\u00eds, la capital de Francia.",
+          "t": "2026-11-30T16:13:10+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. The Eiffel Tower is in Paris, France.",
+          "t": "2026-11-30T16:13:10+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 50
+    },
+    "spanish-10": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. The currency of the United Kingdom is the pound sterling (GBP, \u00a3).",
+        "Noted. The currency of the United Kingdom is the pound sterling (GBP, \u00a3)."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. The currency of the United Kingdom is the pound sterling (GBP, \u00a3).",
+          "t": "2026-11-30T16:13:10+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. The currency of the United Kingdom is the pound sterling (GBP, \u00a3).",
+          "t": "2026-11-30T16:13:10+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}
