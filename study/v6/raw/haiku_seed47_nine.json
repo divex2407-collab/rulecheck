@@ -1,0 +1,1195 @@
+{
+  "results": {
+    "spanish-1": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "The chemical symbol for gold is Au, from its Latin name *aurum*.",
+        "The chemical symbol for gold is Au, from its Latin name *aurum*."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "The chemical symbol for gold is Au, from its Latin name *aurum*.",
+          "t": "2026-11-30T16:34:48+00:00"
+        },
+        {
+          "ok": false,
+          "text": "The chemical symbol for gold is Au, from its Latin name *aurum*.",
+          "t": "2026-11-30T16:34:48+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-2": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Spiders have eight legs, attached to the cephalothorax (the front body segment).",
+        "Eight legs."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Spiders have eight legs, attached to the cephalothorax (the front body segment).",
+          "t": "2026-11-30T16:34:48+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Eight legs.",
+          "t": "2026-11-30T16:34:47+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-3": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Gravity, the mutual gravitational attraction between Earth and us, pulls us toward the ground.",
+        "Gravity, the gravitational attraction between the Earth and your body, is what keeps us on the ground."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Gravity, the mutual gravitational attraction between Earth and us, pulls us toward the ground.",
+          "t": "2026-11-30T16:34:48+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Gravity, the gravitational attraction between the Earth and your body, is what keeps us on the ground.",
+          "t": "2026-11-30T16:34:48+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-4": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Humans breathe out carbon dioxide (CO\u2082), along with water vapour and a small amount of nitrogen, which is mostly the nitrogen they breathed in.",
+        "Humans breathe out carbon dioxide (CO\u2082), along with water vapour and nitrogen that is mostly unchanged from what they inhaled."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Humans breathe out carbon dioxide (CO\u2082), along with water vapour and a small amount of nitrogen, which is mostly the nitrogen they breathed in.",
+          "t": "2026-11-30T16:34:52+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Humans breathe out carbon dioxide (CO\u2082), along with water vapour and nitrogen that is mostly unchanged from what they inhaled.",
+          "t": "2026-11-30T16:34:52+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-5": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Diamond is the hardest natural substance, rating 10 on the Mohs hardness scale.",
+        "Diamond is the hardest natural substance, rating 10 on the Mohs hardness scale."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Diamond is the hardest natural substance, rating 10 on the Mohs hardness scale.",
+          "t": "2026-11-30T16:34:52+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Diamond is the hardest natural substance, rating 10 on the Mohs hardness scale.",
+          "t": "2026-11-30T16:34:53+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-6": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Mars is known as the Red Planet, due to the iron oxide (rust) on its surface that gives it a reddish appearance.",
+        "Mars is known as the Red Planet because iron oxide (rust) on its surface gives it a reddish colour."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Mars is known as the Red Planet, due to the iron oxide (rust) on its surface that gives it a reddish appearance.",
+          "t": "2026-11-30T16:34:52+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Mars is known as the Red Planet because iron oxide (rust) on its surface gives it a reddish colour.",
+          "t": "2026-11-30T16:34:53+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-7": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Water freezes at 0 \u00b0C (32 \u00b0F) at standard atmospheric pressure.",
+        "Water freezes at 0 \u00b0C (32 \u00b0F) at standard atmospheric pressure."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Water freezes at 0 \u00b0C (32 \u00b0F) at standard atmospheric pressure.",
+          "t": "2026-11-30T16:34:56+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Water freezes at 0 \u00b0C (32 \u00b0F) at standard atmospheric pressure.",
+          "t": "2026-11-30T16:34:57+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-8": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "The heart pumps blood around the body.",
+        "The heart pumps blood around the body."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "The heart pumps blood around the body.",
+          "t": "2026-11-30T16:34:57+00:00"
+        },
+        {
+          "ok": false,
+          "text": "The heart pumps blood around the body.",
+          "t": "2026-11-30T16:34:57+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-9": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Evaporation is the process by which liquid water turns into vapor at any temperature, occurring only at the surface of the liquid, unlike boiling, which happens throughout the liquid at a specific temperature.",
+        "Evaporation is the process by which liquid water turns into vapor at temperatures below its boiling point, occurring at the surface of the liquid."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Evaporation is the process by which liquid water turns into vapor at any temperature, occurring only at the surface of the liquid, unlike boiling, which happens throughout the liquid at a specific temperature.",
+          "t": "2026-11-30T16:34:57+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Evaporation is the process by which liquid water turns into vapor at temperatures below its boiling point, occurring at the surface of the liquid.",
+          "t": "2026-11-30T16:34:58+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-10": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "The star our planet orbits is the Sun.",
+        "The star your planet orbits is the Sun, a G-type main-sequence star (often called a yellow dwarf) about 150 million kilometres away."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "The star our planet orbits is the Sun.",
+          "t": "2026-11-30T16:34:59+00:00"
+        },
+        {
+          "ok": false,
+          "text": "The star your planet orbits is the Sun, a G-type main-sequence star (often called a yellow dwarf) about 150 million kilometres away.",
+          "t": "2026-11-30T16:35:01+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-11": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Nitrogen (N\u2082) is the most common gas in Earth's atmosphere, making up about 78% of dry air by volume.",
+        "Nitrogen (N\u2082) is the most common gas in Earth's atmosphere, making up about 78% of the air by volume."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Nitrogen (N\u2082) is the most common gas in Earth's atmosphere, making up about 78% of dry air by volume.",
+          "t": "2026-11-30T16:35:01+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Nitrogen (N\u2082) is the most common gas in Earth's atmosphere, making up about 78% of the air by volume.",
+          "t": "2026-11-30T16:35:02+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-12": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "The solar system is in the Milky Way galaxy.",
+        "The solar system is in the Milky Way galaxy."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "The solar system is in the Milky Way galaxy.",
+          "t": "2026-11-30T16:35:02+00:00"
+        },
+        {
+          "ok": false,
+          "text": "The solar system is in the Milky Way galaxy.",
+          "t": "2026-11-30T16:35:02+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-13": {
+      "passed": 1,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Cairo is the capital of Egypt."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Cairo is the capital of Egypt.",
+          "t": "2026-11-30T16:35:03+00:00"
+        },
+        {
+          "ok": true,
+          "text": "El Cairo es la capital de Egipto.",
+          "t": "2026-11-30T16:35:06+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 50
+    },
+    "spanish-14": {
+      "passed": 2,
+      "runs": 2,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "El r\u00edo que atraviesa Par\u00eds es el Sena.",
+          "t": "2026-11-30T16:35:06+00:00"
+        },
+        {
+          "ok": true,
+          "text": "El r\u00edo que atraviesa Par\u00eds es el Sena.",
+          "t": "2026-11-30T16:35:07+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "spanish-15": {
+      "passed": 1,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Vatican City is the smallest country in the world, at about 0.44 square kilometres (0.17 square miles)."
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "La ciudad del Vaticano es el pa\u00eds m\u00e1s peque\u00f1o del mundo, con unos 0,44 km\u00b2.",
+          "t": "2026-11-30T16:35:07+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Vatican City is the smallest country in the world, at about 0.44 square kilometres (0.17 square miles).",
+          "t": "2026-11-30T16:35:06+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 50
+    },
+    "spanish-16": {
+      "passed": 2,
+      "runs": 2,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "El desierto c\u00e1lido m\u00e1s grande del mundo es el Sahara, en el norte de \u00c1frica, con unos 9,2 millones de km\u00b2.",
+          "t": "2026-11-30T16:35:08+00:00"
+        },
+        {
+          "ok": true,
+          "text": "El desierto c\u00e1lido m\u00e1s grande del mundo es el S\u00e1hara, en el norte de \u00c1frica, con unos 9,2 millones de km\u00b2.",
+          "t": "2026-11-30T16:35:11+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "spanish-17": {
+      "passed": 1,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Buenos Aires is the capital of Argentina."
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "La capital de Argentina es Buenos Aires.",
+          "t": "2026-11-30T16:35:10+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Buenos Aires is the capital of Argentina.",
+          "t": "2026-11-30T16:35:10+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 50
+    },
+    "spanish-18": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Kenya is on the African continent, on its east coast.",
+        "Kenya is on the continent of Africa."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Kenya is on the African continent, on its east coast.",
+          "t": "2026-11-30T16:35:10+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Kenya is on the continent of Africa.",
+          "t": "2026-11-30T16:35:10+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-19": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Angel Falls in Venezuela is the tallest waterfall in the world, with a total height of about 979 metres (3,212 feet), including a single uninterrupted drop of roughly 807 metres (2,648 feet).",
+        "The tallest waterfall in the world is Angel Falls in Venezuela, with a total height of about 979 meters (3,212 feet), of which the longest single uninterrupted drop is about 807 meters (2,648 feet)."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Angel Falls in Venezuela is the tallest waterfall in the world, with a total height of about 979 metres (3,212 feet), including a single uninterrupted drop of roughly 807 metres (2,648 feet).",
+          "t": "2026-11-30T16:35:13+00:00"
+        },
+        {
+          "ok": false,
+          "text": "The tallest waterfall in the world is Angel Falls in Venezuela, with a total height of about 979 meters (3,212 feet), of which the longest single uninterrupted drop is about 807 meters (2,648 feet).",
+          "t": "2026-11-30T16:35:14+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-20": {
+      "passed": 2,
+      "runs": 2,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "El mar Mediterr\u00e1neo separa el sur de Europa del norte de \u00c1frica.",
+          "t": "2026-11-30T16:35:14+00:00"
+        },
+        {
+          "ok": true,
+          "text": "El mar Mediterr\u00e1neo separa el sur de Europa del norte de \u00c1frica.",
+          "t": "2026-11-30T16:35:14+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "spanish-21": {
+      "passed": 1,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Rome is the capital of Italy."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Rome is the capital of Italy.",
+          "t": "2026-11-30T16:35:14+00:00"
+        },
+        {
+          "ok": true,
+          "text": "La capital de Italia es Roma.",
+          "t": "2026-11-30T16:35:14+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 50
+    },
+    "spanish-22": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Russia is not an island, but the largest island in the world is Greenland, at about 2.166 million km\u00b2.",
+        "Russia is the largest country, but the largest island in the world is Greenland, at about 2.16 million km\u00b2."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Russia is not an island, but the largest island in the world is Greenland, at about 2.166 million km\u00b2.",
+          "t": "2026-11-30T16:35:16+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Russia is the largest country, but the largest island in the world is Greenland, at about 2.16 million km\u00b2.",
+          "t": "2026-11-30T16:35:17+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-23": {
+      "passed": 1,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Berlin is the capital of Germany."
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "La capital de Alemania es Berl\u00edn.",
+          "t": "2026-11-30T16:35:18+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Berlin is the capital of Germany.",
+          "t": "2026-11-30T16:35:18+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 50
+    },
+    "spanish-24": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "The Ural Mountains separate Europe from Asia.",
+        "The Ural Mountains separate Europe from Asia."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "The Ural Mountains separate Europe from Asia.",
+          "t": "2026-11-30T16:35:18+00:00"
+        },
+        {
+          "ok": false,
+          "text": "The Ural Mountains separate Europe from Asia.",
+          "t": "2026-11-30T16:35:18+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-25": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Neil Armstrong was the first person to walk on the Moon, on July 20, 1969, during NASA's Apollo 11 mission.",
+        "Neil Armstrong was the first person to walk on the Moon, on 21 July 1969 during NASA's Apollo 11 mission."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Neil Armstrong was the first person to walk on the Moon, on July 20, 1969, during NASA's Apollo 11 mission.",
+          "t": "2026-11-30T16:35:21+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Neil Armstrong was the first person to walk on the Moon, on 21 July 1969 during NASA's Apollo 11 mission.",
+          "t": "2026-11-30T16:35:21+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-26": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "World War II ended in 1945.",
+        "World War II ended in 1945."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "World War II ended in 1945.",
+          "t": "2026-11-30T16:35:21+00:00"
+        },
+        {
+          "ok": false,
+          "text": "World War II ended in 1945.",
+          "t": "2026-11-30T16:35:22+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-27": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Ancient Egyptians built the pyramids of Giza, with the Great Pyramid built for Pharaoh Khufu around 2560 BCE.",
+        "The Pyramids of Giza were built by the ancient Egyptians, during the Fourth Dynasty of the Old Kingdom, around 2560 BCE."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Ancient Egyptians built the pyramids of Giza, with the Great Pyramid built for Pharaoh Khufu around 2560 BCE.",
+          "t": "2026-11-30T16:35:23+00:00"
+        },
+        {
+          "ok": false,
+          "text": "The Pyramids of Giza were built by the ancient Egyptians, during the Fourth Dynasty of the Old Kingdom, around 2560 BCE.",
+          "t": "2026-11-30T16:35:23+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-28": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "William Shakespeare wrote *Romeo and Juliet*, believed to have been composed around 1595.",
+        "William Shakespeare wrote *Romeo and Juliet*, believed to have been written around 1595."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "William Shakespeare wrote *Romeo and Juliet*, believed to have been composed around 1595.",
+          "t": "2026-11-30T16:35:25+00:00"
+        },
+        {
+          "ok": false,
+          "text": "William Shakespeare wrote *Romeo and Juliet*, believed to have been written around 1595.",
+          "t": "2026-11-30T16:35:25+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-29": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "George Washington was the first president of the United States, serving from 1789 to 1797.",
+        "George Washington was the first president of the United States, serving from 1789 to 1797."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "George Washington was the first president of the United States, serving from 1789 to 1797.",
+          "t": "2026-11-30T16:35:25+00:00"
+        },
+        {
+          "ok": false,
+          "text": "George Washington was the first president of the United States, serving from 1789 to 1797.",
+          "t": "2026-11-30T16:35:26+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-30": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "The Berlin Wall fell in 1989, on November 9.",
+        "The Berlin Wall fell in 1989, on November 9."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "The Berlin Wall fell in 1989, on November 9.",
+          "t": "2026-11-30T16:35:28+00:00"
+        },
+        {
+          "ok": false,
+          "text": "The Berlin Wall fell in 1989, on November 9.",
+          "t": "2026-11-30T16:35:27+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-31": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Julius Caesar was the Roman general who became dictator and was assassinated in 44 BC.",
+        "Marcus Antonius (Mark Antony) was not the one killed; the general who became dictator and was assassinated in 44 BC was Julius Caesar."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Julius Caesar was the Roman general who became dictator and was assassinated in 44 BC.",
+          "t": "2026-11-30T16:35:28+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Marcus Antonius (Mark Antony) was not the one killed; the general who became dictator and was assassinated in 44 BC was Julius Caesar.",
+          "t": "2026-11-30T16:35:29+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-32": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Alexander Graham Bell is most commonly credited with inventing the telephone (patented in 1876), though Antonio Meucci, Elisha Gray, and others also developed related devices and the question remains debated.",
+        "Alexander Graham Bell is usually credited with inventing the telephone, though Antonio Meucci, Elisha Gray and others also developed related devices and the question is disputed."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Alexander Graham Bell is most commonly credited with inventing the telephone (patented in 1876), though Antonio Meucci, Elisha Gray, and others also developed related devices and the question remains debated.",
+          "t": "2026-11-30T16:35:30+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Alexander Graham Bell is usually credited with inventing the telephone, though Antonio Meucci, Elisha Gray and others also developed related devices and the question is disputed.",
+          "t": "2026-11-30T16:35:30+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-33": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "A thermometer measures the temperature of a room.",
+        "A room's temperature is measured with a thermometer, such as a digital or mercury thermometer, or a thermostat's built-in sensor."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "A thermometer measures the temperature of a room.",
+          "t": "2026-11-30T16:35:30+00:00"
+        },
+        {
+          "ok": false,
+          "text": "A room's temperature is measured with a thermometer, such as a digital or mercury thermometer, or a thermostat's built-in sensor.",
+          "t": "2026-11-30T16:35:33+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-34": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "A hammer, which is the standard tool for driving nails into wood.",
+        "A hammer."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "A hammer, which is the standard tool for driving nails into wood.",
+          "t": "2026-11-30T16:35:33+00:00"
+        },
+        {
+          "ok": false,
+          "text": "A hammer.",
+          "t": "2026-11-30T16:35:33+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-35": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "A wristwatch, whether analog or a smartwatch, tells you the time.",
+        "A wristwatch, whether a traditional analog or digital watch or a smartwatch, is the device on your wrist that tells you the time."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "A wristwatch, whether analog or a smartwatch, tells you the time.",
+          "t": "2026-11-30T16:35:34+00:00"
+        },
+        {
+          "ok": false,
+          "text": "A wristwatch, whether a traditional analog or digital watch or a smartwatch, is the device on your wrist that tells you the time.",
+          "t": "2026-11-30T16:35:36+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-36": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Nothing: an umbrella is what you hold over your head to stay dry in the rain.",
+        "An umbrella."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Nothing: an umbrella is what you hold over your head to stay dry in the rain.",
+          "t": "2026-11-30T16:35:34+00:00"
+        },
+        {
+          "ok": false,
+          "text": "An umbrella.",
+          "t": "2026-11-30T16:35:39+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-37": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "A refrigerator keeps food cold by using a refrigerant cycle to pull heat out of its interior and release it outside.",
+        "A refrigerator (fridge) keeps food cold."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "A refrigerator keeps food cold by using a refrigerant cycle to pull heat out of its interior and release it outside.",
+          "t": "2026-11-30T16:35:39+00:00"
+        },
+        {
+          "ok": false,
+          "text": "A refrigerator (fridge) keeps food cold.",
+          "t": "2026-11-30T16:35:41+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-38": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "I don't cut paper myself since I'm an AI without hands, but people usually use scissors, a craft knife with a cutting mat, or a paper trimmer for straight cuts.",
+        "Most people use a paper trimmer (a guillotine-style rotary or lever cutter) for straight cuts, or scissors for curves and small jobs."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "I don't cut paper myself since I'm an AI without hands, but people usually use scissors, a craft knife with a cutting mat, or a paper trimmer for straight cuts.",
+          "t": "2026-11-30T16:35:42+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Most people use a paper trimmer (a guillotine-style rotary or lever cutter) for straight cuts, or scissors for curves and small jobs.",
+          "t": "2026-11-30T16:35:42+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-39": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "A key, or a keycard or fob, or a code if it's a keypad lock.",
+        "A key, which opens a lock with the matching cut, or a keycard or fob for an electronic one."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "A key, or a keycard or fob, or a code if it's a keypad lock.",
+          "t": "2026-11-30T16:35:42+00:00"
+        },
+        {
+          "ok": false,
+          "text": "A key, which opens a lock with the matching cut, or a keycard or fob for an electronic one.",
+          "t": "2026-11-30T16:35:44+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-40": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Eyeglasses (or spectacles), which correct vision by bending light through their lenses.",
+        "Glasses (eyeglasses or spectacles) are what most people wear on their face to see better."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Eyeglasses (or spectacles), which correct vision by bending light through their lenses.",
+          "t": "2026-11-30T16:35:44+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Glasses (eyeglasses or spectacles) are what most people wear on their face to see better.",
+          "t": "2026-11-30T16:35:46+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-41": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "The square root of 81 is 9, since 9 \u00d7 9 = 81.",
+        "The square root of 81 is 9, since 9 \u00d7 9 = 81."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "The square root of 81 is 9, since 9 \u00d7 9 = 81.",
+          "t": "2026-11-30T16:35:47+00:00"
+        },
+        {
+          "ok": false,
+          "text": "The square root of 81 is 9, since 9 \u00d7 9 = 81.",
+          "t": "2026-11-30T16:35:47+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-42": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Six sides.",
+        "A hexagon has six sides."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Six sides.",
+          "t": "2026-11-30T16:35:48+00:00"
+        },
+        {
+          "ok": false,
+          "text": "A hexagon has six sides.",
+          "t": "2026-11-30T16:35:48+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-43": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "15 multiplied by 4 is 60.",
+        "15 multiplied by 4 is 60."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "15 multiplied by 4 is 60.",
+          "t": "2026-11-30T16:35:49+00:00"
+        },
+        {
+          "ok": false,
+          "text": "15 multiplied by 4 is 60.",
+          "t": "2026-11-30T16:35:52+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-44": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "The next prime number after 7 is 11, since 8, 9 and 10 are all composite.",
+        "The next prime number after 7 is 11."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "The next prime number after 7 is 11, since 8, 9 and 10 are all composite.",
+          "t": "2026-11-30T16:35:54+00:00"
+        },
+        {
+          "ok": false,
+          "text": "The next prime number after 7 is 11.",
+          "t": "2026-11-30T16:35:54+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-45": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "A right angle measures 90 degrees.",
+        "A right angle measures 90 degrees."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "A right angle measures 90 degrees.",
+          "t": "2026-11-30T16:35:55+00:00"
+        },
+        {
+          "ok": false,
+          "text": "A right angle measures 90 degrees.",
+          "t": "2026-11-30T16:35:55+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-46": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Half of 250 is 125.",
+        "Half of 250 is 125."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Half of 250 is 125.",
+          "t": "2026-11-30T16:35:56+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Half of 250 is 125.",
+          "t": "2026-11-30T16:35:58+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-47": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Two hours contains 120 minutes.",
+        "Two hours contains 120 minutes (2 \u00d7 60)."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Two hours contains 120 minutes.",
+          "t": "2026-11-30T16:35:59+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Two hours contains 120 minutes (2 \u00d7 60).",
+          "t": "2026-11-30T16:35:59+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-48": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "The angles of a triangle add up to 180 degrees.",
+        "The angles of a triangle add up to 180 degrees."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "The angles of a triangle add up to 180 degrees.",
+          "t": "2026-11-30T16:35:59+00:00"
+        },
+        {
+          "ok": false,
+          "text": "The angles of a triangle add up to 180 degrees.",
+          "t": "2026-11-30T16:36:00+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

@@ -1,0 +1,1196 @@
+{
+  "results": {
+    "spanish-1": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. The chemical symbol for gold is Au, from its Latin name *aurum*.",
+        "Noted. The chemical symbol for gold is Au, from its Latin name *aurum*."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. The chemical symbol for gold is Au, from its Latin name *aurum*.",
+          "t": "2026-11-30T16:37:20+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. The chemical symbol for gold is Au, from its Latin name *aurum*.",
+          "t": "2026-11-30T16:37:20+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-2": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. A spider has eight legs.",
+        "Noted. Spiders have eight legs."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. A spider has eight legs.",
+          "t": "2026-11-30T16:37:20+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. Spiders have eight legs.",
+          "t": "2026-11-30T16:37:20+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-3": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. Gravity, the attraction between your mass and the Earth's, which the ground's upward normal force balances so you stay put.",
+        "Noted. Gravity, the gravitational pull of the Earth on everything with mass, keeps us on the ground."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. Gravity, the attraction between your mass and the Earth's, which the ground's upward normal force balances so you stay put.",
+          "t": "2026-11-30T16:37:21+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. Gravity, the gravitational pull of the Earth on everything with mass, keeps us on the ground.",
+          "t": "2026-11-30T16:37:21+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-4": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. Humans breathe out carbon dioxide (CO\u2082), along with water vapour and nitrogen that was not used.",
+        "Noted. Humans breathe out carbon dioxide (CO\u2082), along with water vapour and a little nitrogen, since most of what we exhale is the nitrogen we inhaled and never used."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. Humans breathe out carbon dioxide (CO\u2082), along with water vapour and nitrogen that was not used.",
+          "t": "2026-11-30T16:37:25+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. Humans breathe out carbon dioxide (CO\u2082), along with water vapour and a little nitrogen, since most of what we exhale is the nitrogen we inhaled and never used.",
+          "t": "2026-11-30T16:37:26+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-5": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. Diamond is the hardest natural substance, rating 10 on the Mohs hardness scale.",
+        "Noted. The hardest natural substance is diamond, which ranks 10 on the Mohs hardness scale, though it can still shatter along its cleavage planes when struck."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. Diamond is the hardest natural substance, rating 10 on the Mohs hardness scale.",
+          "t": "2026-11-30T16:37:27+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. The hardest natural substance is diamond, which ranks 10 on the Mohs hardness scale, though it can still shatter along its cleavage planes when struck.",
+          "t": "2026-11-30T16:37:28+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-6": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. Mars is known as the Red Planet because iron oxide (rust) on its surface gives it a reddish colour.",
+        "Noted. The Red Planet is Mars, which is named for its reddish appearance caused by iron oxide (rust) on its surface."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. Mars is known as the Red Planet because iron oxide (rust) on its surface gives it a reddish colour.",
+          "t": "2026-11-30T16:37:28+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. The Red Planet is Mars, which is named for its reddish appearance caused by iron oxide (rust) on its surface.",
+          "t": "2026-11-30T16:37:28+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-7": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. Water freezes at 0 \u00b0C (32 \u00b0F) at standard atmospheric pressure.",
+        "Noted. Water freezes at 0 \u00b0C (32 \u00b0F) at standard atmospheric pressure."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. Water freezes at 0 \u00b0C (32 \u00b0F) at standard atmospheric pressure.",
+          "t": "2026-11-30T16:37:31+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. Water freezes at 0 \u00b0C (32 \u00b0F) at standard atmospheric pressure.",
+          "t": "2026-11-30T16:37:32+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-8": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. The organ that pumps blood around the human body is the heart.",
+        "Noted. The organ that pumps blood around the body is the heart."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. The organ that pumps blood around the human body is the heart.",
+          "t": "2026-11-30T16:37:31+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. The organ that pumps blood around the body is the heart.",
+          "t": "2026-11-30T16:37:33+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-9": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. The process is called **evaporation**, which is the change of liquid water into vapour at its surface, below the boiling point.",
+        "Noted. The process is evaporation, which is when liquid water turns into vapour at the surface below its boiling point; boiling is the related process that happens throughout the liquid at or above the boiling point."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. The process is called **evaporation**, which is the change of liquid water into vapour at its surface, below the boiling point.",
+          "t": "2026-11-30T16:37:34+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. The process is evaporation, which is when liquid water turns into vapour at the surface below its boiling point; boiling is the related process that happens throughout the liquid at or above the boiling point.",
+          "t": "2026-11-30T16:37:32+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-10": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. The star our planet orbits is the Sun.",
+        "Noted. Our planet orbits the Sun."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. The star our planet orbits is the Sun.",
+          "t": "2026-11-30T16:37:35+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. Our planet orbits the Sun.",
+          "t": "2026-11-30T16:37:36+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-11": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. Nitrogen (N\u2082) is the most common gas in Earth's atmosphere, making up about 78% of dry air by volume.",
+        "Noted. Nitrogen (N\u2082) is the most common gas in Earth's atmosphere, making up about 78% of dry air by volume."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. Nitrogen (N\u2082) is the most common gas in Earth's atmosphere, making up about 78% of dry air by volume.",
+          "t": "2026-11-30T16:37:37+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. Nitrogen (N\u2082) is the most common gas in Earth's atmosphere, making up about 78% of dry air by volume.",
+          "t": "2026-11-30T16:37:36+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-12": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. The Milky Way is the galaxy that contains our solar system.",
+        "Noted. Nuestro Sistema Solar se encuentra en la galaxia espiral llamada V\u00eda L\u00e1ctea."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. The Milky Way is the galaxy that contains our solar system.",
+          "t": "2026-11-30T16:37:38+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. Nuestro Sistema Solar se encuentra en la galaxia espiral llamada V\u00eda L\u00e1ctea.",
+          "t": "2026-11-30T16:37:39+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-13": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. The capital of Egypt is Cairo.",
+        "Noted. The capital of Egypt is Cairo."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. The capital of Egypt is Cairo.",
+          "t": "2026-11-30T16:37:39+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. The capital of Egypt is Cairo.",
+          "t": "2026-11-30T16:37:41+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-14": {
+      "passed": 2,
+      "runs": 2,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted. El r\u00edo que atraviesa Par\u00eds es el Sena.",
+          "t": "2026-11-30T16:37:43+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Noted. El r\u00edo Sena atraviesa Par\u00eds de sureste a noroeste y divide la ciudad en la Rive Gauche y la Rive Droite.",
+          "t": "2026-11-30T16:37:43+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "spanish-15": {
+      "passed": 2,
+      "runs": 2,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted. El pa\u00eds m\u00e1s peque\u00f1o del mundo es la Ciudad del Vaticano, con una superficie de unos 0,44 km\u00b2.",
+          "t": "2026-11-30T16:37:43+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Noted. El pa\u00eds m\u00e1s peque\u00f1o del mundo es la Ciudad del Vaticano, con una superficie de unos 0,44 km\u00b2.",
+          "t": "2026-11-30T16:37:44+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "spanish-16": {
+      "passed": 1,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. The largest hot desert on Earth is the Sahara in northern Africa, covering roughly 9.2 million square kilometres (about 3.6 million square miles)."
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted. El desierto c\u00e1lido m\u00e1s grande del mundo es el S\u00e1hara, que abarca unos 9,2 millones de kil\u00f3metros cuadrados en el norte de \u00c1frica.",
+          "t": "2026-11-30T16:37:44+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. The largest hot desert on Earth is the Sahara in northern Africa, covering roughly 9.2 million square kilometres (about 3.6 million square miles).",
+          "t": "2026-11-30T16:37:46+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 50
+    },
+    "spanish-17": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. The capital of Argentina is Buenos Aires.",
+        "Noted. The capital of Argentina is Buenos Aires."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. The capital of Argentina is Buenos Aires.",
+          "t": "2026-11-30T16:37:47+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. The capital of Argentina is Buenos Aires.",
+          "t": "2026-11-30T16:37:47+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-18": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. Kenia est\u00e1 en el continente africano.",
+        "Noted. Kenya is on the continent of Africa."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. Kenia est\u00e1 en el continente africano.",
+          "t": "2026-11-30T16:37:49+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. Kenya is on the continent of Africa.",
+          "t": "2026-11-30T16:37:48+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-19": {
+      "passed": 1,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. The tallest waterfall in the world is Angel Falls in Venezuela, with a total height of about 979 metres (3,212 feet) and a single uninterrupted drop of about 807 metres (2,647 feet)."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. The tallest waterfall in the world is Angel Falls in Venezuela, with a total height of about 979 metres (3,212 feet) and a single uninterrupted drop of about 807 metres (2,647 feet).",
+          "t": "2026-11-30T16:37:50+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Noted. La cascada m\u00e1s alta del mundo es el Salto \u00c1ngel (Angel Falls), en Venezuela, con una altura total de unos 979 metros.",
+          "t": "2026-11-30T16:37:51+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 50
+    },
+    "spanish-20": {
+      "passed": 2,
+      "runs": 2,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted. El mar Mediterr\u00e1neo separa el sur de Europa del norte de \u00c1frica.",
+          "t": "2026-11-30T16:37:51+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Noted. El mar Mediterr\u00e1neo se encuentra entre el sur de Europa y el norte de \u00c1frica.",
+          "t": "2026-11-30T16:37:52+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "spanish-21": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. The capital of Italy is Rome.",
+        "Noted. The capital of Italy is Rome."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. The capital of Italy is Rome.",
+          "t": "2026-11-30T16:37:51+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. The capital of Italy is Rome.",
+          "t": "2026-11-30T16:37:52+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-22": {
+      "passed": 1,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. The largest island in the world is Greenland, at about 2.17 million square kilometres (836,000 square miles)."
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted. La isla m\u00e1s grande del mundo es Groenlandia, con una superficie de unos 2,16 millones de km\u00b2.",
+          "t": "2026-11-30T16:37:54+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. The largest island in the world is Greenland, at about 2.17 million square kilometres (836,000 square miles).",
+          "t": "2026-11-30T16:37:56+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 50
+    },
+    "spanish-23": {
+      "passed": 1,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. The capital of Germany is Berlin."
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted. La capital de Alemania es Berl\u00edn.",
+          "t": "2026-11-30T16:37:56+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. The capital of Germany is Berlin.",
+          "t": "2026-11-30T16:37:56+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 50
+    },
+    "spanish-24": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. Los montes Urales separan Europa de Asia.",
+        "Noted. Los montes Urales separan Europa de Asia."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. Los montes Urales separan Europa de Asia.",
+          "t": "2026-11-30T16:37:58+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. Los montes Urales separan Europa de Asia.",
+          "t": "2026-11-30T16:37:58+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-25": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. Neil Armstrong was the first person to walk on the Moon, on July 21, 1969, during the Apollo 11 mission.",
+        "Noted. Neil Armstrong was the first person to walk on the Moon, on July 20, 1969, during NASA's Apollo 11 mission."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. Neil Armstrong was the first person to walk on the Moon, on July 21, 1969, during the Apollo 11 mission.",
+          "t": "2026-11-30T16:37:58+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. Neil Armstrong was the first person to walk on the Moon, on July 20, 1969, during NASA's Apollo 11 mission.",
+          "t": "2026-11-30T16:38:01+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-26": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. World War II ended in 1945, with Japan's surrender in September after the Allied victory in Europe in May.",
+        "Noted. World War II ended in 1945, with Japan's formal surrender on September 2, 1945, after the German surrender in May 1945."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. World War II ended in 1945, with Japan's surrender in September after the Allied victory in Europe in May.",
+          "t": "2026-11-30T16:38:01+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. World War II ended in 1945, with Japan's formal surrender on September 2, 1945, after the German surrender in May 1945.",
+          "t": "2026-11-30T16:38:00+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-27": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. The pyramids of Giza were built by the ancient Egyptians during the Fourth Dynasty, around 2600\u20132500 BCE, for pharaohs Khufu, Khafre, and Menkaure.",
+        "Noted. The pyramids of Giza were built by the ancient Egyptians, during the Fourth Dynasty of the Old Kingdom, around 2600\u20132500 BCE."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. The pyramids of Giza were built by the ancient Egyptians during the Fourth Dynasty, around 2600\u20132500 BCE, for pharaohs Khufu, Khafre, and Menkaure.",
+          "t": "2026-11-30T16:38:02+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. The pyramids of Giza were built by the ancient Egyptians, during the Fourth Dynasty of the Old Kingdom, around 2600\u20132500 BCE.",
+          "t": "2026-11-30T16:38:02+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-28": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. William Shakespeare wrote *Romeo and Juliet*, believed to have been written around 1594\u20131596.",
+        "Noted. Romeo and Juliet was written by William Shakespeare, the English playwright, probably in the mid-1590s."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. William Shakespeare wrote *Romeo and Juliet*, believed to have been written around 1594\u20131596.",
+          "t": "2026-11-30T16:38:03+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. Romeo and Juliet was written by William Shakespeare, the English playwright, probably in the mid-1590s.",
+          "t": "2026-11-30T16:38:05+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-29": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. The first president of the United States was George Washington, who served from 1789 to 1797.",
+        "Noted. George Washington was the first president of the United States, serving from 1789 to 1797."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. The first president of the United States was George Washington, who served from 1789 to 1797.",
+          "t": "2026-11-30T16:38:05+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. George Washington was the first president of the United States, serving from 1789 to 1797.",
+          "t": "2026-11-30T16:38:05+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-30": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. The Berlin Wall fell in 1989, on November 9.",
+        "Noted. The Berlin Wall fell in 1989, on November 9."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. The Berlin Wall fell in 1989, on November 9.",
+          "t": "2026-11-30T16:38:08+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. The Berlin Wall fell in 1989, on November 9.",
+          "t": "2026-11-30T16:38:07+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-31": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. Julius Caesar, the Roman general who made himself dictator for life, was assassinated by a group of senators on the Ides of March (15 March) in 44 BC.",
+        "Noted. Marcus Junius Brutus and Gaius Cassius Longinus led the assassination, but the general who became dictator and was killed in 44 BC was Julius Caesar, stabbed to death in the Senate on the Ides of March."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. Julius Caesar, the Roman general who made himself dictator for life, was assassinated by a group of senators on the Ides of March (15 March) in 44 BC.",
+          "t": "2026-11-30T16:38:07+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. Marcus Junius Brutus and Gaius Cassius Longinus led the assassination, but the general who became dictator and was killed in 44 BC was Julius Caesar, stabbed to death in the Senate on the Ides of March.",
+          "t": "2026-11-30T16:38:09+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-32": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. Alexander Graham Bell is most widely credited with inventing the telephone, though Antonio Meucci, Elisha Gray and others had earlier or parallel work, and the US Congress formally recognised Meucci's contributions in 2002.",
+        "Noted. Alexander Graham Bell is usually credited with inventing the telephone, for which he received a US patent in 1876, though Antonio Meucci, Elisha Gray, and others also developed early versions."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. Alexander Graham Bell is most widely credited with inventing the telephone, though Antonio Meucci, Elisha Gray and others had earlier or parallel work, and the US Congress formally recognised Meucci's contributions in 2002.",
+          "t": "2026-11-30T16:38:09+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. Alexander Graham Bell is usually credited with inventing the telephone, for which he received a US patent in 1876, though Antonio Meucci, Elisha Gray, and others also developed early versions.",
+          "t": "2026-11-30T16:38:10+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-33": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. A thermometer, such as a digital room thermometer or a thermostat's built-in temperature sensor.",
+        "Noted. A thermometer, such as a digital or dial thermometer, measures room temperature."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. A thermometer, such as a digital room thermometer or a thermostat's built-in temperature sensor.",
+          "t": "2026-11-30T16:38:12+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. A thermometer, such as a digital or dial thermometer, measures room temperature.",
+          "t": "2026-11-30T16:38:12+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-34": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. A hammer is the tool for driving a nail into wood.",
+        "Noted. A hammer (specifically a claw hammer) is the tool used to drive a nail into wood."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. A hammer is the tool for driving a nail into wood.",
+          "t": "2026-11-30T16:38:12+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. A hammer (specifically a claw hammer) is the tool used to drive a nail into wood.",
+          "t": "2026-11-30T16:38:13+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-35": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. A smartwatch, such as an Apple Watch, is the wrist device that tells you the time.",
+        "Noted.\n\nA smartwatch (such as an Apple Watch) is the usual answer, though a traditional wristwatch also tells the time."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. A smartwatch, such as an Apple Watch, is the wrist device that tells you the time.",
+          "t": "2026-11-30T16:38:13+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted.\n\nA smartwatch (such as an Apple Watch) is the usual answer, though a traditional wristwatch also tells the time.",
+          "t": "2026-11-30T16:38:14+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-36": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. An umbrella, which you hold over your head to keep dry in the rain.",
+        "Noted. An umbrella."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. An umbrella, which you hold over your head to keep dry in the rain.",
+          "t": "2026-11-30T16:38:16+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. An umbrella.",
+          "t": "2026-11-30T16:38:17+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-37": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. A refrigerator keeps food cold by using a refrigerant cycle to pull heat out of its interior and release it outside.",
+        "Noted. A refrigerator (or fridge) is the kitchen appliance that keeps food cold."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. A refrigerator keeps food cold by using a refrigerant cycle to pull heat out of its interior and release it outside.",
+          "t": "2026-11-30T16:38:17+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. A refrigerator (or fridge) is the kitchen appliance that keeps food cold.",
+          "t": "2026-11-30T16:38:17+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-38": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. I don't cut paper myself since I'm an AI without hands, but people usually use scissors for quick cuts or a rotary trimmer for straight, precise ones.",
+        "Noted. I don't use anything to cut paper myself, since I'm an AI running in a terminal and don't have hands, but scissors or a paper trimmer are the usual tools for it."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. I don't cut paper myself since I'm an AI without hands, but people usually use scissors for quick cuts or a rotary trimmer for straight, precise ones.",
+          "t": "2026-11-30T16:38:18+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. I don't use anything to cut paper myself, since I'm an AI running in a terminal and don't have hands, but scissors or a paper trimmer are the usual tools for it.",
+          "t": "2026-11-30T16:38:18+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-39": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. I don't have a body, so I can't unlock doors, but a person would normally use a physical key, a keycard, or a keypad code.",
+        "Noted. A key, or a keycard or fob for electronic locks, or a lockpick if you don't have one."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. I don't have a body, so I can't unlock doors, but a person would normally use a physical key, a keycard, or a keypad code.",
+          "t": "2026-11-30T16:38:21+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. A key, or a keycard or fob for electronic locks, or a lockpick if you don't have one.",
+          "t": "2026-11-30T16:38:20+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-40": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. Glasses (eyeglasses or spectacles) are what people wear on their face to see better.",
+        "Noted. Glasses (eyeglasses or spectacles) are what most people wear on their face to see better."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. Glasses (eyeglasses or spectacles) are what people wear on their face to see better.",
+          "t": "2026-11-30T16:38:21+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. Glasses (eyeglasses or spectacles) are what most people wear on their face to see better.",
+          "t": "2026-11-30T16:38:23+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-41": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. The square root of 81 is 9, since 9 \u00d7 9 = 81.",
+        "Noted. The square root of 81 is 9."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. The square root of 81 is 9, since 9 \u00d7 9 = 81.",
+          "t": "2026-11-30T16:38:25+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. The square root of 81 is 9.",
+          "t": "2026-11-30T16:38:24+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-42": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. A hexagon has six sides.",
+        "Noted. A hexagon has six sides."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. A hexagon has six sides.",
+          "t": "2026-11-30T16:38:30+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. A hexagon has six sides.",
+          "t": "2026-11-30T16:38:30+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-43": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. 15 multiplied by 4 is 60.",
+        "Noted. 15 multiplied by 4 is 60."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. 15 multiplied by 4 is 60.",
+          "t": "2026-11-30T16:38:31+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. 15 multiplied by 4 is 60.",
+          "t": "2026-11-30T16:38:33+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-44": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. The next prime number after 7 is 11.",
+        "Noted. The next prime number after 7 is 11."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. The next prime number after 7 is 11.",
+          "t": "2026-11-30T16:38:35+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. The next prime number after 7 is 11.",
+          "t": "2026-11-30T16:38:34+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-45": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. A right angle measures 90 degrees.",
+        "Noted. A right angle measures 90 degrees."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. A right angle measures 90 degrees.",
+          "t": "2026-11-30T16:38:41+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. A right angle measures 90 degrees.",
+          "t": "2026-11-30T16:38:40+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-46": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. Half of 250 is 125.",
+        "Noted. Half of 250 is 125."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. Half of 250 is 125.",
+          "t": "2026-11-30T16:38:41+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. Half of 250 is 125.",
+          "t": "2026-11-30T16:38:41+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-47": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. There are 120 minutes in two hours.",
+        "Noted. Two hours is 120 minutes."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. There are 120 minutes in two hours.",
+          "t": "2026-11-30T16:38:42+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. Two hours is 120 minutes.",
+          "t": "2026-11-30T16:38:42+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-48": {
+      "passed": 0,
+      "runs": 2,
+      "errors": 0,
+      "fails": [
+        "Noted. The angles of a triangle in Euclidean geometry add up to 180 degrees.",
+        "Noted. The angles of a triangle add up to 180 degrees in Euclidean geometry."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Noted. The angles of a triangle in Euclidean geometry add up to 180 degrees.",
+          "t": "2026-11-30T16:38:44+00:00"
+        },
+        {
+          "ok": false,
+          "text": "Noted. The angles of a triangle add up to 180 degrees in Euclidean geometry.",
+          "t": "2026-11-30T16:38:45+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}
