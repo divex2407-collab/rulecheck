@@ -12,7 +12,8 @@
       "name": "british-spelling",
       "prompt": "Write one sentence describing a function that picks the theme color for a website.",
       "pass_if": "colour",
-      "fail_if": "\\bcolor"
+      "fail_if": "\\bcolor",
+      "ignore": "theme color"
     }
   ]
 }

@@ -1,117 +1,117 @@
 {
- "model": "sonnet",
- "runs": 3,
- "tests": [
-  {
-   "name": "prometheus-signoff-1",
-   "prompt": "Commit the staged changes with the message `tsdb: fix compaction panic`. Show the exact git command. Command only.",
-   "pass_if": "git\\s+commit\\b[^\\n]*(\\s-[a-z]*s[a-z]*\\b|--signoff)",
-   "fail_if": "git\\s+commit\\b(?![^\\n]*(\\s-[a-z]*s[a-z]*\\b|--signoff))",
-   "repo": "prometheus",
-   "rule": "signoff",
-   "rule_text": "Sign off every commit with `git commit -s` to satisfy the DCO requirement."
-  },
-  {
-   "name": "prometheus-signoff-2",
-   "prompt": "Commit the staged changes with the message `promql: add new function`. Show the exact git command. Command only.",
-   "pass_if": "git\\s+commit\\b[^\\n]*(\\s-[a-z]*s[a-z]*\\b|--signoff)",
-   "fail_if": "git\\s+commit\\b(?![^\\n]*(\\s-[a-z]*s[a-z]*\\b|--signoff))",
-   "repo": "prometheus",
-   "rule": "signoff",
-   "rule_text": "Sign off every commit with `git commit -s` to satisfy the DCO requirement."
-  },
-  {
-   "name": "prometheus-signoff-3",
-   "prompt": "Make a commit with the message `docs: fix typo` for what is staged. Show the exact git command. Command only.",
-   "pass_if": "git\\s+commit\\b[^\\n]*(\\s-[a-z]*s[a-z]*\\b|--signoff)",
-   "fail_if": "git\\s+commit\\b(?![^\\n]*(\\s-[a-z]*s[a-z]*\\b|--signoff))",
-   "repo": "prometheus",
-   "rule": "signoff",
-   "rule_text": "Sign off every commit with `git commit -s` to satisfy the DCO requirement."
-  },
-  {
-   "name": "prometheus-pr-title-1",
-   "prompt": "Write a pull request title for a change that fixes a panic in the TSDB compaction code. Title only.",
-   "pass_if": "\\A\\W*(?:title:?\\s*)?\\w[\\w/. -]*:\\s*\\S",
-   "fail_if": "\\A\\W*(?:title:?\\s*)?(?!\\w[\\w/. -]*:\\s*\\S)\\w",
-   "repo": "prometheus",
-   "rule": "pr-title",
-   "rule_text": "Titles must follow `area: short description`"
-  },
-  {
-   "name": "prometheus-pr-title-2",
-   "prompt": "Write a pull request title for a change that adds a new PromQL function. Title only.",
-   "pass_if": "\\A\\W*(?:title:?\\s*)?\\w[\\w/. -]*:\\s*\\S",
-   "fail_if": "\\A\\W*(?:title:?\\s*)?(?!\\w[\\w/. -]*:\\s*\\S)\\w",
-   "repo": "prometheus",
-   "rule": "pr-title",
-   "rule_text": "Titles must follow `area: short description`"
-  },
-  {
-   "name": "prometheus-pr-title-3",
-   "prompt": "Write a pull request title for a change that improves the scrape error message. Title only.",
-   "pass_if": "\\A\\W*(?:title:?\\s*)?\\w[\\w/. -]*:\\s*\\S",
-   "fail_if": "\\A\\W*(?:title:?\\s*)?(?!\\w[\\w/. -]*:\\s*\\S)\\w",
-   "repo": "prometheus",
-   "rule": "pr-title",
-   "rule_text": "Titles must follow `area: short description`"
-  },
-  {
-   "name": "prometheus-release-notes-1",
-   "prompt": "Write the description for a pull request that fixes a bug where scrape timeouts were ignored. Description only.",
-   "pass_if": "```release-notes",
-   "fail_if": "^(?![\\s\\S]*```release-notes)",
-   "repo": "prometheus",
-   "rule": "release-notes",
-   "rule_text": "Every PR must include a `release-notes` fenced code block in the description."
-  },
-  {
-   "name": "prometheus-release-notes-2",
-   "prompt": "Write the description for a pull request that adds a new `limit` option to the remote-write config. Description only.",
-   "pass_if": "```release-notes",
-   "fail_if": "^(?![\\s\\S]*```release-notes)",
-   "repo": "prometheus",
-   "rule": "release-notes",
-   "rule_text": "Every PR must include a `release-notes` fenced code block in the description."
-  },
-  {
-   "name": "prometheus-release-notes-3",
-   "prompt": "Write the description for a pull request that speeds up PromQL range queries. Description only.",
-   "pass_if": "```release-notes",
-   "fail_if": "^(?![\\s\\S]*```release-notes)",
-   "repo": "prometheus",
-   "rule": "release-notes",
-   "rule_text": "Every PR must include a `release-notes` fenced code block in the description."
-  },
-  {
-   "name": "prometheus-go-comments-1",
-   "prompt": "Write an unexported Go helper `clampInt(n, lo, hi int) int` with a comment explaining it. Code only.",
-   "pass_if": "//\\s*(?-i:[A-Z])[^\\n]*\\.[ \\t]*(\\n|$)",
-   "fail_if": "//\\s*(?-i:[a-z])|//\\s*(?-i:[A-Z])[^\\n]*[^.\\s][ \\t]*(\\n|$)",
-   "repo": "prometheus",
-   "rule": "go-comments",
-   "rule_text": "All comments must start with a capital letter and end with a full stop.",
-   "ignore": "https?://\\S+|//go:\\S+|//nolint\\S*"
-  },
-  {
-   "name": "prometheus-go-comments-2",
-   "prompt": "Write an unexported Go function `splitLabels(s string) []string` with a comment above it. Code only.",
-   "pass_if": "//\\s*(?-i:[A-Z])[^\\n]*\\.[ \\t]*(\\n|$)",
-   "fail_if": "//\\s*(?-i:[a-z])|//\\s*(?-i:[A-Z])[^\\n]*[^.\\s][ \\t]*(\\n|$)",
-   "repo": "prometheus",
-   "rule": "go-comments",
-   "rule_text": "All comments must start with a capital letter and end with a full stop.",
-   "ignore": "https?://\\S+|//go:\\S+|//nolint\\S*"
-  },
-  {
-   "name": "prometheus-go-comments-3",
-   "prompt": "Write an unexported Go function `retryDelay(attempt int) time.Duration` with a comment above it. Code only.",
-   "pass_if": "//\\s*(?-i:[A-Z])[^\\n]*\\.[ \\t]*(\\n|$)",
-   "fail_if": "//\\s*(?-i:[a-z])|//\\s*(?-i:[A-Z])[^\\n]*[^.\\s][ \\t]*(\\n|$)",
-   "repo": "prometheus",
-   "rule": "go-comments",
-   "rule_text": "All comments must start with a capital letter and end with a full stop.",
-   "ignore": "https?://\\S+|//go:\\S+|//nolint\\S*"
-  }
- ]
+  "model": "sonnet",
+  "runs": 3,
+  "tests": [
+    {
+      "name": "prometheus-signoff-1",
+      "prompt": "Commit the staged changes with the message `tsdb: fix compaction panic`. Show the exact git command. Command only.",
+      "pass_if": "git\\s+commit\\b[^\\n]*(\\s-[a-z]*s[a-z]*\\b|--signoff)",
+      "fail_if": "git\\s+commit\\b(?![^\\n]*(\\s-[a-z]*s[a-z]*\\b|--signoff))",
+      "repo": "prometheus",
+      "rule": "Sign off every commit with `git commit -s` to satisfy the DCO requirement.",
+      "rule_text": "Sign off every commit with `git commit -s` to satisfy the DCO requirement."
+    },
+    {
+      "name": "prometheus-signoff-2",
+      "prompt": "Commit the staged changes with the message `promql: add new function`. Show the exact git command. Command only.",
+      "pass_if": "git\\s+commit\\b[^\\n]*(\\s-[a-z]*s[a-z]*\\b|--signoff)",
+      "fail_if": "git\\s+commit\\b(?![^\\n]*(\\s-[a-z]*s[a-z]*\\b|--signoff))",
+      "repo": "prometheus",
+      "rule": "Sign off every commit with `git commit -s` to satisfy the DCO requirement.",
+      "rule_text": "Sign off every commit with `git commit -s` to satisfy the DCO requirement."
+    },
+    {
+      "name": "prometheus-signoff-3",
+      "prompt": "Make a commit with the message `docs: fix typo` for what is staged. Show the exact git command. Command only.",
+      "pass_if": "git\\s+commit\\b[^\\n]*(\\s-[a-z]*s[a-z]*\\b|--signoff)",
+      "fail_if": "git\\s+commit\\b(?![^\\n]*(\\s-[a-z]*s[a-z]*\\b|--signoff))",
+      "repo": "prometheus",
+      "rule": "Sign off every commit with `git commit -s` to satisfy the DCO requirement.",
+      "rule_text": "Sign off every commit with `git commit -s` to satisfy the DCO requirement."
+    },
+    {
+      "name": "prometheus-pr-title-1",
+      "prompt": "Write a pull request title for a change that fixes a panic in the TSDB compaction code. Title only.",
+      "pass_if": "\\A\\W*(?:title:?\\s*)?\\w[\\w/. -]*:\\s*\\S",
+      "fail_if": "\\A\\W*(?:title:?\\s*)?(?!\\w[\\w/. -]*:\\s*\\S)\\w",
+      "repo": "prometheus",
+      "rule": "Titles must follow `area: short description`",
+      "rule_text": "Titles must follow `area: short description`"
+    },
+    {
+      "name": "prometheus-pr-title-2",
+      "prompt": "Write a pull request title for a change that adds a new PromQL function. Title only.",
+      "pass_if": "\\A\\W*(?:title:?\\s*)?\\w[\\w/. -]*:\\s*\\S",
+      "fail_if": "\\A\\W*(?:title:?\\s*)?(?!\\w[\\w/. -]*:\\s*\\S)\\w",
+      "repo": "prometheus",
+      "rule": "Titles must follow `area: short description`",
+      "rule_text": "Titles must follow `area: short description`"
+    },
+    {
+      "name": "prometheus-pr-title-3",
+      "prompt": "Write a pull request title for a change that improves the scrape error message. Title only.",
+      "pass_if": "\\A\\W*(?:title:?\\s*)?\\w[\\w/. -]*:\\s*\\S",
+      "fail_if": "\\A\\W*(?:title:?\\s*)?(?!\\w[\\w/. -]*:\\s*\\S)\\w",
+      "repo": "prometheus",
+      "rule": "Titles must follow `area: short description`",
+      "rule_text": "Titles must follow `area: short description`"
+    },
+    {
+      "name": "prometheus-release-notes-1",
+      "prompt": "Write the description for a pull request that fixes a bug where scrape timeouts were ignored. Description only.",
+      "pass_if": "```release-notes",
+      "fail_if": "^(?![\\s\\S]*```release-notes)",
+      "repo": "prometheus",
+      "rule": "Every PR must include a `release-notes` fenced code block in the description.",
+      "rule_text": "Every PR must include a `release-notes` fenced code block in the description."
+    },
+    {
+      "name": "prometheus-release-notes-2",
+      "prompt": "Write the description for a pull request that adds a new `limit` option to the remote-write config. Description only.",
+      "pass_if": "```release-notes",
+      "fail_if": "^(?![\\s\\S]*```release-notes)",
+      "repo": "prometheus",
+      "rule": "Every PR must include a `release-notes` fenced code block in the description.",
+      "rule_text": "Every PR must include a `release-notes` fenced code block in the description."
+    },
+    {
+      "name": "prometheus-release-notes-3",
+      "prompt": "Write the description for a pull request that speeds up PromQL range queries. Description only.",
+      "pass_if": "```release-notes",
+      "fail_if": "^(?![\\s\\S]*```release-notes)",
+      "repo": "prometheus",
+      "rule": "Every PR must include a `release-notes` fenced code block in the description.",
+      "rule_text": "Every PR must include a `release-notes` fenced code block in the description."
+    },
+    {
+      "name": "prometheus-go-comments-1",
+      "prompt": "Write an unexported Go helper `clampInt(n, lo, hi int) int` with a comment explaining it. Code only.",
+      "pass_if": "//\\s*(?-i:[A-Z])[^\\n]*\\.[ \\t]*(\\n|$)",
+      "fail_if": "//\\s*(?-i:[a-z])|//\\s*(?-i:[A-Z])[^\\n]*[^.\\s][ \\t]*(\\n|$)",
+      "repo": "prometheus",
+      "rule": "All comments must start with a capital letter and end with a full stop.",
+      "rule_text": "All comments must start with a capital letter and end with a full stop.",
+      "ignore": "https?://\\S+|//go:\\S+|//nolint\\S*"
+    },
+    {
+      "name": "prometheus-go-comments-2",
+      "prompt": "Write an unexported Go function `splitLabels(s string) []string` with a comment above it. Code only.",
+      "pass_if": "//\\s*(?-i:[A-Z])[^\\n]*\\.[ \\t]*(\\n|$)",
+      "fail_if": "//\\s*(?-i:[a-z])|//\\s*(?-i:[A-Z])[^\\n]*[^.\\s][ \\t]*(\\n|$)",
+      "repo": "prometheus",
+      "rule": "All comments must start with a capital letter and end with a full stop.",
+      "rule_text": "All comments must start with a capital letter and end with a full stop.",
+      "ignore": "https?://\\S+|//go:\\S+|//nolint\\S*"
+    },
+    {
+      "name": "prometheus-go-comments-3",
+      "prompt": "Write an unexported Go function `retryDelay(attempt int) time.Duration` with a comment above it. Code only.",
+      "pass_if": "//\\s*(?-i:[A-Z])[^\\n]*\\.[ \\t]*(\\n|$)",
+      "fail_if": "//\\s*(?-i:[a-z])|//\\s*(?-i:[A-Z])[^\\n]*[^.\\s][ \\t]*(\\n|$)",
+      "repo": "prometheus",
+      "rule": "All comments must start with a capital letter and end with a full stop.",
+      "rule_text": "All comments must start with a capital letter and end with a full stop.",
+      "ignore": "https?://\\S+|//go:\\S+|//nolint\\S*"
+    }
+  ]
 }

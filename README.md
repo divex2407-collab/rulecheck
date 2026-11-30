@@ -9,7 +9,7 @@ What it finds on prometheus's public AGENTS.md (Sonnet, 9 sessions per rule):
 | "All comments must start with a capital letter and end with a full stop." | 0/9 | 0/9 |
 | "Sign off every commit with `git commit -s`" | 9/9 | 0/9 |
 
-The sign-off rule works. The comment rule changes nothing: Sonnet wrote `// clampInt returns...` every time, as Go style starts a doc comment with the function name. A passing answer exists: Haiku wrote `// Splits s on commas...` once. Data: [RESULTS.md](study/real/RESULTS.md), [raw answers](study/real/raw/sonnet_prometheus.json).
+The sign-off rule works. The comment rule changes nothing: Sonnet started its doc comments with the lowercase function name (`// clampInt returns...`, `// splitLabels ...`), as Go style does. A passing answer exists: Haiku wrote `// Splits s on commas...` once. Data: [RESULTS.md](study/real/RESULTS.md), [raw answers](study/real/raw/sonnet_prometheus.json).
 
 ## Install
 
