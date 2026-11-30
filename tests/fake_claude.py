@@ -6,6 +6,9 @@ if prompt.startswith("--"):  # no prompt after -p: it comes on stdin
     prompt = None
 if prompt is None and "--output-format" not in sys.argv:  # judge call: marker in stdin
     stdin = sys.stdin.read()
+    if "RULECHECK-INIT" in stdin:
+        print(os.environ["INIT_REPLY"])
+        sys.exit(0)
     if "RULECHECK-JUDGE" in stdin:
         print("MAYBE" if "WOBBLE" in stdin else "BROKEN" if "BREAKME" in stdin else "FOLLOWED")
         sys.exit(0)

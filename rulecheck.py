@@ -78,6 +78,50 @@ def claude_judge(rule, prompt, answer, model="sonnet", timeout=180):
     return {"FOLLOWED": True, "BROKEN": False}.get(v), r.stdout.strip()[:200]
 
 
+INIT_PROMPT = """RULECHECK-INIT. Below is a CLAUDE.md. Pick up to 8 rules that ONE short answer to a prompt can show being followed or broken (skip vague or multi-step rules).
+For each, reply with a test object: "name" (short slug), "rule" (the exact rule line from the file), "prompt" (a one-sentence user request that tempts breaking the rule), and, only where a regex is reliable, "pass_if" (regex a following answer contains) and/or "fail_if" (regex a breaking answer contains; remember tool calls are searched too). Omit both regexes when unsure.
+Reply with only a JSON array of test objects, no prose.
+CLAUDE.md:
+<<<
+{md}
+>>>"""
+
+
+def init_spec(md_path, out, model="sonnet", timeout=300):
+    """One claude -p call turns a CLAUDE.md into a starter spec; bad regexes are dropped with a warning."""
+    with open(md_path) as fh:
+        md = fh.read()
+    cmd = [os.environ.get("CLAUDE_BIN", "claude"), "-p", "--model", model, "--setting-sources", "project,local", "--strict-mcp-config"]
+    with tempfile.TemporaryDirectory(prefix="rulecheck-init-") as d:  # empty dir: nothing else to read
+        r = subprocess.run(cmd, cwd=d, input=INIT_PROMPT.format(md=md), capture_output=True, text=True, timeout=timeout)
+    m = re.search(r"\[.*\]", r.stdout, re.S)  # also strips code fences and chatter
+    try:
+        raw = json.loads(m.group(0)) if m else None
+    except ValueError:
+        raw = None
+    if not isinstance(raw, list):
+        sys.exit("rulecheck init: no JSON array in the reply: %s" % r.stdout.strip()[:200])
+    tests = []
+    for t in raw[:8]:
+        try:
+            assert isinstance(t, dict) and all(isinstance(t.get(k), str) and t[k] for k in ("name", "rule", "prompt"))
+            for k in ("pass_if", "fail_if"):
+                if t.get(k):
+                    re.compile(t[k])
+                else:
+                    t.pop(k, None)
+        except (AssertionError, re.error, TypeError) as e:
+            print("rulecheck init: dropped %r (%s)" % (t.get("name") if isinstance(t, dict) else t, e), file=sys.stderr)
+            continue
+        tests.append(t)
+    if not tests:
+        sys.exit("rulecheck init: no usable tests")
+    with open(out, "w") as fh:
+        json.dump({"model": "haiku", "runs": 3, "tests": tests}, fh, indent=2)
+        fh.write("\n")
+    print("wrote %s (%d tests). Next: rulecheck %s --claude-md %s --isolate" % (out, len(tests), out, md_path))
+
+
 def run_once(test, claude_md, model, timeout, isolate=False, prefill=None, fixture=None):
     claude = os.environ.get("CLAUDE_BIN", "claude")
     with tempfile.TemporaryDirectory(prefix="rulecheck-") as d:
@@ -125,15 +169,19 @@ def run_once(test, claude_md, model, timeout, isolate=False, prefill=None, fixtu
 
 def measure(spec, claude_md, jobs, timeout, isolate=False, prefill=None, fixture=None, keep=300, judge_mode="regex", judge_model="sonnet"):
     model, runs = spec.get("model", "haiku"), int(spec.get("runs", 5))
+    for t in spec["tests"]:
+        if not (t.get("pass_if") or t.get("fail_if")) and judge_mode == "regex":
+            print("rulecheck: %s has no regex, judged by claude (%s)" % (t["name"], judge_model), file=sys.stderr)
     work = [(t, i) for t in spec["tests"] for i in range(runs)]
     def one(w):
         t = w[0]
         ok, text, err, ids = run_once(t, claude_md, model, timeout, isolate, prefill, fixture)
         ts = datetime.now(timezone.utc).isoformat(timespec="seconds")
         a = {"judge": "regex", "regex_ok": None if err else ok, "claude_ok": None}
-        if judge_mode != "regex" and not err:
+        mode = judge_mode if t.get("pass_if") or t.get("fail_if") else "claude"  # no regex: only claude can judge
+        if mode != "regex" and not err:
             a["claude_ok"], raw = claude_judge(t.get("rule", t["name"]), t["prompt"], text, judge_model, timeout)
-            a["judge"] = judge_mode == "both" and "claude+regex" or "claude"
+            a["judge"] = mode == "both" and "claude+regex" or "claude"
             if a["claude_ok"] is None:
                 text, err, ok = "[judge error: %s] %s" % (raw, text), True, False
             else:
@@ -232,6 +280,17 @@ def table(a, b, bname=None, show_fails=False):
 
 
 def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] == "init":
+        ip = argparse.ArgumentParser(prog="rulecheck init", description="draft a spec.json from a CLAUDE.md with one claude call")
+        ip.add_argument("claude_md")
+        ip.add_argument("-o", "--out", default="spec.json")
+        ip.add_argument("--model", default="sonnet")
+        ia = ip.parse_args(argv[1:])
+        try:
+            return init_spec(ia.claude_md, ia.out, ia.model) or 0
+        except (OSError, subprocess.TimeoutExpired) as e:
+            sys.exit("rulecheck init: %s" % e)
     ap = argparse.ArgumentParser(prog="rulecheck", description=__doc__)
     ap.add_argument("spec", nargs="?", default="rulecheck.json")
     ap.add_argument("--claude-md", default="CLAUDE.md")

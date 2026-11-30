@@ -1,14 +1,17 @@
 # rulecheck
 
-Test whether Claude Code follows the rules in your CLAUDE.md. rulecheck runs real headless `claude -p` sessions against the file and checks each answer with your regex. One stdlib Python file.
+Test whether Claude Code follows the rules in your CLAUDE.md. rulecheck runs real headless `claude -p` sessions against the file and checks each answer with a regex. One stdlib Python file.
 
 ```
 pip install git+https://github.com/divex2407-collab/rulecheck
-rulecheck spec.json --claude-md CLAUDE.md --isolate
+rulecheck init CLAUDE.md                                  # one claude call drafts spec.json
+rulecheck spec.json --claude-md CLAUDE.md --isolate    
 rulecheck spec.json --claude-md NEW.md --compare OLD.md   # Wilson intervals, Fisher p, sign test
 ```
 
-Real output (Sonnet, one rule, 3 runs per prompt):
+`init` drafts up to 8 tests (`-o`, `--model`) and drops bad regexes. Read it first.
+
+Real output (Sonnet, one rule, 3 runs):
 
 ```
 test                      passed     %
@@ -25,14 +28,14 @@ prometheus-pr-title-3        3/3  100%
             "pass_if": "colour", "fail_if": "\\bcolor", "ignore": "theme color"}]}
 ```
 
-A run passes if `pass_if` matches and `fail_if` does not. `"files"` adds files to a test.
+A run passes if `pass_if` matches and `fail_if` does not. `"files"` adds files to a test. Tests without regexes are judged by Claude.
 
 ## Writing specs
 
 - Write a prompt that tempts the rule, then a `pass_if` for what a following answer contains and a `fail_if` for what a breaking one contains.
 - `ignore` cuts a phrase the prompt echoes, so it cannot match by itself.
 - `pass_if` and `fail_if` are checked against the answer and every tool call (`collect()` joins them). A `fail_if` of `console\.log` also fires when Claude only types it in a command.
-- Example: a zod "no console.log" rule. The regex failed answers that only mentioned console.log in prose. See [study/real/HANDCHECK.md](study/real/HANDCHECK.md) for the real case.
+- Example: a zod "no console.log" rule failed answers that only mentioned it. See [study/real/HANDCHECK.md](study/real/HANDCHECK.md).
 - Run `--judge both` to list answers where regex and a Claude judge disagree, then tighten the regex.
 - Count prompts, not runs. A sign test at alpha 0.05 has 84% power at 23 non-tied prompts if the change wins 80% of them.
 
@@ -48,7 +51,7 @@ rulecheck [spec] [--claude-md CLAUDE.md] [--compare OTHER.md]
 
 ## Cost
 
-Each test run is one `claude -p` session on your plan. `--judge claude` doubles the calls.
+Each run is one `claude -p` session on your plan. `--judge claude` doubles the calls.
 
 ## Study
 

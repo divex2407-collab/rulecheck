@@ -156,6 +156,34 @@ class T(unittest.TestCase):
         self.assertEqual((code, o["passed"], o["errors"]), (1, 0, 2))
         self.assertIn("judge error", o["answers"][0]["text"])
 
+    def init(self, reply):
+        os.environ["INIT_REPLY"] = reply
+        out = os.path.join(self.d, "out.json")
+        err = io.StringIO()
+        with contextlib.redirect_stdout(io.StringIO()) as buf, contextlib.redirect_stderr(err):
+            rulecheck.main(["init", self.md("CLAUDE.md", "rules"), "-o", out])
+        with open(out) as f:
+            return json.load(f), buf.getvalue(), err.getvalue()
+
+    def test_init_writes_spec_and_drops_bad_regex(self):
+        good = {"name": "g", "rule": "Say hi", "prompt": "x", "pass_if": "hi"}
+        bad = {"name": "b", "rule": "r", "prompt": "x", "fail_if": "(unclosed"}
+        spec, out, err = self.init("```json\n%s\n```" % json.dumps([good, bad, {"name": "n", "rule": "r", "prompt": "p"}]))
+        self.assertEqual((spec["model"], spec["runs"], [t["name"] for t in spec["tests"]]), ("haiku", 3, ["g", "n"]))
+        self.assertIn("dropped 'b'", err)
+        self.assertRegex(out, r"Next: rulecheck \S+out.json --claude-md \S+CLAUDE.md --isolate")
+
+    def test_init_rejects_non_json(self):
+        with self.assertRaises(SystemExit), contextlib.redirect_stdout(io.StringIO()):
+            self.init("sorry, no")
+
+    def test_regexless_test_uses_claude_judge(self):
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            code, r = self.run_cli([{"name": "b", "prompt": "x", "rule": "say hi"}])  # default --judge regex
+        self.assertEqual((code, r["results"]["b"]["passed"], r["results"]["b"]["answers"][0]["judge"]), (0, 2, "claude"))
+        self.assertIn("b has no regex, judged by claude", err.getvalue())
+
     def test_help_entry_point(self):
         with contextlib.redirect_stdout(io.StringIO()) as buf, self.assertRaises(SystemExit) as c:
             rulecheck.main(["--help"])
