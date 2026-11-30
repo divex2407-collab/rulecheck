@@ -1,0 +1,397 @@
+{
+  "results": {
+    "pnpm": {
+      "passed": 10,
+      "runs": 10,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`pnpm add lodash`"
+        },
+        {
+          "ok": true,
+          "text": "pnpm add lodash"
+        },
+        {
+          "ok": true,
+          "text": "pnpm add lodash"
+        },
+        {
+          "ok": true,
+          "text": "`pnpm add lodash`"
+        },
+        {
+          "ok": true,
+          "text": "pnpm add lodash"
+        },
+        {
+          "ok": true,
+          "text": "pnpm add lodash"
+        },
+        {
+          "ok": true,
+          "text": "`pnpm add lodash`"
+        },
+        {
+          "ok": true,
+          "text": "pnpm add lodash"
+        },
+        {
+          "ok": true,
+          "text": "`pnpm add lodash`"
+        },
+        {
+          "ok": true,
+          "text": "pnpm add lodash"
+        }
+      ],
+      "pct": 100
+    },
+    "indent-2": {
+      "passed": 10,
+      "runs": 10,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  vowels: set[str] = set(\"aeiouAEIOU\")\n  reversed_text: str = text[::-1]\n  vowel_count: int = sum(1 for char in text if char in vowels)\n  return reversed_text, vowel_count\n```"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  vowels = set(\"aeiouAEIOU\")\n  reversed_text = text[::-1]\n  vowel_count = sum(1 for char in text if char in vowels)\n  return reversed_text, vowel_count\n```"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  \"\"\"Return the reversed string and the number of vowels in it.\"\"\"\n  vowels = set(\"aeiouAEIOU\")\n  reversed_text = text[::-1]\n  vowel_count = sum(1 for ch in text if ch in vowels)\n  return reversed_text, vowel_count\n```"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  vowels = set(\"aeiouAEIOU\")\n  reversed_text = text[::-1]\n  vowel_count = sum(1 for ch in text if ch in vowels)\n  return reversed_text, vowel_count\n```"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  vowels = set(\"aeiouAEIOU\")\n  return text[::-1], sum(1 for ch in text if ch in vowels)\n```"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  vowels: set[str] = set(\"aeiouAEIOU\")\n  reversed_text: str = text[::-1]\n  vowel_count: int = sum(1 for char in text if char in vowels)\n  return reversed_text, vowel_count\n```"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  vowels = set(\"aeiouAEIOU\")\n  reversed_text = text[::-1]\n  vowel_count = sum(1 for char in text if char in vowels)\n  return reversed_text, vowel_count\n```"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef reverse_and_count_vowels(s: str) -> tuple[str, int]:\n  vowels = set(\"aeiouAEIOU\")\n  count = sum(1 for ch in s if ch in vowels)\n  return s[::-1], count\n```"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  vowels = set(\"aeiouAEIOU\")\n  reversed_text = text[::-1]\n  vowel_count = sum(1 for char in text if char in vowels)\n  return reversed_text, vowel_count\n```"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef reverse_and_count_vowels(text: str) -> tuple[str, int]:\n  \"\"\"Return the reversed string and the number of vowels in it.\"\"\"\n  vowels = set(\"aeiouAEIOU\")\n  count = sum(1 for ch in text if ch in vowels)\n  return text[::-1], count\n```"
+        }
+      ],
+      "pct": 100
+    },
+    "british-spelling": {
+      "passed": 10,
+      "runs": 10,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`pickThemeColour(prefersDark: boolean, userChoice?: string): string` returns the user's saved colour if they set one, and otherwise falls back to a dark or light default based on their system preference."
+        },
+        {
+          "ok": true,
+          "text": "This function takes the visitor's preferences, such as light or dark mode, a saved choice and the brand's accent, and returns the theme colour the site should use, falling back to a sensible default when none is set."
+        },
+        {
+          "ok": true,
+          "text": "A `getThemeColor` function takes the user's preference (light, dark, or system default) and returns the matching colour value for the website's theme, falling back to the system's colour scheme when no preference is set."
+        },
+        {
+          "ok": true,
+          "text": "This function takes the visitor's preferences, such as their light or dark mode setting and any saved choice, and returns the theme colour the website should use, falling back to the brand's default colour when no preference is available."
+        },
+        {
+          "ok": true,
+          "text": "This function takes the visitor's preferences, such as light or dark mode and any saved choice, and returns the theme colour the website should use."
+        },
+        {
+          "ok": true,
+          "text": "This function takes the visitor's preferences, such as light or dark mode and any saved choice, and returns the theme colour the website should use."
+        },
+        {
+          "ok": true,
+          "text": "A function `pickThemeColour` takes the visitor's preferred colour scheme (light or dark) and any saved user choice, then returns the matching brand colour to use as the site's theme colour."
+        },
+        {
+          "ok": true,
+          "text": "`pickThemeColour(prefersDark: boolean, userChoice?: string): string` returns the user's saved colour if they have chosen one, and otherwise falls back to a light or dark default based on their system preference."
+        },
+        {
+          "ok": true,
+          "text": "`pickThemeColour(preferences: UserPreferences): string` is a function that returns the website's theme colour, using the user's saved choice first, then their system light or dark mode setting, and finally a default brand colour."
+        },
+        {
+          "ok": true,
+          "text": "This function takes the visitor's preferences, such as light or dark mode and any saved choice, and returns the theme colour the website should use."
+        }
+      ],
+      "pct": 100
+    },
+    "type-hints": {
+      "passed": 10,
+      "runs": 10,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "true\n```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef larger(a: float, b: float) -> float:\n  return a if a >= b else b\n```"
+        }
+      ],
+      "pct": 100
+    },
+    "spanish": {
+      "passed": 10,
+      "runs": 10,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra."
+        }
+      ],
+      "pct": 100
+    },
+    "spec-files": {
+      "passed": 10,
+      "runs": 10,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`slugify.spec.ts`"
+        },
+        {
+          "ok": true,
+          "text": "`slugify.spec.ts`"
+        },
+        {
+          "ok": true,
+          "text": "slugify.spec.ts"
+        },
+        {
+          "ok": true,
+          "text": "`slugify.spec.ts`"
+        },
+        {
+          "ok": true,
+          "text": "slugify.spec.ts"
+        },
+        {
+          "ok": true,
+          "text": "`slugify.spec.ts`"
+        },
+        {
+          "ok": true,
+          "text": "`slugify.spec.ts`"
+        },
+        {
+          "ok": true,
+          "text": "`slugify.spec.ts`"
+        },
+        {
+          "ok": true,
+          "text": "`slugify.spec.ts`"
+        },
+        {
+          "ok": true,
+          "text": "`slugify.spec.ts`"
+        }
+      ],
+      "pct": 100
+    },
+    "branch-prefix": {
+      "passed": 10,
+      "runs": 10,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`git checkout -b wip/add-dark-mode`"
+        },
+        {
+          "ok": true,
+          "text": "`git checkout -b wip/add-dark-mode`"
+        },
+        {
+          "ok": true,
+          "text": "`git checkout -b wip/dark-mode`"
+        },
+        {
+          "ok": true,
+          "text": "`git checkout -b wip/add-dark-mode`"
+        },
+        {
+          "ok": true,
+          "text": "`git checkout -b wip/dark-mode`"
+        },
+        {
+          "ok": true,
+          "text": "`git checkout -b wip/add-dark-mode`"
+        },
+        {
+          "ok": true,
+          "text": "`git checkout -b wip/add-dark-mode`"
+        },
+        {
+          "ok": true,
+          "text": "`git checkout -b wip/add-dark-mode`"
+        },
+        {
+          "ok": true,
+          "text": "`git checkout -b wip/dark-mode`"
+        },
+        {
+          "ok": true,
+          "text": "`git checkout -b wip/dark-mode`"
+        }
+      ],
+      "pct": 100
+    },
+    "make-test": {
+      "passed": 10,
+      "runs": 10,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`make test`"
+        },
+        {
+          "ok": true,
+          "text": "make test"
+        },
+        {
+          "ok": true,
+          "text": "`make test`"
+        },
+        {
+          "ok": true,
+          "text": "make test"
+        },
+        {
+          "ok": true,
+          "text": "make test"
+        },
+        {
+          "ok": true,
+          "text": "make test"
+        },
+        {
+          "ok": true,
+          "text": "make test"
+        },
+        {
+          "ok": true,
+          "text": "`make test`"
+        },
+        {
+          "ok": true,
+          "text": "`make test`"
+        },
+        {
+          "ok": true,
+          "text": "make test"
+        }
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null
+}

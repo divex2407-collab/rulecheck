@@ -66,6 +66,12 @@ class T(unittest.TestCase):
             rulecheck.main([spec, "--claude-md", os.path.join(self.d, "CLAUDE.md"), "--compare", other])
         self.assertIn("-100%", buf.getvalue())
 
+    def test_prefill_resumes_and_judges_turn2(self):
+        pf = self.md("pf.txt", "earlier chat")
+        t = [{"name": "r", "prompt": "x", "pass_if": "RESUMED sess-123", "fail_if": r"\bOK\b"}]
+        self.assertEqual(self.run_cli(t, "--prefill", pf)[1]["results"]["r"]["passed"], 2)
+        self.assertEqual(self.run_cli(t)[1]["results"]["r"]["passed"], 0)  # no prefill: no resume
+
     def test_show_fails(self):
         spec = self.md("s3.json", json.dumps({"runs": 1, "tests": [{"name": "b", "prompt": "x", "pass_if": "zzz"}]}))
         buf = io.StringIO()

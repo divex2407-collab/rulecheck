@@ -2,7 +2,11 @@
 
 [![test](https://github.com/divex2407-collab/rulecheck/actions/workflows/test.yml/badge.svg)](https://github.com/divex2407-collab/rulecheck/actions/workflows/test.yml)
 
-**Headline finding:** a rule in CLAUDE.md works. With no rule, Haiku followed 0 of 8 rules. With a rule it followed 98 to 99%, and plain, ALL CAPS and "because ..." wording made no clear difference. Burying the same rules at line 146 of a 183-line file cut Haiku to 85% (spanish 3/10, british spelling 5/10); Sonnet followed every rule in every condition.
+**v2 finding:** in 2040 sessions, Haiku followed 98% of rules from a short file but 79% once the file held 150 lines of project notes, and 79% after one earlier turn of about 100k tokens. The drop came from two rules that govern the whole reply (British spelling, Spanish). Rules at the top of a long file did better (88%) than in the middle (74%). Sonnet and Opus stayed at 99 to 100%. Details: [study/v2/RESULTS.md](study/v2/RESULTS.md).
+
+![Haiku, Sonnet, Opus: rule followed vs CLAUDE.md length and rule position](study/v2/length.svg)
+
+**v1 finding:** a rule in CLAUDE.md works. With no rule, Haiku followed 0 of 8 rules. With a rule it followed 98 to 99%, and plain, ALL CAPS and "because ..." wording made no clear difference. Burying the same rules at line 146 of a 183-line file cut Haiku to 85% (spanish 3/10, british spelling 5/10); Sonnet followed every rule in every condition.
 
 ![Haiku: rule followed, by how it's written](study/chart.svg)
 
@@ -52,8 +56,10 @@ Needs the `claude` CLI on your PATH (override with `CLAUDE_BIN`).
 
 ```
 rulecheck [spec] [--claude-md CLAUDE.md] [--compare OTHER.md]
-          [--jobs 4] [--min 100] [--timeout 180] [--isolate] [--json] [--show-fails]
+          [--jobs 4] [--min 100] [--timeout 180] [--isolate] [--prefill FILE] [--json] [--show-fails]
 ```
+
+`--prefill FILE` first sends the file as a turn (stdin, then "Reply with only: OK"), then runs each test as turn 2 via `--resume`, so rules are tested after a long conversation; only turn 2 is judged.
 
 Exit code is 1 if any test (on the main file) is under `--min` percent. In `--compare` output, `delta` is other minus main.
 

@@ -3,8 +3,17 @@
 import json, os, sys
 md = open("CLAUDE.md").read()
 prompt = sys.argv[sys.argv.index("-p") + 1]
+if prompt.startswith("--"):  # no prompt after -p: it comes on stdin
+    prompt = None
 def emit(o): print(json.dumps(o))
-emit({"type": "system", "subtype": "init"})
+emit({"type": "system", "subtype": "init", "session_id": "sess-123"})
+if prompt is None:
+    sys.stdin.read()
+    emit({"type": "assistant", "message": {"content": [{"type": "text", "text": "OK"}]}})
+    emit({"type": "result", "result": "OK", "session_id": "sess-123"})
+    sys.exit(0)
+if "--resume" in sys.argv:
+    emit({"type": "assistant", "message": {"content": [{"type": "text", "text": "RESUMED " + sys.argv[sys.argv.index("--resume") + 1]}]}})
 if prompt == "files":
     emit({"type": "assistant", "message": {"content": [{"type": "text", "text": open("hello.txt").read()}]}})
 elif prompt == "tool":

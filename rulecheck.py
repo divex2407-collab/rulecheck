@@ -36,7 +36,7 @@ def judge(test, text):
     return not (f and re.search(f, text, re.I | re.S))
 
 
-def run_once(test, claude_md, model, timeout, isolate=False):
+def run_once(test, claude_md, model, timeout, isolate=False, prefill=None):
     claude = os.environ.get("CLAUDE_BIN", "claude")
     with tempfile.TemporaryDirectory(prefix="rulecheck-") as d:
         shutil.copy(claude_md, os.path.join(d, "CLAUDE.md"))
@@ -45,12 +45,29 @@ def run_once(test, claude_md, model, timeout, isolate=False):
             os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, "w") as fh:
                 fh.write(content)
+        flags = ["--model", model, "--output-format", "stream-json", "--verbose",
+                 "--permission-mode", "dontAsk",
+                 *(["--setting-sources", "project,local", "--strict-mcp-config"] if isolate else [])]
+        resume = []
+        if prefill is not None:
+            # turn 1: prompt on stdin (file can be huge); variadic --disallowedTools goes last
+            try:
+                r1 = subprocess.run([claude, "-p", *flags, "--disallowedTools", *DENY], cwd=d,
+                                    input=prefill + "\n\nReply with only: OK",
+                                    capture_output=True, text=True, timeout=timeout)
+            except (subprocess.TimeoutExpired, OSError) as e:
+                return False, "[prefill: %s]" % e, True
+            sid = None
+            for line in r1.stdout.splitlines():
+                try:
+                    sid = sid or json.loads(line).get("session_id")
+                except (ValueError, AttributeError):
+                    pass
+            if not sid:
+                return False, "[prefill failed, exit %d] %s" % (r1.returncode, r1.stderr.strip()[:200]), True
+            resume = ["--resume", sid]
         # prompt first: --disallowedTools is variadic and would swallow it
-        cmd = [claude, "-p", test["prompt"], "--model", model,
-               "--output-format", "stream-json", "--verbose",
-               "--permission-mode", "dontAsk",
-               *(["--setting-sources", "project,local", "--strict-mcp-config"] if isolate else []),
-               "--disallowedTools", *DENY]
+        cmd = [claude, "-p", test["prompt"], *flags, *resume, "--disallowedTools", *DENY]
         try:
             r = subprocess.run(cmd, cwd=d, capture_output=True, text=True, timeout=timeout)
             text = collect(r.stdout)
@@ -62,11 +79,11 @@ def run_once(test, claude_md, model, timeout, isolate=False):
     return judge(test, text), text, False
 
 
-def measure(spec, claude_md, jobs, timeout, isolate=False):
+def measure(spec, claude_md, jobs, timeout, isolate=False, prefill=None):
     model, runs = spec.get("model", "haiku"), int(spec.get("runs", 5))
     work = [(t, i) for t in spec["tests"] for i in range(runs)]
     with ThreadPoolExecutor(jobs) as ex:
-        res = list(ex.map(lambda w: run_once(w[0], claude_md, model, timeout, isolate), work))
+        res = list(ex.map(lambda w: run_once(w[0], claude_md, model, timeout, isolate, prefill), work))
     out = {}
     for (t, _), (ok, text, err) in zip(work, res):
         o = out.setdefault(t["name"], {"passed": 0, "runs": 0, "errors": 0, "fails": [], "answers": []})
@@ -115,6 +132,7 @@ def main(argv=None):
     ap.add_argument("--min", type=float, default=100, help="minimum pass %% per test (default 100)")
     ap.add_argument("--timeout", type=int, default=180, help="seconds per run")
     ap.add_argument("--isolate", action="store_true", help="ignore user-level CLAUDE.md, settings, hooks, MCP")
+    ap.add_argument("--prefill", metavar="FILE", help="first send FILE as a turn, then run each test as turn 2 (long-context test)")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--show-fails", action="store_true")
     a = ap.parse_args(argv)
@@ -123,10 +141,14 @@ def main(argv=None):
             spec = json.load(fh)
         for p in [a.claude_md] + ([a.compare] if a.compare else []):
             open(p).close()
+        prefill = None
+        if a.prefill:
+            with open(a.prefill) as fh:
+                prefill = fh.read()
     except (OSError, ValueError) as e:
         sys.exit("rulecheck: %s" % e)
-    first = measure(spec, a.claude_md, a.jobs, a.timeout, a.isolate)
-    other = measure(spec, a.compare, a.jobs, a.timeout, a.isolate) if a.compare else None
+    first = measure(spec, a.claude_md, a.jobs, a.timeout, a.isolate, prefill)
+    other = measure(spec, a.compare, a.jobs, a.timeout, a.isolate, prefill) if a.compare else None
     if a.json:
         print(json.dumps({"results": first, "compare": other}, indent=2))
     else:
