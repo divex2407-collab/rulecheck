@@ -17,7 +17,7 @@ One unit per rule and model (n=48), exact sign test. The unit rule x model count
 | H1: top vs full | 11 / 2 / 35 | 0.0225 (Holm 0.045) | 21 / 4 / 119 | +7.4 pts [+0.0, +16.0] |
 | H2: alone vs full | 9 / 7 / 32 | 0.80 | 18 / 14 / 112 | +2.1 pts [-6.2, +11.6] |
 
-Holm over 2 tests only; nine studies were run, so not corrected across studies.
+Holm over 2 tests only; nine studies were run, so not corrected across studies. Re-scored with the Claude judge, H1 is not significant (p=0.21); see [Claude-judge re-score](#claude-judge-re-score).
 
 Per model at rule level, top vs full is not significant (Haiku 7 up / 2 down, p=0.18; Sonnet 4 / 0, p=0.125).
 
@@ -41,7 +41,9 @@ I tested 6 popular public agent files (zod, prisma, pydantic-ai, openai-agents, 
 
 The labels so far come from a separate Claude model, not a human ([HANDCHECK.md](study/real/HANDCHECK.md), [data](study/real/handcheck.json)), so treat the regex's 85% agreement as an estimate. On the pre-registered 60 answers, regex agrees with the labels on 51 and `--judge claude` on 54 ([rejudge.json](study/real/rejudge.json)). Of the 9 regex errors, 8 were false fails and 6 of those were in the empty-file baseline. The labeller and judge are both Claude, so this is partly circular.
 
-Claude-judge re-score: see study/burial/RESULTS-claude.md
+### Claude-judge re-score
+
+I re-scored all 1296 burial answers with `--judge claude` ([RESULTS-claude.md](study/burial/RESULTS-claude.md)). Regex and Claude agree on 84 to 88% of answers. With the Claude judge, the all-24 top vs full test is no longer significant (rule x model p=0.21, Holm 0.42), though the pooled gain stays positive: +6.2 pts [+0.5, +13.2]. The first 8 rules hold (p=0.0225). The 16 unselected rules score 91% in every condition. So the all-24 result above depends on the judge; read it as weak.
 
 ## How I got it wrong first
 
@@ -68,7 +70,7 @@ Raw answers are checksummed: `shasum -a 256 -c study/SHA256SUMS` (every file und
 
 ## Limits
 
-- The primary judge is a regex, with the errors above.
+- The primary judge is a regex, with the errors above; the all-24 result does not survive the Claude judge.
 - 24 rules from 6 files, 3 prompts per rule; the first 8 effect is inflated by selection.
 - Empty-directory sessions with tempting prompts, not real-repo work.
 - One Claude Code version (2.1.325), two models.
