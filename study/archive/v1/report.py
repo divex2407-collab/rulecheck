@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Print the rule x condition pass-rate table (markdown) for one model from study/raw/."""
+"""Print the rule x condition pass-rate table (markdown) for one model from study/archive/v1/raw/."""
 import json, os, sys
 model = sys.argv[1]
 raw = os.path.join(os.path.dirname(os.path.abspath(__file__)), "raw")

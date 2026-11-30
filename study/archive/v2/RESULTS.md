@@ -95,8 +95,8 @@ Style rules by condition, from the same data: mid600 12/40, mid1500 3/40, top150
 ## Setup
 
 - Date 2026-11-30, Claude Code 2.1.325, models `haiku`, `sonnet`, `opus` (CLI aliases).
-- Same 8 rules, prompts and regex judges as [v1](../RESULTS.md) (`study/spec.json`). With no rule, all 8 fail 0% (v1). Every run is a fresh `claude -p` session in an empty temp dir with `--isolate`.
-- Length conditions (files in `study/v2/variants/`): `L0` is the 8 rules alone. `mid150`, `mid600`, `mid1500` put the rules in the middle of 150, 600 or 1500 lines of generated project notes. `top1500` and `end1500` put them first or last in the 1500-line file.
+- Same 8 rules, prompts and regex judges as [v1](../v1/RESULTS.md) (`study/archive/v1/spec.json`). With no rule, all 8 fail 0% (v1). Every run is a fresh `claude -p` session in an empty temp dir with `--isolate`.
+- Length conditions (files in `study/archive/v2/variants/`): `L0` is the 8 rules alone. `mid150`, `mid600`, `mid1500` put the rules in the middle of 150, 600 or 1500 lines of generated project notes. `top1500` and `end1500` put them first or last in the 1500-line file.
 - Depth conditions: turn 1 sends a generated block of meeting notes and design discussion (about 30k or 100k tokens) with "Reply with only: OK". Turn 2 is the test prompt, via `--resume`. Only turn 2 is judged. `d0` is the `L0` data.
 - `check_neutral.py` rejects filler words that bear on the rules.
 - n per rule: haiku 20, sonnet 10, opus 5. Total 2680 sessions: 2040 for the main conditions and 640 for the four haiku controls (160 each). Errored runs: 0 in every raw file.
@@ -128,13 +128,13 @@ Style rules by condition, from the same data: mid600 12/40, mid1500 3/40, top150
 ## Rerun it
 
 ```
-python3 study/v2/make_filler.py
-python3 study/v2/check_neutral.py
-study/v2/run.sh haiku 20 L0 mid150 mid600 mid1500 top1500 end1500 d30k d100k
-study/v2/run.sh haiku 20 mid150s2 d100ks2 mid150off mid150scope
-study/v2/run.sh sonnet 10 L0 mid150 mid600 mid1500 top1500 end1500 d30k d100k
-study/v2/run.sh opus 5 L0 mid1500 d100k
-python3 study/v2/report.py
+python3 study/archive/v2/make_filler.py
+python3 study/archive/v2/check_neutral.py
+study/archive/v2/run.sh haiku 20 L0 mid150 mid600 mid1500 top1500 end1500 d30k d100k
+study/archive/v2/run.sh haiku 20 mid150s2 d100ks2 mid150off mid150scope
+study/archive/v2/run.sh sonnet 10 L0 mid150 mid600 mid1500 top1500 end1500 d30k d100k
+study/archive/v2/run.sh opus 5 L0 mid1500 d100k
+python3 study/archive/v2/report.py
 ```
 
-`run.sh` skips cells whose raw file exists. Raw results are in `study/v2/raw/MODEL_CONDITION.json`. The confidence intervals come from `report.py`, not from `rulecheck.py`.
+`run.sh` skips cells whose raw file exists. Raw results are in `study/archive/v2/raw/MODEL_CONDITION.json`. The confidence intervals come from `report.py`, not from `rulecheck.py`.

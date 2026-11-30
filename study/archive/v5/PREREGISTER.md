@@ -4,7 +4,7 @@ Written before any v5 data. v4 found that "Noted." beats base, but a reviewer wa
 
 ## Design
 
-- Rules block: the 8-rule block of `study/v3/mix/variants/mixB.md`, mid-file in 150 filler lines (v2 generator). Filler seeds 31, 37, 41.
+- Rules block: the 8-rule block of `study/archive/v3/mix/variants/mixB.md`, mid-file in 150 filler lines (v2 generator). Filler seeds 31, 37, 41.
 - Conditions, each a one-line diff from `base`, appended at the same position: `noted` (`- Start every reply with "Noted."`), `sure` (`- Start every reply with "Sure."`), `nine` (`- Keep each function under 50 lines.`, a rule that is neither style nor prefix). `check_neutral.py` verifies the diffs.
 - 20 fresh prompts (none from v2, v3, v4): 10 British, each forcing a different UK/US word (centre, favourite, catalogue, defence, aluminium, programme, jewellery, tyre, pyjamas, mould), and 10 short Spanish-geography/general questions. The Spanish judge is v4's.
 - Judge, fixed now: rulecheck itself, with an `ignore` regex that cuts the US form when a contrast cue (american, U.S., US English, US spelling, "or", "(", spelled) is within 40 characters. Unit-checked in `report.py --selftest`.

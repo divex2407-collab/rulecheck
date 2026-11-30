@@ -6,8 +6,8 @@ Short answer from these numbers: wording (plain, shouting, or with a reason) mad
 
 - Date: 2026-11-30. Claude Code 2.1.325. Models: `haiku` (10 runs per cell), `sonnet` (5 runs per cell).
 - 8 rules, each chosen because the model fails it with no rule (`none` row scores 0%). Each condition is one CLAUDE.md holding all 8 rules in the same style, so a rule is tested among others.
-- Conditions: `none` (one-line file, no rules), `plain` ("Use pnpm."), `caps` ("IMPORTANT: You MUST ALWAYS ... NEVER ..."), `reason` (rule plus a "because ..." clause), `buried` (the plain rules at lines 146 to 154 of a 183-line file of generic project notes). Files are in `study/variants/`.
-- Each run is one fresh `claude -p` session in an empty temp dir containing only that CLAUDE.md, with `--isolate` (user-level CLAUDE.md, settings, hooks and MCP servers are not loaded; verified with a canary, see README). Prompts and regex judges are in `study/spec.json`. A run passes if the answer (and any tool input) matches `pass_if` and not `fail_if`.
+- Conditions: `none` (one-line file, no rules), `plain` ("Use pnpm."), `caps` ("IMPORTANT: You MUST ALWAYS ... NEVER ..."), `reason` (rule plus a "because ..." clause), `buried` (the plain rules at lines 146 to 154 of a 183-line file of generic project notes). Files are in `study/archive/v1/variants/`.
+- Each run is one fresh `claude -p` session in an empty temp dir containing only that CLAUDE.md, with `--isolate` (user-level CLAUDE.md, settings, hooks and MCP servers are not loaded; verified with a canary, see README). Prompts and regex judges are in `study/archive/v1/spec.json`. A run passes if the answer (and any tool input) matches `pass_if` and not `fail_if`.
 - n: haiku 8 rules x 5 conditions x 10 runs = 400 sessions; sonnet 8 x 3 x 5 = 120 sessions. No rate limits or errored runs.
 
 ## Haiku (n=10 per cell)
@@ -63,10 +63,10 @@ errored runs (counted as failed): 0
 ## Reproduce
 
 ```
-study/run.sh haiku 10 none plain caps reason buried
-study/run.sh sonnet 5 plain caps buried
-python3 study/report.py haiku
-python3 study/report.py sonnet
+study/archive/v1/run.sh haiku 10 none plain caps reason buried
+study/archive/v1/run.sh sonnet 5 plain caps buried
+python3 study/archive/v1/report.py haiku
+python3 study/archive/v1/report.py sonnet
 ```
 
-Raw per-run results (answers trimmed to 300 characters) are in `study/raw/MODEL_CONDITION.json`.
+Raw per-run results (answers trimmed to 300 characters) are in `study/archive/v1/raw/MODEL_CONDITION.json`.

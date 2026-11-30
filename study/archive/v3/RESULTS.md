@@ -132,19 +132,19 @@ Claude Code wraps CLAUDE.md in a system reminder: "Codebase and user instruction
 ## Rerun it
 
 ```
-python3 study/v3/make_variants.py
-python3 study/v3/check_neutral.py
-study/v3/run.sh haiku 10 L0 L0scope mid150 mid150scope mid150rel d100k d100kscope realrepo realreposcope
-study/v3/run.sh sonnet 5 L0 mid150 d100k realrepo
-python3 study/v3/report.py
-python3 study/v3/mix/make_variants.py
-study/v3/mix/run.sh haiku 20 mixA mixB mixC mixD
-python3 study/v3/mix/report.py
-python3 study/v3/ablate/make_variants.py
-study/v3/ablate/run.sh haiku 20 ablNoted ablCaptain ablExclaim mixB mixC
-study/v3/ablate/run.sh sonnet 20 mixB mixC
-study/v3/ablate/run.sh opus 20 mixB mixC
-python3 study/v3/ablate/report.py
+python3 study/archive/v3/make_variants.py
+python3 study/archive/v3/check_neutral.py
+study/archive/v3/run.sh haiku 10 L0 L0scope mid150 mid150scope mid150rel d100k d100kscope realrepo realreposcope
+study/archive/v3/run.sh sonnet 5 L0 mid150 d100k realrepo
+python3 study/archive/v3/report.py
+python3 study/archive/v3/mix/make_variants.py
+study/archive/v3/mix/run.sh haiku 20 mixA mixB mixC mixD
+python3 study/archive/v3/mix/report.py
+python3 study/archive/v3/ablate/make_variants.py
+study/archive/v3/ablate/run.sh haiku 20 ablNoted ablCaptain ablExclaim mixB mixC
+study/archive/v3/ablate/run.sh sonnet 20 mixB mixC
+study/archive/v3/ablate/run.sh opus 20 mixB mixC
+python3 study/archive/v3/ablate/report.py
 ```
 
 Raw results are in `raw/` and `mix/raw/`. The intervals and the Fisher test come from the report scripts, not from `rulecheck.py`.

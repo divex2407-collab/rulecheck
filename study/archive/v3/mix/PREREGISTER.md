@@ -19,15 +19,15 @@ Each block is the rules in the middle of the same 150 lines of filler (v2 genera
 | block | rules | style rules |
 |---|---|---|
 | mixA | the 8 v2 rules, then 8 extra coding/action rules (ruff, pathlib, function length, logging, commit mood, pinned dependencies, draft pull requests, environment config). The extras are not tested. | 2 of 16 |
-| mixB | the 8 v2 rules exactly; byte-identical to `study/v2/variants/mid150.md` | 2 of 8 |
-| mixC | the 16 v3 rules; byte-identical to `study/v3/variants/mid150.md` | 10 of 16 |
+| mixB | the 8 v2 rules exactly; byte-identical to `study/archive/v2/variants/mid150.md` | 2 of 8 |
+| mixC | the 16 v3 rules; byte-identical to `study/archive/v3/variants/mid150.md` | 10 of 16 |
 | mixD | only `british-spelling` and `spanish` | 2 of 2 |
 
 Caveats: the blocks also differ in length (16, 8, 16, 2 rules), and mixC adds 8 style rules that themselves put "Noted.", "Captain", an analogy and a sign-off into replies. Rules in the block that change the reply shape are part of the manipulation, not a nuisance. mixA vs mixC compares two 16-rule blocks and is the cleanest length-matched contrast.
 
 ## Tests
 
-`spec.json` holds only `british-spelling` and `spanish`, copied exactly from `study/v3/spec.json` (prompts and regexes unchanged). One model: haiku. Planned n = 20 per rule per block, so 40 sessions per block and 160 in total. All sessions run with `--isolate`. Each raw file records the model IDs seen and `claude --version`. Errored sessions count as failed; nothing is dropped.
+`spec.json` holds only `british-spelling` and `spanish`, copied exactly from `study/archive/v3/spec.json` (prompts and regexes unchanged). One model: haiku. Planned n = 20 per rule per block, so 40 sessions per block and 160 in total. All sessions run with `--isolate`. Each raw file records the model IDs seen and `claude --version`. Errored sessions count as failed; nothing is dropped.
 
 ## Analysis (`report.py`)
 

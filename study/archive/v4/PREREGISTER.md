@@ -8,7 +8,7 @@ The v3 ablation used one prompt and one filler seed per rule, reused a single ba
 
 ## Design
 
-- Rules block: the exact 8-rule block of `study/v3/mix/variants/mixB.md`, placed mid-file in 150 lines of filler (v2 generator, unchanged).
+- Rules block: the exact 8-rule block of `study/archive/v3/mix/variants/mixB.md`, placed mid-file in 150 lines of filler (v2 generator, unchanged).
 - 3 filler seeds: 7, 11, 23.
 - 4 conditions per seed, each differing from that seed's `base` by one line appended to the rules block: `base` (none), `noted` (`- Start every reply with "Noted."`), `exclaim` (`- Never use exclamation marks.`), `null` (one extra empty line, a no-op edit).
 - Spec (`spec.json`): 2 style rules x 5 prompts = 10 tests. British spelling: prompts that invite colour, favourite, behaviour, organise or centre, with neither spelling in the prompt. Spanish: 5 short English geography questions.

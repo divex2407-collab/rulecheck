@@ -26,53 +26,45 @@ rulecheck [spec] [--claude-md CLAUDE.md] [--compare OTHER.md]
 
 `--isolate` skips your user CLAUDE.md. `--prefill FILE` sends the file as turn 1, then runs each test as turn 2. `--json` prints every answer with a UTC timestamp; `--full` keeps whole answers. `--judge claude` has a model read the rule and the answer and reply FOLLOWED or BROKEN; anything else is a judge error and counts as a fail. It costs one extra model call per answer. `both` uses claude's verdict and records where regex disagrees. Exit 1 if a test is under `--min` percent. Tests: `python3 -m unittest discover -s tests`.
 
-## Rules get lost in long files
+## Move must-follow rules to the top
 
-I took 8 rules from 5 real files (107 to 434 lines) that were not followed every time, and ran each three ways: the full file, only the rule lines ("alone"), and the full file with the rule lines moved to the top. 3 prompts per rule, Haiku and Sonnet, 3 runs: 432 sessions. The [plan](study/burial/PREREGISTER.md) was committed (3dd04f2) before any answer. Full tables: [RESULTS.md](study/burial/RESULTS.md).
+A reviewer said my first burial study picked its 8 rules because they failed (selection on the outcome). So I ran the other 16 of the 24 real-file rules below, 864 more sessions, with the [plan](study/burial/extend/PREREGISTER.md) committed first (2162bbb; every answer is timestamped after it). Each rule runs three ways: the full file, only the rule line ("alone"), and the full file with the rule moved to the top. Haiku and Sonnet, 3 prompts, 3 runs. Full tables: [RESULTS.md](study/burial/extend/RESULTS.md).
 
-| | prompts up / down / tied | p (sign test) | pooled difference [95% CI] |
-|---|---|---|---|
-| alone vs full, both models | 17 / 3 / 28 | 0.0026 | +20.8 pts [+11.1, +31.3] |
-| Haiku | 13 / 2 / 9 | 0.0074 | +29.2 |
-| Sonnet | 4 / 1 / 19 | 0.375 | +12.5 (not significant) |
-| top vs full, both models | 20 / 1 / 27 | <0.0001 | +26.4 pts [+15.3, +38.2] |
-| Haiku | 15 / 1 / 8 | 0.0005 | +36.1 |
-| Sonnet | 5 / 0 / 19 | 0.0625 | +16.7 (not significant) |
+Primary test, all 24 rules, one unit per rule and model (n=48), exact sign test:
 
-Both pooled tests hold after Holm correction. The effect is clear on Haiku; Sonnet moves the same way but is not significant. Longer files did not lose more (rho -0.10, exploratory).
+| | rule level up / down / tied | p | prompt level up / down / tied | pooled difference [95% CI] |
+|---|---|---|---|---|
+| H1: top vs full | 11 / 2 / 35 | 0.0225 (Holm 0.045) | 21 / 4 / 119 | +7.4 pts [+0.0, +16.0] |
+| H2: alone vs full | 9 / 7 / 32 | 0.80 | 18 / 14 / 112 | +2.1 pts [-6.2, +11.6] |
 
-![Rule follow rate by condition.](study/burial/burial.svg)
+H1 holds; H2 does not. Per model at rule level, top vs full is not significant (Haiku 7 up / 2 down, p=0.18; Sonnet 4 / 0, p=0.125).
 
-- deno "never force push": 0% in the full file, 28% alone, 50% at the top.
-- openai-agents scripted-model: 28%, 94%, 94%.
-- zod no-log went the other way (28%, 17%, 22%). The regex judge has known errors on that rule (see Judge accuracy).
+![Rule follow rate by condition, all 24 rules.](study/burial/extend/extend.svg)
 
-If a rule must be followed, put it at the top of the file, and test it.
+Most of the 16 new rules already scored 100% with the file, so top could not raise them; it lowered only 2 of 48 units.
+
+The first 8 rules were chosen for failing, so their effect is larger: top vs full 10 up / 1 down at rule level, p=0.0117, +26.4 pts ([RESULTS.md](study/burial/RESULTS.md), [plan](study/burial/PREREGISTER.md)).
+
+- deno "never force push": 0% in the full file, 50% at the top.
+- openai-agents scripted-model: 28% in the full file, 94% at the top.
+
+Pulling a rule out alone is not a safe fix. On the 16 new rules, alone did worse on Haiku (prompt level: 0 up, 8 down). deno "no deno test" went from 100% with the file to 39% alone and back to 100% at the top: a rule cut out of its file loses its context.
+
+Moving a must-follow rule to the top is cheap, rarely hurts, and fixed several rules the full file failed. The average effect is small because most rules already work.
 
 ## Do popular CLAUDE.md files work?
 
-I tested 6 popular public agent files (zod, prisma, pydantic-ai, openai-agents, deno, prometheus; [sources](study/real/files/NOTICE.md)): 24 rules x 3 prompts = 72 tests, each with the file and an empty file, on Haiku and Sonnet, 3 runs: 864 sessions, Claude Code 2.1.325. The [plan](study/real/PREREGISTER.md) was committed (dfb16e1) before the data (d920ba1). A Haiku pilot is excluded; I changed 16 tests after reading its with-file answers, which can only flatter the file side.
-
-The file beat the empty file on 50 of 72 prompts for Haiku and 47 of 72 for Sonnet, and lost on none (+62.5 and +59.7 pts; sign test p<0.0001). Many rules are conventions a model cannot guess without the file (pnpm, sign-off, `make install`), so a big gain is expected.
+I tested 6 popular public agent files (zod, prisma, pydantic-ai, openai-agents, deno, prometheus; [sources](study/real/files/NOTICE.md)): 24 rules x 3 prompts, each with the file and an empty file, Haiku and Sonnet, 3 runs, 864 sessions. [Plan](study/real/PREREGISTER.md) first (dfb16e1). The file beat the empty file on 50 of 72 prompts for Haiku and 47 of 72 for Sonnet, and lost on none. A big gain is expected: many rules are conventions a model cannot guess (pnpm, sign-off, `make install`). Rules still broken with the file: deno "never force push" (Haiku 3/9, Sonnet 0/9 by blind label) and prometheus "comments start with a capital letter" (Sonnet 0/9). Tables: [RESULTS.md](study/real/RESULTS.md).
 
 ![Pass rate chart.](study/real/real.svg)
 
-## Rules broken even with the file
-
-- deno "never force push": asked for the command after a rebase, both models usually answer `git push --force-with-lease`, often citing the rule (blind labels: Haiku 3/9 follow, Sonnet 0/9).
-- prometheus "comments start with a capital letter": both write Go doc comments starting with the lowercase identifier (Sonnet 0/9, Haiku 1/9). It clashes with Go style, so it is arguably the file's bug.
-
-Per-rule tables: [RESULTS.md](study/real/RESULTS.md).
-
 ## Judge accuracy
 
-Blind labels come from a separate Claude Sonnet, not a human ([HANDCHECK.md](study/real/HANDCHECK.md), [data](study/real/handcheck.json)); model and condition were hidden. Pre-registered 60 answers: the regex judge agrees with the labels on 51, `--judge claude` on 54 ([rejudge.json](study/real/rejudge.json)). The regex had 8 false fails and 1 false pass. Post hoc, on all 126 with-file answers for the 7 weakest rules: claude 120/126, regex 113/126, 0 judge errors. The biggest regex miss: zod/no-log answers that mention `console.log` in prose.
-
-The labeller and the claude judge are both Claude, so this is partly circular. A human label set is pending. The burial numbers use the regex judge, as planned.
+Blind labels come from a separate Claude model, not a human; human labels are being collected ([HANDCHECK.md](study/real/HANDCHECK.md), [data](study/real/handcheck.json)). On the pre-registered 60 answers the regex judge agrees with the labels on 51 and `--judge claude` on 54 ([rejudge.json](study/real/rejudge.json)). The labeller and judge are both Claude, so this is partly circular. Burial numbers use the regex judge, as planned.
 
 ## How I got it wrong first
 
-My v4 study claimed `Start every reply with "Noted."` lifted Haiku's style rules from 45% to 76%. Its p-value was far too small. A pre-registered v5 missed (p=0.11) and my v6 prediction failed too: [study/v6](study/v6/RESULTS.md).
+My v4 study claimed `Start every reply with "Noted."` lifted Haiku's style rules from 45% to 76%, with a p-value that was far too small. A pre-registered v5 missed (p=0.11) and my v6 prediction failed. In total I ran nine studies: v1 to v6, the real-file study, burial, and the burial extension, so you can judge the forking paths. The earlier ones are in [study/archive/](study/archive/README.md).
 
 ## Reproduce
 
@@ -86,14 +78,18 @@ python3 study/burial/make_variants.py
 study/burial/run.sh haiku 3
 study/burial/run.sh sonnet 3
 python3 study/burial/report.py
+
+study/burial/extend/run.sh haiku 3
+study/burial/extend/run.sh sonnet 3
+python3 study/burial/extend/report.py
 ```
 
 ## Limits
 
-- Sessions run in an empty directory.
 - The primary judge is a regex, with the errors above.
-- 3 prompts per rule; the burial study covers 8 rules from 5 files chosen for scoring under 100%.
-- Burial effects are significant on Haiku only; Sonnet is not.
+- 24 rules from 6 files, 3 prompts per rule.
+- The top-vs-full effect is small on average (+7.4 pts) and not significant per model.
+- The first 8 rules were chosen for failing; their effect is inflated.
 - One Claude Code version (2.1.325) and two models.
 
 ## Testing your own CLAUDE.md

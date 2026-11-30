@@ -10,7 +10,7 @@ spec = importlib.util.spec_from_file_location("mix_report", os.path.join(here, "
 mr = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mr)
 wilson, bars, pct = mr.wilson, mr.bars, mr.pct
-sys.path.insert(0, os.path.join(here, "..", ".."))
+sys.path.insert(0, os.path.join(here, "..", "..", ".."))
 import rulecheck  # noqa: E402
 CONDS = ["base", "noted", "exclaim", "null"]
 CUE = r"american|u\.s\.|us english|us spelling|\bor\s|\(|spelled"

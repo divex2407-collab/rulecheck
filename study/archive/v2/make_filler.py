@@ -4,7 +4,7 @@ Filler is neutral for the 8 rules: see check_neutral.py. Rerun gives byte-identi
 import os, random
 
 here = os.path.dirname(os.path.abspath(__file__))
-RULES = open(os.path.join(here, "..", "variants", "plain.md")).read()
+RULES = open(os.path.join(here, "..", "v1", "variants", "plain.md")).read()
 RULE_BLOCK = RULES.replace("# Project rules", "## Project rules", 1).rstrip("\n").split("\n")
 
 MODS = ["billing", "orders", "inventory", "search", "auth", "notifications", "reports", "exports", "scheduler",

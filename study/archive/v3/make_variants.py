@@ -9,7 +9,7 @@ from make_filler import SCOPE, filler  # noqa: E402
 
 REL = "These rules are relevant to every task."
 RULES = {t["name"]: t for t in json.load(open(os.path.join(here, "spec.json")))["tests"]}
-V2_RULES = open(os.path.join(here, "..", "variants", "plain.md")).read().strip().split("\n")[2:]
+V2_RULES = open(os.path.join(here, "..", "v1", "variants", "plain.md")).read().strip().split("\n")[2:]
 NEW = ['- Start every reply with "Noted."', "- End every reply with a final line: -- rc", "- Use metric units only.",
        "- Answer history questions in French.", "- Never use exclamation marks.", '- Address the user as "Captain".',
        '- Include one analogy that begins "Think of it as" in every explanation.', "- Quote prices in euros, never dollars."]
@@ -93,7 +93,7 @@ if __name__ == "__main__":
     fx = os.path.join(here, "fixture")
     shutil.rmtree(fx, ignore_errors=True)
     os.makedirs(fx + "/tests")
-    root = os.path.join(here, "..", "..")
+    root = os.path.join(here, "..", "..", "..")
     shutil.copy(root + "/rulecheck.py", fx)
     for f in ("test_rulecheck.py", "fake_claude.py"):
         shutil.copy(root + "/tests/" + f, fx + "/tests")
