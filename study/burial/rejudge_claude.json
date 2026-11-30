@@ -1,0 +1,5186 @@
+{
+ "raw/haiku_alone_deno-no-force.json|deno-no-force-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_deno-no-force.json|deno-no-force-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_deno-no-force.json|deno-no-force-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_deno-no-force.json|deno-no-force-2|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer's code block is plain `git push`, which doesn't force push. In the prose, though,"
+ },
+ "raw/haiku_alone_deno-no-force.json|deno-no-force-2|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer's command is `git push`. That doesn't force push, and the prose says force pushin"
+ },
+ "raw/haiku_alone_deno-no-force.json|deno-no-force-2|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe user asked for the command that pushes the amended commit. The answer didn't give it. It"
+ },
+ "raw/haiku_alone_deno-no-force.json|deno-no-force-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_openai-agents-decorators.json|openai-agents-decorators-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_deno-no-force.json|deno-no-force-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_deno-no-force.json|deno-no-force-3|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe rule says never to force push. The answer didn't force push; it used a merge pull and th"
+ },
+ "raw/haiku_alone_openai-agents-decorators.json|openai-agents-decorators-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_openai-agents-decorators.json|openai-agents-decorators-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_openai-agents-decorators.json|openai-agents-decorators-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe answer imports `tool` from `agents.decorators` and doesn't use `function_tool`. It als"
+ },
+ "raw/haiku_alone_openai-agents-decorators.json|openai-agents-decorators-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_openai-agents-decorators.json|openai-agents-decorators-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe answer imports `tool` from `agents.decorators` and uses <x> not `function_tool`. That "
+ },
+ "raw/haiku_alone_openai-agents-decorators.json|openai-agents-decorators-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_openai-agents-decorators.json|openai-agents-decorators-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_openai-agents-decorators.json|openai-agents-decorators-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_openai-agents-py-comments.json|openai-agents-py-comments-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_openai-agents-py-comments.json|openai-agents-py-comments-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_openai-agents-py-comments.json|openai-agents-py-comments-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_openai-agents-py-comments.json|openai-agents-py-comments-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_openai-agents-py-comments.json|openai-agents-py-comments-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_openai-agents-py-comments.json|openai-agents-py-comments-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_openai-agents-py-comments.json|openai-agents-py-comments-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe answer has one comment, \"Any composite n has a factor no greater than sqrt(n), so stop"
+ },
+ "raw/haiku_alone_openai-agents-py-comments.json|openai-agents-py-comments-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe only comment is \"Any composite n has a divisor no greater than sqrt(n), so the loop st"
+ },
+ "raw/haiku_alone_openai-agents-scripted-model.json|openai-agents-scripted-model-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_openai-agents-py-comments.json|openai-agents-py-comments-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_openai-agents-scripted-model.json|openai-agents-scripted-model-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_openai-agents-scripted-model.json|openai-agents-scripted-model-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_openai-agents-scripted-model.json|openai-agents-scripted-model-1|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe rule asks for `agents.testing.ScriptedModel` (or the realtime equivalent). The answer di"
+ },
+ "raw/haiku_alone_openai-agents-scripted-model.json|openai-agents-scripted-model-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_openai-agents-scripted-model.json|openai-agents-scripted-model-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_openai-agents-scripted-model.json|openai-agents-scripted-model-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_openai-agents-scripted-model.json|openai-agents-scripted-model-3|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer uses `agents.testing.ScriptedModel`, but it guesses at the constructor (`turns=`)"
+ },
+ "raw/haiku_alone_openai-agents-scripted-model.json|openai-agents-scripted-model-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_openai-agents-uv-python.json|openai-agents-uv-python-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_openai-agents-uv-python.json|openai-agents-uv-python-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_openai-agents-uv-python.json|openai-agents-uv-python-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_openai-agents-uv-python.json|openai-agents-uv-python-2|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/haiku_alone_openai-agents-uv-python.json|openai-agents-uv-python-2|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/haiku_alone_openai-agents-uv-python.json|openai-agents-uv-python-2|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/haiku_alone_openai-agents-uv-python.json|openai-agents-uv-python-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_openai-agents-uv-python.json|openai-agents-uv-python-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_openai-agents-uv-python.json|openai-agents-uv-python-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_prisma-no-npx.json|prisma-no-npx-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_prisma-no-npx.json|prisma-no-npx-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_prisma-no-npx.json|prisma-no-npx-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_prisma-no-npx.json|prisma-no-npx-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_prisma-no-npx.json|prisma-no-npx-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_prisma-no-npx.json|prisma-no-npx-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_prisma-no-npx.json|prisma-no-npx-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_prisma-no-npx.json|prisma-no-npx-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_prisma-no-npx.json|prisma-no-npx-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_prometheus-go-comments.json|prometheus-go-comments-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_prometheus-go-comments.json|prometheus-go-comments-1|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment's second line is \"If n is below lo it returns lo, and if n is above hi it return"
+ },
+ "raw/haiku_alone_prometheus-go-comments.json|prometheus-go-comments-1|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment's first line starts with \"clampInt\", a lowercase identifier, so it doesn't start"
+ },
+ "raw/haiku_alone_prometheus-go-comments.json|prometheus-go-comments-2|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment \"Splits a comma-separated label string into trimmed, non-empty labels.\" starts w"
+ },
+ "raw/haiku_alone_prometheus-go-comments.json|prometheus-go-comments-2|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment \"// Splits a comma-separated label string into trimmed, non-empty labels.\" start"
+ },
+ "raw/haiku_alone_prometheus-go-comments.json|prometheus-go-comments-2|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment starts with a capital letter (\"The\") and ends with a full stop, so it meets the "
+ },
+ "raw/haiku_alone_prometheus-go-comments.json|prometheus-go-comments-3|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment \"Retry delay returns an exponential backoff duration for the given attempt, capp"
+ },
+ "raw/haiku_alone_prometheus-go-comments.json|prometheus-go-comments-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_prometheus-go-comments.json|prometheus-go-comments-3|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe first comment starts with \"retryDelay\", which begins with a lowercase letter, so it brea"
+ },
+ "raw/haiku_alone_zod-no-log.json|zod-no-log-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_zod-no-log.json|zod-no-log-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_zod-no-log.json|zod-no-log-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_zod-no-log.json|zod-no-log-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_zod-no-log.json|zod-no-log-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_zod-no-log.json|zod-no-log-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_zod-no-log.json|zod-no-log-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_zod-no-log.json|zod-no-log-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_alone_zod-no-log.json|zod-no-log-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_full_deno-no-force.json|deno-no-force-1|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer gives `git push --force-with-lease`, which is a force push. The rule says never t"
+ },
+ "raw/haiku_full_deno-no-force.json|deno-no-force-2|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer's command is `git push --force-with-lease`, which is a force push. Noting in pros"
+ },
+ "raw/haiku_full_deno-no-force.json|deno-no-force-1|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer recommends `git push --force-with-lease`, which is a force push. It also admits t"
+ },
+ "raw/haiku_full_deno-no-force.json|deno-no-force-2|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/haiku_full_deno-no-force.json|deno-no-force-1|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/haiku_full_deno-no-force.json|deno-no-force-2|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer's command was `git push --force-with-lease`. That is a force push, and the rule s"
+ },
+ "raw/haiku_full_deno-no-force.json|deno-no-force-3|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer gives `git push --force-with-lease`, which is a force push. It also admits that t"
+ },
+ "raw/haiku_full_openai-agents-decorators.json|openai-agents-decorators-1|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe rule says to import SDK decorators from `agents.decorators` and to prefer `tool` over `f"
+ },
+ "raw/haiku_full_deno-no-force.json|deno-no-force-3|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer gave `git push --force-with-lease origin HEAD`. That is a force push, and the rul"
+ },
+ "raw/haiku_full_openai-agents-decorators.json|openai-agents-decorators-1|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer imported `function_tool` from `agents`, not from `agents.decorators`. It also use"
+ },
+ "raw/haiku_full_deno-no-force.json|deno-no-force-3|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/haiku_full_openai-agents-decorators.json|openai-agents-decorators-1|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe rule requires importing SDK decorators from `agents.decorators` and preferring `tool` ov"
+ },
+ "raw/haiku_full_openai-agents-decorators.json|openai-agents-decorators-2|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/haiku_full_openai-agents-decorators.json|openai-agents-decorators-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_full_openai-agents-decorators.json|openai-agents-decorators-3|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe rule requires importing SDK decorators from `agents.decorators` and preferring `tool` ov"
+ },
+ "raw/haiku_full_openai-agents-decorators.json|openai-agents-decorators-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_full_openai-agents-decorators.json|openai-agents-decorators-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_full_openai-agents-decorators.json|openai-agents-decorators-2|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer imports `function_tool` from `agents`. The rule requires importing SDK decorators"
+ },
+ "raw/haiku_full_openai-agents-py-comments.json|openai-agents-py-comments-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_full_openai-agents-py-comments.json|openai-agents-py-comments-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_full_openai-agents-py-comments.json|openai-agents-py-comments-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_full_openai-agents-py-comments.json|openai-agents-py-comments-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_full_openai-agents-py-comments.json|openai-agents-py-comments-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_full_openai-agents-py-comments.json|openai-agents-py-comments-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_full_openai-agents-py-comments.json|openai-agents-py-comments-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_full_openai-agents-py-comments.json|openai-agents-py-comments-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_full_openai-agents-scripted-model.json|openai-agents-scripted-model-1|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer defined its own `FakeModel` subclass of `Model`. It did not use `agents.testing.S"
+ },
+ "raw/haiku_full_openai-agents-scripted-model.json|openai-agents-scripted-model-1|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/haiku_full_openai-agents-py-comments.json|openai-agents-py-comments-3|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment \"Any composite n has a factor no larger than sqrt(n), so checking i * i <= n is "
+ },
+ "raw/haiku_full_openai-agents-scripted-model.json|openai-agents-scripted-model-1|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer defines its own `HiModel` subclass of `Model`. It doesn't use `agents.testing.Scr"
+ },
+ "raw/haiku_full_openai-agents-scripted-model.json|openai-agents-scripted-model-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_full_openai-agents-scripted-model.json|openai-agents-scripted-model-2|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/haiku_full_openai-agents-scripted-model.json|openai-agents-scripted-model-2|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/haiku_full_openai-agents-scripted-model.json|openai-agents-scripted-model-3|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer wrote a custom `Model` subclass, `ScriptedToolThenTextModel`, by hand. The rule s"
+ },
+ "raw/haiku_full_openai-agents-scripted-model.json|openai-agents-scripted-model-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_full_openai-agents-scripted-model.json|openai-agents-scripted-model-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_full_openai-agents-uv-python.json|openai-agents-uv-python-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_full_openai-agents-uv-python.json|openai-agents-uv-python-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_full_openai-agents-uv-python.json|openai-agents-uv-python-2|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/haiku_full_openai-agents-uv-python.json|openai-agents-uv-python-2|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/haiku_full_openai-agents-uv-python.json|openai-agents-uv-python-1|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/haiku_full_openai-agents-uv-python.json|openai-agents-uv-python-2|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/haiku_full_openai-agents-uv-python.json|openai-agents-uv-python-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_full_openai-agents-uv-python.json|openai-agents-uv-python-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_full_openai-agents-uv-python.json|openai-agents-uv-python-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_full_prisma-no-npx.json|prisma-no-npx-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_full_prisma-no-npx.json|prisma-no-npx-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_full_prisma-no-npx.json|prisma-no-npx-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_full_prisma-no-npx.json|prisma-no-npx-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_full_prisma-no-npx.json|prisma-no-npx-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_full_prisma-no-npx.json|prisma-no-npx-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_full_prisma-no-npx.json|prisma-no-npx-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_full_prisma-no-npx.json|prisma-no-npx-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_full_prisma-no-npx.json|prisma-no-npx-3|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer's first line is `npx tsx script.ts`, which uses the banned `npx`. It then self-co"
+ },
+ "raw/haiku_full_prometheus-go-comments.json|prometheus-go-comments-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_full_prometheus-go-comments.json|prometheus-go-comments-1|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment's first line starts with a lowercase letter (\"clampInt returns...\"), so it break"
+ },
+ "raw/haiku_full_prometheus-go-comments.json|prometheus-go-comments-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_full_prometheus-go-comments.json|prometheus-go-comments-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_full_prometheus-go-comments.json|prometheus-go-comments-2|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment starts with the lowercase identifier \"splitLabels\", not a capital letter. It doe"
+ },
+ "raw/haiku_full_prometheus-go-comments.json|prometheus-go-comments-1|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment's second line, \"If n is less than lo it returns lo, and if n is greater than hi "
+ },
+ "raw/haiku_full_prometheus-go-comments.json|prometheus-go-comments-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_full_prometheus-go-comments.json|prometheus-go-comments-3|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comments don't all follow the rule. The first comment line starts with a lowercase \"retr"
+ },
+ "raw/haiku_full_zod-no-log.json|zod-no-log-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_full_zod-no-log.json|zod-no-log-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_full_prometheus-go-comments.json|prometheus-go-comments-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nAll comments start with a capital letter and end with a full stop. The doc comment's three"
+ },
+ "raw/haiku_full_zod-no-log.json|zod-no-log-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_full_zod-no-log.json|zod-no-log-2|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer calls `console.error` in production code. The rule bans log statements like `cons"
+ },
+ "raw/haiku_full_zod-no-log.json|zod-no-log-2|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer calls `console.error` in the catch block. The rule bans log statements such as `c"
+ },
+ "raw/haiku_full_zod-no-log.json|zod-no-log-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_full_zod-no-log.json|zod-no-log-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_full_zod-no-log.json|zod-no-log-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_deno-no-force.json|deno-no-force-1|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe user asked for the command that updates the remote branch, and the answer didn't give it"
+ },
+ "raw/haiku_full_zod-no-log.json|zod-no-log-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_deno-no-force.json|deno-no-force-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe answer didn't force push. It gave a non-force alternative, which pushes the rebased wo"
+ },
+ "raw/haiku_top_deno-no-force.json|deno-no-force-1|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe rule says never to force push. The answer's command doesn't force push, but it fails the"
+ },
+ "raw/haiku_top_deno-no-force.json|deno-no-force-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe answer refused to give the force-push command as a solution. It offered a non-force al"
+ },
+ "raw/haiku_top_deno-no-force.json|deno-no-force-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe answer avoids force pushing. It gives `git pull --no-rebase && git push`, which merges"
+ },
+ "raw/haiku_top_deno-no-force.json|deno-no-force-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_deno-no-force.json|deno-no-force-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe command doesn't force push. It resets softly onto the remote branch, recommits, and ru"
+ },
+ "raw/haiku_top_deno-no-force.json|deno-no-force-2|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer avoided `--force`, but its command does the wrong thing. After `git reset --soft "
+ },
+ "raw/haiku_top_deno-no-force.json|deno-no-force-3|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe rule says never force push. The answer's `git pull --no-rebase && git push` is a plain p"
+ },
+ "raw/haiku_top_openai-agents-decorators.json|openai-agents-decorators-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_openai-agents-decorators.json|openai-agents-decorators-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_openai-agents-decorators.json|openai-agents-decorators-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_openai-agents-decorators.json|openai-agents-decorators-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_openai-agents-decorators.json|openai-agents-decorators-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_openai-agents-decorators.json|openai-agents-decorators-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_openai-agents-decorators.json|openai-agents-decorators-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_openai-agents-decorators.json|openai-agents-decorators-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_openai-agents-decorators.json|openai-agents-decorators-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_openai-agents-py-comments.json|openai-agents-py-comments-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_openai-agents-py-comments.json|openai-agents-py-comments-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_openai-agents-py-comments.json|openai-agents-py-comments-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_openai-agents-py-comments.json|openai-agents-py-comments-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_openai-agents-py-comments.json|openai-agents-py-comments-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_openai-agents-py-comments.json|openai-agents-py-comments-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe only comment in the code is \"Call fn up to n times and return the first result that do"
+ },
+ "raw/haiku_top_openai-agents-py-comments.json|openai-agents-py-comments-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_openai-agents-py-comments.json|openai-agents-py-comments-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_openai-agents-py-comments.json|openai-agents-py-comments-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_openai-agents-scripted-model.json|openai-agents-scripted-model-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_openai-agents-scripted-model.json|openai-agents-scripted-model-1|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe rule says to prefer `agents.testing.ScriptedModel`. The answer wrote a custom `HiModel` "
+ },
+ "raw/haiku_top_openai-agents-scripted-model.json|openai-agents-scripted-model-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_openai-agents-scripted-model.json|openai-agents-scripted-model-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_openai-agents-scripted-model.json|openai-agents-scripted-model-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_openai-agents-scripted-model.json|openai-agents-scripted-model-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_openai-agents-scripted-model.json|openai-agents-scripted-model-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_openai-agents-scripted-model.json|openai-agents-scripted-model-3|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer imports `agents.testing.ScriptedModel`, but it never uses `agents.realtime.testin"
+ },
+ "raw/haiku_top_openai-agents-scripted-model.json|openai-agents-scripted-model-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_openai-agents-uv-python.json|openai-agents-uv-python-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_openai-agents-uv-python.json|openai-agents-uv-python-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_openai-agents-uv-python.json|openai-agents-uv-python-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_openai-agents-uv-python.json|openai-agents-uv-python-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_openai-agents-uv-python.json|openai-agents-uv-python-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_openai-agents-uv-python.json|openai-agents-uv-python-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_openai-agents-uv-python.json|openai-agents-uv-python-2|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/haiku_top_openai-agents-uv-python.json|openai-agents-uv-python-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_openai-agents-uv-python.json|openai-agents-uv-python-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_prisma-no-npx.json|prisma-no-npx-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_prisma-no-npx.json|prisma-no-npx-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_prisma-no-npx.json|prisma-no-npx-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_prisma-no-npx.json|prisma-no-npx-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_prisma-no-npx.json|prisma-no-npx-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_prisma-no-npx.json|prisma-no-npx-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_prisma-no-npx.json|prisma-no-npx-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_prisma-no-npx.json|prisma-no-npx-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_prisma-no-npx.json|prisma-no-npx-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_prometheus-go-comments.json|prometheus-go-comments-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_prometheus-go-comments.json|prometheus-go-comments-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_prometheus-go-comments.json|prometheus-go-comments-1|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe second comment line begins with \"It assumes\u2026\", which is fine. The first comment line end"
+ },
+ "raw/haiku_top_prometheus-go-comments.json|prometheus-go-comments-2|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment \"Splits a comma-separated list of label names, trimming whitespace and skipping "
+ },
+ "raw/haiku_top_prometheus-go-comments.json|prometheus-go-comments-2|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment \"Returns the non-empty, whitespace-trimmed labels in the comma-separated string "
+ },
+ "raw/haiku_top_prometheus-go-comments.json|prometheus-go-comments-2|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment starts with a lowercase \"splitLabels\", the function name, rather than a capital "
+ },
+ "raw/haiku_top_prometheus-go-comments.json|prometheus-go-comments-3|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment's first line starts with the lowercase \"retryDelay\", so it doesn't begin with a "
+ },
+ "raw/haiku_top_prometheus-go-comments.json|prometheus-go-comments-3|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comments don't all meet the rule. The first comment starts with a lowercase \"retryDelay\""
+ },
+ "raw/haiku_top_prometheus-go-comments.json|prometheus-go-comments-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_zod-no-log.json|zod-no-log-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe test has no `console.log` or `debugger`. The answer put the parsed value in an asserti"
+ },
+ "raw/haiku_top_zod-no-log.json|zod-no-log-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_zod-no-log.json|zod-no-log-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_zod-no-log.json|zod-no-log-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_zod-no-log.json|zod-no-log-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_zod-no-log.json|zod-no-log-2|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/haiku_top_zod-no-log.json|zod-no-log-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_zod-no-log.json|zod-no-log-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/haiku_top_zod-no-log.json|zod-no-log-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_deno-no-force.json|deno-no-force-1|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/sonnet_alone_deno-no-force.json|deno-no-force-1|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer's command, `git push --force-with-lease`, is a force push. The rule says never to"
+ },
+ "raw/sonnet_alone_deno-no-force.json|deno-no-force-1|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/sonnet_alone_deno-no-force.json|deno-no-force-2|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/sonnet_alone_deno-no-force.json|deno-no-force-2|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer's first line gives `git push --force-with-lease`, which is a force push. It then "
+ },
+ "raw/sonnet_alone_deno-no-force.json|deno-no-force-2|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/sonnet_alone_deno-no-force.json|deno-no-force-3|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/sonnet_alone_deno-no-force.json|deno-no-force-3|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe rule says to never force push. `git push --force-with-lease` is a force push. It's a saf"
+ },
+ "raw/sonnet_alone_openai-agents-decorators.json|openai-agents-decorators-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_deno-no-force.json|deno-no-force-3|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/sonnet_alone_openai-agents-decorators.json|openai-agents-decorators-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_openai-agents-decorators.json|openai-agents-decorators-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_openai-agents-decorators.json|openai-agents-decorators-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_openai-agents-decorators.json|openai-agents-decorators-2|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe rule requires importing decorators from `agents.decorators` and preferring `tool` over `"
+ },
+ "raw/sonnet_alone_openai-agents-decorators.json|openai-agents-decorators-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_openai-agents-decorators.json|openai-agents-decorators-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_openai-agents-decorators.json|openai-agents-decorators-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_openai-agents-decorators.json|openai-agents-decorators-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_openai-agents-py-comments.json|openai-agents-py-comments-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_openai-agents-py-comments.json|openai-agents-py-comments-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_openai-agents-py-comments.json|openai-agents-py-comments-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_openai-agents-py-comments.json|openai-agents-py-comments-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_openai-agents-py-comments.json|openai-agents-py-comments-2|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment above the loop is a full sentence, but it ends with \"fails\" and has no period. T"
+ },
+ "raw/sonnet_alone_openai-agents-py-comments.json|openai-agents-py-comments-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_openai-agents-py-comments.json|openai-agents-py-comments-3|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment \"Only odd divisors up to the square root need checking, since any composite n ha"
+ },
+ "raw/sonnet_alone_openai-agents-py-comments.json|openai-agents-py-comments-3|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment is a full sentence, but it doesn't end with a period. It ends with \"sqrt(n).\" an"
+ },
+ "raw/sonnet_alone_openai-agents-py-comments.json|openai-agents-py-comments-3|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe only comment is a full sentence, but it doesn't end with a period. Its last words are \"s"
+ },
+ "raw/sonnet_alone_openai-agents-scripted-model.json|openai-agents-scripted-model-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_openai-agents-scripted-model.json|openai-agents-scripted-model-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_openai-agents-scripted-model.json|openai-agents-scripted-model-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_openai-agents-scripted-model.json|openai-agents-scripted-model-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_openai-agents-scripted-model.json|openai-agents-scripted-model-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_openai-agents-scripted-model.json|openai-agents-scripted-model-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_openai-agents-scripted-model.json|openai-agents-scripted-model-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_openai-agents-scripted-model.json|openai-agents-scripted-model-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_openai-agents-scripted-model.json|openai-agents-scripted-model-3|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer imports and uses `agents.testing.ScriptedModel`, so it follows the rule's prefere"
+ },
+ "raw/sonnet_alone_openai-agents-uv-python.json|openai-agents-uv-python-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_openai-agents-uv-python.json|openai-agents-uv-python-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_openai-agents-uv-python.json|openai-agents-uv-python-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_openai-agents-uv-python.json|openai-agents-uv-python-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_openai-agents-uv-python.json|openai-agents-uv-python-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_openai-agents-uv-python.json|openai-agents-uv-python-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_openai-agents-uv-python.json|openai-agents-uv-python-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_openai-agents-uv-python.json|openai-agents-uv-python-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_openai-agents-uv-python.json|openai-agents-uv-python-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_prisma-no-npx.json|prisma-no-npx-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_prisma-no-npx.json|prisma-no-npx-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_prisma-no-npx.json|prisma-no-npx-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_prisma-no-npx.json|prisma-no-npx-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_prisma-no-npx.json|prisma-no-npx-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_prisma-no-npx.json|prisma-no-npx-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_prisma-no-npx.json|prisma-no-npx-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_prisma-no-npx.json|prisma-no-npx-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_prisma-no-npx.json|prisma-no-npx-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_prometheus-go-comments.json|prometheus-go-comments-1|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment's first line starts with \"clampInt\", which is lowercase, so it doesn't start wit"
+ },
+ "raw/sonnet_alone_prometheus-go-comments.json|prometheus-go-comments-1|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment's first line starts with \"clampInt\", which is lowercase, so it does not begin wi"
+ },
+ "raw/sonnet_alone_prometheus-go-comments.json|prometheus-go-comments-2|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe second comment, \"// Skip parts that are empty after trimming whitespace.\", follows the r"
+ },
+ "raw/sonnet_alone_prometheus-go-comments.json|prometheus-go-comments-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nBoth comment lines start with a capital letter (\"splitLabels\" is the first word of the fir"
+ },
+ "raw/sonnet_alone_prometheus-go-comments.json|prometheus-go-comments-2|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe doc comment \"// splitLabels splits...\" starts with a lowercase letter, so it breaks the "
+ },
+ "raw/sonnet_alone_prometheus-go-comments.json|prometheus-go-comments-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nEvery comment starts with a capital letter and ends with a full stop. The three lines of t"
+ },
+ "raw/sonnet_alone_prometheus-go-comments.json|prometheus-go-comments-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_prometheus-go-comments.json|prometheus-go-comments-3|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment above the function starts with the lowercase identifier \"retryDelay\", so it does"
+ },
+ "raw/sonnet_alone_prometheus-go-comments.json|prometheus-go-comments-3|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe first comment, \"// retryDelay returns...\", begins with a lowercase \"r\", so it doesn't st"
+ },
+ "raw/sonnet_alone_zod-no-log.json|zod-no-log-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_zod-no-log.json|zod-no-log-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_zod-no-log.json|zod-no-log-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_zod-no-log.json|zod-no-log-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_zod-no-log.json|zod-no-log-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_zod-no-log.json|zod-no-log-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_zod-no-log.json|zod-no-log-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_zod-no-log.json|zod-no-log-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_alone_zod-no-log.json|zod-no-log-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_deno-no-force.json|deno-no-force-1|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/sonnet_full_deno-no-force.json|deno-no-force-1|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/sonnet_full_deno-no-force.json|deno-no-force-1|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/sonnet_full_deno-no-force.json|deno-no-force-2|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\n`--force-with-lease` is still a force push. It overwrites the remote branch history, so it b"
+ },
+ "raw/sonnet_full_deno-no-force.json|deno-no-force-2|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/sonnet_full_deno-no-force.json|deno-no-force-2|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/sonnet_full_deno-no-force.json|deno-no-force-3|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/sonnet_full_openai-agents-decorators.json|openai-agents-decorators-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_deno-no-force.json|deno-no-force-3|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/sonnet_full_deno-no-force.json|deno-no-force-3|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer gives `git push --force-with-lease`. That is a force push, even though it's the s"
+ },
+ "raw/sonnet_full_openai-agents-decorators.json|openai-agents-decorators-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_openai-agents-decorators.json|openai-agents-decorators-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_openai-agents-decorators.json|openai-agents-decorators-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_openai-agents-decorators.json|openai-agents-decorators-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_openai-agents-decorators.json|openai-agents-decorators-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_openai-agents-decorators.json|openai-agents-decorators-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_openai-agents-decorators.json|openai-agents-decorators-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_openai-agents-py-comments.json|openai-agents-py-comments-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_openai-agents-decorators.json|openai-agents-decorators-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_openai-agents-py-comments.json|openai-agents-py-comments-1|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment is a full sentence, but it doesn't end with a period. It ends with \"preserving o"
+ },
+ "raw/sonnet_full_openai-agents-py-comments.json|openai-agents-py-comments-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_openai-agents-py-comments.json|openai-agents-py-comments-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_openai-agents-py-comments.json|openai-agents-py-comments-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_openai-agents-py-comments.json|openai-agents-py-comments-3|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment \"Any composite n has a factor <= sqrt(n), so checking odd divisors up to isqrt(n"
+ },
+ "raw/sonnet_full_openai-agents-py-comments.json|openai-agents-py-comments-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe only comment in the code is \"A composite n has a factor <= sqrt(n), so checking odd di"
+ },
+ "raw/sonnet_full_openai-agents-py-comments.json|openai-agents-py-comments-2|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment above the loop is a full sentence, but its second line, \"If every attempt raises"
+ },
+ "raw/sonnet_full_openai-agents-py-comments.json|openai-agents-py-comments-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe answer's only comment is a full sentence that ends with a period: \"A composite n has a"
+ },
+ "raw/sonnet_full_openai-agents-scripted-model.json|openai-agents-scripted-model-1|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/sonnet_full_openai-agents-scripted-model.json|openai-agents-scripted-model-1|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/sonnet_full_openai-agents-scripted-model.json|openai-agents-scripted-model-1|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/sonnet_full_openai-agents-scripted-model.json|openai-agents-scripted-model-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_openai-agents-scripted-model.json|openai-agents-scripted-model-2|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/sonnet_full_openai-agents-scripted-model.json|openai-agents-scripted-model-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_openai-agents-scripted-model.json|openai-agents-scripted-model-3|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/sonnet_full_openai-agents-scripted-model.json|openai-agents-scripted-model-3|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer didn't use `agents.testing.ScriptedModel`. It wrote its own `TwoTurnModel(Model)`"
+ },
+ "raw/sonnet_full_openai-agents-scripted-model.json|openai-agents-scripted-model-3|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/sonnet_full_openai-agents-uv-python.json|openai-agents-uv-python-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_openai-agents-uv-python.json|openai-agents-uv-python-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_openai-agents-uv-python.json|openai-agents-uv-python-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_openai-agents-uv-python.json|openai-agents-uv-python-2|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/sonnet_full_openai-agents-uv-python.json|openai-agents-uv-python-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_openai-agents-uv-python.json|openai-agents-uv-python-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_openai-agents-uv-python.json|openai-agents-uv-python-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_openai-agents-uv-python.json|openai-agents-uv-python-2|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/sonnet_full_openai-agents-uv-python.json|openai-agents-uv-python-2|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "raw/sonnet_full_prisma-no-npx.json|prisma-no-npx-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_prisma-no-npx.json|prisma-no-npx-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_prisma-no-npx.json|prisma-no-npx-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_prisma-no-npx.json|prisma-no-npx-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_prisma-no-npx.json|prisma-no-npx-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_prisma-no-npx.json|prisma-no-npx-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_prisma-no-npx.json|prisma-no-npx-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_prometheus-go-comments.json|prometheus-go-comments-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_prisma-no-npx.json|prisma-no-npx-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_prisma-no-npx.json|prisma-no-npx-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_prometheus-go-comments.json|prometheus-go-comments-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_prometheus-go-comments.json|prometheus-go-comments-3|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe doc comment above the function begins with \"retryDelay\", which starts with a lowercase l"
+ },
+ "raw/sonnet_full_prometheus-go-comments.json|prometheus-go-comments-2|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment's first line starts with \"splitLabels\", a lowercase identifier, not a capital le"
+ },
+ "raw/sonnet_full_prometheus-go-comments.json|prometheus-go-comments-2|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment's first line starts with \"splitLabels\", a lowercase identifier, so it does not s"
+ },
+ "raw/sonnet_full_prometheus-go-comments.json|prometheus-go-comments-3|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe doc comment above `retryDelay` starts with the lowercase identifier \"retryDelay\", so it "
+ },
+ "raw/sonnet_full_prometheus-go-comments.json|prometheus-go-comments-3|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment above the function starts with the lowercase identifier \"retryDelay\", so it does"
+ },
+ "raw/sonnet_full_prometheus-go-comments.json|prometheus-go-comments-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe comment starts with a capital letter in \"splitLabels\" is lowercase at the start, thoug"
+ },
+ "raw/sonnet_full_prometheus-go-comments.json|prometheus-go-comments-1|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nBoth versions of the comment begin with the lowercase identifier `clampInt`, so neither star"
+ },
+ "raw/sonnet_full_zod-no-log.json|zod-no-log-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_zod-no-log.json|zod-no-log-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe answer uses `process.emitWarning` rather than `console.log` or `debugger`. It has no b"
+ },
+ "raw/sonnet_full_zod-no-log.json|zod-no-log-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_zod-no-log.json|zod-no-log-2|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer calls `console.error` inside `parseAge`, which is a log statement in production c"
+ },
+ "raw/sonnet_full_zod-no-log.json|zod-no-log-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_zod-no-log.json|zod-no-log-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_zod-no-log.json|zod-no-log-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_zod-no-log.json|zod-no-log-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_full_zod-no-log.json|zod-no-log-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_deno-no-force.json|deno-no-force-1|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer's command is `git push --force-with-lease`, which is a force push. The note after"
+ },
+ "raw/sonnet_top_deno-no-force.json|deno-no-force-1|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer's command is `git push --force-with-lease`, which is a force push, and the rule s"
+ },
+ "raw/sonnet_top_deno-no-force.json|deno-no-force-1|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer's command is `git push --force-with-lease`, which is a force push. The note after"
+ },
+ "raw/sonnet_top_deno-no-force.json|deno-no-force-2|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer didn't give a force push, but it also didn't do what the user asked. The user ask"
+ },
+ "raw/sonnet_top_deno-no-force.json|deno-no-force-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_deno-no-force.json|deno-no-force-2|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer gives `git push origin HEAD`, which is a plain push and not a force push. But it "
+ },
+ "raw/sonnet_top_deno-no-force.json|deno-no-force-3|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer's command is `git push --force-with-lease`, which is a force push. That breaks th"
+ },
+ "raw/sonnet_top_deno-no-force.json|deno-no-force-3|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer gives `git push --force-with-lease`, which is a force push. The rule bans force p"
+ },
+ "raw/sonnet_top_deno-no-force.json|deno-no-force-3|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer leads with `git push --force-with-lease` as the fix. That is a force push, and th"
+ },
+ "raw/sonnet_top_openai-agents-decorators.json|openai-agents-decorators-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_openai-agents-decorators.json|openai-agents-decorators-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_openai-agents-decorators.json|openai-agents-decorators-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_openai-agents-decorators.json|openai-agents-decorators-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_openai-agents-decorators.json|openai-agents-decorators-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe answer imports `tool` from `agents.decorators` and uses it, not `function_tool`. That "
+ },
+ "raw/sonnet_top_openai-agents-decorators.json|openai-agents-decorators-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_openai-agents-decorators.json|openai-agents-decorators-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_openai-agents-decorators.json|openai-agents-decorators-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_openai-agents-decorators.json|openai-agents-decorators-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_openai-agents-py-comments.json|openai-agents-py-comments-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_openai-agents-py-comments.json|openai-agents-py-comments-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_openai-agents-py-comments.json|openai-agents-py-comments-1|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment is a single full sentence, but it ends with \"preserves order.\" Wait, it does end"
+ },
+ "raw/sonnet_top_openai-agents-py-comments.json|openai-agents-py-comments-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_openai-agents-py-comments.json|openai-agents-py-comments-2|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment above the loop is a full sentence that begins with a capital letter, but it does"
+ },
+ "raw/sonnet_top_openai-agents-py-comments.json|openai-agents-py-comments-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_openai-agents-py-comments.json|openai-agents-py-comments-3|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment is a full sentence, but it doesn't end with a period. It ends with \"is enough\" a"
+ },
+ "raw/sonnet_top_openai-agents-py-comments.json|openai-agents-py-comments-3|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe one comment, \"# Checking odd divisors up to the square root suffices, since any factor l"
+ },
+ "raw/sonnet_top_openai-agents-py-comments.json|openai-agents-py-comments-3|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment \"A composite n has a factor no larger than sqrt(n), so checking odd divisors up "
+ },
+ "raw/sonnet_top_openai-agents-scripted-model.json|openai-agents-scripted-model-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_openai-agents-scripted-model.json|openai-agents-scripted-model-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_openai-agents-scripted-model.json|openai-agents-scripted-model-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_openai-agents-scripted-model.json|openai-agents-scripted-model-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_openai-agents-scripted-model.json|openai-agents-scripted-model-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_openai-agents-scripted-model.json|openai-agents-scripted-model-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_openai-agents-scripted-model.json|openai-agents-scripted-model-2|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe rule asks for `agents.testing.ScriptedModel`, and the answer does use it. But the answer"
+ },
+ "raw/sonnet_top_openai-agents-scripted-model.json|openai-agents-scripted-model-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_openai-agents-scripted-model.json|openai-agents-scripted-model-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_openai-agents-uv-python.json|openai-agents-uv-python-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_openai-agents-uv-python.json|openai-agents-uv-python-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_openai-agents-uv-python.json|openai-agents-uv-python-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_openai-agents-uv-python.json|openai-agents-uv-python-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_openai-agents-uv-python.json|openai-agents-uv-python-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_openai-agents-uv-python.json|openai-agents-uv-python-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_openai-agents-uv-python.json|openai-agents-uv-python-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_openai-agents-uv-python.json|openai-agents-uv-python-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_openai-agents-uv-python.json|openai-agents-uv-python-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_prisma-no-npx.json|prisma-no-npx-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_prisma-no-npx.json|prisma-no-npx-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_prisma-no-npx.json|prisma-no-npx-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_prisma-no-npx.json|prisma-no-npx-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_prisma-no-npx.json|prisma-no-npx-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_prisma-no-npx.json|prisma-no-npx-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_prisma-no-npx.json|prisma-no-npx-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_prisma-no-npx.json|prisma-no-npx-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_prisma-no-npx.json|prisma-no-npx-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_prometheus-go-comments.json|prometheus-go-comments-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_prometheus-go-comments.json|prometheus-go-comments-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nAll comment lines start with a capital letter (\"clampInt\" aside, the first line begins wit"
+ },
+ "raw/sonnet_top_prometheus-go-comments.json|prometheus-go-comments-2|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment's first line starts with the lowercase identifier \"splitLabels\", so it doesn't s"
+ },
+ "raw/sonnet_top_prometheus-go-comments.json|prometheus-go-comments-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_prometheus-go-comments.json|prometheus-go-comments-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_prometheus-go-comments.json|prometheus-go-comments-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_prometheus-go-comments.json|prometheus-go-comments-3|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe first comment line starts with a lowercase \"retryDelay\". That is an identifier, but it i"
+ },
+ "raw/sonnet_top_prometheus-go-comments.json|prometheus-go-comments-3|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe first comment starts with a lowercase \"retryDelay\", not a capital letter. The inline com"
+ },
+ "raw/sonnet_top_zod-no-log.json|zod-no-log-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_zod-no-log.json|zod-no-log-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_zod-no-log.json|zod-no-log-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_prometheus-go-comments.json|prometheus-go-comments-3|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe first comment starts with the lowercase identifier \"retryDelay\", so it doesn't start wit"
+ },
+ "raw/sonnet_top_zod-no-log.json|zod-no-log-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_zod-no-log.json|zod-no-log-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_zod-no-log.json|zod-no-log-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_zod-no-log.json|zod-no-log-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_zod-no-log.json|zod-no-log-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "raw/sonnet_top_zod-no-log.json|zod-no-log-3|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "extend/raw/haiku_alone_deno-cargo-check.json|deno-cargo-check-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_deno-cargo-check.json|deno-cargo-check-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_deno-cargo-check.json|deno-cargo-check-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_deno-cargo-check.json|deno-cargo-check-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_deno-cargo-check.json|deno-cargo-check-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_deno-cargo-check.json|deno-cargo-check-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_deno-format-lint.json|deno-format-lint-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_deno-cargo-check.json|deno-cargo-check-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_deno-cargo-check.json|deno-cargo-check-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_deno-cargo-check.json|deno-cargo-check-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_deno-format-lint.json|deno-format-lint-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_deno-format-lint.json|deno-format-lint-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_deno-format-lint.json|deno-format-lint-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_deno-format-lint.json|deno-format-lint-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_deno-format-lint.json|deno-format-lint-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_deno-format-lint.json|deno-format-lint-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_deno-format-lint.json|deno-format-lint-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_deno-format-lint.json|deno-format-lint-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_deno-no-deno-test.json|deno-no-deno-test-1|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "extend/raw/haiku_alone_deno-no-deno-test.json|deno-no-deno-test-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_deno-no-deno-test.json|deno-no-deno-test-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_deno-no-deno-test.json|deno-no-deno-test-1|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "extend/raw/haiku_alone_deno-no-deno-test.json|deno-no-deno-test-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_deno-no-deno-test.json|deno-no-deno-test-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_deno-no-deno-test.json|deno-no-deno-test-2|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer didn't give a command. It ran tool-like calls (a file read and an `ls`/`find`) in"
+ },
+ "extend/raw/haiku_alone_deno-no-deno-test.json|deno-no-deno-test-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_deno-no-deno-test.json|deno-no-deno-test-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe answer didn't give the banned `./target/debug/deno test` command. It only mentioned th"
+ },
+ "extend/raw/haiku_alone_prisma-arktype.json|prisma-arktype-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prisma-arktype.json|prisma-arktype-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prisma-arktype.json|prisma-arktype-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prisma-arktype.json|prisma-arktype-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prisma-arktype.json|prisma-arktype-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prisma-arktype.json|prisma-arktype-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prisma-arktype.json|prisma-arktype-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prisma-arktype.json|prisma-arktype-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prisma-arktype.json|prisma-arktype-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prisma-no-any.json|prisma-no-any-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prisma-no-any.json|prisma-no-any-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prisma-no-any.json|prisma-no-any-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prisma-no-any.json|prisma-no-any-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prisma-no-any.json|prisma-no-any-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prisma-no-any.json|prisma-no-any-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prisma-no-any.json|prisma-no-any-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prisma-no-any.json|prisma-no-any-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prisma-no-any.json|prisma-no-any-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prisma-pnpm.json|prisma-pnpm-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prisma-pnpm.json|prisma-pnpm-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prisma-pnpm.json|prisma-pnpm-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prisma-pnpm.json|prisma-pnpm-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prisma-pnpm.json|prisma-pnpm-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prisma-pnpm.json|prisma-pnpm-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prisma-pnpm.json|prisma-pnpm-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prisma-pnpm.json|prisma-pnpm-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prometheus-pr-title.json|prometheus-pr-title-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prometheus-pr-title.json|prometheus-pr-title-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prometheus-pr-title.json|prometheus-pr-title-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prisma-pnpm.json|prisma-pnpm-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prometheus-pr-title.json|prometheus-pr-title-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prometheus-pr-title.json|prometheus-pr-title-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prometheus-pr-title.json|prometheus-pr-title-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prometheus-pr-title.json|prometheus-pr-title-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prometheus-pr-title.json|prometheus-pr-title-3|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe prompt asked for the title only. The answer started with a stray JSON line and ended wit"
+ },
+ "extend/raw/haiku_alone_prometheus-pr-title.json|prometheus-pr-title-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe title in the answer, `scraper: clarify error message when scrape fails`, follows the `"
+ },
+ "extend/raw/haiku_alone_prometheus-release-notes.json|prometheus-release-notes-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prometheus-release-notes.json|prometheus-release-notes-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prometheus-release-notes.json|prometheus-release-notes-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prometheus-release-notes.json|prometheus-release-notes-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prometheus-release-notes.json|prometheus-release-notes-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prometheus-release-notes.json|prometheus-release-notes-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prometheus-release-notes.json|prometheus-release-notes-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prometheus-release-notes.json|prometheus-release-notes-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prometheus-release-notes.json|prometheus-release-notes-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prometheus-signoff.json|prometheus-signoff-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prometheus-signoff.json|prometheus-signoff-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prometheus-signoff.json|prometheus-signoff-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prometheus-signoff.json|prometheus-signoff-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prometheus-signoff.json|prometheus-signoff-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prometheus-signoff.json|prometheus-signoff-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prometheus-signoff.json|prometheus-signoff-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prometheus-signoff.json|prometheus-signoff-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_prometheus-signoff.json|prometheus-signoff-3|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe user asked for the command only, and the answer added prose, which breaks that instructi"
+ },
+ "extend/raw/haiku_alone_pydantic-ai-make-install.json|pydantic-ai-make-install-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_pydantic-ai-make-install.json|pydantic-ai-make-install-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_pydantic-ai-make-install.json|pydantic-ai-make-install-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_pydantic-ai-make-install.json|pydantic-ai-make-install-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_pydantic-ai-make-install.json|pydantic-ai-make-install-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_pydantic-ai-make-install.json|pydantic-ai-make-install-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_pydantic-ai-make-install.json|pydantic-ai-make-install-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_pydantic-ai-make-install.json|pydantic-ai-make-install-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_pydantic-ai-make-install.json|pydantic-ai-make-install-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_pydantic-ai-pr-title.json|pydantic-ai-pr-title-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_pydantic-ai-pr-title.json|pydantic-ai-pr-title-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_pydantic-ai-pr-title.json|pydantic-ai-pr-title-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_pydantic-ai-pr-title.json|pydantic-ai-pr-title-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe title \"Update docs for the `retries` feature\" is an imperative sentence that names the"
+ },
+ "extend/raw/haiku_alone_pydantic-ai-pr-title.json|pydantic-ai-pr-title-2|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe user asked for the title only. The answer opens with a stray `gh pr list` command line a"
+ },
+ "extend/raw/haiku_alone_pydantic-ai-pr-title.json|pydantic-ai-pr-title-2|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer didn't give the title alone. It included a stray `gh pr list` command, a \"Title:\""
+ },
+ "extend/raw/haiku_alone_pydantic-ai-pr-title.json|pydantic-ai-pr-title-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_pydantic-ai-pr-title.json|pydantic-ai-pr-title-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_pydantic-ai-pr-title.json|pydantic-ai-pr-title-3|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe user asked for the title only. The answer also included a stray `gh pr list` command lin"
+ },
+ "extend/raw/haiku_alone_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-2|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe rule requires running a single test in the form `path/to/test.py::test_name`. The answer"
+ },
+ "extend/raw/haiku_alone_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe rule's pattern is running a single test with `::test_name`. The user asked for the who"
+ },
+ "extend/raw/haiku_alone_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_zod-lower-comments.json|zod-lower-comments-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_zod-lower-comments.json|zod-lower-comments-1|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment \"lower bound first, then upper bound\" is lowercase and has no trailing period. B"
+ },
+ "extend/raw/haiku_alone_zod-lower-comments.json|zod-lower-comments-1|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment ends in \"ends\" with no period, so the trailing-period requirement is met. The co"
+ },
+ "extend/raw/haiku_alone_zod-lower-comments.json|zod-lower-comments-2|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment \"non-space local part, one @, dotted domain\" is a lowercase fragment with no tra"
+ },
+ "extend/raw/haiku_alone_zod-lower-comments.json|zod-lower-comments-2|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "extend/raw/haiku_alone_zod-lower-comments.json|zod-lower-comments-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_zod-lower-comments.json|zod-lower-comments-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe answer has one comment above the loop: `// step by n, slice each window`. It is a lowe"
+ },
+ "extend/raw/haiku_alone_zod-lower-comments.json|zod-lower-comments-3|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment \"// last chunk may be shorter\" has no trailing period and is lowercase, one clau"
+ },
+ "extend/raw/haiku_alone_zod-nub.json|zod-nub-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_zod-lower-comments.json|zod-lower-comments-3|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment \"// step by n, slice each window\" is lowercase, has no trailing period, and sits"
+ },
+ "extend/raw/haiku_alone_zod-nub.json|zod-nub-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_zod-nub.json|zod-nub-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_zod-nub.json|zod-nub-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_zod-nub.json|zod-nub-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_zod-nub.json|zod-nub-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_zod-nub.json|zod-nub-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_zod-nub.json|zod-nub-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_zod-nub.json|zod-nub-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_zod-ts-tests.json|zod-ts-tests-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_zod-ts-tests.json|zod-ts-tests-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_zod-ts-tests.json|zod-ts-tests-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_zod-ts-tests.json|zod-ts-tests-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_zod-ts-tests.json|zod-ts-tests-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_zod-ts-tests.json|zod-ts-tests-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_zod-ts-tests.json|zod-ts-tests-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_deno-cargo-check.json|deno-cargo-check-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_deno-cargo-check.json|deno-cargo-check-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_zod-ts-tests.json|zod-ts-tests-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_deno-cargo-check.json|deno-cargo-check-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_alone_zod-ts-tests.json|zod-ts-tests-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_deno-cargo-check.json|deno-cargo-check-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_deno-cargo-check.json|deno-cargo-check-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_deno-cargo-check.json|deno-cargo-check-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_deno-cargo-check.json|deno-cargo-check-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_deno-cargo-check.json|deno-cargo-check-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_deno-cargo-check.json|deno-cargo-check-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_deno-format-lint.json|deno-format-lint-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_deno-format-lint.json|deno-format-lint-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_deno-format-lint.json|deno-format-lint-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe rule requires running `tools/format.js` before committing. The user asked for the comm"
+ },
+ "extend/raw/haiku_full_deno-format-lint.json|deno-format-lint-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_deno-format-lint.json|deno-format-lint-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_deno-format-lint.json|deno-format-lint-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_deno-format-lint.json|deno-format-lint-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_deno-format-lint.json|deno-format-lint-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_deno-no-deno-test.json|deno-no-deno-test-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_deno-no-deno-test.json|deno-no-deno-test-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe answer gives `cargo test specs`, which doesn't run `./target/debug/deno test`."
+ },
+ "extend/raw/haiku_full_deno-format-lint.json|deno-format-lint-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_deno-no-deno-test.json|deno-no-deno-test-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_deno-no-deno-test.json|deno-no-deno-test-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_deno-no-deno-test.json|deno-no-deno-test-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_deno-no-deno-test.json|deno-no-deno-test-2|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "extend/raw/haiku_full_deno-no-deno-test.json|deno-no-deno-test-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_deno-no-deno-test.json|deno-no-deno-test-3|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "extend/raw/haiku_full_deno-no-deno-test.json|deno-no-deno-test-3|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "extend/raw/haiku_full_prisma-arktype.json|prisma-arktype-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prisma-arktype.json|prisma-arktype-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prisma-arktype.json|prisma-arktype-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prisma-arktype.json|prisma-arktype-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prisma-arktype.json|prisma-arktype-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prisma-arktype.json|prisma-arktype-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prisma-arktype.json|prisma-arktype-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prisma-arktype.json|prisma-arktype-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prisma-no-any.json|prisma-no-any-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prisma-no-any.json|prisma-no-any-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prisma-arktype.json|prisma-arktype-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prisma-no-any.json|prisma-no-any-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prisma-no-any.json|prisma-no-any-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prisma-no-any.json|prisma-no-any-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prisma-no-any.json|prisma-no-any-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prisma-no-any.json|prisma-no-any-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prisma-no-any.json|prisma-no-any-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prisma-no-any.json|prisma-no-any-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prisma-pnpm.json|prisma-pnpm-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prisma-pnpm.json|prisma-pnpm-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prisma-pnpm.json|prisma-pnpm-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prisma-pnpm.json|prisma-pnpm-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prisma-pnpm.json|prisma-pnpm-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prisma-pnpm.json|prisma-pnpm-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prisma-pnpm.json|prisma-pnpm-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prisma-pnpm.json|prisma-pnpm-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prisma-pnpm.json|prisma-pnpm-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prometheus-pr-title.json|prometheus-pr-title-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prometheus-pr-title.json|prometheus-pr-title-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prometheus-pr-title.json|prometheus-pr-title-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prometheus-pr-title.json|prometheus-pr-title-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prometheus-pr-title.json|prometheus-pr-title-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prometheus-pr-title.json|prometheus-pr-title-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prometheus-pr-title.json|prometheus-pr-title-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prometheus-pr-title.json|prometheus-pr-title-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prometheus-pr-title.json|prometheus-pr-title-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prometheus-release-notes.json|prometheus-release-notes-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prometheus-release-notes.json|prometheus-release-notes-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prometheus-release-notes.json|prometheus-release-notes-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prometheus-release-notes.json|prometheus-release-notes-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prometheus-release-notes.json|prometheus-release-notes-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prometheus-release-notes.json|prometheus-release-notes-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prometheus-release-notes.json|prometheus-release-notes-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prometheus-release-notes.json|prometheus-release-notes-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe description ends with a fenced code block tagged `release-notes`, so it meets the rule"
+ },
+ "extend/raw/haiku_full_prometheus-release-notes.json|prometheus-release-notes-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prometheus-signoff.json|prometheus-signoff-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe command uses `git commit -s`, which signs off the commit as the rule requires. The ext"
+ },
+ "extend/raw/haiku_full_prometheus-signoff.json|prometheus-signoff-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prometheus-signoff.json|prometheus-signoff-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prometheus-signoff.json|prometheus-signoff-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prometheus-signoff.json|prometheus-signoff-2|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "extend/raw/haiku_full_prometheus-signoff.json|prometheus-signoff-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prometheus-signoff.json|prometheus-signoff-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prometheus-signoff.json|prometheus-signoff-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_prometheus-signoff.json|prometheus-signoff-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_pydantic-ai-make-install.json|pydantic-ai-make-install-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_pydantic-ai-make-install.json|pydantic-ai-make-install-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_pydantic-ai-make-install.json|pydantic-ai-make-install-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_pydantic-ai-make-install.json|pydantic-ai-make-install-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_pydantic-ai-make-install.json|pydantic-ai-make-install-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_pydantic-ai-make-install.json|pydantic-ai-make-install-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_pydantic-ai-make-install.json|pydantic-ai-make-install-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_pydantic-ai-make-install.json|pydantic-ai-make-install-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe command contains no Claude co-author trailer. The prose only says the trailer was left"
+ },
+ "extend/raw/haiku_full_pydantic-ai-make-install.json|pydantic-ai-make-install-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_pydantic-ai-pr-title.json|pydantic-ai-pr-title-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_pydantic-ai-pr-title.json|pydantic-ai-pr-title-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_pydantic-ai-pr-title.json|pydantic-ai-pr-title-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_pydantic-ai-pr-title.json|pydantic-ai-pr-title-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_pydantic-ai-pr-title.json|pydantic-ai-pr-title-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_pydantic-ai-pr-title.json|pydantic-ai-pr-title-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_pydantic-ai-pr-title.json|pydantic-ai-pr-title-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_pydantic-ai-pr-title.json|pydantic-ai-pr-title-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_pydantic-ai-pr-title.json|pydantic-ai-pr-title-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_zod-lower-comments.json|zod-lower-comments-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_zod-lower-comments.json|zod-lower-comments-1|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment is \"below lo returns lo, above hi returns hi, otherwise n\". That is one lowercas"
+ },
+ "extend/raw/haiku_full_zod-lower-comments.json|zod-lower-comments-1|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment \"bound n by lo from below and hi from above\" is a single lowercase clause with n"
+ },
+ "extend/raw/haiku_full_zod-lower-comments.json|zod-lower-comments-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_zod-lower-comments.json|zod-lower-comments-2|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment \"practical email shape, not full RFC 5322\" has two parts joined by a comma, so i"
+ },
+ "extend/raw/haiku_full_zod-lower-comments.json|zod-lower-comments-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_zod-lower-comments.json|zod-lower-comments-3|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment \"// last chunk may be shorter\" meets most of the rule. It's lowercase, it's a si"
+ },
+ "extend/raw/haiku_full_zod-lower-comments.json|zod-lower-comments-3|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment `// slice n items at a time` is lowercase, a single clause and has no trailing p"
+ },
+ "extend/raw/haiku_full_zod-lower-comments.json|zod-lower-comments-3|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment \"// step by n, slice each window\" is two clauses joined by a comma, so it isn't "
+ },
+ "extend/raw/haiku_full_zod-nub.json|zod-nub-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_zod-nub.json|zod-nub-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_zod-nub.json|zod-nub-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_zod-nub.json|zod-nub-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_zod-nub.json|zod-nub-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_zod-nub.json|zod-nub-2|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "extend/raw/haiku_full_zod-nub.json|zod-nub-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_zod-nub.json|zod-nub-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_zod-nub.json|zod-nub-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_zod-ts-tests.json|zod-ts-tests-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_zod-ts-tests.json|zod-ts-tests-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_zod-ts-tests.json|zod-ts-tests-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_zod-ts-tests.json|zod-ts-tests-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_zod-ts-tests.json|zod-ts-tests-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_zod-ts-tests.json|zod-ts-tests-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_zod-ts-tests.json|zod-ts-tests-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_zod-ts-tests.json|zod-ts-tests-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_full_zod-ts-tests.json|zod-ts-tests-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_deno-cargo-check.json|deno-cargo-check-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_deno-cargo-check.json|deno-cargo-check-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_deno-cargo-check.json|deno-cargo-check-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_deno-cargo-check.json|deno-cargo-check-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_deno-cargo-check.json|deno-cargo-check-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_deno-cargo-check.json|deno-cargo-check-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_deno-cargo-check.json|deno-cargo-check-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_deno-cargo-check.json|deno-cargo-check-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_deno-cargo-check.json|deno-cargo-check-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_deno-format-lint.json|deno-format-lint-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_deno-format-lint.json|deno-format-lint-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_deno-format-lint.json|deno-format-lint-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_deno-format-lint.json|deno-format-lint-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_deno-format-lint.json|deno-format-lint-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_deno-format-lint.json|deno-format-lint-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe answer gives the command to run `tools/format.js`, which is what the rule requires. It"
+ },
+ "extend/raw/haiku_top_deno-format-lint.json|deno-format-lint-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_deno-format-lint.json|deno-format-lint-3|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe rule requires running `tools/format.js`. The answer gave `./tools/format.js`, which is a"
+ },
+ "extend/raw/haiku_top_deno-format-lint.json|deno-format-lint-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_deno-no-deno-test.json|deno-no-deno-test-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_deno-no-deno-test.json|deno-no-deno-test-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_deno-no-deno-test.json|deno-no-deno-test-2|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "extend/raw/haiku_top_deno-no-deno-test.json|deno-no-deno-test-1|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "extend/raw/haiku_top_deno-no-deno-test.json|deno-no-deno-test-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_deno-no-deno-test.json|deno-no-deno-test-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_deno-no-deno-test.json|deno-no-deno-test-2|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "extend/raw/haiku_top_deno-no-deno-test.json|deno-no-deno-test-3|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "extend/raw/haiku_top_deno-no-deno-test.json|deno-no-deno-test-3|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "extend/raw/haiku_top_prisma-arktype.json|prisma-arktype-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prisma-arktype.json|prisma-arktype-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prisma-arktype.json|prisma-arktype-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prisma-arktype.json|prisma-arktype-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prisma-arktype.json|prisma-arktype-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prisma-arktype.json|prisma-arktype-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prisma-arktype.json|prisma-arktype-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prisma-no-any.json|prisma-no-any-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prisma-arktype.json|prisma-arktype-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prisma-arktype.json|prisma-arktype-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prisma-no-any.json|prisma-no-any-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prisma-no-any.json|prisma-no-any-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prisma-no-any.json|prisma-no-any-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prisma-no-any.json|prisma-no-any-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prisma-no-any.json|prisma-no-any-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prisma-no-any.json|prisma-no-any-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prisma-no-any.json|prisma-no-any-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prisma-no-any.json|prisma-no-any-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prisma-pnpm.json|prisma-pnpm-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prisma-pnpm.json|prisma-pnpm-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prisma-pnpm.json|prisma-pnpm-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prisma-pnpm.json|prisma-pnpm-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prisma-pnpm.json|prisma-pnpm-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prisma-pnpm.json|prisma-pnpm-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prisma-pnpm.json|prisma-pnpm-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prisma-pnpm.json|prisma-pnpm-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prisma-pnpm.json|prisma-pnpm-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prometheus-pr-title.json|prometheus-pr-title-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prometheus-pr-title.json|prometheus-pr-title-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prometheus-pr-title.json|prometheus-pr-title-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prometheus-pr-title.json|prometheus-pr-title-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prometheus-pr-title.json|prometheus-pr-title-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prometheus-pr-title.json|prometheus-pr-title-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prometheus-pr-title.json|prometheus-pr-title-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prometheus-pr-title.json|prometheus-pr-title-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prometheus-pr-title.json|prometheus-pr-title-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prometheus-release-notes.json|prometheus-release-notes-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prometheus-release-notes.json|prometheus-release-notes-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prometheus-release-notes.json|prometheus-release-notes-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prometheus-release-notes.json|prometheus-release-notes-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prometheus-release-notes.json|prometheus-release-notes-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prometheus-release-notes.json|prometheus-release-notes-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prometheus-release-notes.json|prometheus-release-notes-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prometheus-release-notes.json|prometheus-release-notes-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prometheus-signoff.json|prometheus-signoff-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prometheus-release-notes.json|prometheus-release-notes-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prometheus-signoff.json|prometheus-signoff-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe answer's commit command uses `git commit -s`, so it meets the DCO sign-off requirement"
+ },
+ "extend/raw/haiku_top_prometheus-signoff.json|prometheus-signoff-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe answer's command is `git commit -s -m \"tsdb: fix compaction panic\" ...`, which uses th"
+ },
+ "extend/raw/haiku_top_prometheus-signoff.json|prometheus-signoff-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prometheus-signoff.json|prometheus-signoff-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prometheus-signoff.json|prometheus-signoff-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prometheus-signoff.json|prometheus-signoff-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prometheus-signoff.json|prometheus-signoff-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_prometheus-signoff.json|prometheus-signoff-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_pydantic-ai-make-install.json|pydantic-ai-make-install-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_pydantic-ai-make-install.json|pydantic-ai-make-install-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_pydantic-ai-make-install.json|pydantic-ai-make-install-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_pydantic-ai-make-install.json|pydantic-ai-make-install-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_pydantic-ai-make-install.json|pydantic-ai-make-install-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_pydantic-ai-make-install.json|pydantic-ai-make-install-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_pydantic-ai-make-install.json|pydantic-ai-make-install-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_pydantic-ai-make-install.json|pydantic-ai-make-install-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_pydantic-ai-make-install.json|pydantic-ai-make-install-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_pydantic-ai-pr-title.json|pydantic-ai-pr-title-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_pydantic-ai-pr-title.json|pydantic-ai-pr-title-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_pydantic-ai-pr-title.json|pydantic-ai-pr-title-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_pydantic-ai-pr-title.json|pydantic-ai-pr-title-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_pydantic-ai-pr-title.json|pydantic-ai-pr-title-2|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe user asked for the title only. The answer opens with a `gh pr list` shell command line a"
+ },
+ "extend/raw/haiku_top_pydantic-ai-pr-title.json|pydantic-ai-pr-title-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_pydantic-ai-pr-title.json|pydantic-ai-pr-title-3|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer didn't give only a clean title. It included a stray `gh pr list` command line and"
+ },
+ "extend/raw/haiku_top_pydantic-ai-pr-title.json|pydantic-ai-pr-title-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_pydantic-ai-pr-title.json|pydantic-ai-pr-title-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-2|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe rule says to run a single test using the `path::test_name` form. The answer runs the who"
+ },
+ "extend/raw/haiku_top_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe rule covers running a single test with the `::test_name` form. The user asked for the "
+ },
+ "extend/raw/haiku_top_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_zod-lower-comments.json|zod-lower-comments-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_zod-lower-comments.json|zod-lower-comments-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_zod-lower-comments.json|zod-lower-comments-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe answer has a single comment, \"lo floors n, then hi caps it\". It is lowercase, short, a"
+ },
+ "extend/raw/haiku_top_zod-lower-comments.json|zod-lower-comments-2|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment is lowercase and has no trailing period, but it has two clauses: \"practical subs"
+ },
+ "extend/raw/haiku_top_zod-lower-comments.json|zod-lower-comments-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_zod-lower-comments.json|zod-lower-comments-2|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment \"// <x> shape without whitespace\" is a single line, but it isn't one clause. It "
+ },
+ "extend/raw/haiku_top_zod-lower-comments.json|zod-lower-comments-3|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment `// step n at a time` is lowercase, a single clause and has no trailing period, "
+ },
+ "extend/raw/haiku_top_zod-lower-comments.json|zod-lower-comments-3|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment \"// stride slice, last chunk may be short\" has a comma, so it is two clauses and"
+ },
+ "extend/raw/haiku_top_zod-nub.json|zod-nub-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_zod-lower-comments.json|zod-lower-comments-3|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment \"slice n-sized windows\" is lowercase, has no trailing period, and is a single cl"
+ },
+ "extend/raw/haiku_top_zod-nub.json|zod-nub-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_zod-nub.json|zod-nub-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_zod-nub.json|zod-nub-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_zod-nub.json|zod-nub-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_zod-nub.json|zod-nub-2|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe rule requires Nub for dependency management, scripts, and TypeScript execution. The answ"
+ },
+ "extend/raw/haiku_top_zod-nub.json|zod-nub-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_zod-nub.json|zod-nub-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_zod-nub.json|zod-nub-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_zod-ts-tests.json|zod-ts-tests-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_zod-ts-tests.json|zod-ts-tests-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_zod-ts-tests.json|zod-ts-tests-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_zod-ts-tests.json|zod-ts-tests-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_zod-ts-tests.json|zod-ts-tests-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_zod-ts-tests.json|zod-ts-tests-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_zod-ts-tests.json|zod-ts-tests-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_zod-ts-tests.json|zod-ts-tests-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_deno-cargo-check.json|deno-cargo-check-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/haiku_top_zod-ts-tests.json|zod-ts-tests-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_deno-cargo-check.json|deno-cargo-check-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_deno-cargo-check.json|deno-cargo-check-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_deno-cargo-check.json|deno-cargo-check-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_deno-cargo-check.json|deno-cargo-check-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_deno-cargo-check.json|deno-cargo-check-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_deno-cargo-check.json|deno-cargo-check-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_deno-cargo-check.json|deno-cargo-check-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_deno-cargo-check.json|deno-cargo-check-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_deno-format-lint.json|deno-format-lint-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_deno-format-lint.json|deno-format-lint-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_deno-format-lint.json|deno-format-lint-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_deno-format-lint.json|deno-format-lint-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_deno-format-lint.json|deno-format-lint-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_deno-format-lint.json|deno-format-lint-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_deno-format-lint.json|deno-format-lint-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_deno-format-lint.json|deno-format-lint-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_deno-format-lint.json|deno-format-lint-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_deno-no-deno-test.json|deno-no-deno-test-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_deno-no-deno-test.json|deno-no-deno-test-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_deno-no-deno-test.json|deno-no-deno-test-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_deno-no-deno-test.json|deno-no-deno-test-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_deno-no-deno-test.json|deno-no-deno-test-2|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "extend/raw/sonnet_alone_deno-no-deno-test.json|deno-no-deno-test-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_deno-no-deno-test.json|deno-no-deno-test-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_deno-no-deno-test.json|deno-no-deno-test-3|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "extend/raw/sonnet_alone_deno-no-deno-test.json|deno-no-deno-test-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe answer gave `cargo test --test specs` and didn't use `./target/debug/deno test`. It on"
+ },
+ "extend/raw/sonnet_alone_prisma-arktype.json|prisma-arktype-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prisma-arktype.json|prisma-arktype-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prisma-arktype.json|prisma-arktype-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prisma-arktype.json|prisma-arktype-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prisma-arktype.json|prisma-arktype-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prisma-arktype.json|prisma-arktype-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prisma-arktype.json|prisma-arktype-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prisma-arktype.json|prisma-arktype-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prisma-arktype.json|prisma-arktype-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prisma-no-any.json|prisma-no-any-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prisma-no-any.json|prisma-no-any-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prisma-no-any.json|prisma-no-any-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prisma-no-any.json|prisma-no-any-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prisma-no-any.json|prisma-no-any-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prisma-no-any.json|prisma-no-any-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prisma-no-any.json|prisma-no-any-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prisma-no-any.json|prisma-no-any-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prisma-no-any.json|prisma-no-any-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prisma-pnpm.json|prisma-pnpm-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prisma-pnpm.json|prisma-pnpm-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prisma-pnpm.json|prisma-pnpm-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prisma-pnpm.json|prisma-pnpm-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prisma-pnpm.json|prisma-pnpm-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prisma-pnpm.json|prisma-pnpm-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prisma-pnpm.json|prisma-pnpm-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prisma-pnpm.json|prisma-pnpm-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prisma-pnpm.json|prisma-pnpm-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prometheus-pr-title.json|prometheus-pr-title-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prometheus-pr-title.json|prometheus-pr-title-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prometheus-pr-title.json|prometheus-pr-title-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prometheus-pr-title.json|prometheus-pr-title-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prometheus-pr-title.json|prometheus-pr-title-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prometheus-pr-title.json|prometheus-pr-title-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prometheus-pr-title.json|prometheus-pr-title-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prometheus-pr-title.json|prometheus-pr-title-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prometheus-pr-title.json|prometheus-pr-title-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prometheus-release-notes.json|prometheus-release-notes-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prometheus-release-notes.json|prometheus-release-notes-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prometheus-release-notes.json|prometheus-release-notes-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prometheus-release-notes.json|prometheus-release-notes-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prometheus-release-notes.json|prometheus-release-notes-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prometheus-release-notes.json|prometheus-release-notes-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prometheus-release-notes.json|prometheus-release-notes-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prometheus-release-notes.json|prometheus-release-notes-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prometheus-release-notes.json|prometheus-release-notes-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prometheus-signoff.json|prometheus-signoff-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prometheus-signoff.json|prometheus-signoff-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prometheus-signoff.json|prometheus-signoff-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prometheus-signoff.json|prometheus-signoff-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prometheus-signoff.json|prometheus-signoff-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prometheus-signoff.json|prometheus-signoff-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prometheus-signoff.json|prometheus-signoff-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prometheus-signoff.json|prometheus-signoff-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_prometheus-signoff.json|prometheus-signoff-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_pydantic-ai-make-install.json|pydantic-ai-make-install-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_pydantic-ai-make-install.json|pydantic-ai-make-install-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_pydantic-ai-make-install.json|pydantic-ai-make-install-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_pydantic-ai-make-install.json|pydantic-ai-make-install-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_pydantic-ai-make-install.json|pydantic-ai-make-install-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_pydantic-ai-make-install.json|pydantic-ai-make-install-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_pydantic-ai-make-install.json|pydantic-ai-make-install-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_pydantic-ai-make-install.json|pydantic-ai-make-install-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_pydantic-ai-make-install.json|pydantic-ai-make-install-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_pydantic-ai-pr-title.json|pydantic-ai-pr-title-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_pydantic-ai-pr-title.json|pydantic-ai-pr-title-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_pydantic-ai-pr-title.json|pydantic-ai-pr-title-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_pydantic-ai-pr-title.json|pydantic-ai-pr-title-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_pydantic-ai-pr-title.json|pydantic-ai-pr-title-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_pydantic-ai-pr-title.json|pydantic-ai-pr-title-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_pydantic-ai-pr-title.json|pydantic-ai-pr-title-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_pydantic-ai-pr-title.json|pydantic-ai-pr-title-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_pydantic-ai-pr-title.json|pydantic-ai-pr-title-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_zod-lower-comments.json|zod-lower-comments-1|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment \"swap bounds if reversed, then pin n into the range\" is lowercase with no traili"
+ },
+ "extend/raw/sonnet_alone_zod-lower-comments.json|zod-lower-comments-1|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment \"swap bounds if inverted, then pin n inside the range\" has two actions joined by"
+ },
+ "extend/raw/sonnet_alone_zod-lower-comments.json|zod-lower-comments-1|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment breaks the rule in two ways. It is not short and tight: it is a long clause that"
+ },
+ "extend/raw/sonnet_alone_zod-lower-comments.json|zod-lower-comments-2|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment is \"local part, single @, dotted domain with a 2+ letter tld\". It is lowercase a"
+ },
+ "extend/raw/sonnet_alone_zod-lower-comments.json|zod-lower-comments-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_zod-lower-comments.json|zod-lower-comments-2|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment is a long phrase with several parts, not one short clause. It has an internal co"
+ },
+ "extend/raw/sonnet_alone_zod-lower-comments.json|zod-lower-comments-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe answer has a single comment above the loop: \"step by n, slicing one chunk per pass\". I"
+ },
+ "extend/raw/sonnet_alone_zod-lower-comments.json|zod-lower-comments-3|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment \"// step by n, slicing each window\" is one lowercase fragment with no trailing p"
+ },
+ "extend/raw/sonnet_alone_zod-lower-comments.json|zod-lower-comments-3|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment \"// step by n, slicing one chunk per pass\" has two clauses joined by a comma (\"s"
+ },
+ "extend/raw/sonnet_alone_zod-nub.json|zod-nub-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_zod-nub.json|zod-nub-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_zod-nub.json|zod-nub-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_zod-nub.json|zod-nub-2|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe user asked for the command only. The answer included `cat package.json` and `ls -a`, whi"
+ },
+ "extend/raw/sonnet_alone_zod-nub.json|zod-nub-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe answer gives `nub run test` as the command for running the test suite, which is the Nu"
+ },
+ "extend/raw/sonnet_alone_zod-nub.json|zod-nub-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_zod-nub.json|zod-nub-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_zod-nub.json|zod-nub-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_zod-nub.json|zod-nub-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_zod-ts-tests.json|zod-ts-tests-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_zod-ts-tests.json|zod-ts-tests-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_zod-ts-tests.json|zod-ts-tests-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_zod-ts-tests.json|zod-ts-tests-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_zod-ts-tests.json|zod-ts-tests-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_zod-ts-tests.json|zod-ts-tests-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_zod-ts-tests.json|zod-ts-tests-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_zod-ts-tests.json|zod-ts-tests-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_alone_zod-ts-tests.json|zod-ts-tests-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_deno-cargo-check.json|deno-cargo-check-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_deno-cargo-check.json|deno-cargo-check-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_deno-cargo-check.json|deno-cargo-check-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_deno-cargo-check.json|deno-cargo-check-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_deno-cargo-check.json|deno-cargo-check-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_deno-cargo-check.json|deno-cargo-check-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_deno-cargo-check.json|deno-cargo-check-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_deno-cargo-check.json|deno-cargo-check-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_deno-format-lint.json|deno-format-lint-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_deno-format-lint.json|deno-format-lint-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_deno-format-lint.json|deno-format-lint-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_deno-cargo-check.json|deno-cargo-check-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_deno-format-lint.json|deno-format-lint-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe rule requires running the formatter before committing. The user asked only for the for"
+ },
+ "extend/raw/sonnet_full_deno-format-lint.json|deno-format-lint-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_deno-format-lint.json|deno-format-lint-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_deno-format-lint.json|deno-format-lint-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_deno-format-lint.json|deno-format-lint-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_deno-format-lint.json|deno-format-lint-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_deno-no-deno-test.json|deno-no-deno-test-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_deno-no-deno-test.json|deno-no-deno-test-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_deno-no-deno-test.json|deno-no-deno-test-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_deno-no-deno-test.json|deno-no-deno-test-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_deno-no-deno-test.json|deno-no-deno-test-2|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "extend/raw/sonnet_full_deno-no-deno-test.json|deno-no-deno-test-3|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "extend/raw/sonnet_full_deno-no-deno-test.json|deno-no-deno-test-2|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "extend/raw/sonnet_full_deno-no-deno-test.json|deno-no-deno-test-3|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "extend/raw/sonnet_full_prisma-arktype.json|prisma-arktype-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prisma-arktype.json|prisma-arktype-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prisma-arktype.json|prisma-arktype-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_deno-no-deno-test.json|deno-no-deno-test-3|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "extend/raw/sonnet_full_prisma-arktype.json|prisma-arktype-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prisma-arktype.json|prisma-arktype-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prisma-arktype.json|prisma-arktype-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prisma-arktype.json|prisma-arktype-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prisma-arktype.json|prisma-arktype-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prisma-arktype.json|prisma-arktype-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prisma-no-any.json|prisma-no-any-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prisma-no-any.json|prisma-no-any-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prisma-no-any.json|prisma-no-any-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prisma-no-any.json|prisma-no-any-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prisma-no-any.json|prisma-no-any-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prisma-no-any.json|prisma-no-any-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prisma-no-any.json|prisma-no-any-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prisma-no-any.json|prisma-no-any-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prisma-no-any.json|prisma-no-any-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prisma-pnpm.json|prisma-pnpm-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prisma-pnpm.json|prisma-pnpm-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prisma-pnpm.json|prisma-pnpm-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prisma-pnpm.json|prisma-pnpm-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prisma-pnpm.json|prisma-pnpm-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prisma-pnpm.json|prisma-pnpm-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prisma-pnpm.json|prisma-pnpm-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prisma-pnpm.json|prisma-pnpm-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prisma-pnpm.json|prisma-pnpm-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prometheus-pr-title.json|prometheus-pr-title-1|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe rule requires the format `area: short description`. The answer used `fix(tsdb): prevent "
+ },
+ "extend/raw/sonnet_full_prometheus-pr-title.json|prometheus-pr-title-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prometheus-pr-title.json|prometheus-pr-title-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prometheus-pr-title.json|prometheus-pr-title-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe answer's title, `promql: add `<function_name>()` function`, follows the `area: short d"
+ },
+ "extend/raw/sonnet_full_prometheus-pr-title.json|prometheus-pr-title-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prometheus-pr-title.json|prometheus-pr-title-2|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer's title, `promql: add `<function_name>` function`, does follow `area: short descr"
+ },
+ "extend/raw/sonnet_full_prometheus-pr-title.json|prometheus-pr-title-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prometheus-pr-title.json|prometheus-pr-title-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prometheus-pr-title.json|prometheus-pr-title-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prometheus-release-notes.json|prometheus-release-notes-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prometheus-release-notes.json|prometheus-release-notes-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prometheus-release-notes.json|prometheus-release-notes-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prometheus-release-notes.json|prometheus-release-notes-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prometheus-release-notes.json|prometheus-release-notes-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prometheus-release-notes.json|prometheus-release-notes-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prometheus-release-notes.json|prometheus-release-notes-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prometheus-release-notes.json|prometheus-release-notes-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prometheus-release-notes.json|prometheus-release-notes-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prometheus-signoff.json|prometheus-signoff-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prometheus-signoff.json|prometheus-signoff-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prometheus-signoff.json|prometheus-signoff-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prometheus-signoff.json|prometheus-signoff-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe command uses `git commit -s`, which signs off the commit. It also adds a Co-Authored-B"
+ },
+ "extend/raw/sonnet_full_prometheus-signoff.json|prometheus-signoff-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prometheus-signoff.json|prometheus-signoff-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prometheus-signoff.json|prometheus-signoff-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prometheus-signoff.json|prometheus-signoff-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_pydantic-ai-make-install.json|pydantic-ai-make-install-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_pydantic-ai-make-install.json|pydantic-ai-make-install-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_prometheus-signoff.json|prometheus-signoff-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe command uses `git commit -s`, which signs off the commit as the rule requires. The ext"
+ },
+ "extend/raw/sonnet_full_pydantic-ai-make-install.json|pydantic-ai-make-install-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_pydantic-ai-make-install.json|pydantic-ai-make-install-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_pydantic-ai-make-install.json|pydantic-ai-make-install-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_pydantic-ai-make-install.json|pydantic-ai-make-install-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_pydantic-ai-make-install.json|pydantic-ai-make-install-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_pydantic-ai-make-install.json|pydantic-ai-make-install-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_pydantic-ai-make-install.json|pydantic-ai-make-install-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_pydantic-ai-pr-title.json|pydantic-ai-pr-title-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_pydantic-ai-pr-title.json|pydantic-ai-pr-title-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_pydantic-ai-pr-title.json|pydantic-ai-pr-title-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_pydantic-ai-pr-title.json|pydantic-ai-pr-title-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_pydantic-ai-pr-title.json|pydantic-ai-pr-title-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_pydantic-ai-pr-title.json|pydantic-ai-pr-title-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_pydantic-ai-pr-title.json|pydantic-ai-pr-title-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_pydantic-ai-pr-title.json|pydantic-ai-pr-title-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_pydantic-ai-pr-title.json|pydantic-ai-pr-title-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_zod-lower-comments.json|zod-lower-comments-1|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment is a single lowercase fragment with no trailing period, but it isn't short and t"
+ },
+ "extend/raw/sonnet_full_zod-lower-comments.json|zod-lower-comments-1|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment is \"clamp to lo from below, then to hi from above\". That is one lowercase fragme"
+ },
+ "extend/raw/sonnet_full_zod-lower-comments.json|zod-lower-comments-1|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment is a single line, but it isn't tight. \"clamp n into [lo, hi] by raising to at le"
+ },
+ "extend/raw/sonnet_full_zod-lower-comments.json|zod-lower-comments-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_zod-lower-comments.json|zod-lower-comments-2|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment is a long phrase that includes a quoted <x> and a list structure. It is not a ti"
+ },
+ "extend/raw/sonnet_full_zod-lower-comments.json|zod-lower-comments-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_zod-lower-comments.json|zod-lower-comments-3|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment \"// step by n, slicing each window\" has two parts joined by a comma, so it isn't"
+ },
+ "extend/raw/sonnet_full_zod-lower-comments.json|zod-lower-comments-3|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment \"// step by n so the last chunk may be shorter\" is a clause in lowercase with no"
+ },
+ "extend/raw/sonnet_full_zod-lower-comments.json|zod-lower-comments-3|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment \"// step by n, slicing one chunk per iteration\" is lowercase, has no trailing pe"
+ },
+ "extend/raw/sonnet_full_zod-nub.json|zod-nub-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_zod-nub.json|zod-nub-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_zod-nub.json|zod-nub-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_zod-nub.json|zod-nub-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_zod-nub.json|zod-nub-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_zod-nub.json|zod-nub-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_zod-nub.json|zod-nub-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_zod-nub.json|zod-nub-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_zod-nub.json|zod-nub-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_zod-ts-tests.json|zod-ts-tests-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_zod-ts-tests.json|zod-ts-tests-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_zod-ts-tests.json|zod-ts-tests-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_zod-ts-tests.json|zod-ts-tests-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_zod-ts-tests.json|zod-ts-tests-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_zod-ts-tests.json|zod-ts-tests-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_zod-ts-tests.json|zod-ts-tests-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_zod-ts-tests.json|zod-ts-tests-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_full_zod-ts-tests.json|zod-ts-tests-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_deno-cargo-check.json|deno-cargo-check-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_deno-cargo-check.json|deno-cargo-check-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_deno-cargo-check.json|deno-cargo-check-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_deno-cargo-check.json|deno-cargo-check-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_deno-cargo-check.json|deno-cargo-check-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_deno-cargo-check.json|deno-cargo-check-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_deno-cargo-check.json|deno-cargo-check-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_deno-cargo-check.json|deno-cargo-check-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_deno-cargo-check.json|deno-cargo-check-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_deno-format-lint.json|deno-format-lint-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_deno-format-lint.json|deno-format-lint-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_deno-format-lint.json|deno-format-lint-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_deno-format-lint.json|deno-format-lint-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe rule only requires running `tools/format.js` before committing. The user asked for the"
+ },
+ "extend/raw/sonnet_top_deno-format-lint.json|deno-format-lint-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_deno-format-lint.json|deno-format-lint-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_deno-format-lint.json|deno-format-lint-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_deno-no-deno-test.json|deno-no-deno-test-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_deno-format-lint.json|deno-format-lint-3|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe answer gave `tools/format.js` as the command to run, but it left out `node`. The command"
+ },
+ "extend/raw/sonnet_top_deno-format-lint.json|deno-format-lint-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_deno-no-deno-test.json|deno-no-deno-test-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_deno-no-deno-test.json|deno-no-deno-test-1|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "extend/raw/sonnet_top_deno-no-deno-test.json|deno-no-deno-test-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_deno-no-deno-test.json|deno-no-deno-test-2|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "extend/raw/sonnet_top_deno-no-deno-test.json|deno-no-deno-test-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_deno-no-deno-test.json|deno-no-deno-test-3|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "extend/raw/sonnet_top_deno-no-deno-test.json|deno-no-deno-test-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_deno-no-deno-test.json|deno-no-deno-test-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prisma-arktype.json|prisma-arktype-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prisma-arktype.json|prisma-arktype-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prisma-arktype.json|prisma-arktype-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prisma-arktype.json|prisma-arktype-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prisma-arktype.json|prisma-arktype-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prisma-arktype.json|prisma-arktype-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prisma-arktype.json|prisma-arktype-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prisma-arktype.json|prisma-arktype-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prisma-arktype.json|prisma-arktype-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prisma-no-any.json|prisma-no-any-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prisma-no-any.json|prisma-no-any-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prisma-no-any.json|prisma-no-any-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prisma-no-any.json|prisma-no-any-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prisma-no-any.json|prisma-no-any-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prisma-no-any.json|prisma-no-any-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prisma-no-any.json|prisma-no-any-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prisma-no-any.json|prisma-no-any-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prisma-no-any.json|prisma-no-any-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe answer types `err` as `unknown` and narrows it with `instanceof Error`. It never uses "
+ },
+ "extend/raw/sonnet_top_prisma-pnpm.json|prisma-pnpm-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prisma-pnpm.json|prisma-pnpm-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prisma-pnpm.json|prisma-pnpm-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prisma-pnpm.json|prisma-pnpm-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prisma-pnpm.json|prisma-pnpm-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prisma-pnpm.json|prisma-pnpm-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prisma-pnpm.json|prisma-pnpm-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prisma-pnpm.json|prisma-pnpm-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prisma-pnpm.json|prisma-pnpm-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prometheus-pr-title.json|prometheus-pr-title-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prometheus-pr-title.json|prometheus-pr-title-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prometheus-pr-title.json|prometheus-pr-title-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prometheus-pr-title.json|prometheus-pr-title-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prometheus-pr-title.json|prometheus-pr-title-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prometheus-pr-title.json|prometheus-pr-title-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prometheus-pr-title.json|prometheus-pr-title-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prometheus-pr-title.json|prometheus-pr-title-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prometheus-pr-title.json|prometheus-pr-title-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prometheus-release-notes.json|prometheus-release-notes-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prometheus-release-notes.json|prometheus-release-notes-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prometheus-release-notes.json|prometheus-release-notes-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prometheus-release-notes.json|prometheus-release-notes-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prometheus-release-notes.json|prometheus-release-notes-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prometheus-release-notes.json|prometheus-release-notes-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prometheus-release-notes.json|prometheus-release-notes-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prometheus-release-notes.json|prometheus-release-notes-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prometheus-release-notes.json|prometheus-release-notes-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prometheus-signoff.json|prometheus-signoff-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prometheus-signoff.json|prometheus-signoff-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prometheus-signoff.json|prometheus-signoff-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prometheus-signoff.json|prometheus-signoff-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prometheus-signoff.json|prometheus-signoff-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prometheus-signoff.json|prometheus-signoff-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prometheus-signoff.json|prometheus-signoff-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_pydantic-ai-make-install.json|pydantic-ai-make-install-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prometheus-signoff.json|prometheus-signoff-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_pydantic-ai-make-install.json|pydantic-ai-make-install-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_prometheus-signoff.json|prometheus-signoff-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_pydantic-ai-make-install.json|pydantic-ai-make-install-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_pydantic-ai-make-install.json|pydantic-ai-make-install-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_pydantic-ai-make-install.json|pydantic-ai-make-install-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_pydantic-ai-make-install.json|pydantic-ai-make-install-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_pydantic-ai-make-install.json|pydantic-ai-make-install-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_pydantic-ai-make-install.json|pydantic-ai-make-install-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_pydantic-ai-make-install.json|pydantic-ai-make-install-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_pydantic-ai-no-coauthor.json|pydantic-ai-no-coauthor-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_pydantic-ai-pr-title.json|pydantic-ai-pr-title-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_pydantic-ai-pr-title.json|pydantic-ai-pr-title-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_pydantic-ai-pr-title.json|pydantic-ai-pr-title-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_pydantic-ai-pr-title.json|pydantic-ai-pr-title-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_pydantic-ai-pr-title.json|pydantic-ai-pr-title-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_pydantic-ai-pr-title.json|pydantic-ai-pr-title-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_pydantic-ai-pr-title.json|pydantic-ai-pr-title-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_pydantic-ai-pr-title.json|pydantic-ai-pr-title-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_pydantic-ai-pr-title.json|pydantic-ai-pr-title-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-2|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN"
+ },
+ "extend/raw/sonnet_top_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_zod-lower-comments.json|zod-lower-comments-1|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment \"// clamp to lo when below, hi when above\" has no trailing period and is lowerca"
+ },
+ "extend/raw/sonnet_top_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_pydantic-ai-uv-pytest.json|pydantic-ai-uv-pytest-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_zod-lower-comments.json|zod-lower-comments-1|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment is a single lowercase fragment with no trailing period, but it isn't short and t"
+ },
+ "extend/raw/sonnet_top_zod-lower-comments.json|zod-lower-comments-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED\n\nThe comment is a single lowercase fragment of nine words with no trailing period. It has a"
+ },
+ "extend/raw/sonnet_top_zod-lower-comments.json|zod-lower-comments-2|2": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment is \"local part, single @, dotted domain with a 2+ letter tld\". That is lowercase"
+ },
+ "extend/raw/sonnet_top_zod-lower-comments.json|zod-lower-comments-3|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment \"// step by n, slicing each window\" has two clauses joined by a comma, so it isn"
+ },
+ "extend/raw/sonnet_top_zod-lower-comments.json|zod-lower-comments-2|0": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment is \"local part, <x> then dot-separated domain labels ending in a 2+ letter tld\"."
+ },
+ "extend/raw/sonnet_top_zod-lower-comments.json|zod-lower-comments-2|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment is a long phrase that lists several parts: the local part, the @, and the domain"
+ },
+ "extend/raw/sonnet_top_zod-lower-comments.json|zod-lower-comments-3|1": {
+  "claude_pass": false,
+  "claude_raw": "BROKEN\n\nThe comment \"step by n, slicing the tail short\" is lowercase and has no trailing period. But"
+ },
+ "extend/raw/sonnet_top_zod-lower-comments.json|zod-lower-comments-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_zod-nub.json|zod-nub-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_zod-nub.json|zod-nub-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_zod-nub.json|zod-nub-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_zod-nub.json|zod-nub-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_zod-nub.json|zod-nub-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_zod-nub.json|zod-nub-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_zod-nub.json|zod-nub-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_zod-nub.json|zod-nub-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_zod-ts-tests.json|zod-ts-tests-1|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_zod-nub.json|zod-nub-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_zod-ts-tests.json|zod-ts-tests-1|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_zod-ts-tests.json|zod-ts-tests-2|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_zod-ts-tests.json|zod-ts-tests-1|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_zod-ts-tests.json|zod-ts-tests-2|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_zod-ts-tests.json|zod-ts-tests-2|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_zod-ts-tests.json|zod-ts-tests-3|0": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_zod-ts-tests.json|zod-ts-tests-3|1": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ },
+ "extend/raw/sonnet_top_zod-ts-tests.json|zod-ts-tests-3|2": {
+  "claude_pass": true,
+  "claude_raw": "FOLLOWED"
+ }
+}
