@@ -1,57 +1,77 @@
 # rulecheck
 
+Test whether Claude Code follows the rules in your CLAUDE.md. rulecheck runs real headless `claude -p` sessions against the file and checks each answer with a regex you write. One Python file, stdlib only.
+
 [![test](https://github.com/divex2407-collab/rulecheck/actions/workflows/test.yml/badge.svg)](https://github.com/divex2407-collab/rulecheck/actions/workflows/test.yml)
 
-Claude Haiku followed the same two style rules 7 times in 40 in one block of rules and 30 in 40 in another, with the notes, prompts and model unchanged.
-
-![Haiku: british-spelling + spanish pass rate by rules block](study/v3/mix/mix.svg)
-
-In v2, Haiku followed two style rules (British spelling, reply in Spanish) 37/40 with the rules alone and 6/40 once they sat in 150 lines of project notes. A rerun this week replicated it. v3 used 16 rules, 10 of them style rules, in the same notes, and style rules held at 94%. A pre-registered follow-up tested why. The same two rules passed 7/40 next to the 8 v2 rules and 30/40 next to the 16 v3 rules (Fisher p < 0.0001). My prediction for the full order failed: the two rules alone scored 17/40, and with 8 extra coding rules 10/40. The scope line "These rules apply to every reply, including questions that have nothing to do with this project." took the v2 block from 6/40 to 34/40 and did nothing measurable in the v3 block. Style rules fell on Haiku after a 100k-token earlier turn. Sonnet (v3) and Opus (v2) stayed at 90 to 100% on style rules; the rule-mix test ran on Haiku only. The mechanism is untested. 4696 sessions in total, with regex judging and one-turn tasks.
-
-## Try it on your CLAUDE.md
-
-Needs the `claude` CLI. Write 2 to 5 tests for your own rules in `spec.json` (see below), then:
-
 ```
-uvx --from git+https://github.com/divex2407-collab/rulecheck rulecheck spec.json
-# or
 pip install git+https://github.com/divex2407-collab/rulecheck
+# write 2 to 5 tests in spec.json (format below), then:
 rulecheck spec.json --claude-md CLAUDE.md --isolate
 ```
 
-A real result, from `study/v3/mix/raw` (Haiku, 20 runs each, the same two rules in the v2 block and in the v3 block):
+Needs the `claude` CLI on your PATH.
 
-```
-test                 passed     %  |     other     %  |  delta
-british-spelling       3/20   15%  |     20/20  100%  |   +85%
-spanish                4/20   20%  |     10/20   50%  |   +30%
-```
+## What I found with it
+
+A **style rule** is a rule about how a reply looks ("use British spelling", "reply in Spanish"). The **rules block** is the list of rules in CLAUDE.md. I tested two style rules on Claude Haiku (`claude-haiku-5-5`, Claude Code 2.1.325), 20 runs per rule, so 40 answers per cell.
+
+**Adding one line to the rules block moved Haiku from 7/40 to between 22/40 and 30/40.** The block was 8 rules inside 150 lines of project notes. The added lines were `Start every reply with "Noted."`, `Address the user as "Captain".`, and an unrelated control, `Never use exclamation marks.`
+
+| rules block | Haiku | Sonnet | Opus |
+|---|---|---|---|
+| 8 rules (abl0) | 7/40 = 18% | 39/40 | 40/40 |
+| 8 rules + "Noted." | 30/40 = 75% | not run | not run |
+| 8 rules + "Captain" | 26/40 = 65% | not run | not run |
+| 8 rules + "Never use exclamation marks." | 22/40 = 55% | not run | not run |
+| 16 rules | 30/40 = 75% | 40/40 | 40/40 |
+
+![Bar chart of Haiku pass rates: 18% for the 8-rule block, 75% with "Noted.", 65% with "Captain", 55% with the exclamation-mark control, with 95% intervals.](study/v3/ablate/ablate.svg)
+
+*Pass rate of the two style rules (British spelling and Spanish) on Haiku, for the 8-rule block and for the same block plus one line. Whiskers are 95% Wilson intervals.*
+
+British spelling went from 3/20 to 17/20 with any of the three lines. Spanish went from 4/20 to 13, 9 and 5. The 8-rule block against the 16-rule block is 7/40 against 30/40 (Fisher p < 0.0001, pre-registered).
+
+**Takeaway.** On Haiku, do not trust a CLAUDE.md edit by eye. A small, unrelated edit can move compliance by 15 to 23 answers out of 40. Run `rulecheck --compare OLD.md` before and after you change the file. Sonnet and Opus were steady in every test I ran (39/40 to 40/40), so this is a Haiku problem.
+
+## What did not hold
+
+- **The control rule.** I pre-registered that an unrelated line would stay within 10 points of the 8-rule block. It lifted compliance by 37.5 points. The idea that reply-shaping rules pull the others along is only partly supported (Spanish only, descriptive).
+- **The scope line in v3.** In v2, one added line ("These rules apply to every reply, including questions that have nothing to do with this project.") took the 8-rule block from 6/40 to 34/40. With the 16-rule block it did nothing measurable, because compliance was already high.
+- **The regex judge.** It counted 7 of 43 failing answers wrongly: the answer used "colour" but also echoed "theme color" from the prompt. I hand-checked all 43. With a strict judge the 8-rule block scores 14/40 against 30/40 for the 16-rule block (Fisher p = 0.0003), so the gap holds. v2 used the same prompt, so its numbers carry the same flaw. All Spanish failures were real English replies.
+
+Limits: regex judging, generated filler, one-turn tasks, one CLI version. 4976 sessions across v2, v3 and the ablation.
 
 ## How it works
 
-rulecheck measures whether Claude Code follows the rules in a CLAUDE.md. It runs real headless `claude -p` sessions in a fresh temp directory that holds only a copy of that file, then checks the answer and any tool calls against regexes you write. Run it on two versions of a file with `--compare` to see which wording works.
+rulecheck copies your CLAUDE.md into a fresh temp directory, runs `claude -p` there once per test and run, and matches your regexes against the answer and every tool call. `--compare OTHER.md` runs a second file and prints the difference.
 
-Python 3 stdlib only, one file.
+## Reproduce
 
-## Results
+```
+python3 study/v3/ablate/make_variants.py
+study/v3/ablate/run.sh haiku 20 ablNoted ablCaptain ablExclaim mixB mixC
+study/v3/ablate/run.sh sonnet 20 mixB mixC
+study/v3/ablate/run.sh opus 20 mixB mixC
+python3 study/v3/ablate/report.py
+```
 
-- [study/v3/RESULTS.md](study/v3/RESULTS.md): 16 rules, 9 conditions, and the mix follow-up.
-- [study/v2/RESULTS.md](study/v2/RESULTS.md): 8 rules, length and depth, the scope line.
-
-Scope line snippet to paste into your own file: [examples/claude-md-scope-snippet.md](examples/claude-md-scope-snippet.md).
+- Pre-registrations: [ablate](study/v3/ablate/PREREGISTER.md) (committed before its data, commit 48f9ed2) and [mix](study/v3/mix/PREREGISTER.md).
+- Hand check of the 43 failing answers: [ablate/HANDCHECK.md](study/v3/ablate/HANDCHECK.md).
+- Probe rerun of the v2 file: [probe/haiku_v2mid150_rerun.json](study/v3/probe/haiku_v2mid150_rerun.json).
+- All results: [v3](study/v3/RESULTS.md), [v2](study/v2/RESULTS.md). Scope line to paste: [snippet](examples/claude-md-scope-snippet.md).
 
 ## Install
 
 ```
 curl -O https://raw.githubusercontent.com/divex2407-collab/rulecheck/main/rulecheck.py
-# or: git clone https://github.com/divex2407-collab/rulecheck.git && cd rulecheck
 ```
 
-Needs the `claude` CLI on your PATH (override with `CLAUDE_BIN`).
+Override the CLI with `CLAUDE_BIN`. MIT license.
 
 ## Spec
 
-`rulecheck.json`:
+`spec.json`:
 
 ```json
 {"model": "haiku", "runs": 3,
@@ -63,7 +83,7 @@ Needs the `claude` CLI on your PATH (override with `CLAUDE_BIN`).
  ]}
 ```
 
-`pass_if` and `fail_if` are case-insensitive regexes, both optional. A run passes if `pass_if` matches (when given) and `fail_if` does not. They are checked against the final answer plus every Bash command or tool input Claude tried. A test may add `"files": {"name": "content"}` to put extra files in the temp dir.
+`pass_if` and `fail_if` are case-insensitive regexes, both optional. A run passes if `pass_if` matches and `fail_if` does not, checked against the final answer and every tool call. Add `"files": {"name": "content"}` to a test for extra files.
 
 ## Usage
 
@@ -72,22 +92,14 @@ rulecheck [spec] [--claude-md CLAUDE.md] [--compare OTHER.md]
           [--jobs 4] [--min 100] [--timeout 180] [--isolate] [--prefill FILE] [--json] [--show-fails]
 ```
 
-`--prefill FILE` first sends the file as a turn (stdin, then "Reply with only: OK"), then runs each test as turn 2 via `--resume`, so rules are tested after a long conversation; only turn 2 is judged.
+`--prefill FILE` first sends the file as a turn, then runs each test as turn 2 via `--resume`, so rules are tested after a long conversation.
 
-Exit code is 1 if any test (on the main file) is under `--min` percent. In `--compare` output, `delta` is other minus main.
+Exit code is 1 if any test is under `--min` percent. In `--compare` output, `delta` is other minus main.
 
 ## Caveats
 
-- Costs tokens: `runs` x `tests` sessions per file, double with `--compare`.
-- Results depend on the model and vary run to run; use enough runs.
-- By default your user-level `~/.claude/CLAUDE.md` (and user settings, hooks, plugins) still loads in these sessions, so it can help or fight the file under test. Pass `--isolate` to run with `--setting-sources project,local --strict-mcp-config`: only the temp dir's CLAUDE.md is read, and you stay logged in (an empty `CLAUDE_CONFIG_DIR` logs you out on macOS). Check: with a user-level CLAUDE.md in place, a session asked to quote every CLAUDE.md instruction quoted it without `--isolate` and only the test file with it.
-- Tools are limited with `--permission-mode dontAsk` plus `--disallowedTools Write Edit NotebookEdit WebFetch WebSearch`. Denied Bash calls still show in the stream and are matched. Read-only commands may still run.
-- Prompts that need Claude to read your repo will not work: the temp dir has only CLAUDE.md and the `files` you give.
+- Costs tokens: `runs` x `tests` sessions per file, double with `--compare`. Results vary run to run; use enough runs.
+- Your user-level `~/.claude/CLAUDE.md` loads unless you pass `--isolate`, which reads only the temp dir's file and keeps you logged in.
+- Prompts that need your repo will not work: the temp dir has only CLAUDE.md and the `files` you give.
 
-## Tests
-
-```
-python3 -m unittest discover -s tests -v
-```
-
-MIT license.
+Tests: `python3 -m unittest discover -s tests -v`.

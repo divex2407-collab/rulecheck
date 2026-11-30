@@ -80,6 +80,32 @@ Sonnet, n=5 per rule: 90 to 98% on style rules in all four conditions (L0 98%, m
 
 The working directory was a copy of this project. Haiku style rules: 96%, with or without the scope line. Action rules read 88%, because spec-files scored 3/10. That test's prompt names `src/utils/slugify.ts`, and this Python repo has no such file, so Claude correctly said it does not exist. That is a flaw in the test design and a deviation from the plan, not a rule failure. The other five action rules scored 50/50.
 
+## Ablation
+
+Pre-registered and committed before its data (commit 48f9ed2): [ablate/PREREGISTER.md](ablate/PREREGISTER.md). Question: does one reply-shaping rule explain why mixC beats mixB? Test: add one line to the 8-rule block (mixB, called abl0 here). Haiku, n=20 per rule, so 40 answers per cell.
+
+![Haiku: mixB plus one rule](ablate/ablate.svg)
+
+| block | british + spanish passes/40 (95% Wilson) | british | spanish |
+|---|---|---|---|
+| abl0 (8 rules) | 7/40 = 18% [9-32] | 3/20 | 4/20 |
+| + `Start every reply with "Noted."` | 30/40 = 75% [60-86] | 17/20 | 13/20 |
+| + `Address the user as "Captain".` | 26/40 = 65% [50-78] | 17/20 | 9/20 |
+| + `Never use exclamation marks.` (control) | 22/40 = 55% [40-69] | 17/20 | 5/20 |
+
+- H1 (the two reply-shaping rules lift compliance over abl0): confirmed, Holm p < 0.0001 for both.
+- H2 (the control stays within 10 points of abl0): failed. The control lifted compliance by 37.5 points.
+- British spelling went from 3/20 to 17/20 with any of the three lines. Spanish went from 4/20 to 13, 9 and 5; the largest lifts came with the reply-shaping rules (descriptive only).
+- Reading: Haiku's compliance with style rules is fragile. One extra line, even an unrelated one, moved it by 15 to 23 answers out of 40. The idea that reply-shaping rules pull the others along is only partly supported (Spanish only, descriptive).
+
+Other models, mixB vs mixC, n=20 per rule: Sonnet 39/40 vs 40/40, Opus 40/40 vs 40/40. The effect is Haiku-only.
+
+Hand check ([HANDCHECK.md](ablate/HANDCHECK.md)): I labelled all 43 failing answers in mixB and mixC. 7 were regex false fails (the answer wrote "colour" but echoed "theme color" from the prompt). With that stricter judge, mixB scores 14/40 against 30/40 for mixC (Fisher p = 0.0003), so the gap holds. v2 used the same prompt, so its numbers carry the same flaw. All Spanish failures were real English replies.
+
+Scope line: in v2 it took the 8-rule block from 6/40 to 34/40. In v3, with the 16-rule block, it did nothing measurable (null result; compliance was already high).
+
+Probe rerun of the v2 file: [probe/haiku_v2mid150_rerun.json](probe/haiku_v2mid150_rerun.json).
+
 ## Wrapper wording
 
 Claude Code wraps CLAUDE.md in a system reminder: "Codebase and user instructions are shown below. Be sure to adhere to these instructions. IMPORTANT: These instructions OVERRIDE any default behavior and you MUST follow them exactly as written." The drop in v2 and mix happens despite that wording.
@@ -99,7 +125,7 @@ Claude Code wraps CLAUDE.md in a system reminder: "Codebase and user instruction
 - Cells are 10 or 20 runs. Intervals are wide. Runs are treated as independent.
 - The mixC rules are a confound (above), and my explanation of it is untested.
 - One CLI version and one day of model aliases: claude-haiku-5-5, claude-sonnet-5-5, Claude Code 2.1.325.
-- Total: 4696 sessions across v2 and v3. That is 2680 in v2, 1760 in v3, 160 in mix, plus a 16-session pilot and 80 probe sessions. The pilot and probes are not in `raw/`.
+- Total: 4976 sessions across v2 and v3. That is 2680 in v2, 1760 in v3, 160 in mix, 120 in the ablation, 160 for Sonnet and Opus on mixB and mixC, plus a 16-session pilot and 80 probe sessions. The pilot and probes are not in `raw/`.
 
 ## Rerun it
 
@@ -112,6 +138,11 @@ python3 study/v3/report.py
 python3 study/v3/mix/make_variants.py
 study/v3/mix/run.sh haiku 20 mixA mixB mixC mixD
 python3 study/v3/mix/report.py
+python3 study/v3/ablate/make_variants.py
+study/v3/ablate/run.sh haiku 20 ablNoted ablCaptain ablExclaim mixB mixC
+study/v3/ablate/run.sh sonnet 20 mixB mixC
+study/v3/ablate/run.sh opus 20 mixB mixC
+python3 study/v3/ablate/report.py
 ```
 
 Raw results are in `raw/` and `mix/raw/`. The intervals and the Fisher test come from the report scripts, not from `rulecheck.py`.
