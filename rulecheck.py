@@ -24,7 +24,8 @@ def collect(stdout):
                     inp = b.get("input", {})
                     parts.append(inp.get("command") if isinstance(inp.get("command"), str) else json.dumps(inp))
         elif ev.get("type") == "result" and isinstance(ev.get("result"), str):
-            parts.append(ev["result"])
+            if ev["result"] not in parts:  # result repeats the last text block
+                parts.append(ev["result"])
     return "\n".join(parts)
 
 
