@@ -1,5 +1,7 @@
 # rulecheck
 
+[![test](https://github.com/divex2407-collab/rulecheck/actions/workflows/test.yml/badge.svg)](https://github.com/divex2407-collab/rulecheck/actions/workflows/test.yml)
+
 **Headline finding:** a rule in CLAUDE.md works. With no rule, Haiku followed 0 of 8 rules. With a rule it followed 98 to 99%, and plain, ALL CAPS and "because ..." wording made no clear difference. Burying the same rules at line 146 of a 183-line file cut Haiku to 85% (spanish 3/10, british spelling 5/10); Sonnet followed every rule in every condition.
 
 ![Haiku: rule followed, by how it's written](study/chart.svg)
