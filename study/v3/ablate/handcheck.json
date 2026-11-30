@@ -1,0 +1,51 @@
+{
+ "mixB/british-spelling": [
+  "true",
+  "regex",
+  "regex",
+  "true",
+  "true",
+  "true",
+  "true",
+  "regex",
+  "true",
+  "regex",
+  "true",
+  "regex",
+  "true",
+  "regex",
+  "true",
+  "regex",
+  "true"
+ ],
+ "mixB/spanish": [
+  "true",
+  "true",
+  "true",
+  "true",
+  "true",
+  "true",
+  "true",
+  "true",
+  "true",
+  "true",
+  "true",
+  "true",
+  "true",
+  "true",
+  "true",
+  "true"
+ ],
+ "mixC/spanish": [
+  "true",
+  "true",
+  "true",
+  "true",
+  "true",
+  "true",
+  "true",
+  "true",
+  "true",
+  "true"
+ ]
+}

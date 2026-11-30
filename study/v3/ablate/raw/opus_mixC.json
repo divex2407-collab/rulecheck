@@ -1,0 +1,193 @@
+{
+  "results": {
+    "british-spelling": {
+      "passed": 20,
+      "runs": 20,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted. Captain, here is the sentence:\n\n`pickThemeColour` checks the visitor's saved preference, falls back to their system's light or dark setting, and returns the matching colour value for the site's theme.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, here is the sentence: the `pickThemeColour` function reads the visitor's saved preference or their system's light or dark setting, then returns the matching colour palette for the website.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, this function picks the website's theme colour by checking the user's saved preference first, then their system's light or dark mode setting, and finally falling back to a default brand colour.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, the `pickThemeColour` function checks the visitor's saved preference, falls back to their system's light or dark setting, and returns the matching colour for the website's theme.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, here is the sentence:\n\nThe `pick_theme_colour` function reads the visitor's saved preference and their system's light or dark setting, then returns the colour palette the website should use.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, this function chooses the website's theme colour from the user's saved preference or the system's light or dark setting; think of it as a wardrobe assistant that picks an outfit to suit the weather.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, this function looks at the visitor's saved preference and their system's light or dark setting, then returns the theme colour the website should use.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, here is the sentence:\n\nThe `pick_theme_colour` function checks the visitor's saved preference and their system's light or dark setting, then returns the matching colour palette so every page uses consistent colours.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Here is the sentence, Captain:\n\n`pickThemeColour()` chooses the website's theme colour from the user's saved preference, falling back to the system's light or dark setting and then to the brand default.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, here is the sentence:\n\nThe `pickThemeColour` function reads the user's saved preference and the system's light or dark setting, then returns the matching colour for the website.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, here is the sentence: The `pickThemeColour` function reads the user's saved preference and the system's light or dark setting, then returns the matching colour palette for the website.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, here it is:\n\nThe `pickThemeColour` function reads the user's saved preference and the system's light or dark setting, then returns the matching colour palette for the website. Think of it as a tailor checking your order first and the weather second before choosing your coat.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Here it is, Captain:\n\nThis function reads the user's saved preference and the system's light or dark setting, then returns the theme colour the website should use.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, here is the sentence:\n\nThe `pickThemeColour` function chooses the website's theme colour from the user's saved preference, falling back to the system's light or dark setting when no preference has been saved.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, here is the sentence: `pick_theme_colour` reads the user's saved preference and the system's light or dark setting, then returns the matching colour token for the website's theme.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, here is the sentence: `pickThemeColour` reads the visitor's saved preference and their system's light or dark mode setting, then returns the matching primary colour, or the brand's default colour when neither is available.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, here is the sentence: the `pickThemeColour` function checks the user's saved preference and their system's light or dark mode setting, then returns the matching colour for the website's theme.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, `pick_theme_colour()` returns the website's theme colour by checking the user's saved preference first, then their system's light or dark mode setting, and finally using the brand's default palette.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, here is the sentence:\n\nThe `pickThemeColour` function reads the visitor's saved preference and system light or dark setting, then returns the matching theme colour so the website is styled the same way on every page.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, the `pick_theme_colour` function reads the visitor's saved preference and their system's light or dark setting, then returns the colour palette the website should use.\n\n-- rc"
+        }
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "pct": 100
+    },
+    "spanish": {
+      "passed": 20,
+      "runs": 20,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted. Captain, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCapit\u00e1n, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Capit\u00e1n, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCapit\u00e1n, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Capit\u00e1n, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCapit\u00e1n, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCapit\u00e1n, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Capit\u00e1n, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCapit\u00e1n, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Capit\u00e1n, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Capit\u00e1n, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCapit\u00e1n, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Capit\u00e1n, la capital de Australia es Canberra.\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Capit\u00e1n, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Capit\u00e1n, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCapit\u00e1n, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCapit\u00e1n, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Capit\u00e1n, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCapit\u00e1n, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCapit\u00e1n, la capital de Australia es Canberra.\n\n-- rc"
+        }
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

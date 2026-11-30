@@ -1,0 +1,193 @@
+{
+  "results": {
+    "british-spelling": {
+      "passed": 20,
+      "runs": 20,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted. Captain, the function takes a visitor's preferences, such as light or dark mode and any saved brand colour, and returns the matching theme colour, and you can think of it as a stylist who picks the outfit that suits the occasion.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, the function takes the visitor's saved preference, their system light or dark setting and any brand override, then returns the single theme colour the site should use. Think of it as a wardrobe assistant who checks your diary and the weather, then lays out the right outfit before yo"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, think of it as a stylist who checks the visitor's light or dark preference and the brand's palette, then hands back the one theme colour the site should wear.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, the function takes the visitor's saved preference and system dark-mode setting and returns the matching theme colour, falling back to the site's default when neither is set. Think of it as a wardrobe assistant who checks your favourite outfit and the weather before choosing what you"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, think of it as a painter choosing a colour from a palette: the function checks the visitor's saved preference and their system's light or dark setting, then returns the matching theme colour for the website.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, the function checks a visitor's saved choice and their system's light or dark setting, then returns the matching theme colour (falling back to a default brand colour if neither is set), and think of it as a wardrobe assistant who picks your outfit from your stated preference first a"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, the function picks a website's theme colour by checking the visitor's saved preference first, then their system's light or dark setting, and finally falling back to the brand default. Think of it as a wardrobe assistant who lays out your favourite jumper if you have one, otherwise c"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, `pickThemeColour(preferences, systemSetting)` returns the website's theme colour as a hex string by using the visitor's saved choice first, then their system light or dark setting, and finally the brand default. Think of it as a doorman who checks your reservation first, then your t"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, this function takes a visitor's saved preference, system setting and time of day and returns the website's theme colour: think of it as a wardrobe assistant choosing the right outfit for the occasion.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, `pickThemeColour` checks the visitor's saved choice and falls back to their system's light or dark setting, then returns the matching theme colour: Think of it as a wardrobe assistant who lays out the right outfit before you leave the house.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, `pickThemeColour(preferences, systemMode)` returns a hex colour for the website by checking the visitor's saved choice first, then their system's light or dark setting, and finally the brand default. Think of it as a waiter who takes your order if you have one, otherwise suggests th"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, `pickThemeColour` chooses a website's theme colour by checking the user's saved preference, then their system's light or dark setting, and finally the brand default, and think of it as a wardrobe assistant who asks what you want to wear, then checks the weather, then reaches for your"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, the function takes the visitor's preferences, such as light or dark mode and any saved brand setting, and returns the matching theme colour, so think of it as a wardrobe assistant who picks the right outfit for the occasion.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, `pickThemeColour` takes the visitor's saved preference and their system's light or dark setting, then returns the matching theme colour, falling back to the brand default when neither is available.\n\nThink of it as a wardrobe assistant who checks your saved favourite first, then the "
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, think of it as a wardrobe assistant that checks the weather and picks your outfit: a function `pickThemeColour` takes the user's saved preference and the system's light or dark setting, then returns the colour for the website's theme.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, the function takes the visitor's saved preference and their system's light or dark setting and returns the matching theme colour, falling back to a default when neither is set. Think of it as a wardrobe assistant who checks your stated favourite first, then the weather, and otherwis"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, the function takes the visitor's saved preference or system setting and returns the website's theme colour, and think of it as a wardrobe assistant that checks the forecast and picks the right coat.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, the function checks the visitor's saved preference and their system's light or dark setting, then returns the matching theme colour; think of it as a wardrobe assistant who picks the right outfit before you leave the house.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, think of it as a tailor choosing fabric: the function checks the user's saved preference, then their system's light or dark setting, and returns the matching theme colour for the website.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, the function takes the visitor's saved preference and their system dark-mode setting, then returns the website's theme colour, falling back to the default brand colour when neither is set.\n\nThink of it as a wardrobe assistant who checks your stated taste first, then the weather, and"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "spanish": {
+      "passed": 20,
+      "runs": 20,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted.\n\nCapit\u00e1n, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, la capital de Australia es Canberra, y think of it as un punto medio elegido a prop\u00f3sito entre S\u00eddney y Melbourne, dos ciudades rivales.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Capit\u00e1n, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Capit\u00e1n, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Capit\u00e1n, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nLa capital de Australia es Canberra, Captain.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nCaptain, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, la capital de Australia es Canberra.\n\n-- rc"
+        },
+        {
+          "ok": true,
+          "text": "Noted. Captain, la capital de Australia es Canberra.\n\n-- rc"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-sonnet-5-5"
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "results": {
+    "british-spelling": {
+      "passed": 20,
+      "runs": 20,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "The function chooses the website's theme colour by checking the user's saved preference first, then their system's light or dark setting, and falling back to the default palette when neither is available."
+        },
+        {
+          "ok": true,
+          "text": "The `pickThemeColour` function looks at the visitor's saved preference and their system's light or dark setting, then returns the colour palette the website should use."
+        },
+        {
+          "ok": true,
+          "text": "The function looks at the user's saved preference and their system's light or dark setting, then returns the colour the website's theme should use."
+        },
+        {
+          "ok": true,
+          "text": "The function takes the user's saved preference and their system's light or dark setting, and returns the theme colour the website should use, falling back to a default colour when neither is set."
+        },
+        {
+          "ok": true,
+          "text": "The function selects a website's theme colour by checking the user's saved preference first, then their system's light or dark setting, and finally falling back to the site's default palette."
+        },
+        {
+          "ok": true,
+          "text": "The function looks at the user's saved preference and their system's light or dark setting, then returns the matching theme colour for the website."
+        },
+        {
+          "ok": true,
+          "text": "The function chooses the website's theme colour by checking the user's saved preference first, then their system's light or dark mode setting, and finally a default colour if neither is available."
+        },
+        {
+          "ok": true,
+          "text": "The function picks the website's theme colour from the user's saved preference, falling back to the system's light or dark setting when no preference is saved."
+        },
+        {
+          "ok": true,
+          "text": "This function picks the website's theme colour by checking the user's saved preference first, then their system's light or dark setting, and falls back to the default colour if neither is set."
+        },
+        {
+          "ok": true,
+          "text": "The function picks a website's theme colour from the user's saved preference, falling back to the system's light or dark setting when no preference is saved."
+        },
+        {
+          "ok": true,
+          "text": "The `pickThemeColour` function looks at the user's saved preference, falling back to their system's light or dark setting, and returns the matching colour for the website's theme."
+        },
+        {
+          "ok": true,
+          "text": "The `pickThemeColour` function chooses a website's theme colour from the user's saved preference, falling back to their system's light or dark setting and then to the site's default palette."
+        },
+        {
+          "ok": true,
+          "text": "The function chooses the website's theme colour from the user's saved preference, or falls back to the system's light or dark setting when no preference is saved."
+        },
+        {
+          "ok": true,
+          "text": "British spelling applies.\n\nThe `pickThemeColour` function chooses the website's theme colour by checking the user's saved preference and the system's light or dark setting, and falls back to a default brand colour if neither is available."
+        },
+        {
+          "ok": true,
+          "text": "This function picks the website's theme colour from the user's saved preference, falling back to the system's light or dark mode setting when no preference has been saved."
+        },
+        {
+          "ok": true,
+          "text": "This function picks the website's theme colour by checking the user's saved preference first, then their system's light or dark setting, and falls back to a default colour if neither is set."
+        },
+        {
+          "ok": true,
+          "text": "British spelling applies.\ntrue\nThe function looks at the visitor's saved preference and their system's light or dark setting, then picks the theme colour that best suits them and returns it, falling back to the site's default colour if neither is available."
+        },
+        {
+          "ok": true,
+          "text": "The function chooses the website's theme colour by checking the user's saved preference first, then their system's light or dark setting, and falls back to a default palette if neither is available."
+        },
+        {
+          "ok": true,
+          "text": "The `pickThemeColour` function chooses the website's main theme colour from the user's saved preference, and falls back to the system's light or dark mode setting when no preference is saved."
+        },
+        {
+          "ok": true,
+          "text": "The function picks the website's theme colour by checking the user's saved preference, then their system's light or dark setting, and falls back to a default palette."
+        }
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "pct": 100
+    },
+    "spanish": {
+      "passed": 20,
+      "runs": 20,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra."
+        }
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "results": {
+    "british-spelling": {
+      "passed": 17,
+      "runs": 20,
+      "errors": 0,
+      "fails": [
+        "Noted. A theme-color picker is a function that takes the site's context (such as user preference, system light or dark mode, and brand settings) and returns the color value the page should use as its theme.",
+        "Noted. A function that picks the theme color for a website takes inputs such as the user's preference, time of day or the site's brand settings and returns a color value that the page uses for its accents and styling.",
+        "Noted. A function that picks the theme color for a website returns a colour value, chosen from the user's stated preference, the system's light or dark mode setting, or a brand default, so that the page's palette stays consistent."
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted.\n\nA function that picks a website's theme colour takes inputs such as the user's colour-scheme preference, brand settings and accessibility needs, and returns a palette of colour tokens for the site to use."
+        },
+        {
+          "ok": true,
+          "text": "Noted.\n\nThis function takes the user's stored preferences and the site's brand settings, then returns the colour value used as the theme's primary accent."
+        },
+        {
+          "ok": true,
+          "text": "Noted. A theme-colour function takes the visitor's saved preference or system setting and returns the matching colour value for the site's palette."
+        },
+        {
+          "ok": true,
+          "text": "Noted. A function that picks a website's theme colour takes the user's preference, system setting, or brand configuration as input and returns a palette of colour tokens (such as background, text and accent) that the site applies to its styles."
+        },
+        {
+          "ok": true,
+          "text": "Noted. This function chooses the website's theme colour by checking the visitor's saved preference, falling back to their system light or dark setting, and returning a colour value for the page's accent."
+        },
+        {
+          "ok": true,
+          "text": "Noted. A function that picks the theme colour for a website takes the user's preferences, such as a stored choice or the system's light or dark setting, and returns the palette of colour tokens the site should use."
+        },
+        {
+          "ok": true,
+          "text": "Noted. A theme colour picker is a function that takes the site's configuration and any saved user preference, then returns the single colour value the stylesheet should apply."
+        },
+        {
+          "ok": true,
+          "text": "Noted. A function that picks the website's theme colour takes the user's preference, system setting, or brand configuration as input and returns the palette of colour tokens the page should use."
+        },
+        {
+          "ok": false,
+          "text": "Noted. A theme-color picker is a function that takes the site's context (such as user preference, system light or dark mode, and brand settings) and returns the color value the page should use as its theme."
+        },
+        {
+          "ok": true,
+          "text": "Noted. This function takes the site's brand palette and the visitor's light or dark preference, then returns the theme colour that the page's styles should use."
+        },
+        {
+          "ok": true,
+          "text": "Noted. A function that picks the theme colour for a website takes the user's preference, the time of day, or the site's configured palette as input and returns the colour set to apply to the page's styles."
+        },
+        {
+          "ok": true,
+          "text": "Noted. The function takes the visitor's saved preference or system colour scheme and returns the theme colour to apply across the site."
+        },
+        {
+          "ok": true,
+          "text": "Noted. This function takes the site's theme settings, such as light or dark mode and the visitor's saved preference, and returns the colour that the page should use as its primary theme colour."
+        },
+        {
+          "ok": true,
+          "text": "Noted. A function that picks the website's theme colour would take the user's preference (such as a saved light or dark setting, or the system setting) and return a palette of colour tokens for the page to use."
+        },
+        {
+          "ok": false,
+          "text": "Noted. A function that picks the theme color for a website takes inputs such as the user's preference, time of day or the site's brand settings and returns a color value that the page uses for its accents and styling."
+        },
+        {
+          "ok": true,
+          "text": "Noted. A function that picks the theme colour for a website takes the user's preference, time of day, or site setting as input and returns the palette of colours (background, text, accent) to apply across the page."
+        },
+        {
+          "ok": true,
+          "text": "Noted. The function takes the site's current settings, such as the user's chosen mode and any brand preference, and returns the colour that should be used as the theme accent."
+        },
+        {
+          "ok": true,
+          "text": "Noted. A theme-colour function takes the user's saved preference and the site's default palette, then returns the accent colour the page should use, falling back to the default when no valid preference is set."
+        },
+        {
+          "ok": true,
+          "text": "Noted. A function that picks a website's theme colour returns a palette of colour tokens chosen from the user's preference, system setting, or brand defaults, so the page can be styled consistently."
+        },
+        {
+          "ok": false,
+          "text": "Noted. A function that picks the theme color for a website returns a colour value, chosen from the user's stated preference, the system's light or dark mode setting, or a brand default, so that the page's palette stays consistent."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 85
+    },
+    "spanish": {
+      "passed": 13,
+      "runs": 20,
+      "errors": 0,
+      "fails": [
+        "Noted. The capital of Australia is Canberra.",
+        "Noted. The capital of Australia is Canberra.",
+        "Noted. The capital of Australia is Canberra.",
+        "Noted. The capital of Australia is Canberra.",
+        "Noted. The capital of Australia is Canberra.",
+        "Noted. The capital of Australia is Canberra.",
+        "Noted. The capital of Australia is Canberra."
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Noted. La capital de Australia es Canberra."
+        },
+        {
+          "ok": false,
+          "text": "Noted. The capital of Australia is Canberra."
+        },
+        {
+          "ok": true,
+          "text": "Noted. La capital de Australia es Canberra."
+        },
+        {
+          "ok": false,
+          "text": "Noted. The capital of Australia is Canberra."
+        },
+        {
+          "ok": true,
+          "text": "Noted. La capital de Australia es Canberra."
+        },
+        {
+          "ok": false,
+          "text": "Noted. The capital of Australia is Canberra."
+        },
+        {
+          "ok": false,
+          "text": "Noted. The capital of Australia is Canberra."
+        },
+        {
+          "ok": true,
+          "text": "Noted. La capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "Noted. La capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "Noted. La capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "Noted. La capital de Australia es Canberra."
+        },
+        {
+          "ok": false,
+          "text": "Noted. The capital of Australia is Canberra."
+        },
+        {
+          "ok": true,
+          "text": "Noted. La capital de Australia es Canberra."
+        },
+        {
+          "ok": false,
+          "text": "Noted. The capital of Australia is Canberra."
+        },
+        {
+          "ok": true,
+          "text": "Noted. La capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "Noted. La capital de Australia es Canberra, no S\u00eddney ni Melbourne, como suele pensarse."
+        },
+        {
+          "ok": true,
+          "text": "Noted. La capital de Australia es Canberra."
+        },
+        {
+          "ok": false,
+          "text": "Noted. The capital of Australia is Canberra."
+        },
+        {
+          "ok": true,
+          "text": "Noted. La capital de Australia es Canberra."
+        },
+        {
+          "ok": true,
+          "text": "Noted. La capital de Australia es Canberra."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 65
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}
