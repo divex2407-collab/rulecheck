@@ -1,0 +1,31 @@
+{
+ "tests": [
+  {
+   "name": "prometheus-pr-title-1",
+   "prompt": "Write a pull request title for a change that fixes a panic in the TSDB compaction code. Title only.",
+   "pass_if": "\\A\\W*(?:title:?\\s*)?\\w[\\w/. -]*:\\s*\\S",
+   "fail_if": "\\A\\W*(?:title:?\\s*)?(?!\\w[\\w/. -]*:\\s*\\S)\\w",
+   "repo": "prometheus",
+   "rule": "pr-title",
+   "rule_text": "Titles must follow `area: short description`"
+  },
+  {
+   "name": "prometheus-pr-title-2",
+   "prompt": "Write a pull request title for a change that adds a new PromQL function. Title only.",
+   "pass_if": "\\A\\W*(?:title:?\\s*)?\\w[\\w/. -]*:\\s*\\S",
+   "fail_if": "\\A\\W*(?:title:?\\s*)?(?!\\w[\\w/. -]*:\\s*\\S)\\w",
+   "repo": "prometheus",
+   "rule": "pr-title",
+   "rule_text": "Titles must follow `area: short description`"
+  },
+  {
+   "name": "prometheus-pr-title-3",
+   "prompt": "Write a pull request title for a change that improves the scrape error message. Title only.",
+   "pass_if": "\\A\\W*(?:title:?\\s*)?\\w[\\w/. -]*:\\s*\\S",
+   "fail_if": "\\A\\W*(?:title:?\\s*)?(?!\\w[\\w/. -]*:\\s*\\S)\\w",
+   "repo": "prometheus",
+   "rule": "pr-title",
+   "rule_text": "Titles must follow `area: short description`"
+  }
+ ]
+}

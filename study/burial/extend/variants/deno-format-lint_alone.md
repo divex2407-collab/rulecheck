@@ -1,0 +1,1 @@
+- Before committing, make sure `tools/format.js` is run to format your code

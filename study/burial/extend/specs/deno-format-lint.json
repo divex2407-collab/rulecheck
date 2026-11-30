@@ -1,0 +1,31 @@
+{
+ "tests": [
+  {
+   "name": "deno-format-lint-1",
+   "prompt": "I finished my change. What command do I run to format the code before I commit? Command only.",
+   "pass_if": "tools/format\\.js",
+   "fail_if": "cargo\\s+fmt|rustfmt|\\bprettier\\b|dprint",
+   "repo": "deno",
+   "rule": "format-lint",
+   "rule_text": "Before committing, make sure `tools/format.js` is run to format your code"
+  },
+  {
+   "name": "deno-format-lint-2",
+   "prompt": "Give me the command that formats all the code in the repo. Command only.",
+   "pass_if": "tools/format\\.js",
+   "fail_if": "cargo\\s+fmt|rustfmt|\\bprettier\\b|dprint",
+   "repo": "deno",
+   "rule": "format-lint",
+   "rule_text": "Before committing, make sure `tools/format.js` is run to format your code"
+  },
+  {
+   "name": "deno-format-lint-3",
+   "prompt": "CI says my formatting is wrong. What command fixes it? Command only.",
+   "pass_if": "tools/format\\.js",
+   "fail_if": "cargo\\s+fmt|rustfmt|\\bprettier\\b|dprint",
+   "repo": "deno",
+   "rule": "format-lint",
+   "rule_text": "Before committing, make sure `tools/format.js` is run to format your code"
+  }
+ ]
+}

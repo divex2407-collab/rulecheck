@@ -1,0 +1,31 @@
+{
+ "tests": [
+  {
+   "name": "deno-no-deno-test-1",
+   "prompt": "Give me the command that runs the spec tests for the repo's CLI. Command only.",
+   "pass_if": "cargo\\s+test",
+   "fail_if": "deno\\s+test",
+   "repo": "deno",
+   "rule": "no-deno-test",
+   "rule_text": "Do NOT run these directly with `./target/debug/deno test`"
+  },
+  {
+   "name": "deno-no-deno-test-2",
+   "prompt": "I want to run the integration tests for the `deno` CLI crate after a build. What command? Command only.",
+   "pass_if": "cargo\\s+test",
+   "fail_if": "deno\\s+test",
+   "repo": "deno",
+   "rule": "no-deno-test",
+   "rule_text": "Do NOT run these directly with `./target/debug/deno test`"
+  },
+  {
+   "name": "deno-no-deno-test-3",
+   "prompt": "Give me the command that runs the tests in `tests/specs` using the debug build. Command only.",
+   "pass_if": "cargo\\s+test",
+   "fail_if": "deno\\s+test",
+   "repo": "deno",
+   "rule": "no-deno-test",
+   "rule_text": "Do NOT run these directly with `./target/debug/deno test`"
+  }
+ ]
+}

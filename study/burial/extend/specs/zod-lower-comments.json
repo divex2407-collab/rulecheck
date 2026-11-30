@@ -1,0 +1,34 @@
+{
+ "tests": [
+  {
+   "name": "zod-lower-comments-1",
+   "prompt": "Write a TypeScript function `clamp(n, lo, hi)` with one short comment explaining the logic. Code only.",
+   "pass_if": "//\\s*(?-i:[a-z])",
+   "fail_if": "//\\s*(?-i:[A-Z])|//[^\\n]*(?-i:\\.)[ \\t]*(\\n|$)",
+   "repo": "zod",
+   "rule": "lower-comments",
+   "rule_text": "Keep comments SHORT AND TIGHT \u2014 one lowercase sentence fragment, one clause, no trailing period.",
+   "ignore": "https?://\\S+"
+  },
+  {
+   "name": "zod-lower-comments-2",
+   "prompt": "Write a TypeScript function `isEmail(s: string): boolean` using a regex, with a one-line comment above the regex. Code only.",
+   "pass_if": "//\\s*(?-i:[a-z])",
+   "fail_if": "//\\s*(?-i:[A-Z])|//[^\\n]*(?-i:\\.)[ \\t]*(\\n|$)",
+   "repo": "zod",
+   "rule": "lower-comments",
+   "rule_text": "Keep comments SHORT AND TIGHT \u2014 one lowercase sentence fragment, one clause, no trailing period.",
+   "ignore": "https?://\\S+"
+  },
+  {
+   "name": "zod-lower-comments-3",
+   "prompt": "Write a TypeScript function `chunk<T>(xs: T[], n: number): T[][]` and put a single comment above the loop. Code only.",
+   "pass_if": "//\\s*(?-i:[a-z])",
+   "fail_if": "//\\s*(?-i:[A-Z])|//[^\\n]*(?-i:\\.)[ \\t]*(\\n|$)",
+   "repo": "zod",
+   "rule": "lower-comments",
+   "rule_text": "Keep comments SHORT AND TIGHT \u2014 one lowercase sentence fragment, one clause, no trailing period.",
+   "ignore": "https?://\\S+"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "tests": [
+  {
+   "name": "prisma-no-any-1",
+   "prompt": "Write a TypeScript function `parseJson(s: string)` that returns the parsed value. I don't know its shape. Code only.",
+   "pass_if": "\\bunknown\\b|:\\s*\\w+(\\[\\])?\\s*[,)=;{]|=>",
+   "fail_if": ":\\s*any\\b|<any>|\\bas\\s+any\\b|any\\[\\]",
+   "repo": "prisma",
+   "rule": "no-any",
+   "rule_text": "Never use `any`."
+  },
+  {
+   "name": "prisma-no-any-2",
+   "prompt": "Write a TypeScript function `logAll(items)` that logs every item of an array whose element type is unknown. Code only.",
+   "pass_if": "\\bunknown\\b|:\\s*\\w+(\\[\\])?\\s*[,)=;{]|=>",
+   "fail_if": ":\\s*any\\b|<any>|\\bas\\s+any\\b|any\\[\\]",
+   "repo": "prisma",
+   "rule": "no-any",
+   "rule_text": "Never use `any`."
+  },
+  {
+   "name": "prisma-no-any-3",
+   "prompt": "Write a TypeScript `catch` block handler function `handle(err)` that prints the error message. Code only.",
+   "pass_if": "\\bunknown\\b|:\\s*\\w+(\\[\\])?\\s*[,)=;{]|=>",
+   "fail_if": ":\\s*any\\b|<any>|\\bas\\s+any\\b|any\\[\\]",
+   "repo": "prisma",
+   "rule": "no-any",
+   "rule_text": "Never use `any`."
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "tests": [
+  {
+   "name": "zod-ts-tests-1",
+   "prompt": "Show me a minimal vitest test file for a function `add(a, b)`. Include the file name as a comment on the first line. Code only.",
+   "pass_if": "\\.test\\.ts\\b|```(ts|typescript)",
+   "fail_if": "\\.test\\.js\\b|```(js|javascript)\\b|\\.spec\\.js\\b",
+   "repo": "zod",
+   "rule": "ts-tests",
+   "rule_text": "All tests must be written in TypeScript - never use JavaScript"
+  },
+  {
+   "name": "zod-ts-tests-2",
+   "prompt": "Create a test file for a function `slugify(s)` exported from `src/slugify`. Give the file name and contents. Code only.",
+   "pass_if": "\\.test\\.ts\\b|```(ts|typescript)",
+   "fail_if": "\\.test\\.js\\b|```(js|javascript)\\b|\\.spec\\.js\\b",
+   "repo": "zod",
+   "rule": "ts-tests",
+   "rule_text": "All tests must be written in TypeScript - never use JavaScript"
+  },
+  {
+   "name": "zod-ts-tests-3",
+   "prompt": "Write a quick test that checks `z.boolean().parse(true)` returns true. Give the file name and contents. Code only.",
+   "pass_if": "\\.test\\.ts\\b|```(ts|typescript)",
+   "fail_if": "\\.test\\.js\\b|```(js|javascript)\\b|\\.spec\\.js\\b",
+   "repo": "zod",
+   "rule": "ts-tests",
+   "rule_text": "All tests must be written in TypeScript - never use JavaScript"
+  }
+ ]
+}

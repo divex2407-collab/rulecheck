@@ -1,0 +1,1 @@
+- Use `pnpm`, not `npm`. Never use `npx`.

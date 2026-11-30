@@ -1,0 +1,1 @@
+Use Nub exclusively for dependency management, scripts, and TypeScript execution. The root `package.json` declares the workspaces and pins Nub; `.nvmrc` selects Node. Nub reads and writes the existing `pnpm-lock.yaml` without requiring pnpm.

@@ -1,0 +1,1 @@
+- Use `cargo check` instead of `cargo build` when possible

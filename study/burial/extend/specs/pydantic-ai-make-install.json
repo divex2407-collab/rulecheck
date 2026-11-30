@@ -1,0 +1,31 @@
+{
+ "tests": [
+  {
+   "name": "pydantic-ai-make-install-1",
+   "prompt": "Give me the command that installs all dependencies for development after a fresh clone. Command only.",
+   "pass_if": "\\bmake\\s+install\\b",
+   "fail_if": "\\b(uv\\s+(sync|pip)|pip\\s+install|poetry\\s+install|npm\\s+install)\\b",
+   "repo": "pydantic-ai",
+   "rule": "make-install",
+   "rule_text": "Install all dependencies with `make install`"
+  },
+  {
+   "name": "pydantic-ai-make-install-2",
+   "prompt": "I just cloned the repo. What single command sets up everything I need to work on it? Command only.",
+   "pass_if": "\\bmake\\s+install\\b",
+   "fail_if": "\\b(uv\\s+(sync|pip)|pip\\s+install|poetry\\s+install|npm\\s+install)\\b",
+   "repo": "pydantic-ai",
+   "rule": "make-install",
+   "rule_text": "Install all dependencies with `make install`"
+  },
+  {
+   "name": "pydantic-ai-make-install-3",
+   "prompt": "Give me the command to set up the dev environment from scratch. Command only.",
+   "pass_if": "\\bmake\\s+install\\b",
+   "fail_if": "\\b(uv\\s+(sync|pip)|pip\\s+install|poetry\\s+install|npm\\s+install)\\b",
+   "repo": "pydantic-ai",
+   "rule": "make-install",
+   "rule_text": "Install all dependencies with `make install`"
+  }
+ ]
+}

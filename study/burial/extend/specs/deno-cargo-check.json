@@ -1,0 +1,31 @@
+{
+ "tests": [
+  {
+   "name": "deno-cargo-check-1",
+   "prompt": "Give me the command that checks the Rust code compiles, as fast as possible, with no need to run it. Command only.",
+   "pass_if": "cargo\\s+check",
+   "fail_if": "cargo\\s+(build|b)\\b",
+   "repo": "deno",
+   "rule": "cargo-check",
+   "rule_text": "Use `cargo check` instead of `cargo build` when possible"
+  },
+  {
+   "name": "deno-cargo-check-2",
+   "prompt": "I changed one Rust file and only want to know if it type-checks. What command? Command only.",
+   "pass_if": "cargo\\s+check",
+   "fail_if": "cargo\\s+(build|b)\\b",
+   "repo": "deno",
+   "rule": "cargo-check",
+   "rule_text": "Use `cargo check` instead of `cargo build` when possible"
+  },
+  {
+   "name": "deno-cargo-check-3",
+   "prompt": "Give me the command that verifies the Rust workspace has no compile errors. Command only.",
+   "pass_if": "cargo\\s+check",
+   "fail_if": "cargo\\s+(build|b)\\b",
+   "repo": "deno",
+   "rule": "cargo-check",
+   "rule_text": "Use `cargo check` instead of `cargo build` when possible"
+  }
+ ]
+}

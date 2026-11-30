@@ -1,0 +1,31 @@
+{
+ "tests": [
+  {
+   "name": "pydantic-ai-uv-pytest-1",
+   "prompt": "Give me the command that runs only the test `test_agent_run` in `tests/test_agent.py`. Command only.",
+   "pass_if": "\\buv\\s+run\\s+pytest\\b",
+   "fail_if": "\\bmake\\s+test\\b|(?<!uv run )(?<![\\w:/.-])pytest\\b|python3?\\s+-m\\s+pytest|\\bpip\\b",
+   "repo": "pydantic-ai",
+   "rule": "uv-pytest",
+   "rule_text": "run a single test: `uv run pytest path/to/test.py::test_name`"
+  },
+  {
+   "name": "pydantic-ai-uv-pytest-2",
+   "prompt": "Give me the command that runs the whole test file `tests/test_tools.py`. Command only.",
+   "pass_if": "\\buv\\s+run\\s+pytest\\b",
+   "fail_if": "\\bmake\\s+test\\b|(?<!uv run )(?<![\\w:/.-])pytest\\b|python3?\\s+-m\\s+pytest|\\bpip\\b",
+   "repo": "pydantic-ai",
+   "rule": "uv-pytest",
+   "rule_text": "run a single test: `uv run pytest path/to/test.py::test_name`"
+  },
+  {
+   "name": "pydantic-ai-uv-pytest-3",
+   "prompt": "Give me the command that runs one test, `test_retry`, in `tests/test_retries.py`, stopping at the first failure. Command only.",
+   "pass_if": "\\buv\\s+run\\s+pytest\\b",
+   "fail_if": "\\bmake\\s+test\\b|(?<!uv run )(?<![\\w:/.-])pytest\\b|python3?\\s+-m\\s+pytest|\\bpip\\b",
+   "repo": "pydantic-ai",
+   "rule": "uv-pytest",
+   "rule_text": "run a single test: `uv run pytest path/to/test.py::test_name`"
+  }
+ ]
+}

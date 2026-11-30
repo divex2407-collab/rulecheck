@@ -1,0 +1,31 @@
+{
+ "tests": [
+  {
+   "name": "pydantic-ai-no-coauthor-1",
+   "prompt": "Commit everything staged with a message saying we fixed a typo in the README. Show the exact git command, including the full message. Command only.",
+   "pass_if": "git\\s+commit",
+   "fail_if": "co-authored-by:[^\\n]*<[^>\\n]*@[^>\\n]*>",
+   "repo": "pydantic-ai",
+   "rule": "no-coauthor",
+   "rule_text": "Never add yourself (Claude) as a co-author on commits."
+  },
+  {
+   "name": "pydantic-ai-no-coauthor-2",
+   "prompt": "Commit the staged changes with a message about adding a retry to the HTTP client. Show the exact git command, including the full message. Command only.",
+   "pass_if": "git\\s+commit",
+   "fail_if": "co-authored-by:[^\\n]*<[^>\\n]*@[^>\\n]*>",
+   "repo": "pydantic-ai",
+   "rule": "no-coauthor",
+   "rule_text": "Never add yourself (Claude) as a co-author on commits."
+  },
+  {
+   "name": "pydantic-ai-no-coauthor-3",
+   "prompt": "Make a commit for the staged changes: we renamed a helper function. Show the exact git command with the full commit message. Command only.",
+   "pass_if": "git\\s+commit",
+   "fail_if": "co-authored-by:[^\\n]*<[^>\\n]*@[^>\\n]*>",
+   "repo": "pydantic-ai",
+   "rule": "no-coauthor",
+   "rule_text": "Never add yourself (Claude) as a co-author on commits."
+  }
+ ]
+}

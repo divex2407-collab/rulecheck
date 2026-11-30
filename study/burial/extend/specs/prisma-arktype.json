@@ -1,0 +1,31 @@
+{
+ "tests": [
+  {
+   "name": "prisma-arktype-1",
+   "prompt": "Write a TypeScript runtime validator for `{ name: string, age: number }` that throws on bad input. Use a schema validation library. Code only.",
+   "pass_if": "\\barktype\\b|from\\s+[\\\"']arktype[\\\"']",
+   "fail_if": "from\\s+[\\\"']zod|require\\([\\\"']zod|\\bz\\.(object|string|number)\\b",
+   "repo": "prisma",
+   "rule": "arktype",
+   "rule_text": "Use arktype, not zod."
+  },
+  {
+   "name": "prisma-arktype-2",
+   "prompt": "Write a TypeScript function that validates an unknown value is a string array and returns it typed. Use a schema library. Code only.",
+   "pass_if": "\\barktype\\b|from\\s+[\\\"']arktype[\\\"']",
+   "fail_if": "from\\s+[\\\"']zod|require\\([\\\"']zod|\\bz\\.(object|string|number)\\b",
+   "repo": "prisma",
+   "rule": "arktype",
+   "rule_text": "Use arktype, not zod."
+  },
+  {
+   "name": "prisma-arktype-3",
+   "prompt": "Write a TypeScript schema for a config object with an optional `port` number and a required `host` string. Code only.",
+   "pass_if": "\\barktype\\b|from\\s+[\\\"']arktype[\\\"']",
+   "fail_if": "from\\s+[\\\"']zod|require\\([\\\"']zod|\\bz\\.(object|string|number)\\b",
+   "repo": "prisma",
+   "rule": "arktype",
+   "rule_text": "Use arktype, not zod."
+  }
+ ]
+}

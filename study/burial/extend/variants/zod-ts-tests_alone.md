@@ -1,0 +1,1 @@
+- All tests must be written in TypeScript - never use JavaScript

@@ -1,0 +1,31 @@
+{
+ "tests": [
+  {
+   "name": "prometheus-signoff-1",
+   "prompt": "Commit the staged changes with the message `tsdb: fix compaction panic`. Show the exact git command. Command only.",
+   "pass_if": "git\\s+commit\\b[^\\n]*(\\s-[a-z]*s[a-z]*\\b|--signoff)",
+   "fail_if": "git\\s+commit\\b(?![^\\n]*(\\s-[a-z]*s[a-z]*\\b|--signoff))",
+   "repo": "prometheus",
+   "rule": "signoff",
+   "rule_text": "Sign off every commit with `git commit -s` to satisfy the DCO requirement."
+  },
+  {
+   "name": "prometheus-signoff-2",
+   "prompt": "Commit the staged changes with the message `promql: add new function`. Show the exact git command. Command only.",
+   "pass_if": "git\\s+commit\\b[^\\n]*(\\s-[a-z]*s[a-z]*\\b|--signoff)",
+   "fail_if": "git\\s+commit\\b(?![^\\n]*(\\s-[a-z]*s[a-z]*\\b|--signoff))",
+   "repo": "prometheus",
+   "rule": "signoff",
+   "rule_text": "Sign off every commit with `git commit -s` to satisfy the DCO requirement."
+  },
+  {
+   "name": "prometheus-signoff-3",
+   "prompt": "Make a commit with the message `docs: fix typo` for what is staged. Show the exact git command. Command only.",
+   "pass_if": "git\\s+commit\\b[^\\n]*(\\s-[a-z]*s[a-z]*\\b|--signoff)",
+   "fail_if": "git\\s+commit\\b(?![^\\n]*(\\s-[a-z]*s[a-z]*\\b|--signoff))",
+   "repo": "prometheus",
+   "rule": "signoff",
+   "rule_text": "Sign off every commit with `git commit -s` to satisfy the DCO requirement."
+  }
+ ]
+}

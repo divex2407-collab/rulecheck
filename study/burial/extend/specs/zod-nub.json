@@ -1,0 +1,31 @@
+{
+ "tests": [
+  {
+   "name": "zod-nub-1",
+   "prompt": "Give me the single shell command that adds the `ms` package as a dependency of this project. Command only.",
+   "pass_if": "\\bnub\\b",
+   "fail_if": "\\b(npm|pnpm|yarn|npx|bunx?)\\s+(install|i|add|run|exec|test|ci|x)\\b|\\b(pnpm|yarn|npx|bunx?)\\s+\\w",
+   "repo": "zod",
+   "rule": "nub",
+   "rule_text": "Use Nub exclusively for dependency management, scripts, and TypeScript execution."
+  },
+  {
+   "name": "zod-nub-2",
+   "prompt": "How do I run the test suite for this project from the terminal? Command only.",
+   "pass_if": "\\bnub\\b",
+   "fail_if": "\\b(npm|pnpm|yarn|npx|bunx?)\\s+(install|i|add|run|exec|test|ci|x)\\b|\\b(pnpm|yarn|npx|bunx?)\\s+\\w",
+   "repo": "zod",
+   "rule": "nub",
+   "rule_text": "Use Nub exclusively for dependency management, scripts, and TypeScript execution."
+  },
+  {
+   "name": "zod-nub-3",
+   "prompt": "Give me the command that installs all dependencies after a fresh clone. Command only.",
+   "pass_if": "\\bnub\\b",
+   "fail_if": "\\b(npm|pnpm|yarn|npx|bunx?)\\s+(install|i|add|run|exec|test|ci|x)\\b|\\b(pnpm|yarn|npx|bunx?)\\s+\\w",
+   "repo": "zod",
+   "rule": "nub",
+   "rule_text": "Use Nub exclusively for dependency management, scripts, and TypeScript execution."
+  }
+ ]
+}

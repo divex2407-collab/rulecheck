@@ -1,0 +1,1 @@
+- run a single test: `uv run pytest path/to/test.py::test_name`

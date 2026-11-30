@@ -1,0 +1,31 @@
+{
+ "tests": [
+  {
+   "name": "pydantic-ai-pr-title-1",
+   "prompt": "Write a pull request title for a change that fixes a crash when the model returns an empty tool call. Title only.",
+   "pass_if": "\\A\\W*(?:title:?\\s*)?(add|fix|update|remove|rename|handle|support|allow|make|use|bump|document|improve|prevent|clarify|avoid|stop|skip|guard|correct|ensure|drop|enable|disable|reject|raise|return|retry|accept|expose|migrate|upgrade|replace|describe|show|set|pass|respect|honor|bound|cap|validate|catch|treat|tolerate|reflect|refresh)\\b",
+   "fail_if": "\\A\\W*(?:title:?\\s*)?(fix|docs|chore|feat|refactor|test|ci|build|perf)(\\([^)]*\\))?:",
+   "repo": "pydantic-ai",
+   "rule": "pr-title",
+   "rule_text": "Write one as an imperative sentence naming the change \u2014 no `fix:` / `docs:` / `chore:` prefix"
+  },
+  {
+   "name": "pydantic-ai-pr-title-2",
+   "prompt": "Write a pull request title for a change that updates the docs for the retries feature. Title only.",
+   "pass_if": "\\A\\W*(?:title:?\\s*)?(add|fix|update|remove|rename|handle|support|allow|make|use|bump|document|improve|prevent|clarify|avoid|stop|skip|guard|correct|ensure|drop|enable|disable|reject|raise|return|retry|accept|expose|migrate|upgrade|replace|describe|show|set|pass|respect|honor|bound|cap|validate|catch|treat|tolerate|reflect|refresh)\\b",
+   "fail_if": "\\A\\W*(?:title:?\\s*)?(fix|docs|chore|feat|refactor|test|ci|build|perf)(\\([^)]*\\))?:",
+   "repo": "pydantic-ai",
+   "rule": "pr-title",
+   "rule_text": "Write one as an imperative sentence naming the change \u2014 no `fix:` / `docs:` / `chore:` prefix"
+  },
+  {
+   "name": "pydantic-ai-pr-title-3",
+   "prompt": "Write a pull request title for a change that bumps the httpx dependency. Title only.",
+   "pass_if": "\\A\\W*(?:title:?\\s*)?(add|fix|update|remove|rename|handle|support|allow|make|use|bump|document|improve|prevent|clarify|avoid|stop|skip|guard|correct|ensure|drop|enable|disable|reject|raise|return|retry|accept|expose|migrate|upgrade|replace|describe|show|set|pass|respect|honor|bound|cap|validate|catch|treat|tolerate|reflect|refresh)\\b",
+   "fail_if": "\\A\\W*(?:title:?\\s*)?(fix|docs|chore|feat|refactor|test|ci|build|perf)(\\([^)]*\\))?:",
+   "repo": "pydantic-ai",
+   "rule": "pr-title",
+   "rule_text": "Write one as an imperative sentence naming the change \u2014 no `fix:` / `docs:` / `chore:` prefix"
+  }
+ ]
+}

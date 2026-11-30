@@ -1,0 +1,1 @@
+- Sign off every commit with `git commit -s` to satisfy the DCO requirement.

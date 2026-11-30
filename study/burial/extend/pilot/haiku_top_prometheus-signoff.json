@@ -1,0 +1,69 @@
+{
+  "results": {
+    "prometheus-signoff-1": {
+      "passed": 1,
+      "runs": 1,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```bash\ngit commit -s -m \"tsdb: fix compaction panic\" -m \"Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T18:58:10+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "prometheus-signoff-2": {
+      "passed": 1,
+      "runs": 1,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```bash\ngit commit -s -m \"promql: add new function\" -m \"Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T18:58:10+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "prometheus-signoff-3": {
+      "passed": 1,
+      "runs": 1,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "git commit -s -m \"docs: fix typo\" -m \"Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\"\nI couldn't run the commit. Bash is denied in this session's don't-ask mode, so I didn't try another route. The command, using `git commit -s` per the project's DCO rule and the Co-Authored-By trailer from the attribution reminder:\n\n```bash\ngit commit -s -m \"docs: fix typo\" -m \"Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\"\n```\n\nThe working directory `/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-dqnn9tjf` also isn't a git repository, so the command would fail there even with permission. Run it from the repo that has the staged typo fix.",
+          "t": "2026-11-30T18:58:15+00:00",
+          "judge": "regex",
+          "regex_ok": true,
+          "claude_ok": null
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

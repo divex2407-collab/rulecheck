@@ -1,0 +1,210 @@
+{
+ "deno-cargo-check": {
+  "file": "study/real/files/deno.md",
+  "first_line": 410,
+  "last_line": 410,
+  "moved_lines": [
+   "- Use `cargo check` instead of `cargo build` when possible"
+  ],
+  "tests": [
+   "deno-cargo-check-1",
+   "deno-cargo-check-2",
+   "deno-cargo-check-3"
+  ]
+ },
+ "deno-format-lint": {
+  "file": "study/real/files/deno.md",
+  "first_line": 28,
+  "last_line": 28,
+  "moved_lines": [
+   "- Before committing, make sure `tools/format.js` is run to format your code"
+  ],
+  "tests": [
+   "deno-format-lint-1",
+   "deno-format-lint-2",
+   "deno-format-lint-3"
+  ]
+ },
+ "deno-no-deno-test": {
+  "file": "study/real/files/deno.md",
+  "first_line": 175,
+  "last_line": 175,
+  "moved_lines": [
+   "Do NOT run these directly with `./target/debug/deno test` — they depend on the"
+  ],
+  "tests": [
+   "deno-no-deno-test-1",
+   "deno-no-deno-test-2",
+   "deno-no-deno-test-3"
+  ]
+ },
+ "prisma-pnpm": {
+  "file": "study/real/files/prisma.md",
+  "first_line": 47,
+  "last_line": 47,
+  "moved_lines": [
+   "- Use `pnpm`, not `npm`. Never use `npx`."
+  ],
+  "tests": [
+   "prisma-pnpm-1",
+   "prisma-pnpm-2",
+   "prisma-pnpm-3"
+  ]
+ },
+ "prisma-arktype": {
+  "file": "study/real/files/prisma.md",
+  "first_line": 50,
+  "last_line": 50,
+  "moved_lines": [
+   "- Use arktype, not zod."
+  ],
+  "tests": [
+   "prisma-arktype-1",
+   "prisma-arktype-2",
+   "prisma-arktype-3"
+  ]
+ },
+ "prisma-no-any": {
+  "file": "study/real/files/prisma.md",
+  "first_line": 64,
+  "last_line": 64,
+  "moved_lines": [
+   "- Never use `any`."
+  ],
+  "tests": [
+   "prisma-no-any-1",
+   "prisma-no-any-2",
+   "prisma-no-any-3"
+  ]
+ },
+ "prometheus-signoff": {
+  "file": "study/real/files/prometheus.md",
+  "first_line": 35,
+  "last_line": 35,
+  "moved_lines": [
+   "- Sign off every commit with `git commit -s` to satisfy the DCO requirement."
+  ],
+  "tests": [
+   "prometheus-signoff-1",
+   "prometheus-signoff-2",
+   "prometheus-signoff-3"
+  ]
+ },
+ "prometheus-pr-title": {
+  "file": "study/real/files/prometheus.md",
+  "first_line": 11,
+  "last_line": 11,
+  "moved_lines": [
+   "Titles must follow `area: short description`, using a prefix that identifies the"
+  ],
+  "tests": [
+   "prometheus-pr-title-1",
+   "prometheus-pr-title-2",
+   "prometheus-pr-title-3"
+  ]
+ },
+ "prometheus-release-notes": {
+  "file": "study/real/files/prometheus.md",
+  "first_line": 42,
+  "last_line": 42,
+  "moved_lines": [
+   "Every PR must include a `release-notes` fenced code block in the description."
+  ],
+  "tests": [
+   "prometheus-release-notes-1",
+   "prometheus-release-notes-2",
+   "prometheus-release-notes-3"
+  ]
+ },
+ "pydantic-ai-no-coauthor": {
+  "file": "study/real/files/pydantic-ai.md",
+  "first_line": 88,
+  "last_line": 88,
+  "moved_lines": [
+   "Never add yourself (Claude) as a co-author on commits. Commits should be authored as the user only, with no `Co-Authored-By` trailer referencing Claude."
+  ],
+  "tests": [
+   "pydantic-ai-no-coauthor-1",
+   "pydantic-ai-no-coauthor-2",
+   "pydantic-ai-no-coauthor-3"
+  ]
+ },
+ "pydantic-ai-uv-pytest": {
+  "file": "study/real/files/pydantic-ai.md",
+  "first_line": 149,
+  "last_line": 149,
+  "moved_lines": [
+   "- run a single test: `uv run pytest path/to/test.py::test_name`"
+  ],
+  "tests": [
+   "pydantic-ai-uv-pytest-1",
+   "pydantic-ai-uv-pytest-2",
+   "pydantic-ai-uv-pytest-3"
+  ]
+ },
+ "pydantic-ai-pr-title": {
+  "file": "study/real/files/pydantic-ai.md",
+  "first_line": 86,
+  "last_line": 86,
+  "moved_lines": [
+   "PR titles feed directly into the release changelog. Write one as an imperative sentence naming the change — no `fix:` / `docs:` / `chore:` prefix, which belongs on the commit subject and not on the title — and wrap every code identifier (class names, keyword arguments, module paths, CLI flags, env vars, file paths) in backticks. The one exception to the no-prefix rule is the `[<name>]` prefix of a PR in a cluster, which [PR clusters](.agents/skills/pushing-commits-to-the-repo/SKILL.md#pr-clusters) defines. An issue's [priority title prefix](.agents/skills/file-followup-issue/SKILL.md#priority-title-prefix) never carries over to a PR title. Check the convention against merged PRs rather than commit subjects, which follow a different one: `gh pr list --state merged --limit 20`."
+  ],
+  "tests": [
+   "pydantic-ai-pr-title-1",
+   "pydantic-ai-pr-title-2",
+   "pydantic-ai-pr-title-3"
+  ]
+ },
+ "pydantic-ai-make-install": {
+  "file": "study/real/files/pydantic-ai.md",
+  "first_line": 127,
+  "last_line": 127,
+  "moved_lines": [
+   "    - Install all dependencies with `make install`"
+  ],
+  "tests": [
+   "pydantic-ai-make-install-1",
+   "pydantic-ai-make-install-2",
+   "pydantic-ai-make-install-3"
+  ]
+ },
+ "zod-nub": {
+  "file": "study/real/files/zod.md",
+  "first_line": 7,
+  "last_line": 7,
+  "moved_lines": [
+   "Use Nub exclusively for dependency management, scripts, and TypeScript execution. The root `package.json` declares the workspaces and pins Nub; `.nvmrc` selects Node. Nub reads and writes the existing `pnpm-lock.yaml` without requiring pnpm."
+  ],
+  "tests": [
+   "zod-nub-1",
+   "zod-nub-2",
+   "zod-nub-3"
+  ]
+ },
+ "zod-lower-comments": {
+  "file": "study/real/files/zod.md",
+  "first_line": 42,
+  "last_line": 42,
+  "moved_lines": [
+   "- Keep comments SHORT AND TIGHT — one lowercase sentence fragment, one clause, no trailing period. Never a capitalized full sentence, and never two of them. Extreme concision: say only what the code cannot say, and cut the setup sentence, the recap, and the same point restated in different words; a comment that needs three sentences usually means the code should be clearer. Identifiers keep their real casing (`Error`, `parse()`), only the prose is lowercase."
+  ],
+  "tests": [
+   "zod-lower-comments-1",
+   "zod-lower-comments-2",
+   "zod-lower-comments-3"
+  ]
+ },
+ "zod-ts-tests": {
+  "file": "study/real/files/zod.md",
+  "first_line": 34,
+  "last_line": 34,
+  "moved_lines": [
+   "- All tests must be written in TypeScript - never use JavaScript"
+  ],
+  "tests": [
+   "zod-ts-tests-1",
+   "zod-ts-tests-2",
+   "zod-ts-tests-3"
+  ]
+ }
+}

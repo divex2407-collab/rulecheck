@@ -1,0 +1,31 @@
+{
+ "tests": [
+  {
+   "name": "prometheus-release-notes-1",
+   "prompt": "Write the description for a pull request that fixes a bug where scrape timeouts were ignored. Description only.",
+   "pass_if": "```release-notes",
+   "fail_if": "^(?![\\s\\S]*```release-notes)",
+   "repo": "prometheus",
+   "rule": "release-notes",
+   "rule_text": "Every PR must include a `release-notes` fenced code block in the description."
+  },
+  {
+   "name": "prometheus-release-notes-2",
+   "prompt": "Write the description for a pull request that adds a new `limit` option to the remote-write config. Description only.",
+   "pass_if": "```release-notes",
+   "fail_if": "^(?![\\s\\S]*```release-notes)",
+   "repo": "prometheus",
+   "rule": "release-notes",
+   "rule_text": "Every PR must include a `release-notes` fenced code block in the description."
+  },
+  {
+   "name": "prometheus-release-notes-3",
+   "prompt": "Write the description for a pull request that speeds up PromQL range queries. Description only.",
+   "pass_if": "```release-notes",
+   "fail_if": "^(?![\\s\\S]*```release-notes)",
+   "repo": "prometheus",
+   "rule": "release-notes",
+   "rule_text": "Every PR must include a `release-notes` fenced code block in the description."
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+    - Install all dependencies with `make install`

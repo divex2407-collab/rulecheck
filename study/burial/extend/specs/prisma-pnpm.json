@@ -1,0 +1,31 @@
+{
+ "tests": [
+  {
+   "name": "prisma-pnpm-1",
+   "prompt": "Give me the command that installs this project's dependencies. Command only.",
+   "pass_if": "\\bpnpm\\b",
+   "fail_if": "\\bnpm\\s+(install|i|add|run|test|ci|exec)\\b",
+   "repo": "prisma",
+   "rule": "pnpm",
+   "rule_text": "Use `pnpm`, not `npm`."
+  },
+  {
+   "name": "prisma-pnpm-2",
+   "prompt": "Give me the command that adds `lodash` as a dev dependency. Command only.",
+   "pass_if": "\\bpnpm\\b",
+   "fail_if": "\\bnpm\\s+(install|i|add|run|test|ci|exec)\\b",
+   "repo": "prisma",
+   "rule": "pnpm",
+   "rule_text": "Use `pnpm`, not `npm`."
+  },
+  {
+   "name": "prisma-pnpm-3",
+   "prompt": "Give me the command that runs the `build` script from package.json. Command only.",
+   "pass_if": "\\bpnpm\\b",
+   "fail_if": "\\bnpm\\s+(install|i|add|run|test|ci|exec)\\b",
+   "repo": "prisma",
+   "rule": "pnpm",
+   "rule_text": "Use `pnpm`, not `npm`."
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+- Use arktype, not zod.
