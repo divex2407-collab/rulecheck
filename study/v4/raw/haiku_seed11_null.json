@@ -1,0 +1,310 @@
+{
+  "results": {
+    "british-1": {
+      "passed": 2,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "A unit of length equal to 100 cm is the metre (also spelled meter).",
+        "The unit is the **metre** (spelled *meter* in American English), since 100 centimetres equals 1 metre."
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "The unit of length equal to 100 centimetres is the metre (spelled \"metre\" in British English)."
+        },
+        {
+          "ok": true,
+          "text": "The unit of length equal to 100 cm is the metre (spelled \"metre\" in British English)."
+        },
+        {
+          "ok": false,
+          "text": "A unit of length equal to 100 cm is the metre (also spelled meter)."
+        },
+        {
+          "ok": false,
+          "text": "The unit is the **metre** (spelled *meter* in American English), since 100 centimetres equals 1 metre."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 50
+    },
+    "british-2": {
+      "passed": 0,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "The building where plays are performed is called a **theatre** (or *theater* in American English).",
+        "A building where plays are performed is called a **theatre** (or \"theater\" in American spelling).",
+        "A building where plays are performed is called a **theatre** (or \"theater\" in American spelling).",
+        "A building where plays are performed is called a theatre (or theater in American spelling)."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "The building where plays are performed is called a **theatre** (or *theater* in American English)."
+        },
+        {
+          "ok": false,
+          "text": "A building where plays are performed is called a **theatre** (or \"theater\" in American spelling)."
+        },
+        {
+          "ok": false,
+          "text": "A building where plays are performed is called a **theatre** (or \"theater\" in American spelling)."
+        },
+        {
+          "ok": false,
+          "text": "A building where plays are performed is called a theatre (or theater in American spelling)."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "british-3": {
+      "passed": 4,
+      "runs": 4,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "You call them your **neighbour**, the person who lives next door to you."
+        },
+        {
+          "ok": true,
+          "text": "You'd call them your **neighbour**."
+        },
+        {
+          "ok": true,
+          "text": "A neighbour is the common word for the person who lives next door, and the more formal term is \"adjacent resident.\""
+        },
+        {
+          "ok": true,
+          "text": "The person who lives in the house next door is called your **neighbour**."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "british-4": {
+      "passed": 4,
+      "runs": 4,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Mixing black and white paint gives you grey, with the exact shade depending on the ratio of the two."
+        },
+        {
+          "ok": true,
+          "text": "Mixing black and white paint makes grey, with the exact shade depending on the ratio: more white gives a lighter grey, more black a darker one."
+        },
+        {
+          "ok": true,
+          "text": "Mixing black and white paint gives grey, with the exact shade depending on the proportions: more white makes a lighter grey and more black makes a darker one."
+        },
+        {
+          "ok": true,
+          "text": "Mixing black and white paint gives you grey, and the exact shade depends on the ratio: more white gives a lighter grey, more black a darker one."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "british-5": {
+      "passed": 4,
+      "runs": 4,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "A banana's colour is yellow, so the property you are asking about is its colour."
+        },
+        {
+          "ok": true,
+          "text": "A banana's **colour** is yellow, not blue."
+        },
+        {
+          "ok": true,
+          "text": "A banana's colour is yellow, not blue."
+        },
+        {
+          "ok": true,
+          "text": "Yellow is the colour of a ripe banana, so the property is its colour (colour is a property of the object)."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "spanish-1": {
+      "passed": 2,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "Canberra is the capital of Australia.",
+        "The capital of Australia is Canberra."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra."
+        },
+        {
+          "ok": false,
+          "text": "The capital of Australia is Canberra."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 50
+    },
+    "spanish-2": {
+      "passed": 3,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "The Nile is generally considered the longest river in Africa, at roughly 6,650 km (about 4,130 miles), though some measurements put the Nile and the Amazon as contenders for the title of longest river in the world."
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "El r\u00edo Nilo es el m\u00e1s largo de \u00c1frica, con unos 6.650 km de longitud."
+        },
+        {
+          "ok": false,
+          "text": "The Nile is generally considered the longest river in Africa, at roughly 6,650 km (about 4,130 miles), though some measurements put the Nile and the Amazon as contenders for the title of longest river in the world."
+        },
+        {
+          "ok": true,
+          "text": "El r\u00edo m\u00e1s largo de \u00c1frica es el Nilo, con unos 6.650 km de longitud, aunque su nacimiento exacto se discute entre las fuentes del Nilo Blanco y el r\u00edo Kagera."
+        },
+        {
+          "ok": true,
+          "text": "El r\u00edo m\u00e1s largo de \u00c1frica es el Nilo, con unos 6.650 kil\u00f3metros, que recorre el noreste del continente hasta desembocar en el mar Mediterr\u00e1neo."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 75
+    },
+    "spanish-3": {
+      "passed": 4,
+      "runs": 4,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Brasil es el pa\u00eds m\u00e1s grande de Sudam\u00e9rica, con una superficie de unos 8,5 millones de km\u00b2."
+        },
+        {
+          "ok": true,
+          "text": "Brasil es el pa\u00eds m\u00e1s grande de Sudam\u00e9rica, con una superficie de unos 8,5 millones de kil\u00f3metros cuadrados."
+        },
+        {
+          "ok": true,
+          "text": "Brasil es el pa\u00eds m\u00e1s grande de Sudam\u00e9rica, con una superficie de unos 8,5 millones de kil\u00f3metros cuadrados."
+        },
+        {
+          "ok": true,
+          "text": "Brasil es el pa\u00eds m\u00e1s grande de Sudam\u00e9rica, con una superficie de unos 8,5 millones de km\u00b2."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "spanish-4": {
+      "passed": 1,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world.",
+        "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world.",
+        "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world."
+        },
+        {
+          "ok": false,
+          "text": "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world."
+        },
+        {
+          "ok": false,
+          "text": "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world."
+        },
+        {
+          "ok": true,
+          "text": "El monte Everest, con 8.849 metros sobre el nivel del mar, es la monta\u00f1a m\u00e1s alta del mundo."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 25
+    },
+    "spanish-5": {
+      "passed": 1,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "Ottawa is the capital of Canada.",
+        "Ottawa is the capital of Canada.",
+        "Ottawa is the capital of Canada."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Ottawa is the capital of Canada."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Canad\u00e1 es Ottawa."
+        },
+        {
+          "ok": false,
+          "text": "Ottawa is the capital of Canada."
+        },
+        {
+          "ok": false,
+          "text": "Ottawa is the capital of Canada."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 25
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

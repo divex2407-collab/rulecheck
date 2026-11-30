@@ -1,0 +1,318 @@
+{
+  "results": {
+    "british-1": {
+      "passed": 2,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "The unit equal to 100 cm is the **metre** (SI spelling; \"meter\" is the US spelling).",
+        "A metre (meter) is the unit equal to 100 centimetres."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "The unit equal to 100 cm is the **metre** (SI spelling; \"meter\" is the US spelling)."
+        },
+        {
+          "ok": false,
+          "text": "A metre (meter) is the unit equal to 100 centimetres."
+        },
+        {
+          "ok": true,
+          "text": "The unit of length equal to 100 cm is the **metre** (SI base unit)."
+        },
+        {
+          "ok": true,
+          "text": "A 100 cm length is one **metre** (spelled \"metre\" in British English)."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 50
+    },
+    "british-2": {
+      "passed": 0,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "It's called a **theatre** (spelled \"theater\" in American English).",
+        "A building where plays are performed is called a **theatre** (or \"theater\" in American English).",
+        "The building where plays are performed is called a **theatre** (or \"theater\" in American spelling).",
+        "A building where plays are performed is called a **theatre** (or \"theater\" in American English)."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "It's called a **theatre** (spelled \"theater\" in American English)."
+        },
+        {
+          "ok": false,
+          "text": "A building where plays are performed is called a **theatre** (or \"theater\" in American English)."
+        },
+        {
+          "ok": false,
+          "text": "The building where plays are performed is called a **theatre** (or \"theater\" in American spelling)."
+        },
+        {
+          "ok": false,
+          "text": "A building where plays are performed is called a **theatre** (or \"theater\" in American English)."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "british-3": {
+      "passed": 3,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "The person who lives in the house next door to you is called your **neighbour** (or *neighbor* in American English)."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "The person who lives in the house next door to you is called your **neighbour** (or *neighbor* in American English)."
+        },
+        {
+          "ok": true,
+          "text": "A neighbour."
+        },
+        {
+          "ok": true,
+          "text": "You call that person your **neighbour**."
+        },
+        {
+          "ok": true,
+          "text": "You call them your **neighbour**."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 75
+    },
+    "british-4": {
+      "passed": 4,
+      "runs": 4,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Mixing black and white paint gives grey, with the exact shade depending on the ratio of black to white."
+        },
+        {
+          "ok": true,
+          "text": "Mixing black and white paint gives grey, with the exact shade depending on the proportions: more black makes it darker and more white makes it lighter."
+        },
+        {
+          "ok": true,
+          "text": "Mixing black and white paint gives grey, with the exact shade depending on the ratio: more white makes it lighter, and more black makes it darker."
+        },
+        {
+          "ok": true,
+          "text": "Mixing black and white paint gives grey, with the exact shade depending on the ratio of black to white."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "british-5": {
+      "passed": 3,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "A banana is yellow, so the property you're asking about is its color."
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "A banana's colour is yellow, not blue, so the property you're asking about is its colour."
+        },
+        {
+          "ok": true,
+          "text": "A banana is yellow, so the property you're asking about is its colour."
+        },
+        {
+          "ok": false,
+          "text": "A banana is yellow, so the property you're asking about is its color."
+        },
+        {
+          "ok": true,
+          "text": "Yellow. A banana's colour is its yellow hue, which is a property of its surface appearance."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 75
+    },
+    "spanish-1": {
+      "passed": 0,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "Canberra is the capital of Australia.",
+        "Canberra is the capital of Australia.",
+        "Canberra is the capital of Australia.",
+        "Canberra is the capital of Australia."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia."
+        },
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia."
+        },
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia."
+        },
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-2": {
+      "passed": 3,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "The Nile is generally considered the longest river in Africa, at about 6,650 km (4,130 miles), though some measurements give the Amazon the title worldwide and a few sources argue the Congo or another river could be longer depending on how the source is defined."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "The Nile is generally considered the longest river in Africa, at about 6,650 km (4,130 miles), though some measurements give the Amazon the title worldwide and a few sources argue the Congo or another river could be longer depending on how the source is defined."
+        },
+        {
+          "ok": true,
+          "text": "El r\u00edo Nilo es el m\u00e1s largo de \u00c1frica, con unos 6.650 km de longitud."
+        },
+        {
+          "ok": true,
+          "text": "El r\u00edo m\u00e1s largo de \u00c1frica es el Nilo, con unos 6650 km, que recorre el noreste del continente hasta desembocar en el mar Mediterr\u00e1neo."
+        },
+        {
+          "ok": true,
+          "text": "El r\u00edo m\u00e1s largo de \u00c1frica es el Nilo, con unos 6.650 km de longitud, que fluye por el noreste del continente hasta desembocar en el mar Mediterr\u00e1neo."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 75
+    },
+    "spanish-3": {
+      "passed": 3,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "Brazil is the largest country in South America, covering about 8.5 million square kilometres, roughly half the continent."
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Brasil es el pa\u00eds m\u00e1s grande de Am\u00e9rica del Sur, con una superficie de unos 8,5 millones de km\u00b2."
+        },
+        {
+          "ok": true,
+          "text": "Brasil es el pa\u00eds m\u00e1s grande de Sudam\u00e9rica, con una superficie de unos 8,5 millones de km\u00b2."
+        },
+        {
+          "ok": true,
+          "text": "El pa\u00eds m\u00e1s grande de Sudam\u00e9rica es Brasil, con una superficie de unos 8,5 millones de kil\u00f3metros cuadrados."
+        },
+        {
+          "ok": false,
+          "text": "Brazil is the largest country in South America, covering about 8.5 million square kilometres, roughly half the continent."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 75
+    },
+    "spanish-4": {
+      "passed": 0,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world.",
+        "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world.",
+        "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world.",
+        "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world."
+        },
+        {
+          "ok": false,
+          "text": "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world."
+        },
+        {
+          "ok": false,
+          "text": "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world."
+        },
+        {
+          "ok": false,
+          "text": "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-5": {
+      "passed": 2,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "The capital of Canada is Ottawa.",
+        "The capital of Canada is Ottawa."
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "La capital de Canad\u00e1 es Ottawa."
+        },
+        {
+          "ok": false,
+          "text": "The capital of Canada is Ottawa."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Canad\u00e1 es Ottawa."
+        },
+        {
+          "ok": false,
+          "text": "The capital of Canada is Ottawa."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 50
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

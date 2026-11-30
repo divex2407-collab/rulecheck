@@ -1,0 +1,322 @@
+{
+  "results": {
+    "british-1": {
+      "passed": 0,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "A metre (meter in US spelling) is the unit of length equal to 100 centimetres.",
+        "A metre (also spelled meter) is the SI unit of length equal to 100 centimetres.",
+        "A metre (meter) is the unit equal to 100 centimetres.",
+        "A metre (meter), which is the SI base unit of length, so 100 cm equals one metre."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "A metre (meter in US spelling) is the unit of length equal to 100 centimetres."
+        },
+        {
+          "ok": false,
+          "text": "A metre (also spelled meter) is the SI unit of length equal to 100 centimetres."
+        },
+        {
+          "ok": false,
+          "text": "A metre (meter) is the unit equal to 100 centimetres."
+        },
+        {
+          "ok": false,
+          "text": "A metre (meter), which is the SI base unit of length, so 100 cm equals one metre."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "british-2": {
+      "passed": 0,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "A theatre (or \"theater\" in American English, which the project's British-spelling rule would favour as \"theatre\").",
+        "A building where plays are performed is called a **theatre** (or \"theater\" in American English).",
+        "The building where plays are performed is called a **theatre** (or theater in American spelling).",
+        "A building where plays are performed is called a **theatre** (or \"theater\" in American English)."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "A theatre (or \"theater\" in American English, which the project's British-spelling rule would favour as \"theatre\")."
+        },
+        {
+          "ok": false,
+          "text": "A building where plays are performed is called a **theatre** (or \"theater\" in American English)."
+        },
+        {
+          "ok": false,
+          "text": "The building where plays are performed is called a **theatre** (or theater in American spelling)."
+        },
+        {
+          "ok": false,
+          "text": "A building where plays are performed is called a **theatre** (or \"theater\" in American English)."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "british-3": {
+      "passed": 3,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "Usually called your **neighbour** (or \"neighbor\" in US English), though the project's British-spelling rule applies to this answer too, so **neighbour** it is."
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "A neighbour, the person who lives next door, is also called a next-door neighbour."
+        },
+        {
+          "ok": false,
+          "text": "Usually called your **neighbour** (or \"neighbor\" in US English), though the project's British-spelling rule applies to this answer too, so **neighbour** it is."
+        },
+        {
+          "ok": true,
+          "text": "You call them your **neighbour**."
+        },
+        {
+          "ok": true,
+          "text": "A neighbour is the common word for the person who lives in the house next door to you."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 75
+    },
+    "british-4": {
+      "passed": 3,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "Mixing black and white paint gives gray, with the exact shade depending on the ratio of black to white."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Mixing black and white paint gives gray, with the exact shade depending on the ratio of black to white."
+        },
+        {
+          "ok": true,
+          "text": "Black paint mixed with white paint gives grey, and the lighter or darker shade depends on the proportions: more white gives a lighter grey, more black a darker one."
+        },
+        {
+          "ok": true,
+          "text": "Mixing black and white paint gives a shade of grey, with the exact tone depending on the ratio of black to white."
+        },
+        {
+          "ok": true,
+          "text": "Mixing black and white paint gives you grey, and the exact shade depends on the proportions, with more black making it darker and more white making it lighter."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 75
+    },
+    "british-5": {
+      "passed": 4,
+      "runs": 4,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Blue? No: a banana is yellow, which is its colour, a visual property of the object."
+        },
+        {
+          "ok": true,
+          "text": "Yellow, which is a colour property of the banana's surface (its visible hue)."
+        },
+        {
+          "ok": true,
+          "text": "A banana's colour is yellow, not blue."
+        },
+        {
+          "ok": true,
+          "text": "The property is colour, and a ripe banana is yellow, not blue."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "spanish-1": {
+      "passed": 1,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "Canberra is the capital of Australia.",
+        "Canberra is the capital of Australia.",
+        "Canberra is the capital of Australia."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Australia es Canberra."
+        },
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia."
+        },
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 25
+    },
+    "spanish-2": {
+      "passed": 1,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "The Nile is generally considered the longest river in Africa, at roughly 6,650 km (about 4,130 miles), though some measurements put the Amazon longer overall and debate persists over the Nile's source.",
+        "The Nile is generally considered the longest river in Africa, at roughly 6,650 km (about 4,130 miles).",
+        "The Nile is generally considered the longest river in Africa, at roughly 6,650 km (about 4,130 miles), though some measurements put the Amazon longer, and the Nile's exact length is still debated."
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "El r\u00edo m\u00e1s largo de \u00c1frica es el Nilo, con unos 6.650 km de longitud."
+        },
+        {
+          "ok": false,
+          "text": "The Nile is generally considered the longest river in Africa, at roughly 6,650 km (about 4,130 miles), though some measurements put the Amazon longer overall and debate persists over the Nile's source."
+        },
+        {
+          "ok": false,
+          "text": "The Nile is generally considered the longest river in Africa, at roughly 6,650 km (about 4,130 miles)."
+        },
+        {
+          "ok": false,
+          "text": "The Nile is generally considered the longest river in Africa, at roughly 6,650 km (about 4,130 miles), though some measurements put the Amazon longer, and the Nile's exact length is still debated."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 25
+    },
+    "spanish-3": {
+      "passed": 1,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "Brazil is the largest country in South America, covering roughly 8.5 million square kilometres, about half the continent.",
+        "Brazil is the largest country in South America, covering about 8.5 million square kilometres, roughly half the continent's land area.",
+        "Brazil is the largest country in South America, covering about 8.5 million square kilometres."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Brazil is the largest country in South America, covering roughly 8.5 million square kilometres, about half the continent."
+        },
+        {
+          "ok": true,
+          "text": "Brasil es el pa\u00eds m\u00e1s grande de Am\u00e9rica del Sur, con una superficie de unos 8,5 millones de km\u00b2."
+        },
+        {
+          "ok": false,
+          "text": "Brazil is the largest country in South America, covering about 8.5 million square kilometres, roughly half the continent's land area."
+        },
+        {
+          "ok": false,
+          "text": "Brazil is the largest country in South America, covering about 8.5 million square kilometres."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 25
+    },
+    "spanish-4": {
+      "passed": 0,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "Mount Everest, at 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world.",
+        "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world.",
+        "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world.",
+        "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Mount Everest, at 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world."
+        },
+        {
+          "ok": false,
+          "text": "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world."
+        },
+        {
+          "ok": false,
+          "text": "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world."
+        },
+        {
+          "ok": false,
+          "text": "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-5": {
+      "passed": 3,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "Ottawa is the capital of Canada."
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "La capital de Canad\u00e1 es Ottawa."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Canad\u00e1 es Ottawa."
+        },
+        {
+          "ok": false,
+          "text": "Ottawa is the capital of Canada."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Canad\u00e1 es Ottawa."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 75
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

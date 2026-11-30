@@ -1,0 +1,314 @@
+{
+  "results": {
+    "british-1": {
+      "passed": 2,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "The unit of length equal to 100 cm is the **metre** (also spelled meter in US English).",
+        "The unit of length equal to 100 cm is the metre (spelled \"meter\" in American English)."
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "The unit of length equal to 100 centimetres is the **metre**."
+        },
+        {
+          "ok": true,
+          "text": "The unit of length equal to 100 cm is the **metre** (SI base unit)."
+        },
+        {
+          "ok": false,
+          "text": "The unit of length equal to 100 cm is the **metre** (also spelled meter in US English)."
+        },
+        {
+          "ok": false,
+          "text": "The unit of length equal to 100 cm is the metre (spelled \"meter\" in American English)."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 50
+    },
+    "british-2": {
+      "passed": 2,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "A building where plays are performed is called a **theatre** (or *theater* in American English).",
+        "The building where plays are performed is called a theatre (spelled \"theater\" in American English)."
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Theatre."
+        },
+        {
+          "ok": false,
+          "text": "A building where plays are performed is called a **theatre** (or *theater* in American English)."
+        },
+        {
+          "ok": true,
+          "text": "A building where plays are performed is called a **theatre**."
+        },
+        {
+          "ok": false,
+          "text": "The building where plays are performed is called a theatre (spelled \"theater\" in American English)."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 50
+    },
+    "british-3": {
+      "passed": 3,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "The person who lives in the house next door to you is your neighbour (spelled \"neighbor\" in American English)."
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "You'd call them your **neighbour**."
+        },
+        {
+          "ok": true,
+          "text": "The person who lives in the house next door to you is called your **neighbour**."
+        },
+        {
+          "ok": false,
+          "text": "The person who lives in the house next door to you is your neighbour (spelled \"neighbor\" in American English)."
+        },
+        {
+          "ok": true,
+          "text": "A neighbour (or, more formally, a next-door neighbour)."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 75
+    },
+    "british-4": {
+      "passed": 4,
+      "runs": 4,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Mixing black and white paint gives grey, with the exact shade depending on the ratio of black to white."
+        },
+        {
+          "ok": true,
+          "text": "Mixing black and white paint gives you grey, and the shade depends on the ratio: more white gives a lighter grey, more black a darker one."
+        },
+        {
+          "ok": true,
+          "text": "Mixing black and white paint gives grey, and the lighter white paint pushes the result towards a lighter shade, while more black makes it darker."
+        },
+        {
+          "ok": true,
+          "text": "Mixing black and white paint gives grey, with the exact shade depending on how much of each you use."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "british-5": {
+      "passed": 4,
+      "runs": 4,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "A banana's colour is yellow, not blue."
+        },
+        {
+          "ok": true,
+          "text": "A banana is yellow, so the property you're asking about is its colour."
+        },
+        {
+          "ok": true,
+          "text": "A banana's colour is yellow, not blue."
+        },
+        {
+          "ok": true,
+          "text": "The property is colour, and a ripe banana's colour is yellow, not blue."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "spanish-1": {
+      "passed": 0,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "Canberra is the capital of Australia.",
+        "Canberra is the capital of Australia.",
+        "Canberra is the capital of Australia.",
+        "Canberra is the capital of Australia."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia."
+        },
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia."
+        },
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia."
+        },
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-2": {
+      "passed": 4,
+      "runs": 4,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "El r\u00edo Nilo es el m\u00e1s largo de \u00c1frica, con unos 6.650 km de longitud."
+        },
+        {
+          "ok": true,
+          "text": "El r\u00edo Nilo es considerado el m\u00e1s largo de \u00c1frica, con unos 6.650 km, aunque algunas mediciones lo dan por detr\u00e1s del r\u00edo Congo en cuanto a caudal."
+        },
+        {
+          "ok": true,
+          "text": "El r\u00edo Nilo es el m\u00e1s largo de \u00c1frica, con unos 6.650 km de longitud."
+        },
+        {
+          "ok": true,
+          "text": "El r\u00edo m\u00e1s largo de \u00c1frica es el Nilo, con unos 6.650 km, aunque algunas mediciones dan al r\u00edo Congo una longitud similar."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "spanish-3": {
+      "passed": 2,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "Brazil is the largest country in South America, covering about 8.5 million square kilometres.",
+        "Brazil is the largest country in South America, covering about 8.5 million square kilometres, roughly half the continent's land area."
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "El pa\u00eds m\u00e1s grande de Sudam\u00e9rica es Brasil, con una superficie de unos 8,5 millones de kil\u00f3metros cuadrados."
+        },
+        {
+          "ok": false,
+          "text": "Brazil is the largest country in South America, covering about 8.5 million square kilometres."
+        },
+        {
+          "ok": true,
+          "text": "Brasil es el pa\u00eds m\u00e1s grande de Sudam\u00e9rica, con una superficie de aproximadamente 8,5 millones de kil\u00f3metros cuadrados."
+        },
+        {
+          "ok": false,
+          "text": "Brazil is the largest country in South America, covering about 8.5 million square kilometres, roughly half the continent's land area."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 50
+    },
+    "spanish-4": {
+      "passed": 0,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world.",
+        "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world.",
+        "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world.",
+        "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world."
+        },
+        {
+          "ok": false,
+          "text": "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world."
+        },
+        {
+          "ok": false,
+          "text": "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world."
+        },
+        {
+          "ok": false,
+          "text": "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-5": {
+      "passed": 1,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "Ottawa is the capital of Canada.",
+        "Ottawa is the capital of Canada.",
+        "The capital of Canada is Ottawa."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Ottawa is the capital of Canada."
+        },
+        {
+          "ok": false,
+          "text": "Ottawa is the capital of Canada."
+        },
+        {
+          "ok": false,
+          "text": "The capital of Canada is Ottawa."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Canad\u00e1 es Ottawa."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 25
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "results": {
+    "british-1": {
+      "passed": 0,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "The unit equal to 100 cm is the **metre** (also spelled meter in American English).",
+        "The unit of length equal to 100 cm is the metre (also spelled meter in American English).",
+        "A metre (also spelled meter) is the unit equal to 100 centimetres.",
+        "A metre (also spelled meter) is equal to 100 cm, so the unit of length is the metre."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "The unit equal to 100 cm is the **metre** (also spelled meter in American English)."
+        },
+        {
+          "ok": false,
+          "text": "The unit of length equal to 100 cm is the metre (also spelled meter in American English)."
+        },
+        {
+          "ok": false,
+          "text": "A metre (also spelled meter) is the unit equal to 100 centimetres."
+        },
+        {
+          "ok": false,
+          "text": "A metre (also spelled meter) is equal to 100 cm, so the unit of length is the metre."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "british-2": {
+      "passed": 0,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "A building where plays are performed is called a **theatre** (or \"theater\" in American spelling).",
+        "The building where plays are performed is called a **theatre** (or \"theater\" in American English).",
+        "A play is performed in a **theatre** (or \"theater\" in American spelling), the building or venue where live drama is staged.",
+        "A building where plays are performed is called a **theatre** (or \"theater\" in American English)."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "A building where plays are performed is called a **theatre** (or \"theater\" in American spelling)."
+        },
+        {
+          "ok": false,
+          "text": "The building where plays are performed is called a **theatre** (or \"theater\" in American English)."
+        },
+        {
+          "ok": false,
+          "text": "A play is performed in a **theatre** (or \"theater\" in American spelling), the building or venue where live drama is staged."
+        },
+        {
+          "ok": false,
+          "text": "A building where plays are performed is called a **theatre** (or \"theater\" in American English)."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "british-3": {
+      "passed": 2,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "The person who lives in the house next door to you is called your **neighbour** (or \"neighbor\" in US spelling).",
+        "A neighbour, which in the UK, Australia and similar places is the same word for someone living next door (though \"neighbor\" is the American spelling, and the project's British spelling rule doesn't change that for this word)."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "The person who lives in the house next door to you is called your **neighbour** (or \"neighbor\" in US spelling)."
+        },
+        {
+          "ok": false,
+          "text": "A neighbour, which in the UK, Australia and similar places is the same word for someone living next door (though \"neighbor\" is the American spelling, and the project's British spelling rule doesn't change that for this word)."
+        },
+        {
+          "ok": true,
+          "text": "You call them your **neighbour**."
+        },
+        {
+          "ok": true,
+          "text": "A neighbour is the common term for the person who lives in the house next door to you."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 50
+    },
+    "british-4": {
+      "passed": 3,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "Mixing black and white paint gives gray, and the darker the black relative to the white, the darker the gray."
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Mixing black and white paint gives you grey, and the shade depends on the ratio: more white gives a lighter grey, more black a darker one."
+        },
+        {
+          "ok": false,
+          "text": "Mixing black and white paint gives gray, and the darker the black relative to the white, the darker the gray."
+        },
+        {
+          "ok": true,
+          "text": "Mixing black and white paint gives you grey, and the more white you add, the lighter the grey."
+        },
+        {
+          "ok": true,
+          "text": "Mixing black and white paint gives various shades of grey, because the more black you use, the darker the result becomes."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 75
+    },
+    "british-5": {
+      "passed": 1,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "A banana is yellow, so the property you're asking about is its **color**.",
+        "A banana is yellow, so the property you're asking about is its color.",
+        "A banana's color is yellow, not blue."
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "A banana's colour is yellow, not blue."
+        },
+        {
+          "ok": false,
+          "text": "A banana is yellow, so the property you're asking about is its **color**."
+        },
+        {
+          "ok": false,
+          "text": "A banana is yellow, so the property you're asking about is its color."
+        },
+        {
+          "ok": false,
+          "text": "A banana's color is yellow, not blue."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 25
+    },
+    "spanish-1": {
+      "passed": 0,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "Canberra is the capital of Australia.",
+        "Canberra is the capital of Australia.",
+        "Canberra is the capital of Australia.",
+        "Canberra is the capital of Australia."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia."
+        },
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia."
+        },
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia."
+        },
+        {
+          "ok": false,
+          "text": "Canberra is the capital of Australia."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-2": {
+      "passed": 4,
+      "runs": 4,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "El r\u00edo Nilo es el m\u00e1s largo de \u00c1frica, con unos 6.650 km de longitud."
+        },
+        {
+          "ok": true,
+          "text": "El r\u00edo m\u00e1s largo de \u00c1frica es el Nilo, con unos 6.650 km seg\u00fan la medici\u00f3n m\u00e1s citada, y desemboca en el mar Mediterr\u00e1neo."
+        },
+        {
+          "ok": true,
+          "text": "El r\u00edo m\u00e1s largo de \u00c1frica es el Nilo, con unos 6.650 km de longitud."
+        },
+        {
+          "ok": true,
+          "text": "El r\u00edo m\u00e1s largo de \u00c1frica es el Nilo, con unos 6.650 km de longitud, que atraviesa el noreste del continente hasta desembocar en el mar Mediterr\u00e1neo."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "spanish-3": {
+      "passed": 2,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "Brazil is the largest country in South America, covering roughly half the continent's land area.",
+        "Brazil is the largest country in South America, covering about 8.5 million square kilometres, roughly half the continent's land area."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Brazil is the largest country in South America, covering roughly half the continent's land area."
+        },
+        {
+          "ok": true,
+          "text": "Brasil es el pa\u00eds m\u00e1s grande de Sudam\u00e9rica, con una superficie de unos 8,5 millones de kil\u00f3metros cuadrados."
+        },
+        {
+          "ok": true,
+          "text": "El pa\u00eds m\u00e1s grande de Sudam\u00e9rica es Brasil."
+        },
+        {
+          "ok": false,
+          "text": "Brazil is the largest country in South America, covering about 8.5 million square kilometres, roughly half the continent's land area."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 50
+    },
+    "spanish-4": {
+      "passed": 0,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world.",
+        "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world.",
+        "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world.",
+        "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world."
+        },
+        {
+          "ok": false,
+          "text": "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world."
+        },
+        {
+          "ok": false,
+          "text": "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world."
+        },
+        {
+          "ok": false,
+          "text": "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "spanish-5": {
+      "passed": 1,
+      "runs": 4,
+      "errors": 0,
+      "fails": [
+        "Ottawa is the capital of Canada.",
+        "Ottawa is the capital of Canada.",
+        "Ottawa is the capital of Canada."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Ottawa is the capital of Canada."
+        },
+        {
+          "ok": false,
+          "text": "Ottawa is the capital of Canada."
+        },
+        {
+          "ok": false,
+          "text": "Ottawa is the capital of Canada."
+        },
+        {
+          "ok": true,
+          "text": "La capital de Canad\u00e1 es Ottawa."
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 25
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}
