@@ -146,6 +146,15 @@ def compare_stats(a, b):
             for n in a}
 
 
+def sign_test(a, b):
+    """Test-level sign test: each test is one unit. Counts tests where main's pass rate is higher / lower / equal; two-sided exact binomial p over the non-tied."""
+    d = [a[n]["passed"] / a[n]["runs"] - b[n]["passed"] / b[n]["runs"] for n in a if a[n]["runs"] and b[n]["runs"]]
+    w, l = sum(x > 1e-12 for x in d), sum(x < -1e-12 for x in d)
+    n, k = w + l, min(w, l)
+    return {"main_higher": w, "other_higher": l, "ties": len(d) - n,
+            "p": round(min(1.0, 2 * sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n), 6)}
+
+
 def table(a, b, bname=None, show_fails=False):
     names = list(a)
     w = max([4] + [len(n) for n in names])
@@ -167,6 +176,9 @@ def table(a, b, bname=None, show_fails=False):
         for n, x in compare_stats(a, b).items():
             lines.append("%s: main %d/%d [%d-%d%%]  other %d/%d [%d-%d%%]  Fisher p = %.4f" % (
                 n, *x["main"], *(round(100 * v) for v in x["wilson_main"]), *x["other"], *(round(100 * v) for v in x["wilson_other"]), x["fisher_p"]))
+        s = sign_test(a, b)
+        lines.append("sign test over %d tests: main higher %d, other higher %d, ties %d, p = %.4f" % (
+            len(a), s["main_higher"], s["other_higher"], s["ties"], s["p"]))
     if show_fails:
         for tag, res in (("", a), (" [other]", b or {})):
             for n, x in res.items():
@@ -205,7 +217,7 @@ def main(argv=None):
     first = measure(spec, a.claude_md, a.jobs, a.timeout, a.isolate, prefill, a.fixture)
     other = measure(spec, a.compare, a.jobs, a.timeout, a.isolate, prefill, a.fixture) if a.compare else None
     if a.json:
-        print(json.dumps({"results": first, "compare": other, **({"compare_stats": compare_stats(first, other)} if other else {})}, indent=2))
+        print(json.dumps({"results": first, "compare": other, **({"compare_stats": compare_stats(first, other), "sign_test": sign_test(first, other)} if other else {})}, indent=2))
     else:
         print(table(first, other, show_fails=a.show_fails))
     return 1 if any(x["pct"] < a.min for x in first.values()) else 0

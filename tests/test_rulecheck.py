@@ -80,6 +80,16 @@ class T(unittest.TestCase):
         self.assertAlmostEqual(s["wilson_main"][0], 0.3424, places=3)
         self.assertEqual(rulecheck.fisher(5, 5, 5, 5), 1.0)
 
+    def test_sign_test_counts_tests_not_runs(self):
+        r = lambda ps: {n: {"passed": k, "runs": 10} for n, k in ps.items()}
+        s = rulecheck.sign_test(r({"a": 9, "b": 8, "c": 7, "d": 5, "e": 5}), r({"a": 1, "b": 2, "c": 7, "d": 6, "e": 0}))
+        self.assertEqual((s["main_higher"], s["other_higher"], s["ties"]), (3, 1, 1))
+        self.assertAlmostEqual(s["p"], 0.625)  # 2 * P(X <= 1 | n=4)
+        self.assertEqual(rulecheck.sign_test(r({"a": 5}), r({"a": 5}))["p"], 1.0)
+        other = self.md("other.md", "nothing")
+        j = self.run_cli([{"name": "b", "prompt": "x", "pass_if": "banana"}], "--compare", other)[1]
+        self.assertEqual((j["sign_test"]["main_higher"], j["sign_test"]["p"]), (1, 1.0))
+
     def test_prefill_resumes_and_judges_turn2(self):
         pf = self.md("pf.txt", "earlier chat")
         t = [{"name": "r", "prompt": "x", "pass_if": "RESUMED sess-123", "fail_if": r"\bOK\b"}]
