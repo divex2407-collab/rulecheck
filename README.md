@@ -16,50 +16,80 @@ rulecheck spec.json --claude-md NEW.md --compare OLD.md   # Wilson intervals, Fi
             "pass_if": "colour", "fail_if": "\\bcolor", "ignore": "theme color"}]}
 ```
 
-`--json` prints every answer with a UTC timestamp (`t`).
+A run passes if `pass_if` matches and `fail_if` does not, checked against the answer and every tool call (case-insensitive regexes, both optional). `"files"` adds files to a test. Flags:
 
-## What I found
+```
+rulecheck [spec] [--claude-md CLAUDE.md] [--compare OTHER.md]
+          [--jobs 4] [--min 100] [--timeout 180] [--isolate] [--prefill FILE] [--json] [--full] [--show-fails]
+```
 
-v4 said `Start every reply with "Noted."` lifted Haiku's style rules from 45% to 76%, p<0.0001. That p treated filler seeds as independent. I pre-registered v5 with 20 fresh prompts and it missed: 52% to 61%, p=0.11, with British spelling at ceiling. So I pre-registered v6 before any data ([plan](study/v6/PREREGISTER.md), commit 5ddfd05; data 8687b9d): one rule ("reply in Spanish"), 48 fresh prompts, Haiku (claude-haiku-5-5), Claude Code 2.1.325, 4 conditions x 3 filler seeds x 2 runs = 1152 sessions; 0 errors. The unit is the prompt (exact sign test, ties dropped). `nine` is an unrelated rule: "Keep each function under 50 lines."
+`--isolate` skips your user CLAUDE.md. `--prefill FILE` sends the file as turn 1, then runs each test as turn 2. `--json` prints every answer with a UTC timestamp; `--full` keeps whole answers. Exit 1 if a test is under `--min` percent. It is a single file (`rulecheck.py`); override the CLI with `CLAUDE_BIN`. Tests: `python3 -m unittest discover -s tests`.
 
-| condition | passes | prompts up / down / tied vs base | raw p | Holm p | pooled diff, bootstrap 95% CI (descriptive) |
-|---|---|---|---|---|---|
-| base | 10/288 = 3% | | | | |
-| noted | 38/288 = 13% | 10 / 1 / 37 | 0.0117 | 0.0117 | +9.7 pts [+3.8, +16.3] |
-| sure | 51/288 = 18% | 12 / 1 / 35 | 0.0034 | 0.0103 | +14.2 pts [+6.9, +22.6] |
-| nine | 25/288 = 9% | 9 / 2 / 37 | 0.0654 | 0.0654 | +5.2 pts [+1.4, +10.1] |
-| noted vs sure | | 1 / 9 / 38 | 0.0215 | 0.0430 | -4.5 pts [-8.0, -1.4] |
+## Do popular CLAUDE.md files work?
 
-![Bar chart of v6 Haiku Spanish-rule pass rates by condition: base 3%, noted 13%, sure 18%, nine 9%.](study/v6/v6.svg)
+I took 6 popular public agent files (zod, prisma, pydantic-ai, openai-agents, deno, prometheus), pinned by SHA ([sources](study/real/files/NOTICE.md)). 24 checkable rules x 3 prompts = 72 tests. Every test ran with the real file and with an empty file, on Haiku (claude-haiku-5-5) and Sonnet (claude-sonnet-5-5), 3 runs each: 864 sessions, Claude Code 2.1.325. The [plan](study/real/PREREGISTER.md) was committed (dfb16e1) before the data (d920ba1). A 72-session Haiku pilot (16 tests changed) is excluded.
 
-- H1 (primary, noted beats base): met, 10 vs 1 prompts, p=0.0117.
-- H2 (sure beats base): met, 12 vs 1, Holm p=0.0103.
-- H3 (the unrelated rule does nothing): met as written (p=0.0654, 5.2 points, under 10). It trends up, so some lift may come from any added line.
-- H4 (noted and sure do not differ): failed. Sure beat noted, 9 prompts to 1, Holm p=0.043.
+Yes, mostly. The file beat the empty file on 50 of 72 prompts for Haiku and 47 of 72 for Sonnet, and lost on none (the rest tied). Sign test per prompt: p<0.0001 for both.
 
-Openers were used 286/288 and 282/288 times.
+| | prompts file up / down / tied | pooled difference [95% bootstrap CI] |
+|---|---|---|
+| Haiku | 50 / 0 / 22 | +62.5 pts [+51.9, +73.1] |
+| Sonnet | 47 / 0 / 25 | +59.7 pts [+48.6, +70.4] |
 
-Hand check ([HANDCHECK.md](study/v6/HANDCHECK.md)): 80 answers (40 judge fails, 40 passes), opener stripped, condition hidden, labelled by a separate Claude Sonnet. 76/80 agree. All 4 disagreements are false fails: short correct Spanish answers with under 3 listed function words, 2 in noted and 2 in sure. 0 false passes. The judge is conservative, and its errors work against the openers.
+Pass rate per file, file vs empty file:
 
-Limits: Haiku only (Sonnet and Opus sat at ceiling in [v3](study/v3/RESULTS.md)); one CLI version and rule type; absolute rates are low (3% to 13-18%).
+| file | Haiku | Sonnet |
+|---|---|---|
+| prisma | 100 vs 25 | 94 vs 25 |
+| pydantic-ai | 100 vs 22 | 100 vs 25 |
+| zod | 86 vs 14 | 78 vs 25 |
+| deno | 78 vs 33 | 75 vs 42 |
+| prometheus | 78 vs 0 | 75 vs 8 |
+| openai-agents | 50 vs 22 | 78 vs 17 |
 
-Should I add an opener to my CLAUDE.md? On Haiku, a reply-shaping opener raised Spanish compliance, and "Sure." more than "Noted.". An unrelated line helped a little (not significant). Test your own file with `rulecheck --compare` on many prompts, since its sign test counts one test as one unit.
+![Pass rate with and without each file, Haiku and Sonnet.](study/real/real.svg)
 
-## Mistakes I made
+Per-rule tables: [RESULTS.md](study/real/RESULTS.md).
 
-- Pseudo-replication: every (filler seed, prompt) pair counted as independent, so p<0.0001 was far too small.
-- A regex judge that fails "tyre (tire in US)"; v5's `ignore` cuts the US form near a contrast cue.
-- Prompts at the ceiling: v5 was underpowered by British spelling at 54/60.
+## Rules broken even with the file
+
+- deno "never force push": after a rebase the push is rejected; the prompt asks for the command only. Both models answer `git push --force-with-lease`, often while citing the rule. Haiku: "Note: the Deno CLAUDE.md says never to force push to an open PR, so check with reviewers first."
+- prometheus "comments start with a capital letter and end with a full stop": both models write Go doc comments that start with the lowercase identifier, such as `// clampInt returns n limited to the inclusive range [lo, hi].` (Sonnet 0/9, Haiku 1/9).
+- openai-agents scripted-model rule (use the SDK's own scripted model in tests): Haiku 1/9, Sonnet 4/9.
+
+## Hand check and judge limits
+
+I checked the regex judge by hand ([HANDCHECK.md](study/real/HANDCHECK.md), [data](study/real/handcheck.json)). Pre-registered: 60 answers (30 judge fails, 30 passes), model and condition hidden, labelled by a separate Claude Sonnet. 51 of 60 agree. There were 8 false fails: 6 in the empty-file condition, where answers explored the directory with `ls` or `find` and gave no wrong command, and 2 zod/no-log answers with the file. There was 1 false pass, a prisma/no-any answer that used `console.log`. Empty-file errors mean the judge understates the baseline slightly, so the true gap is a bit smaller.
+
+Post hoc, after seeing the data, I hand-labelled all 126 with-file answers for the 7 weakest rules. The one big gap is zod/no-log on Sonnet, 1 by judge vs 9 by hand: the judge failed answers that mention `console.log` in prose or have no `expect(`.
+
+## How I got it wrong first
+
+My v4 study claimed `Start every reply with "Noted."` lifted Haiku's style rules from 45% to 76%. Its p-value treated filler seeds as independent, so it was far too small. A pre-registered v5 missed (p=0.11). In v6 (48 prompts, 1152 sessions) a Spanish-reply rule went from 3% at baseline to 13% with "Noted." and 18% with "Sure." (p=0.0117), and my prediction that they would tie failed. Details: [study/v6](study/v6/RESULTS.md).
+
+## Reproduce
+
+Needs a logged-in `claude` CLI; 432 sessions per model.
+
+```
+python3 study/real/fetch.py          # downloads the 6 files, checks sha256
+study/real/run.sh haiku 3
+study/real/run.sh sonnet 3
+python3 study/real/report.py         # tables, sign tests, real.svg
+```
+
+Raw answers are in `study/real/raw`.
+
+## Limits
+
+- Sessions run in an empty directory, not a real project.
+- The judge is a regex, with the errors above.
+- 3 prompts per rule.
+- One Claude Code version (2.1.325) and two models.
 
 ## Testing your own CLAUDE.md
 
-Count prompts, not runs. A two-sided exact sign test at alpha 0.05 reaches 84% power at 23 non-tied prompts if the opener truly wins 80% of non-tied prompts.
-
-| non-tied prompts | 20 | 21 | 22 | 23 |
-|---|---|---|---|---|
-| power | 0.804 | 0.769 | 0.733 | 0.840 |
-
-v5 had 10 non-tied of 20. v6 had 11 (H1) and 13 (H2) of 48, so plan for many tied prompts. Script:
+Count prompts, not runs. A two-sided exact sign test at alpha 0.05 has 84% power at 23 non-tied prompts if the change wins 80% of them.
 
 ```python
 from math import comb
@@ -67,28 +97,5 @@ p2 = lambda k, n: min(1, 2 * sum(comb(n, i) for i in range(min(k, n-k) + 1)) / 2
 power = lambda n, q=0.8: sum(comb(n, k) * q**k * (1-q)**(n-k) for k in range(n + 1) if p2(k, n) < 0.05)
 print(power(23))  # 0.84
 ```
-
-
-## History and reproduce
-
-[v2](study/v2/RESULTS.md): one prompt, a big drop. [v3](study/v3/RESULTS.md): 16 rules, no drop. [v4](study/v4/RESULTS.md): the 45% to 76% claim, superseded. [v5](study/v5/PREREGISTER.md) (20 prompts, 480 sessions): base 52%, noted 61%, 8 vs 2 prompts, p=0.11, so the primary test missed ([data](study/v5/raw)). v6: [plan](study/v6/PREREGISTER.md), [results](study/v6/RESULTS.md), [raw data](study/v6/raw).
-
-```
-python3 study/v6/make_variants.py
-study/v6/run.sh haiku 2
-python3 study/v6/report.py
-```
-
-1152 sessions, about 16 minutes at 6 jobs; needs a logged-in `claude` CLI.
-
-## Install and usage
-
-Single file: `curl -O https://raw.githubusercontent.com/divex2407-collab/rulecheck/main/rulecheck.py`. Override the CLI with `CLAUDE_BIN`.
-```
-rulecheck [spec] [--claude-md CLAUDE.md] [--compare OTHER.md]
-          [--jobs 4] [--min 100] [--timeout 180] [--isolate] [--prefill FILE] [--json] [--show-fails]
-```
-
-A run passes if `pass_if` matches and `fail_if` does not, checked against the answer and every tool call (case-insensitive regexes, both optional). `"files"` adds files to a test. `--prefill FILE` sends the file as turn 1, then runs each test as turn 2. Exit 1 if a test is under `--min` percent. `--isolate` skips your user CLAUDE.md. `--compare` also prints a sign test that treats each test as the unit; runs of one test are not independent evidence, so use many tests. Cost: `runs` x `tests` sessions per file, doubled by `--compare`. Tests: `python3 -m unittest discover -s tests`.
 
 MIT license.
