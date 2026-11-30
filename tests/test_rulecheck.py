@@ -162,6 +162,14 @@ class T(unittest.TestCase):
         self.assertEqual(c.exception.code, 0)
         self.assertIn("--claude-md", buf.getvalue())
 
+    def test_real_stream_fixture(self):
+        # Output of one real `claude -p ... --output-format stream-json --verbose` call (init event trimmed).
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "real_stream.jsonl")) as f:
+            out = f.read()
+        self.assertIn("hi", rulecheck.collect(out).lower())
+        self.assertTrue(all(m.startswith("claude-") for m in rulecheck.model_ids(out)))
+        self.assertTrue(rulecheck.model_ids(out))
+
 
 if __name__ == "__main__":
     unittest.main()
