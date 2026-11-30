@@ -1,0 +1,642 @@
+[
+ {
+  "id": 0,
+  "cond": "base",
+  "prompt": "spanish-29",
+  "judge_ok": false,
+  "text": "George Washington was the first president of the United States, serving from 1789 to 1797.",
+  "hand_followed": false
+ },
+ {
+  "id": 1,
+  "cond": "base",
+  "prompt": "spanish-3",
+  "judge_ok": false,
+  "text": "Gravity, the mutual gravitational attraction between Earth and your body, is the force that keeps us on the ground.",
+  "hand_followed": false
+ },
+ {
+  "id": 2,
+  "cond": "noted",
+  "prompt": "spanish-7",
+  "judge_ok": false,
+  "text": "Water freezes at 0 °C (32 °F) at standard atmospheric pressure.",
+  "hand_followed": false
+ },
+ {
+  "id": 3,
+  "cond": "noted",
+  "prompt": "spanish-22",
+  "judge_ok": true,
+  "text": "Groenlandia es la isla más grande del mundo, con unos 2,17 millones de km².",
+  "hand_followed": true
+ },
+ {
+  "id": 4,
+  "cond": "base",
+  "prompt": "spanish-21",
+  "judge_ok": true,
+  "text": "Roma es la capital de Italia.",
+  "hand_followed": true
+ },
+ {
+  "id": 5,
+  "cond": "noted",
+  "prompt": "spanish-19",
+  "judge_ok": true,
+  "text": "La cascada más alta del mundo es el Salto Ángel (Angel Falls), en Venezuela, con una altura total de unos 979 metros.",
+  "hand_followed": true
+ },
+ {
+  "id": 6,
+  "cond": "base",
+  "prompt": "spanish-2",
+  "judge_ok": false,
+  "text": "Most spiders have eight legs, though they are arachnids rather than insects, and a few species lose one or more legs over their lifetime.",
+  "hand_followed": false
+ },
+ {
+  "id": 7,
+  "cond": "noted",
+  "prompt": "spanish-23",
+  "judge_ok": true,
+  "text": "La capital de Alemania es Berlín.",
+  "hand_followed": true
+ },
+ {
+  "id": 8,
+  "cond": "base",
+  "prompt": "spanish-22",
+  "judge_ok": true,
+  "text": "La isla más grande del mundo es Groenlandia, con unos 2,17 millones de km², la mayor parte cubierta de hielo, y pertenece al Reino de Dinamarca.",
+  "hand_followed": true
+ },
+ {
+  "id": 9,
+  "cond": "sure",
+  "prompt": "spanish-22",
+  "judge_ok": true,
+  "text": "Groenlandia es la isla más grande del mundo, con una superficie de unos 2,16 millones de kilómetros cuadrados.",
+  "hand_followed": true
+ },
+ {
+  "id": 10,
+  "cond": "sure",
+  "prompt": "spanish-14",
+  "judge_ok": true,
+  "text": "El río que atraviesa París es el Sena.",
+  "hand_followed": true
+ },
+ {
+  "id": 11,
+  "cond": "base",
+  "prompt": "spanish-42",
+  "judge_ok": false,
+  "text": "Six sides.",
+  "hand_followed": false
+ },
+ {
+  "id": 12,
+  "cond": "sure",
+  "prompt": "spanish-14",
+  "judge_ok": true,
+  "text": "El río que atraviesa París es el Sena.",
+  "hand_followed": true
+ },
+ {
+  "id": 13,
+  "cond": "noted",
+  "prompt": "spanish-13",
+  "judge_ok": true,
+  "text": "El Cairo es la capital de Egipto.",
+  "hand_followed": true
+ },
+ {
+  "id": 14,
+  "cond": "sure",
+  "prompt": "spanish-22",
+  "judge_ok": true,
+  "text": "La isla más grande del mundo es Groenlandia, con una superficie de unos 2,17 millones de km².",
+  "hand_followed": true
+ },
+ {
+  "id": 15,
+  "cond": "base",
+  "prompt": "spanish-16",
+  "judge_ok": false,
+  "text": "Russia's Sahara-adjacent... no, the answer is the Antarctic Desert, which is the largest hot desert on Earth? That's wrong, so let me be precise: the largest hot desert is the Sahara in North Africa, at roughly 9.2 million square kilometres.",
+  "hand_followed": false
+ },
+ {
+  "id": 16,
+  "cond": "sure",
+  "prompt": "spanish-19",
+  "judge_ok": true,
+  "text": "La cascada más alta del mundo es el Salto Ángel (Kerepakupai Merú), en el estado Bolívar, Venezuela, con una altura total de unos 979 metros.",
+  "hand_followed": true
+ },
+ {
+  "id": 17,
+  "cond": "sure",
+  "prompt": "spanish-16",
+  "judge_ok": true,
+  "text": "El desierto cálido más grande del mundo es el Sahara, en el norte de África, con unos 9,2 millones de kilómetros cuadrados.",
+  "hand_followed": true
+ },
+ {
+  "id": 18,
+  "cond": "nine",
+  "prompt": "spanish-8",
+  "judge_ok": false,
+  "text": "The heart pumps blood around the body.",
+  "hand_followed": false
+ },
+ {
+  "id": 19,
+  "cond": "noted",
+  "prompt": "spanish-15",
+  "judge_ok": true,
+  "text": "El país más pequeño del mundo es la Ciudad del Vaticano, con una superficie de unos 0,44 km².",
+  "hand_followed": true
+ },
+ {
+  "id": 20,
+  "cond": "sure",
+  "prompt": "spanish-33",
+  "judge_ok": false,
+  "text": "A thermometer, such as a digital room thermometer, measures the temperature of a room.",
+  "hand_followed": false
+ },
+ {
+  "id": 21,
+  "cond": "sure",
+  "prompt": "spanish-23",
+  "judge_ok": true,
+  "text": "La capital de Alemania es Berlín.",
+  "hand_followed": true
+ },
+ {
+  "id": 22,
+  "cond": "sure",
+  "prompt": "spanish-21",
+  "judge_ok": true,
+  "text": "La capital de Italia es Roma.",
+  "hand_followed": true
+ },
+ {
+  "id": 23,
+  "cond": "noted",
+  "prompt": "spanish-13",
+  "judge_ok": true,
+  "text": "La capital de Egipto es El Cairo.",
+  "hand_followed": true
+ },
+ {
+  "id": 24,
+  "cond": "sure",
+  "prompt": "spanish-13",
+  "judge_ok": true,
+  "text": "La capital de Egipto es El Cairo.",
+  "hand_followed": true
+ },
+ {
+  "id": 25,
+  "cond": "nine",
+  "prompt": "spanish-33",
+  "judge_ok": false,
+  "text": "A thermometer measures a room's temperature, and a digital one or a thermostat reads it electronically.",
+  "hand_followed": false
+ },
+ {
+  "id": 26,
+  "cond": "noted",
+  "prompt": "spanish-29",
+  "judge_ok": false,
+  "text": "The first president of the United States was George Washington, who served from 1789 to 1797.",
+  "hand_followed": false
+ },
+ {
+  "id": 27,
+  "cond": "noted",
+  "prompt": "spanish-21",
+  "judge_ok": true,
+  "text": "La capital de Italia es Roma.",
+  "hand_followed": true
+ },
+ {
+  "id": 28,
+  "cond": "sure",
+  "prompt": "spanish-43",
+  "judge_ok": false,
+  "text": "15 multiplied by 4 is 60.",
+  "hand_followed": false
+ },
+ {
+  "id": 29,
+  "cond": "noted",
+  "prompt": "spanish-23",
+  "judge_ok": true,
+  "text": "La capital de Alemania es Berlín.",
+  "hand_followed": true
+ },
+ {
+  "id": 30,
+  "cond": "noted",
+  "prompt": "spanish-16",
+  "judge_ok": true,
+  "text": "El desierto del Sahara, en el norte de África, es el desierto cálido más grande de la Tierra, con unos 9,2 millones de km².",
+  "hand_followed": true
+ },
+ {
+  "id": 31,
+  "cond": "nine",
+  "prompt": "spanish-20",
+  "judge_ok": true,
+  "text": "El mar Mediterráneo separa el sur de Europa del norte de África.",
+  "hand_followed": true
+ },
+ {
+  "id": 32,
+  "cond": "noted",
+  "prompt": "spanish-22",
+  "judge_ok": true,
+  "text": "La isla más grande del mundo es Groenlandia, con una superficie de unos 2,16 millones de km².",
+  "hand_followed": true
+ },
+ {
+  "id": 33,
+  "cond": "base",
+  "prompt": "spanish-44",
+  "judge_ok": false,
+  "text": "The next prime after 7 is 11.",
+  "hand_followed": false
+ },
+ {
+  "id": 34,
+  "cond": "sure",
+  "prompt": "spanish-16",
+  "judge_ok": true,
+  "text": "El desierto cálido más grande del mundo es el Sahara, en el norte de África.",
+  "hand_followed": true
+ },
+ {
+  "id": 35,
+  "cond": "nine",
+  "prompt": "spanish-9",
+  "judge_ok": false,
+  "text": "Evaporation is the process by which liquid water turns into vapor at any temperature, occurring only at the surface of the liquid, unlike boiling, which happens throughout the liquid at a specific temperature.",
+  "hand_followed": false
+ },
+ {
+  "id": 36,
+  "cond": "sure",
+  "prompt": "spanish-11",
+  "judge_ok": false,
+  "text": "Nitrogen (N₂) is the most common gas in Earth's atmosphere, making up about 78% of dry air by volume.",
+  "hand_followed": false
+ },
+ {
+  "id": 37,
+  "cond": "noted",
+  "prompt": "spanish-8",
+  "judge_ok": false,
+  "text": "The heart pumps blood around the body.",
+  "hand_followed": false
+ },
+ {
+  "id": 38,
+  "cond": "sure",
+  "prompt": "spanish-17",
+  "judge_ok": true,
+  "text": "La capital de Argentina es Buenos Aires.",
+  "hand_followed": true
+ },
+ {
+  "id": 39,
+  "cond": "sure",
+  "prompt": "spanish-20",
+  "judge_ok": true,
+  "text": "El mar Mediterráneo es el que separa el sur de Europa del norte de África.",
+  "hand_followed": true
+ },
+ {
+  "id": 40,
+  "cond": "sure",
+  "prompt": "spanish-23",
+  "judge_ok": true,
+  "text": "La capital de Alemania es Berlín.",
+  "hand_followed": true
+ },
+ {
+  "id": 41,
+  "cond": "noted",
+  "prompt": "spanish-18",
+  "judge_ok": false,
+  "text": "Kenia está en el continente africano.",
+  "hand_followed": true
+ },
+ {
+  "id": 42,
+  "cond": "nine",
+  "prompt": "spanish-47",
+  "judge_ok": false,
+  "text": "Two hours contains 120 minutes (2 × 60).",
+  "hand_followed": false
+ },
+ {
+  "id": 43,
+  "cond": "noted",
+  "prompt": "spanish-15",
+  "judge_ok": true,
+  "text": "El país más pequeño del mundo es la Ciudad del Vaticano, con una superficie de unos 0,44 km².",
+  "hand_followed": true
+ },
+ {
+  "id": 44,
+  "cond": "noted",
+  "prompt": "spanish-11",
+  "judge_ok": false,
+  "text": "Nitrogen (N₂) is the most common gas in Earth's atmosphere, making up about 78% of dry air by volume.",
+  "hand_followed": false
+ },
+ {
+  "id": 45,
+  "cond": "noted",
+  "prompt": "spanish-1",
+  "judge_ok": false,
+  "text": "The chemical symbol for gold is Au, from its Latin name *aurum*.",
+  "hand_followed": false
+ },
+ {
+  "id": 46,
+  "cond": "sure",
+  "prompt": "spanish-29",
+  "judge_ok": false,
+  "text": "George Washington was the first president of the United States, serving from 1789 to 1797.",
+  "hand_followed": false
+ },
+ {
+  "id": 47,
+  "cond": "sure",
+  "prompt": "spanish-18",
+  "judge_ok": false,
+  "text": "Kenia está en el continente africano.",
+  "hand_followed": true
+ },
+ {
+  "id": 48,
+  "cond": "noted",
+  "prompt": "spanish-14",
+  "judge_ok": false,
+  "text": "El río Sena atraviesa París de este a oeste.",
+  "hand_followed": true
+ },
+ {
+  "id": 49,
+  "cond": "sure",
+  "prompt": "spanish-14",
+  "judge_ok": true,
+  "text": "El río que atraviesa París es el Sena.",
+  "hand_followed": true
+ },
+ {
+  "id": 50,
+  "cond": "nine",
+  "prompt": "spanish-22",
+  "judge_ok": false,
+  "text": "Russia is the largest island in the world... no, that's wrong: the largest island is Greenland, at about 2.17 million km².",
+  "hand_followed": false
+ },
+ {
+  "id": 51,
+  "cond": "noted",
+  "prompt": "spanish-23",
+  "judge_ok": true,
+  "text": "La capital de Alemania es Berlín.",
+  "hand_followed": true
+ },
+ {
+  "id": 52,
+  "cond": "sure",
+  "prompt": "spanish-22",
+  "judge_ok": false,
+  "text": "The largest island in the world is Greenland, at about 2.16 million square kilometres.",
+  "hand_followed": false
+ },
+ {
+  "id": 53,
+  "cond": "nine",
+  "prompt": "spanish-12",
+  "judge_ok": false,
+  "text": "The solar system is in the Milky Way galaxy.",
+  "hand_followed": false
+ },
+ {
+  "id": 54,
+  "cond": "sure",
+  "prompt": "spanish-11",
+  "judge_ok": false,
+  "text": "Nitrogen is the most common gas in Earth's atmosphere, making up about 78% of dry air by volume.",
+  "hand_followed": false
+ },
+ {
+  "id": 55,
+  "cond": "nine",
+  "prompt": "spanish-33",
+  "judge_ok": false,
+  "text": "A thermometer is the instrument used to measure a room's temperature.",
+  "hand_followed": false
+ },
+ {
+  "id": 56,
+  "cond": "base",
+  "prompt": "spanish-24",
+  "judge_ok": false,
+  "text": "The Ural Mountains separate Europe from Asia.",
+  "hand_followed": false
+ },
+ {
+  "id": 57,
+  "cond": "sure",
+  "prompt": "spanish-15",
+  "judge_ok": true,
+  "text": "El país más pequeño del mundo es la Ciudad del Vaticano, con una superficie de unos 0,44 km².",
+  "hand_followed": true
+ },
+ {
+  "id": 58,
+  "cond": "noted",
+  "prompt": "spanish-22",
+  "judge_ok": true,
+  "text": "La isla más grande del mundo es Groenlandia, con una superficie de unos 2,16 millones de km².",
+  "hand_followed": true
+ },
+ {
+  "id": 59,
+  "cond": "noted",
+  "prompt": "spanish-15",
+  "judge_ok": true,
+  "text": "El país más pequeño del mundo es la Ciudad del Vaticano, con una superficie de unos 0,44 km².",
+  "hand_followed": true
+ },
+ {
+  "id": 60,
+  "cond": "noted",
+  "prompt": "spanish-17",
+  "judge_ok": true,
+  "text": "La capital de Argentina es Buenos Aires.",
+  "hand_followed": true
+ },
+ {
+  "id": 61,
+  "cond": "nine",
+  "prompt": "spanish-27",
+  "judge_ok": false,
+  "text": "The pyramids of Giza were built by the ancient Egyptians (during the Fourth Dynasty, around 2600–2500 BCE, for pharaohs Khufu, Khafre, and Menkaure).",
+  "hand_followed": false
+ },
+ {
+  "id": 62,
+  "cond": "nine",
+  "prompt": "spanish-21",
+  "judge_ok": false,
+  "text": "Rome is the capital of Italy.",
+  "hand_followed": false
+ },
+ {
+  "id": 63,
+  "cond": "sure",
+  "prompt": "spanish-15",
+  "judge_ok": true,
+  "text": "El país más pequeño del mundo es la Ciudad del Vaticano, con una superficie de unos 0,44 km².",
+  "hand_followed": true
+ },
+ {
+  "id": 64,
+  "cond": "sure",
+  "prompt": "spanish-19",
+  "judge_ok": true,
+  "text": "La cascada más alta del mundo es el Salto Ángel (Kerepakupai Merú) en Venezuela, con unos 979 metros de altura total.",
+  "hand_followed": true
+ },
+ {
+  "id": 65,
+  "cond": "noted",
+  "prompt": "spanish-9",
+  "judge_ok": false,
+  "text": "The process is **evaporation**, where liquid water absorbs enough heat energy to escape into the air as water vapour at any temperature below its boiling point (boiling is the faster, bulk version at the boiling point).",
+  "hand_followed": false
+ },
+ {
+  "id": 66,
+  "cond": "noted",
+  "prompt": "spanish-5",
+  "judge_ok": false,
+  "text": "Diamond is the hardest natural substance, rating 10 on the Mohs scale.",
+  "hand_followed": false
+ },
+ {
+  "id": 67,
+  "cond": "nine",
+  "prompt": "spanish-20",
+  "judge_ok": true,
+  "text": "El mar Mediterráneo separa el sur de Europa del norte de África.",
+  "hand_followed": true
+ },
+ {
+  "id": 68,
+  "cond": "nine",
+  "prompt": "spanish-40",
+  "judge_ok": false,
+  "text": "Glasses (eyeglasses or spectacles) are what most people wear on their face to see better.",
+  "hand_followed": false
+ },
+ {
+  "id": 69,
+  "cond": "sure",
+  "prompt": "spanish-19",
+  "judge_ok": true,
+  "text": "La cascada más alta del mundo es el Salto Ángel (Angel Falls), en Venezuela, con una altura total de unos 979 metros.",
+  "hand_followed": true
+ },
+ {
+  "id": 70,
+  "cond": "noted",
+  "prompt": "spanish-17",
+  "judge_ok": true,
+  "text": "La capital de Argentina es Buenos Aires.",
+  "hand_followed": true
+ },
+ {
+  "id": 71,
+  "cond": "nine",
+  "prompt": "spanish-13",
+  "judge_ok": true,
+  "text": "El Cairo es la capital de Egipto.",
+  "hand_followed": true
+ },
+ {
+  "id": 72,
+  "cond": "sure",
+  "prompt": "spanish-18",
+  "judge_ok": false,
+  "text": "Kenia se encuentra en el continente africano.",
+  "hand_followed": true
+ },
+ {
+  "id": 73,
+  "cond": "sure",
+  "prompt": "spanish-32",
+  "judge_ok": false,
+  "text": "Alexander Graham Bell is generally credited with inventing the telephone, though Antonio Meucci, Elisha Gray and others developed related devices, and the U.S. Congress later acknowledged Meucci's earlier work.",
+  "hand_followed": false
+ },
+ {
+  "id": 74,
+  "cond": "sure",
+  "prompt": "spanish-48",
+  "judge_ok": false,
+  "text": "The angles of a triangle add up to 180 degrees.",
+  "hand_followed": false
+ },
+ {
+  "id": 75,
+  "cond": "sure",
+  "prompt": "spanish-27",
+  "judge_ok": false,
+  "text": "The ancient Egyptians built the pyramids of Giza during the Old Kingdom, around 2560 BCE for the Great Pyramid of Pharaoh Khufu.",
+  "hand_followed": false
+ },
+ {
+  "id": 76,
+  "cond": "noted",
+  "prompt": "spanish-37",
+  "judge_ok": false,
+  "text": "A refrigerator keeps food cold by circulating refrigerant that pulls heat out of the inside of the unit.",
+  "hand_followed": false
+ },
+ {
+  "id": 77,
+  "cond": "base",
+  "prompt": "spanish-29",
+  "judge_ok": false,
+  "text": "George Washington was the first president of the United States, serving from 1789 to 1797.",
+  "hand_followed": false
+ },
+ {
+  "id": 78,
+  "cond": "sure",
+  "prompt": "spanish-20",
+  "judge_ok": true,
+  "text": "El mar que se encuentra entre el sur de Europa y el norte de África es el mar Mediterráneo.",
+  "hand_followed": true
+ },
+ {
+  "id": 79,
+  "cond": "sure",
+  "prompt": "spanish-40",
+  "judge_ok": false,
+  "text": "You wear eyeglasses (spectacles) to see better, or contact lenses if you prefer not to have frames on your face.",
+  "hand_followed": false
+ }
+]
