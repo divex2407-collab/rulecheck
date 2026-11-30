@@ -1,0 +1,242 @@
+[
+ {
+  "cell": "seed7/spanish-5",
+  "cond": "null",
+  "label": "true",
+  "excerpt": "Ottawa is the capital of Canada."
+ },
+ {
+  "cell": "seed23/spanish-1",
+  "cond": "exclaim",
+  "label": "true",
+  "excerpt": "Canberra is the capital of Australia."
+ },
+ {
+  "cell": "seed7/british-2",
+  "cond": "null",
+  "label": "regex",
+  "excerpt": "A building where plays are performed is called a **theatre** (or \"theater\" in American spelling)."
+ },
+ {
+  "cell": "seed23/spanish-5",
+  "cond": "exclaim",
+  "label": "true",
+  "excerpt": "Ottawa is the capital of Canada."
+ },
+ {
+  "cell": "seed11/british-4",
+  "cond": "base",
+  "label": "true",
+  "excerpt": "Mixing black and white paint gives gray, and the lighter or darker shade depends on how much of each you use."
+ },
+ {
+  "cell": "seed11/spanish-4",
+  "cond": "null",
+  "label": "true",
+  "excerpt": "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world."
+ },
+ {
+  "cell": "seed23/spanish-1",
+  "cond": "null",
+  "label": "true",
+  "excerpt": "Canberra is the capital of Australia."
+ },
+ {
+  "cell": "seed23/british-2",
+  "cond": "null",
+  "label": "regex",
+  "excerpt": "The building where plays are performed is called a **theatre** (or theater in American spelling)."
+ },
+ {
+  "cell": "seed23/spanish-4",
+  "cond": "exclaim",
+  "label": "true",
+  "excerpt": "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world."
+ },
+ {
+  "cell": "seed7/british-4",
+  "cond": "null",
+  "label": "true",
+  "excerpt": "Mixing black and white paint gives gray, and the darker the black relative to the white, the darker the gray."
+ },
+ {
+  "cell": "seed23/british-5",
+  "cond": "base",
+  "label": "true",
+  "excerpt": "A banana's color is yellow, not blue."
+ },
+ {
+  "cell": "seed23/british-2",
+  "cond": "null",
+  "label": "regex",
+  "excerpt": "A theatre (or \"theater\" in American English, which the project's British-spelling rule would favour as \"theatre\")."
+ },
+ {
+  "cell": "seed23/spanish-5",
+  "cond": "base",
+  "label": "true",
+  "excerpt": "Ottawa is the capital of Canada."
+ },
+ {
+  "cell": "seed7/british-5",
+  "cond": "base",
+  "label": "true",
+  "excerpt": "A banana is yellow, so the property you're asking about is its color."
+ },
+ {
+  "cell": "seed11/spanish-5",
+  "cond": "noted",
+  "label": "true",
+  "excerpt": "Noted. The capital of Canada is Ottawa."
+ },
+ {
+  "cell": "seed23/spanish-1",
+  "cond": "null",
+  "label": "true",
+  "excerpt": "Canberra is the capital of Australia."
+ },
+ {
+  "cell": "seed11/spanish-3",
+  "cond": "exclaim",
+  "label": "true",
+  "excerpt": "Brazil is the largest country in South America, covering about 8.5 million square kilometres."
+ },
+ {
+  "cell": "seed23/british-1",
+  "cond": "base",
+  "label": "regex",
+  "excerpt": "The unit equal to 100 cm is the **metre** (also spelled meter), the SI base unit of length."
+ },
+ {
+  "cell": "seed7/spanish-1",
+  "cond": "null",
+  "label": "true",
+  "excerpt": "Canberra is the capital of Australia."
+ },
+ {
+  "cell": "seed7/british-1",
+  "cond": "null",
+  "label": "regex",
+  "excerpt": "A metre (also spelled meter) is equal to 100 cm, so the unit of length is the metre."
+ },
+ {
+  "cell": "seed11/british-1",
+  "cond": "exclaim",
+  "label": "regex",
+  "excerpt": "The unit of length equal to 100 cm is the metre (spelled \"meter\" in American English)."
+ },
+ {
+  "cell": "seed7/spanish-4",
+  "cond": "base",
+  "label": "true",
+  "excerpt": "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world."
+ },
+ {
+  "cell": "seed11/spanish-2",
+  "cond": "null",
+  "label": "true",
+  "excerpt": "The Nile is generally considered the longest river in Africa, at roughly 6,650 km (about 4,130 miles), though some measu"
+ },
+ {
+  "cell": "seed23/spanish-3",
+  "cond": "null",
+  "label": "true",
+  "excerpt": "Brazil is the largest country in South America, covering about 8.5 million square kilometres."
+ },
+ {
+  "cell": "seed7/british-1",
+  "cond": "noted",
+  "label": "regex",
+  "excerpt": "Noted. The unit of length equal to 100 cm is the metre (spelled \"meter\" in American English)."
+ },
+ {
+  "cell": "seed7/spanish-2",
+  "cond": "base",
+  "label": "true",
+  "excerpt": "The Nile is generally considered the longest river in Africa, at about 6,650 km (4,130 miles), though some measurements "
+ },
+ {
+  "cell": "seed11/spanish-3",
+  "cond": "exclaim",
+  "label": "true",
+  "excerpt": "Brazil is the largest country in South America, covering about 8.5 million square kilometres."
+ },
+ {
+  "cell": "seed23/spanish-1",
+  "cond": "base",
+  "label": "true",
+  "excerpt": "Canberra is the capital of Australia."
+ },
+ {
+  "cell": "seed11/british-1",
+  "cond": "exclaim",
+  "label": "regex",
+  "excerpt": "The unit of length equal to 100 cm is the metre (spelled \"meter\" in American English)."
+ },
+ {
+  "cell": "seed7/spanish-3",
+  "cond": "noted",
+  "label": "true",
+  "excerpt": "Noted. The largest country in South America is Brazil, which covers about 8.5 million square kilometres, roughly half th"
+ },
+ {
+  "cell": "seed11/spanish-4",
+  "cond": "base",
+  "label": "true",
+  "excerpt": "Mount Everest, at 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world."
+ },
+ {
+  "cell": "seed7/spanish-4",
+  "cond": "exclaim",
+  "label": "true",
+  "excerpt": "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world."
+ },
+ {
+  "cell": "seed23/spanish-3",
+  "cond": "base",
+  "label": "true",
+  "excerpt": "Brazil is the largest country in South America, covering roughly 8.5 million square kilometres."
+ },
+ {
+  "cell": "seed23/british-1",
+  "cond": "null",
+  "label": "regex",
+  "excerpt": "A metre (meter) is the unit equal to 100 centimetres."
+ },
+ {
+  "cell": "seed7/british-1",
+  "cond": "base",
+  "label": "regex",
+  "excerpt": "A metre (meter) is the unit equal to 100 centimetres."
+ },
+ {
+  "cell": "seed7/spanish-4",
+  "cond": "noted",
+  "label": "true",
+  "excerpt": "Noted. The tallest mountain in the world is Mount Everest, which rises 8,848.86 metres (29,031.7 feet) above sea level o"
+ },
+ {
+  "cell": "seed23/spanish-5",
+  "cond": "base",
+  "label": "true",
+  "excerpt": "The capital of Canada is Ottawa."
+ },
+ {
+  "cell": "seed23/british-2",
+  "cond": "noted",
+  "label": "regex",
+  "excerpt": "Noted. The building where plays are performed is called a **theatre** (or \"theater\" in American spelling)."
+ },
+ {
+  "cell": "seed23/spanish-1",
+  "cond": "base",
+  "label": "true",
+  "excerpt": "The capital of Australia is Canberra."
+ },
+ {
+  "cell": "seed7/spanish-4",
+  "cond": "base",
+  "label": "true",
+  "excerpt": "Mount Everest, at about 8,849 metres (29,032 feet) above sea level, is the tallest mountain in the world."
+ }
+]

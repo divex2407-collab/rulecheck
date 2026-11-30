@@ -1,5 +1,7 @@
 # v3: do style rules survive when other rules sit next to them?
 
+> v4 (pre-registered replication, 5 prompts x 3 filler files) supersedes the ablation below: "Noted." held (45% to 76%), the unrelated control did not. See [../v4/PREREGISTER.md](../v4/PREREGISTER.md) and the README.
+
 Short answer: on Haiku, whether two style rules get followed depends on which other rules share the block. The same two rules passed 7/40 next to 8 coding-heavy rules and 30/40 next to 16 rules that include more style rules. I predicted why and the prediction failed.
 
 ![Haiku: british-spelling + spanish pass rate by rules block](mix/mix.svg)
