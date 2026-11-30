@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Usage: study/v2/run.sh MODEL RUNS COND...   COND: d0 L0 mid150 mid600 mid1500 top1500 end1500 d30k d100k
+# Controls (haiku): mid150s2 d100ks2 mid150off mid150scope
 # Writes study/v2/raw/MODEL_COND.json (skips cells that exist). Needs the claude CLI logged in. Always isolated.
 set -u
 here=$(cd "$(dirname "$0")" && pwd)
@@ -15,7 +16,8 @@ for c in "$@"; do
   case $c in
     d0) md=L0 ;;
     d30k|d100k) md=L0; pre=(--prefill "$here/prefill/$c.txt") ;;
-    L0|mid150|mid600|mid1500|top1500|end1500) ;;
+    d100ks2) md=L0; pre=(--prefill "$here/prefill/d100k_s2.txt") ;;
+    L0|mid150s2|mid150off|mid150scope|mid150|mid600|mid1500|top1500|end1500) ;;
     *) echo "bad cond $c" >&2; continue ;;
   esac
   timeout 6000 python3 "$here/../../rulecheck.py" "$spec" --claude-md "$here/variants/$md.md" "${pre[@]+"${pre[@]}"}" \

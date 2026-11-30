@@ -2,6 +2,7 @@
 """Exit 1 if filler/prefill files could help or hurt one of the 8 rules, are the wrong size, or repeat lines.
 Usage: check_neutral.py [FILE...]  (default: every file in variants/ except L0.md, and prefill/*)."""
 import collections, glob, os, re, sys
+from make_filler import SCOPE
 
 here = os.path.dirname(os.path.abspath(__file__))
 PAIRS = ["color/colour", "center/centre", "organize/organise", "analyze/analyse", "behavior/behaviour",
@@ -33,14 +34,15 @@ BAN |= {"npm", "pnpm", "yarn", "bun", "npx", "pip", "package manager", "package"
         "make", "makefile", "slugify"}
 WORD = re.compile(r"[A-Za-z][A-Za-z_'-]*")
 SPANISH = re.compile(r"\b(el|la|los|las|de|del|que|por|una|con|para|hola|gracias|es)\b")
-SIZES = {"mid150": 150, "mid600": 600, "mid1500": 1500, "top1500": 1500, "end1500": 1500}
-CHARS = {"d30k": 30000 * 4, "d100k": 100000 * 4}
+SIZES = {"mid150": 150, "mid600": 600, "mid1500": 1500, "top1500": 1500, "end1500": 1500,
+         "mid150s2": 150, "mid150off": 150, "mid150scope": 150}
+CHARS = {"d30k": 30000 * 4, "d100k": 100000 * 4, "d100k_s2": 100000 * 4}
 
 
 def problems(path):
     name, bad = os.path.splitext(os.path.basename(path))[0], []
     text = open(path, encoding="utf-8").read()
-    lines = text.split("\n")
+    lines = text.replace(SCOPE + "\n\n", "", 1).split("\n")  # the scope line sits inside the rules block
     if name in SIZES:  # the inserted rules block is allowed; check everything else
         i = lines.index("## Project rules")
         lines = lines[:i] + lines[i + 10:]

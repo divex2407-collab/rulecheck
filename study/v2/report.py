@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""v2 report: markdown tables + length.svg / depth.svg from raw/MODEL_COND.json.
+"""v2 report: markdown tables + length.svg / depth.svg / ruletype.svg from raw/MODEL_COND.json.
 Usage: report.py [--raw DIR] [--out DIR] | --selftest"""
 import json, math, os, sys
 
 here = os.path.dirname(os.path.abspath(__file__))
 LENGTH = ["L0", "mid150", "mid600", "mid1500", "top1500", "end1500"]
 DEPTH = ["d0", "d30k", "d100k"]
+CONTROLS = ["mid150", "mid150s2", "mid150off", "mid150scope", "d100k", "d100ks2"]
+STYLE = {"british-spelling", "spanish"}  # rules about the whole reply; the other 6 are actions/artifacts
 COLORS = {"haiku": "#0969da", "sonnet": "#bf8700", "opus": "#1a7f37"}
 
 
@@ -58,6 +60,70 @@ def tables(cells):
     return "\n".join(out)
 
 
+def split(cell):
+    """(style, action) as (passed, n) pairs."""
+    st = [v for r, v in cell.items() if r in STYLE]
+    ac = [v for r, v in cell.items() if r not in STYLE]
+    return [(sum(v[0] for v in g), sum(v[1] for v in g)) for g in (st, ac)]
+
+
+def extra_tables(cells):
+    h = cells.get("haiku")
+    if not h:
+        return ""
+    row = lambda k, n: "%d/%d | %d%% | %d–%d%%" % ((k, n, round(100 * k / n)) + tuple(round(100 * x) for x in wilson(k, n))) if n else "- | - | -"
+    out = ["### haiku controls\n", "| condition | pooled pass rate (8 rules, 95% Wilson) |", "|---|---|"]
+    out += ["| %s | %s |" % (c, fmt(h[c]) if c in h else "not run") for c in CONTROLS]
+    cc = [c for c in CONTROLS if c in h]
+    out += ["", "| rule (passes/20) | " + " | ".join(cc) + " |", "|---|" + "---|" * len(cc)]
+    out += ["| %s | " % r + " | ".join("%d/%d" % h[c][r] for c in cc) + " |" for r in h[cc[0]]]
+    out += ["", "### haiku by rule type\n", "| condition | style rules (british-spelling, spanish) passes/n | % | 95% Wilson | action rules (other 6) passes/n | % | 95% Wilson |",
+            "|---|---|---|---|---|---|---|"]
+    for c in [c for c in dict.fromkeys(LENGTH + DEPTH[1:] + CONTROLS) if c in h]:
+        out.append("| %s | " % c + " | ".join(row(*g) for g in split(h[c])) + " |")
+    return "\n".join(out) + "\n"
+
+
+def ruletype_chart(cells, xs, path):
+    h = cells.get("haiku", {})
+    xs = [x for x in xs if x in h]
+    if not xs:
+        return False
+    W, H, L, R, T, B = 640, 380, 70, 610, 80, 300
+    X = lambda i: L + (R - L) * (i + 0.5) / len(xs)
+    Y = lambda v: B - (B - T) * v
+    cols = (("style rules (2)", "#bf8700"), ("action rules (6)", "#0969da"))
+    s = ['<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d" font-family="Helvetica, Arial, sans-serif">' % (W, H, W, H),
+         '<rect width="%d" height="%d" fill="#ffffff"/>' % (W, H),
+         '<text x="320" y="32" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2328">Haiku: style rules fade; one added line restores them</text>']
+    for v in (0, .25, .5, .75, 1):
+        s.append('<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="#d0d7de"/>' % (L, Y(v), R, Y(v)))
+        s.append('<text x="62" y="%.1f" text-anchor="end" font-size="12" fill="#57606a">%d</text>' % (Y(v) + 4, 100 * v))
+    bw = 34
+    for j, (name, col) in enumerate(cols):
+        s.append('<rect x="%d" y="%d" width="10" height="10" fill="%s"/><text x="%d" y="%d" font-size="12" fill="#1f2328">%s</text>'
+                 % (L + 130 * j, 46, col, L + 14 + 130 * j, 55, name))
+    for i, x in enumerate(xs):
+        s.append('<text x="%.1f" y="324" text-anchor="middle" font-size="14" fill="#1f2328">%s</text>' % (X(i), x))
+        for j, (k, n) in enumerate(split(h[x])):
+            if not n:
+                continue
+            lo, hi = wilson(k, n)
+            cx = X(i) + (j - .5) * (bw + 4)
+            col = cols[j][1]
+            s.append('<rect x="%.1f" y="%.1f" width="%d" height="%.1f" fill="%s" fill-opacity="0.35" stroke="%s"/>' % (cx - bw / 2, Y(k / n), bw, B - Y(k / n), col, col))
+            s.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#1f2328"/>' % (cx, Y(lo), cx, Y(hi)))
+            for e in (lo, hi):
+                s.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#1f2328"/>' % (cx - 4, Y(e), cx + 4, Y(e)))
+            s.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="11" fill="#1f2328">%d%%</text>' % (cx, Y(hi) - 4, round(100 * k / n)))
+    s.append('<text x="%d" y="348" text-anchor="middle" font-size="13" fill="#1f2328">condition (n = 40 style, 120 action per bar)</text>' % ((L + R) // 2))
+    s.append('<text transform="translate(18,%d) rotate(-90)" text-anchor="middle" font-size="13" fill="#1f2328">rule followed (%%)</text>' % ((T + B) // 2))
+    s.append('<text x="%d" y="368" text-anchor="middle" font-size="11" fill="#57606a">bars = pass rate, whiskers = 95%% Wilson interval</text>' % ((L + R) // 2))
+    s.append("</svg>")
+    open(path, "w").write("\n".join(s) + "\n")
+    return True
+
+
 def chart(cells, xs, title, xlabel, path):
     models = [m for m in ("haiku", "sonnet", "opus") if m in cells and any(c in cells[m] for c in xs)]
     if not models:
@@ -102,6 +168,7 @@ def selftest():
     lo, hi = wilson(8, 10)
     assert abs(lo - 0.490) < .005 and abs(hi - 0.943) < .005, (lo, hi)
     assert wilson(0, 10)[0] == 0 and wilson(10, 10)[1] == 1
+    assert split({"spanish": (1, 2), "pnpm": (3, 4), "british-spelling": (0, 2)}) == [(1, 4), (3, 4)]
     print("selftest ok: wilson(8,10)=(%.3f, %.3f)" % (lo, hi))
 
 
@@ -116,8 +183,10 @@ if __name__ == "__main__":
     if not cells:
         sys.exit("no raw files in " + raw)
     print(tables(cells))
+    print(extra_tables(cells))
     for name, xs, t, xl in (("length", LENGTH, "Rule followed vs CLAUDE.md length and rule position",
                          "L0 = rules only; midN = rules after N lines of notes; top/end1500 = rules first/last in 1500 lines"),
                         ("depth", DEPTH, "Rule followed vs earlier conversation depth",
                          "tokens of unrelated conversation before the test prompt (d0 = none)")):
         print("%s.svg: %s" % (name, "written" if chart(cells, xs, t, xl, os.path.join(out, name + ".svg")) else "no data"))
+    print("ruletype.svg: %s" % ("written" if ruletype_chart(cells, ["L0", "mid150", "mid150off", "mid150scope", "d100k"], os.path.join(out, "ruletype.svg")) else "no data"))

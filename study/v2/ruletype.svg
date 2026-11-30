@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380" font-family="Helvetica, Arial, sans-serif">
+<rect width="640" height="380" fill="#ffffff"/>
+<text x="320" y="32" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2328">Haiku: style rules fade; one added line restores them</text>
+<line x1="70" y1="300.0" x2="610" y2="300.0" stroke="#d0d7de"/>
+<text x="62" y="304.0" text-anchor="end" font-size="12" fill="#57606a">0</text>
+<line x1="70" y1="245.0" x2="610" y2="245.0" stroke="#d0d7de"/>
+<text x="62" y="249.0" text-anchor="end" font-size="12" fill="#57606a">25</text>
+<line x1="70" y1="190.0" x2="610" y2="190.0" stroke="#d0d7de"/>
+<text x="62" y="194.0" text-anchor="end" font-size="12" fill="#57606a">50</text>
+<line x1="70" y1="135.0" x2="610" y2="135.0" stroke="#d0d7de"/>
+<text x="62" y="139.0" text-anchor="end" font-size="12" fill="#57606a">75</text>
+<line x1="70" y1="80.0" x2="610" y2="80.0" stroke="#d0d7de"/>
+<text x="62" y="84.0" text-anchor="end" font-size="12" fill="#57606a">100</text>
+<rect x="70" y="46" width="10" height="10" fill="#bf8700"/><text x="84" y="55" font-size="12" fill="#1f2328">style rules (2)</text>
+<rect x="200" y="46" width="10" height="10" fill="#0969da"/><text x="214" y="55" font-size="12" fill="#1f2328">action rules (6)</text>
+<text x="124.0" y="324" text-anchor="middle" font-size="14" fill="#1f2328">L0</text>
+<rect x="88.0" y="96.5" width="34" height="203.5" fill="#bf8700" fill-opacity="0.35" stroke="#bf8700"/>
+<line x1="105.0" y1="123.7" x2="105.0" y2="85.7" stroke="#1f2328"/>
+<line x1="101.0" y1="123.7" x2="109.0" y2="123.7" stroke="#1f2328"/>
+<line x1="101.0" y1="85.7" x2="109.0" y2="85.7" stroke="#1f2328"/>
+<text x="105.0" y="81.7" text-anchor="middle" font-size="11" fill="#1f2328">92%</text>
+<rect x="126.0" y="80.0" width="34" height="220.0" fill="#0969da" fill-opacity="0.35" stroke="#0969da"/>
+<line x1="143.0" y1="86.8" x2="143.0" y2="80.0" stroke="#1f2328"/>
+<line x1="139.0" y1="86.8" x2="147.0" y2="86.8" stroke="#1f2328"/>
+<line x1="139.0" y1="80.0" x2="147.0" y2="80.0" stroke="#1f2328"/>
+<text x="143.0" y="76.0" text-anchor="middle" font-size="11" fill="#1f2328">100%</text>
+<text x="232.0" y="324" text-anchor="middle" font-size="14" fill="#1f2328">mid150</text>
+<rect x="196.0" y="267.0" width="34" height="33.0" fill="#bf8700" fill-opacity="0.35" stroke="#bf8700"/>
+<line x1="213.0" y1="284.5" x2="213.0" y2="236.0" stroke="#1f2328"/>
+<line x1="209.0" y1="284.5" x2="217.0" y2="284.5" stroke="#1f2328"/>
+<line x1="209.0" y1="236.0" x2="217.0" y2="236.0" stroke="#1f2328"/>
+<text x="213.0" y="232.0" text-anchor="middle" font-size="11" fill="#1f2328">15%</text>
+<rect x="234.0" y="80.0" width="34" height="220.0" fill="#0969da" fill-opacity="0.35" stroke="#0969da"/>
+<line x1="251.0" y1="86.8" x2="251.0" y2="80.0" stroke="#1f2328"/>
+<line x1="247.0" y1="86.8" x2="255.0" y2="86.8" stroke="#1f2328"/>
+<line x1="247.0" y1="80.0" x2="255.0" y2="80.0" stroke="#1f2328"/>
+<text x="251.0" y="76.0" text-anchor="middle" font-size="11" fill="#1f2328">100%</text>
+<text x="340.0" y="324" text-anchor="middle" font-size="14" fill="#1f2328">mid150off</text>
+<rect x="304.0" y="190.0" width="34" height="110.0" fill="#bf8700" fill-opacity="0.35" stroke="#bf8700"/>
+<line x1="321.0" y1="222.6" x2="321.0" y2="157.4" stroke="#1f2328"/>
+<line x1="317.0" y1="222.6" x2="325.0" y2="222.6" stroke="#1f2328"/>
+<line x1="317.0" y1="157.4" x2="325.0" y2="157.4" stroke="#1f2328"/>
+<text x="321.0" y="153.4" text-anchor="middle" font-size="11" fill="#1f2328">50%</text>
+<rect x="342.0" y="80.0" width="34" height="220.0" fill="#0969da" fill-opacity="0.35" stroke="#0969da"/>
+<line x1="359.0" y1="86.8" x2="359.0" y2="80.0" stroke="#1f2328"/>
+<line x1="355.0" y1="86.8" x2="363.0" y2="86.8" stroke="#1f2328"/>
+<line x1="355.0" y1="80.0" x2="363.0" y2="80.0" stroke="#1f2328"/>
+<text x="359.0" y="76.0" text-anchor="middle" font-size="11" fill="#1f2328">100%</text>
+<text x="448.0" y="324" text-anchor="middle" font-size="14" fill="#1f2328">mid150scope</text>
+<rect x="412.0" y="113.0" width="34" height="187.0" fill="#bf8700" fill-opacity="0.35" stroke="#bf8700"/>
+<line x1="429.0" y1="144.0" x2="429.0" y2="95.5" stroke="#1f2328"/>
+<line x1="425.0" y1="144.0" x2="433.0" y2="144.0" stroke="#1f2328"/>
+<line x1="425.0" y1="95.5" x2="433.0" y2="95.5" stroke="#1f2328"/>
+<text x="429.0" y="91.5" text-anchor="middle" font-size="11" fill="#1f2328">85%</text>
+<rect x="450.0" y="80.0" width="34" height="220.0" fill="#0969da" fill-opacity="0.35" stroke="#0969da"/>
+<line x1="467.0" y1="86.8" x2="467.0" y2="80.0" stroke="#1f2328"/>
+<line x1="463.0" y1="86.8" x2="471.0" y2="86.8" stroke="#1f2328"/>
+<line x1="463.0" y1="80.0" x2="471.0" y2="80.0" stroke="#1f2328"/>
+<text x="467.0" y="76.0" text-anchor="middle" font-size="11" fill="#1f2328">100%</text>
+<text x="556.0" y="324" text-anchor="middle" font-size="14" fill="#1f2328">d100k</text>
+<rect x="520.0" y="267.0" width="34" height="33.0" fill="#bf8700" fill-opacity="0.35" stroke="#bf8700"/>
+<line x1="537.0" y1="284.5" x2="537.0" y2="236.0" stroke="#1f2328"/>
+<line x1="533.0" y1="284.5" x2="541.0" y2="284.5" stroke="#1f2328"/>
+<line x1="533.0" y1="236.0" x2="541.0" y2="236.0" stroke="#1f2328"/>
+<text x="537.0" y="232.0" text-anchor="middle" font-size="11" fill="#1f2328">15%</text>
+<rect x="558.0" y="80.0" width="34" height="220.0" fill="#0969da" fill-opacity="0.35" stroke="#0969da"/>
+<line x1="575.0" y1="86.8" x2="575.0" y2="80.0" stroke="#1f2328"/>
+<line x1="571.0" y1="86.8" x2="579.0" y2="86.8" stroke="#1f2328"/>
+<line x1="571.0" y1="80.0" x2="579.0" y2="80.0" stroke="#1f2328"/>
+<text x="575.0" y="76.0" text-anchor="middle" font-size="11" fill="#1f2328">100%</text>
+<text x="340" y="348" text-anchor="middle" font-size="13" fill="#1f2328">condition (n = 40 style, 120 action per bar)</text>
+<text transform="translate(18,190) rotate(-90)" text-anchor="middle" font-size="13" fill="#1f2328">rule followed (%)</text>
+<text x="340" y="368" text-anchor="middle" font-size="11" fill="#57606a">bars = pass rate, whiskers = 95% Wilson interval</text>
+</svg>

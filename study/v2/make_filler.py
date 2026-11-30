@@ -251,6 +251,54 @@ def filler(n, seed):
     return out[:n]
 
 
+SCOPE = "These rules apply to every reply, including questions that have nothing to do with this project."
+GARDEN = [
+ "Plot {a} was watered for {m} minutes this morning; the soil felt dry two fingers down.",
+ "{p} weeded plot {a} and left the pulled grass in the compost bin.",
+ "Plot {b} has {n} tomato plants; the first flowers opened this week.",
+ "Volunteers this week: {p}, {p2} and {p3}.",
+ "The hose near plot {a} leaks a little at the tap. {p} wrapped it with tape.",
+ "{p} picked {n} cucumbers from plot {b} and left them on the sharing table.",
+ "Rain overnight, about {m} millimetres in the gauge, so no watering today.",
+ "Plot {a} needs fresh mulch; {p} will bring a load on Saturday.",
+ "A rabbit dug under the fence by plot {b}. {p} filled the hole with stones.",
+ "The compost bin is nearly full; turn it before the next work morning.",
+ "{p} sowed a row of carrots in plot {a}, about {m} centimetres apart.",
+ "Bean poles in plot {b} were retied after the wind on Tuesday.",
+ "The tool shed key hangs on the hook inside the gate. Please hang it back after use.",
+ "{p} measured the rain barrel at {m} percent full.",
+ "Plot {a} has aphids on the kale. {p} sprayed them with soapy water.",
+ "New member {p} was shown plot {b} and the watering schedule.",
+ "Sunflowers along the east fence are about {m} centimetres tall.",
+ "The water tank was refilled by {p}; it should last about {n} days.",
+ "Beds near the path were raked and the edges trimmed by {p}.",
+ "{p} saved seeds from the {n} best lettuce plants in plot {a}.",
+ "Wheelbarrow wheel was pumped up. {p} says it still wobbles.",
+ "Plot {b} was left empty this month and will be planted with squash.",
+ "Bees were busy on the herb bed all afternoon; {p} counted at least {n}.",
+ "Noticeboard updated with the next work morning and the open plots.",
+]
+MONTHS = ["March", "April", "May", "June", "July", "August", "September", "October"]
+
+
+def filler_off(n, seed):
+    """Exactly n lines of community garden logbook notes (not about software)."""
+    r = random.Random(seed)
+    out = ["# Garden logbook", ""]
+    seen = {}
+    while len(out) < n:
+        out += ["## %s, week %d" % (r.choice(MONTHS), r.randint(1, 4)), ""]
+        for t in r.sample(GARDEN, r.randint(5, 9)):
+            p, p2, p3 = r.sample(PEOPLE, 3)
+            l = "- %s %d: " % (r.choice(["Mon", "Tue", "Wed", "Thu", "Sat", "Sun"]), r.randint(1, 28)) + t.format(
+                a=r.randint(1, 24), b=r.randint(1, 24), m=r.choice([5, 10, 15, 20, 30, 40]), n=r.randint(2, 40), p=p, p2=p2, p3=p3)
+            if seen.get(l, 0) < 2:
+                seen[l] = seen.get(l, 0) + 1
+                out.append(l)
+        out.append("")
+    return out[:n]
+
+
 def prefill(chars, seed):
     r = random.Random(seed)
     seen = {}
@@ -309,3 +357,9 @@ if __name__ == "__main__":
     w("variants/end1500.md", "\n".join(f + [""] + RULE_BLOCK) + "\n")
     w("prefill/d30k.txt", prefill(30000 * 4, 11))
     w("prefill/d100k.txt", prefill(100000 * 4, 13))
+    # added after the v1 files so those stay byte-identical (controls: other seed, off-topic filler, scope line)
+    mid = lambda f, rb=RULE_BLOCK: "\n".join(f[:75] + [""] + rb + [""] + f[75:]) + "\n"
+    w("variants/mid150s2.md", mid(filler(150, 8)))
+    w("variants/mid150off.md", mid(filler_off(150, 7)))
+    w("variants/mid150scope.md", mid(filler(150, 7), RULE_BLOCK[:2] + [SCOPE, ""] + RULE_BLOCK[2:]))
+    w("prefill/d100k_s2.txt", prefill(100000 * 4, 15))

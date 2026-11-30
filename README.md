@@ -2,9 +2,9 @@
 
 [![test](https://github.com/divex2407-collab/rulecheck/actions/workflows/test.yml/badge.svg)](https://github.com/divex2407-collab/rulecheck/actions/workflows/test.yml)
 
-**v2 finding:** in 2040 sessions, Haiku followed 98% of rules from a short file but 79% once the file held 150 lines of project notes, and 79% after one earlier turn of about 100k tokens. The drop came from two rules that govern the whole reply (British spelling, Spanish). Rules at the top of a long file did better (88%) than in the middle (74%). Sonnet and Opus stayed at 99 to 100%. Details: [study/v2/RESULTS.md](study/v2/RESULTS.md).
+**v2 finding:** in 2680 sessions, Haiku's style rules fade and its action rules do not. With the rules alone, Haiku followed the two style rules (British spelling, reply in Spanish) 37 times in 40 (92%). With 150 lines of project notes in the same file it followed them 6 in 40 (15%), and after one earlier turn of about 100k tokens also 6 in 40. The six action rules (pnpm, type hints and so on) stayed at 116 to 120 of 120 in every condition. One added line, "These rules apply to every reply, including questions that have nothing to do with this project.", brought the style rules back to 34 in 40 (85%). I tested that in one file size, on one model. Sonnet and Opus followed 99 to 100% everywhere I tested. The intervals in the study come from `study/v2/report.py`; `rulecheck.py` itself does not print them. Details: [study/v2/RESULTS.md](study/v2/RESULTS.md).
 
-![Haiku, Sonnet, Opus: rule followed vs CLAUDE.md length and rule position](study/v2/length.svg)
+![Haiku: style rules vs action rules across conditions](study/v2/ruletype.svg)
 
 **v1 finding:** a rule in CLAUDE.md works. With no rule, Haiku followed 0 of 8 rules. With a rule it followed 98 to 99%, and plain, ALL CAPS and "because ..." wording made no clear difference. Burying the same rules at line 146 of a 183-line file cut Haiku to 85% (spanish 3/10, british spelling 5/10); Sonnet followed every rule in every condition.
 
