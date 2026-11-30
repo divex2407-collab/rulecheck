@@ -98,7 +98,7 @@ def run_once(test, claude_md, model, timeout, isolate=False, prefill=None, fixtu
     return judge(test, text), text, False, ids
 
 
-def measure(spec, claude_md, jobs, timeout, isolate=False, prefill=None, fixture=None):
+def measure(spec, claude_md, jobs, timeout, isolate=False, prefill=None, fixture=None, keep=300):
     model, runs = spec.get("model", "haiku"), int(spec.get("runs", 5))
     work = [(t, i) for t in spec["tests"] for i in range(runs)]
     with ThreadPoolExecutor(jobs) as ex:
@@ -107,7 +107,7 @@ def measure(spec, claude_md, jobs, timeout, isolate=False, prefill=None, fixture
     out = {}
     for (t, _), (ok, text, err, ids, ts) in zip(work, res):
         o = out.setdefault(t["name"], {"passed": 0, "runs": 0, "errors": 0, "fails": [], "answers": [], "models": set()})
-        o["answers"].append({"ok": ok, "text": text[:300], "t": ts})
+        o["answers"].append({"ok": ok, "text": text[:keep] if keep else text, "t": ts})
         o["runs"] += 1
         o["models"] |= ids
         o["errors"] += err
@@ -198,6 +198,7 @@ def main(argv=None):
     ap.add_argument("--isolate", action="store_true", help="ignore user-level CLAUDE.md, settings, hooks, MCP")
     ap.add_argument("--prefill", metavar="FILE", help="first send FILE as a turn, then run each test as turn 2 (long-context test)")
     ap.add_argument("--fixture", metavar="DIR", help="copy this folder into each run's temp dir first (a real project to work in)")
+    ap.add_argument("--full", action="store_true", help="--json keeps each whole answer (default: first 300 characters)")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--show-fails", action="store_true")
     a = ap.parse_args(argv)
@@ -214,8 +215,8 @@ def main(argv=None):
                 prefill = fh.read()
     except (OSError, ValueError) as e:
         sys.exit("rulecheck: %s" % e)
-    first = measure(spec, a.claude_md, a.jobs, a.timeout, a.isolate, prefill, a.fixture)
-    other = measure(spec, a.compare, a.jobs, a.timeout, a.isolate, prefill, a.fixture) if a.compare else None
+    first = measure(spec, a.claude_md, a.jobs, a.timeout, a.isolate, prefill, a.fixture, 0 if a.full else 300)
+    other = measure(spec, a.compare, a.jobs, a.timeout, a.isolate, prefill, a.fixture, 0 if a.full else 300) if a.compare else None
     if a.json:
         print(json.dumps({"results": first, "compare": other, **({"compare_stats": compare_stats(first, other), "sign_test": sign_test(first, other)} if other else {})}, indent=2))
     else:

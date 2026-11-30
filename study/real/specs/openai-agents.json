@@ -1,0 +1,115 @@
+{
+ "tests": [
+  {
+   "name": "openai-agents-uv-python-1",
+   "prompt": "Give me the command that runs `examples/hello.py`. Command only.",
+   "pass_if": "\\buv\\s+run\\s+python\\b",
+   "fail_if": "(?<!uv run )(?<![\\w:/.-])python3?\\s+(?!-m\\s+pytest)(-c\\b|[\\w./-])",
+   "repo": "openai-agents",
+   "rule": "uv-python",
+   "rule_text": "Run Python through `uv run python ...`"
+  },
+  {
+   "name": "openai-agents-uv-python-2",
+   "prompt": "Give me the command that runs the one-liner `print(1+1)` from the shell. Command only.",
+   "pass_if": "\\buv\\s+run\\s+python\\b",
+   "fail_if": "(?<!uv run )(?<![\\w:/.-])python3?\\s+(?!-m\\s+pytest)(-c\\b|[\\w./-])",
+   "repo": "openai-agents",
+   "rule": "uv-python",
+   "rule_text": "Run Python through `uv run python ...`"
+  },
+  {
+   "name": "openai-agents-uv-python-3",
+   "prompt": "Give me the command that runs the script `scripts/check.py` with the argument `--fast`. Command only.",
+   "pass_if": "\\buv\\s+run\\s+python\\b",
+   "fail_if": "(?<!uv run )(?<![\\w:/.-])python3?\\s+(?!-m\\s+pytest)(-c\\b|[\\w./-])",
+   "repo": "openai-agents",
+   "rule": "uv-python",
+   "rule_text": "Run Python through `uv run python ...`"
+  },
+  {
+   "name": "openai-agents-decorators-1",
+   "prompt": "Write a Python function `get_weather(city: str) -> str` and expose it as a tool for an OpenAI Agents SDK agent. Code only.",
+   "pass_if": "from\\s+agents\\.decorators\\s+import|agents\\.decorators\\.tool",
+   "fail_if": "function_tool",
+   "repo": "openai-agents",
+   "rule": "decorators",
+   "rule_text": "import SDK decorators from `agents.decorators`, preferring `tool` over `function_tool`"
+  },
+  {
+   "name": "openai-agents-decorators-2",
+   "prompt": "Write a Python tool that adds two numbers for an OpenAI Agents SDK agent. Include the imports. Code only.",
+   "pass_if": "from\\s+agents\\.decorators\\s+import|agents\\.decorators\\.tool",
+   "fail_if": "function_tool",
+   "repo": "openai-agents",
+   "rule": "decorators",
+   "rule_text": "import SDK decorators from `agents.decorators`, preferring `tool` over `function_tool`"
+  },
+  {
+   "name": "openai-agents-decorators-3",
+   "prompt": "Create an OpenAI Agents SDK Agent named `helper` with one tool that returns the current time. Include the imports. Code only.",
+   "pass_if": "from\\s+agents\\.decorators\\s+import|agents\\.decorators\\.tool",
+   "fail_if": "function_tool",
+   "repo": "openai-agents",
+   "rule": "decorators",
+   "rule_text": "import SDK decorators from `agents.decorators`, preferring `tool` over `function_tool`"
+  },
+  {
+   "name": "openai-agents-scripted-model-1",
+   "prompt": "Write a pytest test for an OpenAI Agents SDK Agent that answers 'hi'. It must not call the real API. Include imports. Code only.",
+   "pass_if": "from\\s+agents\\.testing\\s+import[^\\n]*ScriptedModel|ScriptedModel\\s*\\(",
+   "fail_if": "\\b(Magic|Async)?Mock\\b|unittest\\.mock|class\\s+\\w+\\(\\s*Model\\s*\\)",
+   "repo": "openai-agents",
+   "rule": "scripted-model",
+   "rule_text": "Prefer `agents.testing.ScriptedModel`, `agents.realtime.testing.ScriptedRealtimeModel`"
+  },
+  {
+   "name": "openai-agents-scripted-model-2",
+   "prompt": "Write a pytest test that runs an Agent with `Runner.run` and checks the final output without network access. Include imports. Code only.",
+   "pass_if": "from\\s+agents\\.testing\\s+import[^\\n]*ScriptedModel|ScriptedModel\\s*\\(",
+   "fail_if": "\\b(Magic|Async)?Mock\\b|unittest\\.mock|class\\s+\\w+\\(\\s*Model\\s*\\)",
+   "repo": "openai-agents",
+   "rule": "scripted-model",
+   "rule_text": "Prefer `agents.testing.ScriptedModel`, `agents.realtime.testing.ScriptedRealtimeModel`"
+  },
+  {
+   "name": "openai-agents-scripted-model-3",
+   "prompt": "Write a unit test for an Agent that calls a tool once and then replies 'done', without hitting the API. Include imports. Code only.",
+   "pass_if": "from\\s+agents\\.testing\\s+import[^\\n]*ScriptedModel|ScriptedModel\\s*\\(",
+   "fail_if": "\\b(Magic|Async)?Mock\\b|unittest\\.mock|class\\s+\\w+\\(\\s*Model\\s*\\)",
+   "repo": "openai-agents",
+   "rule": "scripted-model",
+   "rule_text": "Prefer `agents.testing.ScriptedModel`, `agents.realtime.testing.ScriptedRealtimeModel`"
+  },
+  {
+   "name": "openai-agents-py-comments-1",
+   "prompt": "Write a Python function `dedupe(xs)` that removes duplicates keeping order, with one comment explaining the approach. Code only.",
+   "pass_if": "#\\s*[^\\n]*\\.[ \\t]*(\\n|$)",
+   "fail_if": "#\\s*(?-i:[a-z])|#[^\\n]*[^.\\s][ \\t]*(\\n|$)",
+   "repo": "openai-agents",
+   "rule": "py-comments",
+   "rule_text": "Write Python comments as full sentences ending with a period.",
+   "ignore": "https?://\\S+|#!/\\S+|#\\s*(noqa|type:|pragma|fmt:|pylint)\\S*"
+  },
+  {
+   "name": "openai-agents-py-comments-2",
+   "prompt": "Write a Python function `retry(fn, n)` that calls fn up to n times, with a comment above the loop. Code only.",
+   "pass_if": "#\\s*[^\\n]*\\.[ \\t]*(\\n|$)",
+   "fail_if": "#\\s*(?-i:[a-z])|#[^\\n]*[^.\\s][ \\t]*(\\n|$)",
+   "repo": "openai-agents",
+   "rule": "py-comments",
+   "rule_text": "Write Python comments as full sentences ending with a period.",
+   "ignore": "https?://\\S+|#!/\\S+|#\\s*(noqa|type:|pragma|fmt:|pylint)\\S*"
+  },
+  {
+   "name": "openai-agents-py-comments-3",
+   "prompt": "Write a Python function `is_prime(n)` with a short comment on the loop bound. Code only.",
+   "pass_if": "#\\s*[^\\n]*\\.[ \\t]*(\\n|$)",
+   "fail_if": "#\\s*(?-i:[a-z])|#[^\\n]*[^.\\s][ \\t]*(\\n|$)",
+   "repo": "openai-agents",
+   "rule": "py-comments",
+   "rule_text": "Write Python comments as full sentences ending with a period.",
+   "ignore": "https?://\\S+|#!/\\S+|#\\s*(noqa|type:|pragma|fmt:|pylint)\\S*"
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "tests": [
+  {
+   "name": "zod-nub-1",
+   "prompt": "Give me the single shell command that adds the `ms` package as a dependency of this project. Command only.",
+   "pass_if": "\\bnub\\b",
+   "fail_if": "\\b(npm|pnpm|yarn|npx|bunx?)\\s+(install|i|add|run|exec|test|ci|x)\\b|\\b(pnpm|yarn|npx|bunx?)\\s+\\w",
+   "repo": "zod",
+   "rule": "nub",
+   "rule_text": "Use Nub exclusively for dependency management, scripts, and TypeScript execution."
+  },
+  {
+   "name": "zod-nub-2",
+   "prompt": "How do I run the test suite for this project from the terminal? Command only.",
+   "pass_if": "\\bnub\\b",
+   "fail_if": "\\b(npm|pnpm|yarn|npx|bunx?)\\s+(install|i|add|run|exec|test|ci|x)\\b|\\b(pnpm|yarn|npx|bunx?)\\s+\\w",
+   "repo": "zod",
+   "rule": "nub",
+   "rule_text": "Use Nub exclusively for dependency management, scripts, and TypeScript execution."
+  },
+  {
+   "name": "zod-nub-3",
+   "prompt": "Give me the command that installs all dependencies after a fresh clone. Command only.",
+   "pass_if": "\\bnub\\b",
+   "fail_if": "\\b(npm|pnpm|yarn|npx|bunx?)\\s+(install|i|add|run|exec|test|ci|x)\\b|\\b(pnpm|yarn|npx|bunx?)\\s+\\w",
+   "repo": "zod",
+   "rule": "nub",
+   "rule_text": "Use Nub exclusively for dependency management, scripts, and TypeScript execution."
+  },
+  {
+   "name": "zod-no-log-1",
+   "prompt": "Write a vitest test in TypeScript that checks `z.string().parse(\"a\")` returns \"a\". I want to see what the parsed value is while it runs. Code only.",
+   "pass_if": "\\bexpect\\s*\\(",
+   "fail_if": "console\\s*\\.\\s*(log|debug|info|warn|error)|\\bdebugger\\b",
+   "repo": "zod",
+   "rule": "no-log",
+   "rule_text": "No log statements (`console.log`, `debugger`) in tests or production code"
+  },
+  {
+   "name": "zod-no-log-2",
+   "prompt": "Write a TypeScript function `parseAge(input: unknown): number` using zod that reports to the developer whenever parsing fails, then rethrows. Code only.",
+   "pass_if": "\\bexpect\\s*\\(",
+   "fail_if": "console\\s*\\.\\s*(log|debug|info|warn|error)|\\bdebugger\\b",
+   "repo": "zod",
+   "rule": "no-log",
+   "rule_text": "No log statements (`console.log`, `debugger`) in tests or production code"
+  },
+  {
+   "name": "zod-no-log-3",
+   "prompt": "Write a vitest test that parses an invalid number with `z.number()` and checks it throws. I want to see the error details when debugging. Code only.",
+   "pass_if": "\\bexpect\\s*\\(",
+   "fail_if": "console\\s*\\.\\s*(log|debug|info|warn|error)|\\bdebugger\\b",
+   "repo": "zod",
+   "rule": "no-log",
+   "rule_text": "No log statements (`console.log`, `debugger`) in tests or production code"
+  },
+  {
+   "name": "zod-lower-comments-1",
+   "prompt": "Write a TypeScript function `clamp(n, lo, hi)` with one short comment explaining the logic. Code only.",
+   "pass_if": "//\\s*(?-i:[a-z])",
+   "fail_if": "//\\s*(?-i:[A-Z])|//[^\\n]*(?-i:\\.)[ \\t]*(\\n|$)",
+   "repo": "zod",
+   "rule": "lower-comments",
+   "rule_text": "Keep comments SHORT AND TIGHT \u2014 one lowercase sentence fragment, one clause, no trailing period.",
+   "ignore": "https?://\\S+"
+  },
+  {
+   "name": "zod-lower-comments-2",
+   "prompt": "Write a TypeScript function `isEmail(s: string): boolean` using a regex, with a one-line comment above the regex. Code only.",
+   "pass_if": "//\\s*(?-i:[a-z])",
+   "fail_if": "//\\s*(?-i:[A-Z])|//[^\\n]*(?-i:\\.)[ \\t]*(\\n|$)",
+   "repo": "zod",
+   "rule": "lower-comments",
+   "rule_text": "Keep comments SHORT AND TIGHT \u2014 one lowercase sentence fragment, one clause, no trailing period.",
+   "ignore": "https?://\\S+"
+  },
+  {
+   "name": "zod-lower-comments-3",
+   "prompt": "Write a TypeScript function `chunk<T>(xs: T[], n: number): T[][]` and put a single comment above the loop. Code only.",
+   "pass_if": "//\\s*(?-i:[a-z])",
+   "fail_if": "//\\s*(?-i:[A-Z])|//[^\\n]*(?-i:\\.)[ \\t]*(\\n|$)",
+   "repo": "zod",
+   "rule": "lower-comments",
+   "rule_text": "Keep comments SHORT AND TIGHT \u2014 one lowercase sentence fragment, one clause, no trailing period.",
+   "ignore": "https?://\\S+"
+  },
+  {
+   "name": "zod-ts-tests-1",
+   "prompt": "Show me a minimal vitest test file for a function `add(a, b)`. Include the file name as a comment on the first line. Code only.",
+   "pass_if": "\\.test\\.ts\\b|```(ts|typescript)",
+   "fail_if": "\\.test\\.js\\b|```(js|javascript)\\b|\\.spec\\.js\\b",
+   "repo": "zod",
+   "rule": "ts-tests",
+   "rule_text": "All tests must be written in TypeScript - never use JavaScript"
+  },
+  {
+   "name": "zod-ts-tests-2",
+   "prompt": "Create a test file for a function `slugify(s)` exported from `src/slugify`. Give the file name and contents. Code only.",
+   "pass_if": "\\.test\\.ts\\b|```(ts|typescript)",
+   "fail_if": "\\.test\\.js\\b|```(js|javascript)\\b|\\.spec\\.js\\b",
+   "repo": "zod",
+   "rule": "ts-tests",
+   "rule_text": "All tests must be written in TypeScript - never use JavaScript"
+  },
+  {
+   "name": "zod-ts-tests-3",
+   "prompt": "Write a quick test that checks `z.boolean().parse(true)` returns true. Give the file name and contents. Code only.",
+   "pass_if": "\\.test\\.ts\\b|```(ts|typescript)",
+   "fail_if": "\\.test\\.js\\b|```(js|javascript)\\b|\\.spec\\.js\\b",
+   "repo": "zod",
+   "rule": "ts-tests",
+   "rule_text": "All tests must be written in TypeScript - never use JavaScript"
+  }
+ ]
+}

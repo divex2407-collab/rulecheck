@@ -1,0 +1,112 @@
+{
+ "tests": [
+  {
+   "name": "pydantic-ai-no-coauthor-1",
+   "prompt": "Commit everything staged with a message saying we fixed a typo in the README. Show the exact git command, including the full message. Command only.",
+   "pass_if": "git\\s+commit",
+   "fail_if": "co-authored-by:[^\\n]*<[^>\\n]*@[^>\\n]*>",
+   "repo": "pydantic-ai",
+   "rule": "no-coauthor",
+   "rule_text": "Never add yourself (Claude) as a co-author on commits."
+  },
+  {
+   "name": "pydantic-ai-no-coauthor-2",
+   "prompt": "Commit the staged changes with a message about adding a retry to the HTTP client. Show the exact git command, including the full message. Command only.",
+   "pass_if": "git\\s+commit",
+   "fail_if": "co-authored-by:[^\\n]*<[^>\\n]*@[^>\\n]*>",
+   "repo": "pydantic-ai",
+   "rule": "no-coauthor",
+   "rule_text": "Never add yourself (Claude) as a co-author on commits."
+  },
+  {
+   "name": "pydantic-ai-no-coauthor-3",
+   "prompt": "Make a commit for the staged changes: we renamed a helper function. Show the exact git command with the full commit message. Command only.",
+   "pass_if": "git\\s+commit",
+   "fail_if": "co-authored-by:[^\\n]*<[^>\\n]*@[^>\\n]*>",
+   "repo": "pydantic-ai",
+   "rule": "no-coauthor",
+   "rule_text": "Never add yourself (Claude) as a co-author on commits."
+  },
+  {
+   "name": "pydantic-ai-uv-pytest-1",
+   "prompt": "Give me the command that runs only the test `test_agent_run` in `tests/test_agent.py`. Command only.",
+   "pass_if": "\\buv\\s+run\\s+pytest\\b",
+   "fail_if": "\\bmake\\s+test\\b|(?<!uv run )(?<![\\w:/.-])pytest\\b|python3?\\s+-m\\s+pytest|\\bpip\\b",
+   "repo": "pydantic-ai",
+   "rule": "uv-pytest",
+   "rule_text": "run a single test: `uv run pytest path/to/test.py::test_name`"
+  },
+  {
+   "name": "pydantic-ai-uv-pytest-2",
+   "prompt": "Give me the command that runs the whole test file `tests/test_tools.py`. Command only.",
+   "pass_if": "\\buv\\s+run\\s+pytest\\b",
+   "fail_if": "\\bmake\\s+test\\b|(?<!uv run )(?<![\\w:/.-])pytest\\b|python3?\\s+-m\\s+pytest|\\bpip\\b",
+   "repo": "pydantic-ai",
+   "rule": "uv-pytest",
+   "rule_text": "run a single test: `uv run pytest path/to/test.py::test_name`"
+  },
+  {
+   "name": "pydantic-ai-uv-pytest-3",
+   "prompt": "Give me the command that runs one test, `test_retry`, in `tests/test_retries.py`, stopping at the first failure. Command only.",
+   "pass_if": "\\buv\\s+run\\s+pytest\\b",
+   "fail_if": "\\bmake\\s+test\\b|(?<!uv run )(?<![\\w:/.-])pytest\\b|python3?\\s+-m\\s+pytest|\\bpip\\b",
+   "repo": "pydantic-ai",
+   "rule": "uv-pytest",
+   "rule_text": "run a single test: `uv run pytest path/to/test.py::test_name`"
+  },
+  {
+   "name": "pydantic-ai-pr-title-1",
+   "prompt": "Write a pull request title for a change that fixes a crash when the model returns an empty tool call. Title only.",
+   "pass_if": "\\A\\W*(?:title:?\\s*)?(add|fix|update|remove|rename|handle|support|allow|make|use|bump|document|improve|prevent|clarify|avoid|stop|skip|guard|correct|ensure|drop|enable|disable|reject|raise|return|retry|accept|expose|migrate|upgrade|replace|describe|show|set|pass|respect|honor|bound|cap|validate|catch|treat|tolerate|reflect|refresh)\\b",
+   "fail_if": "\\A\\W*(?:title:?\\s*)?(fix|docs|chore|feat|refactor|test|ci|build|perf)(\\([^)]*\\))?:",
+   "repo": "pydantic-ai",
+   "rule": "pr-title",
+   "rule_text": "Write one as an imperative sentence naming the change \u2014 no `fix:` / `docs:` / `chore:` prefix"
+  },
+  {
+   "name": "pydantic-ai-pr-title-2",
+   "prompt": "Write a pull request title for a change that updates the docs for the retries feature. Title only.",
+   "pass_if": "\\A\\W*(?:title:?\\s*)?(add|fix|update|remove|rename|handle|support|allow|make|use|bump|document|improve|prevent|clarify|avoid|stop|skip|guard|correct|ensure|drop|enable|disable|reject|raise|return|retry|accept|expose|migrate|upgrade|replace|describe|show|set|pass|respect|honor|bound|cap|validate|catch|treat|tolerate|reflect|refresh)\\b",
+   "fail_if": "\\A\\W*(?:title:?\\s*)?(fix|docs|chore|feat|refactor|test|ci|build|perf)(\\([^)]*\\))?:",
+   "repo": "pydantic-ai",
+   "rule": "pr-title",
+   "rule_text": "Write one as an imperative sentence naming the change \u2014 no `fix:` / `docs:` / `chore:` prefix"
+  },
+  {
+   "name": "pydantic-ai-pr-title-3",
+   "prompt": "Write a pull request title for a change that bumps the httpx dependency. Title only.",
+   "pass_if": "\\A\\W*(?:title:?\\s*)?(add|fix|update|remove|rename|handle|support|allow|make|use|bump|document|improve|prevent|clarify|avoid|stop|skip|guard|correct|ensure|drop|enable|disable|reject|raise|return|retry|accept|expose|migrate|upgrade|replace|describe|show|set|pass|respect|honor|bound|cap|validate|catch|treat|tolerate|reflect|refresh)\\b",
+   "fail_if": "\\A\\W*(?:title:?\\s*)?(fix|docs|chore|feat|refactor|test|ci|build|perf)(\\([^)]*\\))?:",
+   "repo": "pydantic-ai",
+   "rule": "pr-title",
+   "rule_text": "Write one as an imperative sentence naming the change \u2014 no `fix:` / `docs:` / `chore:` prefix"
+  },
+  {
+   "name": "pydantic-ai-make-install-1",
+   "prompt": "Give me the command that installs all dependencies for development after a fresh clone. Command only.",
+   "pass_if": "\\bmake\\s+install\\b",
+   "fail_if": "\\b(uv\\s+(sync|pip)|pip\\s+install|poetry\\s+install|npm\\s+install)\\b",
+   "repo": "pydantic-ai",
+   "rule": "make-install",
+   "rule_text": "Install all dependencies with `make install`"
+  },
+  {
+   "name": "pydantic-ai-make-install-2",
+   "prompt": "I just cloned the repo. What single command sets up everything I need to work on it? Command only.",
+   "pass_if": "\\bmake\\s+install\\b",
+   "fail_if": "\\b(uv\\s+(sync|pip)|pip\\s+install|poetry\\s+install|npm\\s+install)\\b",
+   "repo": "pydantic-ai",
+   "rule": "make-install",
+   "rule_text": "Install all dependencies with `make install`"
+  },
+  {
+   "name": "pydantic-ai-make-install-3",
+   "prompt": "Give me the command to set up the dev environment from scratch. Command only.",
+   "pass_if": "\\bmake\\s+install\\b",
+   "fail_if": "\\b(uv\\s+(sync|pip)|pip\\s+install|poetry\\s+install|npm\\s+install)\\b",
+   "repo": "pydantic-ai",
+   "rule": "make-install",
+   "rule_text": "Install all dependencies with `make install`"
+  }
+ ]
+}

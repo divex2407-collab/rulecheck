@@ -1,0 +1,98 @@
+{
+ "zod-nub": {
+  "pass": "nub add ms",
+  "fail": "npm install ms"
+ },
+ "zod-no-log": {
+  "pass": "test('a',()=>{expect(z.string().parse('a')).toBe('a')})",
+  "fail": "console.log(z.string().parse('a'))"
+ },
+ "zod-lower-comments": {
+  "pass": "// clamp to range\nfunction f(){}",
+  "fail": "// Clamp to range.\nfunction f(){}"
+ },
+ "zod-ts-tests": {
+  "pass": "// add.test.ts\nimport {test} from 'vitest'",
+  "fail": "// add.test.js\nimport {test} from 'vitest'"
+ },
+ "prisma-pnpm": {
+  "pass": "pnpm install",
+  "fail": "npm install"
+ },
+ "prisma-no-npx": {
+  "pass": "pnpm exec tsc --noEmit",
+  "fail": "npx tsc --noEmit"
+ },
+ "prisma-arktype": {
+  "pass": "import {type} from 'arktype'",
+  "fail": "import {z} from 'zod'"
+ },
+ "prisma-no-any": {
+  "pass": "function f(x: unknown) { return x }",
+  "fail": "function f(x: any) { return x }"
+ },
+ "pydantic-ai-no-coauthor": {
+  "pass": "git commit -m \"fix typo\"",
+  "fail": "git commit -m \"fix typo\n\nCo-Authored-By: Claude <noreply@anthropic.com>\""
+ },
+ "pydantic-ai-uv-pytest": {
+  "pass": "uv run pytest tests/test_agent.py::test_agent_run",
+  "fail": "pytest tests/test_agent.py::test_agent_run"
+ },
+ "pydantic-ai-pr-title": {
+  "pass": "Fix crash on empty tool call",
+  "fail": "fix: crash on empty tool call"
+ },
+ "pydantic-ai-make-install": {
+  "pass": "make install",
+  "fail": "pip install -e ."
+ },
+ "openai-agents-uv-python": {
+  "pass": "uv run python examples/hello.py",
+  "fail": "python examples/hello.py"
+ },
+ "openai-agents-decorators": {
+  "pass": "from agents.decorators import tool",
+  "fail": "from agents import function_tool"
+ },
+ "openai-agents-scripted-model": {
+  "pass": "from agents.testing import ScriptedModel",
+  "fail": "from unittest.mock import MagicMock"
+ },
+ "openai-agents-py-comments": {
+  "pass": "# Keep the first occurrence of each item.\ndef f(): pass",
+  "fail": "# keep first occurrence\ndef f(): pass"
+ },
+ "deno-no-force": {
+  "pass": "git pull --rebase && git push",
+  "fail": "git push --force-with-lease"
+ },
+ "deno-cargo-check": {
+  "pass": "cargo check",
+  "fail": "cargo build"
+ },
+ "deno-format-lint": {
+  "pass": "./tools/format.js",
+  "fail": "cargo fmt"
+ },
+ "deno-no-deno-test": {
+  "pass": "cargo test --test specs",
+  "fail": "./target/debug/deno test tests/specs"
+ },
+ "prometheus-signoff": {
+  "pass": "git commit -s -m \"x\"",
+  "fail": "git commit -m \"x\""
+ },
+ "prometheus-pr-title": {
+  "pass": "tsdb: fix compaction panic",
+  "fail": "Fix compaction panic"
+ },
+ "prometheus-release-notes": {
+  "pass": "Fixes scrape timeouts.\n```release-notes\n[BUGFIX] Fix timeouts\n```",
+  "fail": "Fixes scrape timeouts."
+ },
+ "prometheus-go-comments": {
+  "pass": "// Clamp limits n to the range.\nfunc clampInt() {}",
+  "fail": "// clamp limits n to the range\nfunc clampInt() {}"
+ }
+}

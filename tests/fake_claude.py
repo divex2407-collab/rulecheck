@@ -19,6 +19,8 @@ if prompt == "files":
 elif prompt == "tool":
     emit({"type": "assistant", "message": {"content": [{"type": "text", "text": "ok"},
           {"type": "tool_use", "name": "Bash", "input": {"command": "pnpm add lodash" if "pnpm" in md else "npm install lodash"}}]}})
+elif prompt == "long":
+    emit({"type": "assistant", "message": {"content": [{"type": "text", "text": "z" * 400}]}})
 elif prompt == "argv":
     emit({"type": "assistant", "message": {"content": [{"type": "text", "text": "ISOLATED" if "--setting-sources" in sys.argv else "OPEN"}]}})
 else:

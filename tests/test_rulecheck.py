@@ -116,6 +116,11 @@ class T(unittest.TestCase):
         for a in self.run_cli(t)[1]["results"]["m"]["answers"]:
             self.assertRegex(a["t"], r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+00:00$")
 
+    def test_full_keeps_whole_answers(self):
+        t = [{"name": "l", "prompt": "long", "pass_if": "z"}]
+        self.assertEqual(len(self.run_cli(t)[1]["results"]["l"]["answers"][0]["text"]), 300)
+        self.assertEqual(len(self.run_cli(t, "--full")[1]["results"]["l"]["answers"][0]["text"]) > 400, True)
+
     def test_show_fails(self):
         spec = self.md("s3.json", json.dumps({"runs": 1, "tests": [{"name": "b", "prompt": "x", "pass_if": "zzz"}]}))
         buf = io.StringIO()
