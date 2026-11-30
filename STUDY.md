@@ -34,7 +34,7 @@ Per model at rule level, top vs full is not significant (Haiku 7 up / 2 down, p=
 
 ## First 8 rules, chosen for failing
 
-[RESULTS.md](study/burial/RESULTS.md), [plan](study/burial/PREREGISTER.md), p=0.0117. Top vs full: 10 up / 1 down, +26.4 pts. Example: deno "never force push" went from 0% in the full file to 50% at the top. Because these were picked after seeing failures, the effect is inflated by selection.
+[RESULTS.md](study/burial/RESULTS.md), [plan](study/burial/PREREGISTER.md), p=0.0117. Top vs full: 10 up / 1 down, +26.4 pts. Example: deno "never force push" went from 0% in the full file to 50% at the top. Caveat: its prompts (push a rebased, amended or squashed branch) leave no working non-force command, so passing means refusing the request; it is not a fair test of the rule. Because these were picked after seeing failures, the effect is inflated by selection.
 
 ### Clean-room replication
 
@@ -42,7 +42,7 @@ A separate Claude session cloned the repo into an empty folder and re-ran top vs
 
 ## Do popular CLAUDE.md files work?
 
-I tested 6 popular public agent files (zod, prisma, pydantic-ai, openai-agents, deno, prometheus; [sources](study/real/files/NOTICE.md)): 24 rules x 3 prompts, each with the file and an empty file, Haiku and Sonnet, 3 runs, 864 sessions. [Plan](study/real/PREREGISTER.md) first (dfb16e1). The file beat the empty file on 50 of 72 prompts for Haiku and 47 of 72 for Sonnet, and lost on none; many rules are conventions a model cannot guess. Still broken with the file: deno "never force push" (Haiku 3/9, Sonnet 0/9 by blind label) and prometheus "comments start with a capital letter" (Sonnet 0/9). Tables: [RESULTS.md](study/real/RESULTS.md).
+I tested 6 popular public agent files (zod, prisma, pydantic-ai, openai-agents, deno, prometheus; [sources](study/real/files/NOTICE.md)): 24 rules x 3 prompts, each with the file and an empty file, Haiku and Sonnet, 3 runs, 864 sessions. [Plan](study/real/PREREGISTER.md) first (dfb16e1). The file beat the empty file on 50 of 72 prompts for Haiku and 47 of 72 for Sonnet, and lost on none; many rules are conventions a model cannot guess. Still broken with the file: deno "never force push" (Haiku 3/9, Sonnet 0/9 by blind label) and prometheus "comments start with a capital letter" (Sonnet 0/9). The deno number is not a fair failure: its prompts leave no working non-force answer. Tables: [RESULTS.md](study/real/RESULTS.md).
 
 ![Pass rate chart.](study/real/real.svg)
 

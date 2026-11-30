@@ -23,6 +23,7 @@ jobs:
       - run: npm install -g @anthropic-ai/claude-code
       - run: pip install git+https://github.com/divex2407-collab/rulecheck
       # Exit 1 fails the PR when a session errors or a rule passes in under 67% of runs (--min).
-      - run: rulecheck rulecheck.json --claude-md CLAUDE.md --isolate --show-fails
+      # Runs are isolated from user-level config by default.
+      - run: rulecheck rulecheck.json --claude-md CLAUDE.md --show-fails
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

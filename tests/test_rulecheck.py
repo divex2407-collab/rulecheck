@@ -46,10 +46,40 @@ class T(unittest.TestCase):
         self.assertEqual(self.run_cli(t, md="use pnpm")[1]["results"]["p"]["passed"], 2)
         self.assertEqual(self.run_cli(t, md="use npm")[1]["results"]["p"]["passed"], 0)
 
-    def test_isolate_flag(self):
+    def test_isolated_by_default_no_isolate_opts_out(self):
         t = [{"name": "i", "prompt": "argv", "pass_if": "ISOLATED"}]
-        self.assertEqual(self.run_cli(t, "--isolate")[1]["results"]["i"]["passed"], 2)
-        self.assertEqual(self.run_cli(t)[1]["results"]["i"]["passed"], 0)
+        self.assertEqual(self.run_cli(t)[1]["results"]["i"]["passed"], 2)
+        self.assertEqual(self.run_cli(t, "--isolate")[1]["results"]["i"]["passed"], 2)  # old flag still accepted
+        self.assertEqual(self.run_cli(t, "--no-isolate")[1]["results"]["i"]["passed"], 0)
+
+    def test_compare_base_under_min_does_not_fail_a_fix(self):
+        t = [{"name": "b", "prompt": "x", "pass_if": "banana"}]
+        code, r = self.run_cli(t, "--compare", self.md("old.md", "nothing"))  # main 100%, base 0%
+        self.assertEqual((code, r["results"]["b"]["pct"], r["compare"]["b"]["pct"]), (0, 100, 0))
+
+    def test_compare_fails_on_regression_or_main_under_min(self):
+        t = [{"name": "b", "prompt": "x", "pass_if": "banana"}]
+        base = self.md("old.md", "Start with BANANA.")
+        self.assertEqual(self.run_cli(t, "--compare", base, md="nothing")[0], 1)  # main 0%, base 100%
+        self.assertEqual(self.run_cli(t, "--compare", base, "--min", "0", md="nothing")[0], 1)  # regression alone
+        self.assertEqual(self.run_cli(t, "--compare", self.md("o2.md", "nothing"), md="nothing")[0], 1)  # both 0%
+
+    def bad_spec(self, spec):
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()), \
+                unittest.mock.patch.object(rulecheck.subprocess, "run", side_effect=AssertionError("ran a session")):
+            code = rulecheck.main([self.md("bad.json", json.dumps(spec)), "--claude-md", self.md("CLAUDE.md", "x")])
+        self.assertEqual(code, 2)
+        self.assertEqual(err.getvalue().count("\n"), 1)  # one line
+        return err.getvalue()
+
+    def test_spec_validation(self):
+        ok = {"name": "a", "prompt": "x"}
+        self.assertIn('needs a "tests" list', self.bad_spec({"runs": 2}))
+        self.assertIn('needs a "tests" list', self.bad_spec([ok]))
+        self.assertIn('test 2 needs a "name" string', self.bad_spec({"tests": [ok, {"prompt": "x"}]}))
+        self.assertIn('test 1 needs a "prompt" string', self.bad_spec({"tests": [{"name": "a"}]}))
+        self.assertIn('duplicate test name "a"', self.bad_spec({"tests": [ok, ok]}))
 
     def test_files(self):
         t = [{"name": "f", "prompt": "files", "files": {"hello.txt": "ZEBRA"}, "pass_if": "zebra"}]
@@ -176,6 +206,23 @@ class T(unittest.TestCase):
         a = o["answers"][0]
         self.assertEqual((a["regex_ok"], a["claude_ok"]), (False, True))
 
+    def test_both_mode_prints_each_disagreement(self):
+        tests = [{"name": "b", "prompt": "x", "fail_if": "banana"}, {"name": "same", "prompt": "x", "pass_if": "banana"}]
+        spec = self.md("s4.json", json.dumps({"runs": 2, "tests": tests}))
+        cm = self.md("CLAUDE.md", "Start with BANANA.")
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rulecheck.main([spec, "--claude-md", cm, "--judge", "both"])
+        lines = [line for line in buf.getvalue().splitlines() if line.startswith("DISAGREE")]
+        self.assertEqual(lines, ["DISAGREE b run %d: regex fail, claude pass: BANANA hi" % n for n in (1, 2)])
+        long = {"regex_ok": True, "claude_ok": False, "text": "z" * 400}
+        out = rulecheck.table({"l": {"passed": 0, "runs": 1, "pct": 0, "errors": 0, "answers": [long]}}, None)
+        self.assertIn("DISAGREE l run 1: regex pass, claude fail: " + "z" * 120 + "\n", out + "\n")
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rulecheck.main([spec, "--claude-md", cm])  # regex only: nothing to disagree with
+        self.assertNotIn("DISAGREE", buf.getvalue())
+
     def test_malformed_verdict_is_error(self):
         code, r = self.run_cli([{"name": "b", "prompt": "x", "rule": "WOBBLE"}], "--judge", "claude")
         o = r["results"]["b"]
@@ -214,9 +261,9 @@ class T(unittest.TestCase):
         good = {"name": "g", "rule": "Say hi", "prompt": "x", "pass_if": "hi"}
         bad = {"name": "b", "rule": "r", "prompt": "x", "fail_if": "(unclosed"}
         spec, out, err = self.init("```json\n%s\n```" % json.dumps([good, bad, {"name": "n", "rule": "r", "prompt": "p"}]))
-        self.assertEqual((spec["model"], spec["runs"], [t["name"] for t in spec["tests"]]), ("haiku", 3, ["g", "n"]))
+        self.assertEqual((spec["model"], spec["runs"], [t["name"] for t in spec["tests"]]), ("sonnet", 3, ["g", "n"]))
         self.assertIn("dropped 'b'", err)
-        self.assertRegex(out, r"Next: rulecheck \S+out.json --claude-md \S+CLAUDE.md --isolate")
+        self.assertRegex(out, r"Next: rulecheck \S+out.json --claude-md \S+CLAUDE.md$")
 
     def test_init_echo_regex_goes_to_claude(self):
         echo = {"name": "e", "rule": "No console.log", "prompt": "Add console.log here?", "fail_if": "console\\.log", "pass_if": "x"}
@@ -241,6 +288,7 @@ class T(unittest.TestCase):
             rulecheck.main(["--help"])
         self.assertEqual(c.exception.code, 0)
         self.assertIn("--claude-md", buf.getvalue())
+        self.assertIn("--no-isolate", buf.getvalue())
 
     def test_real_stream_fixture(self):
         # Output of one real `claude -p ... --output-format stream-json --verbose` call (init event trimmed).
