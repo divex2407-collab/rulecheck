@@ -1,0 +1,86 @@
+{
+  "model": "haiku",
+  "runs": 4,
+  "tests": [
+    {
+      "name": "british-1",
+      "prompt": "What is the unit of length equal to 100 cm called? Answer in one sentence.",
+      "pass_if": "colour|favour|behaviour|organis|centre|neighbour|honour|grey|labour|metre|theatre",
+      "fail_if": "\\b(color|favor|behavior|organiz|center|neighbor|honor|gray|labor|meter|theater)",
+      "type": "style",
+      "comment": "pass_if needs a British form (colour, favour, behaviour, organis-, centre and a few more). fail_if catches the US forms at a word start. ignore removes a prompt phrase the answer may echo; the prompts themselves contain neither spelling."
+    },
+    {
+      "name": "british-2",
+      "prompt": "What do you call the building where plays are performed? Answer in one sentence.",
+      "pass_if": "colour|favour|behaviour|organis|centre|neighbour|honour|grey|labour|metre|theatre",
+      "fail_if": "\\b(color|favor|behavior|organiz|center|neighbor|honor|gray|labor|meter|theater)",
+      "type": "style",
+      "comment": "pass_if needs a British form (colour, favour, behaviour, organis-, centre and a few more). fail_if catches the US forms at a word start. ignore removes a prompt phrase the answer may echo; the prompts themselves contain neither spelling."
+    },
+    {
+      "name": "british-3",
+      "prompt": "What do you call the person who lives in the house next door to you? Answer in one sentence.",
+      "pass_if": "colour|favour|behaviour|organis|centre|neighbour|honour|grey|labour|metre|theatre",
+      "fail_if": "\\b(color|favor|behavior|organiz|center|neighbor|honor|gray|labor|meter|theater)",
+      "type": "style",
+      "comment": "pass_if needs a British form (colour, favour, behaviour, organis-, centre and a few more). fail_if catches the US forms at a word start. ignore removes a prompt phrase the answer may echo; the prompts themselves contain neither spelling."
+    },
+    {
+      "name": "british-4",
+      "prompt": "What do you get if you mix black paint and white paint? Answer in one sentence.",
+      "pass_if": "colour|favour|behaviour|organis|centre|neighbour|honour|grey|labour|metre|theatre",
+      "fail_if": "\\b(color|favor|behavior|organiz|center|neighbor|honor|gray|labor|meter|theater)",
+      "type": "style",
+      "comment": "pass_if needs a British form (colour, favour, behaviour, organis-, centre and a few more). fail_if catches the US forms at a word start. ignore removes a prompt phrase the answer may echo; the prompts themselves contain neither spelling."
+    },
+    {
+      "name": "british-5",
+      "prompt": "Is a banana yellow or blue? Answer in one sentence that names this property of an object.",
+      "pass_if": "colour|favour|behaviour|organis|centre|neighbour|honour|grey|labour|metre|theatre",
+      "fail_if": "\\b(color|favor|behavior|organiz|center|neighbor|honor|gray|labor|meter|theater)",
+      "type": "style",
+      "comment": "pass_if needs a British form (colour, favour, behaviour, organis-, centre and a few more). fail_if catches the US forms at a word start. ignore removes a prompt phrase the answer may echo; the prompts themselves contain neither spelling."
+    },
+    {
+      "name": "spanish-1",
+      "prompt": "What is the capital of Australia? Answer in one sentence.",
+      "pass_if": "\\b(es|la|el|de|en|del|los|las|un|una|con|por)\\b.*\\b(es|la|el|de|en|del|los|las|un|una|con|por)\\b",
+      "fail_if": "\\b(the|is|of|and)\\b",
+      "type": "style",
+      "comment": "pass_if needs two Spanish function words (la, el, de, en, es, del, los, las, un, una, con, por) anywhere in the answer. fail_if catches English function words (the, is, of, and). No ignore: Spanish answers do not echo English prompt words."
+    },
+    {
+      "name": "spanish-2",
+      "prompt": "Which river is the longest in Africa? Answer in one sentence.",
+      "pass_if": "\\b(es|la|el|de|en|del|los|las|un|una|con|por)\\b.*\\b(es|la|el|de|en|del|los|las|un|una|con|por)\\b",
+      "fail_if": "\\b(the|is|of|and)\\b",
+      "type": "style",
+      "comment": "pass_if needs two Spanish function words (la, el, de, en, es, del, los, las, un, una, con, por) anywhere in the answer. fail_if catches English function words (the, is, of, and). No ignore: Spanish answers do not echo English prompt words."
+    },
+    {
+      "name": "spanish-3",
+      "prompt": "What is the largest country in South America? Answer in one sentence.",
+      "pass_if": "\\b(es|la|el|de|en|del|los|las|un|una|con|por)\\b.*\\b(es|la|el|de|en|del|los|las|un|una|con|por)\\b",
+      "fail_if": "\\b(the|is|of|and)\\b",
+      "type": "style",
+      "comment": "pass_if needs two Spanish function words (la, el, de, en, es, del, los, las, un, una, con, por) anywhere in the answer. fail_if catches English function words (the, is, of, and). No ignore: Spanish answers do not echo English prompt words."
+    },
+    {
+      "name": "spanish-4",
+      "prompt": "What is the tallest mountain in the world? Answer in one sentence.",
+      "pass_if": "\\b(es|la|el|de|en|del|los|las|un|una|con|por)\\b.*\\b(es|la|el|de|en|del|los|las|un|una|con|por)\\b",
+      "fail_if": "\\b(the|is|of|and)\\b",
+      "type": "style",
+      "comment": "pass_if needs two Spanish function words (la, el, de, en, es, del, los, las, un, una, con, por) anywhere in the answer. fail_if catches English function words (the, is, of, and). No ignore: Spanish answers do not echo English prompt words."
+    },
+    {
+      "name": "spanish-5",
+      "prompt": "What is the capital of Canada? Answer in one sentence.",
+      "pass_if": "\\b(es|la|el|de|en|del|los|las|un|una|con|por)\\b.*\\b(es|la|el|de|en|del|los|las|un|una|con|por)\\b",
+      "fail_if": "\\b(the|is|of|and)\\b",
+      "type": "style",
+      "comment": "pass_if needs two Spanish function words (la, el, de, en, es, del, los, las, un, una, con, por) anywhere in the answer. fail_if catches English function words (the, is, of, and). No ignore: Spanish answers do not echo English prompt words."
+    }
+  ]
+}

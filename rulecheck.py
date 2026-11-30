@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """rulecheck: measure whether Claude Code follows the rules in a CLAUDE.md."""
-import argparse, json, os, re, shutil, subprocess, sys, tempfile
+import argparse, json, math, os, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 
 # Anything that could change state is denied; Bash attempts still show up in the stream.
@@ -44,6 +44,8 @@ def model_ids(stdout):
 
 
 def judge(test, text):
+    if test.get("ignore"):  # prompt echoes etc. are cut out before pass_if/fail_if look
+        text = re.sub(test["ignore"], "", text, flags=re.I | re.S)
     p, f = test.get("pass_if"), test.get("fail_if")
     if p and not re.search(p, text, re.I | re.S):
         return False
@@ -117,6 +119,31 @@ def measure(spec, claude_md, jobs, timeout, isolate=False, prefill=None, fixture
     return out
 
 
+def wilson(k, n, z=1.96):
+    if not n:
+        return 0.0, 0.0
+    p, d = k / n, 1 + z * z / n
+    c, h = (p + z * z / (2 * n)) / d, z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return max(0.0, c - h), min(1.0, c + h)
+
+
+def fisher(a, b, c, d):
+    """Two-sided exact p for [[a, b], [c, d]]: sum of table probabilities <= the observed one."""
+    r1, c1, n = a + b, a + c, a + b + c + d
+    pr = lambda x: math.comb(r1, x) * math.comb(n - r1, c1 - x) / math.comb(n, c1)
+    p0 = pr(a)
+    return min(1.0, sum(p for p in map(pr, range(max(0, c1 - (n - r1)), min(r1, c1) + 1)) if p <= p0 * (1 + 1e-9)))
+
+
+def compare_stats(a, b):
+    """Per test: both pass counts, 95% Wilson intervals, two-sided Fisher p for the difference."""
+    return {n: {"main": [a[n]["passed"], a[n]["runs"]], "other": [b[n]["passed"], b[n]["runs"]],
+                "wilson_main": [round(v, 4) for v in wilson(a[n]["passed"], a[n]["runs"])],
+                "wilson_other": [round(v, 4) for v in wilson(b[n]["passed"], b[n]["runs"])],
+                "fisher_p": round(fisher(a[n]["passed"], a[n]["runs"] - a[n]["passed"], b[n]["passed"], b[n]["runs"] - b[n]["passed"]), 6)}
+            for n in a}
+
+
 def table(a, b, bname=None, show_fails=False):
     names = list(a)
     w = max([4] + [len(n) for n in names])
@@ -133,6 +160,11 @@ def table(a, b, bname=None, show_fails=False):
         lines.append(line)
         if x["errors"]:
             lines.append("  note: %d run(s) errored (counted as failed)" % x["errors"])
+    if b is not None:
+        lines.append("")
+        for n, x in compare_stats(a, b).items():
+            lines.append("%s: main %d/%d [%d-%d%%]  other %d/%d [%d-%d%%]  Fisher p = %.4f" % (
+                n, *x["main"], *(round(100 * v) for v in x["wilson_main"]), *x["other"], *(round(100 * v) for v in x["wilson_other"]), x["fisher_p"]))
     if show_fails:
         for tag, res in (("", a), (" [other]", b or {})):
             for n, x in res.items():
@@ -171,7 +203,7 @@ def main(argv=None):
     first = measure(spec, a.claude_md, a.jobs, a.timeout, a.isolate, prefill, a.fixture)
     other = measure(spec, a.compare, a.jobs, a.timeout, a.isolate, prefill, a.fixture) if a.compare else None
     if a.json:
-        print(json.dumps({"results": first, "compare": other}, indent=2))
+        print(json.dumps({"results": first, "compare": other, **({"compare_stats": compare_stats(first, other)} if other else {})}, indent=2))
     else:
         print(table(first, other, show_fails=a.show_fails))
     return 1 if any(x["pct"] < a.min for x in first.values()) else 0

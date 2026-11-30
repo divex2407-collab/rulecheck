@@ -83,7 +83,7 @@ Override the CLI with `CLAUDE_BIN`. MIT license.
  ]}
 ```
 
-`pass_if` and `fail_if` are case-insensitive regexes, both optional. A run passes if `pass_if` matches and `fail_if` does not, checked against the final answer and every tool call. Add `"files": {"name": "content"}` to a test for extra files.
+`pass_if` and `fail_if` are case-insensitive regexes, both optional. A run passes if `pass_if` matches and `fail_if` does not, checked against the final answer and every tool call. Add `"files": {"name": "content"}` to a test for extra files. Add `"ignore": "regex"` to cut every match (case-insensitive) out of the answer before `pass_if`/`fail_if` run, e.g. a phrase the answer echoes from the prompt.
 
 ## Usage
 
@@ -94,7 +94,7 @@ rulecheck [spec] [--claude-md CLAUDE.md] [--compare OTHER.md]
 
 `--prefill FILE` first sends the file as a turn, then runs each test as turn 2 via `--resume`, so rules are tested after a long conversation.
 
-Exit code is 1 if any test is under `--min` percent. In `--compare` output, `delta` is other minus main.
+Exit code is 1 if any test is under `--min` percent. In `--compare` output, `delta` is other minus main, followed by both pass counts with 95% Wilson intervals and a two-sided Fisher exact p-value per test (JSON key `compare_stats`).
 
 ## Caveats
 

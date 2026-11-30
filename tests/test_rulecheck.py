@@ -66,6 +66,20 @@ class T(unittest.TestCase):
             rulecheck.main([spec, "--claude-md", os.path.join(self.d, "CLAUDE.md"), "--compare", other])
         self.assertIn("-100%", buf.getvalue())
 
+    def test_ignore_cuts_matches_before_judging(self):
+        t = {"name": "g", "prompt": "x", "fail_if": "banana"}
+        self.assertEqual(self.run_cli([t])[1]["results"]["g"]["passed"], 0)
+        self.assertEqual(self.run_cli([{**t, "ignore": "BAN\\w+"}])[1]["results"]["g"]["passed"], 2)
+
+    def test_compare_stats(self):
+        other = self.md("other.md", "nothing")
+        t = [{"name": "b", "prompt": "x", "pass_if": "banana"}]
+        s = self.run_cli(t, "--compare", other)[1]["compare_stats"]["b"]
+        self.assertEqual((s["main"], s["other"]), ([2, 2], [0, 2]))
+        self.assertAlmostEqual(s["fisher_p"], 2 / 6, places=4)  # [[2,0],[0,2]]
+        self.assertAlmostEqual(s["wilson_main"][0], 0.3424, places=3)
+        self.assertEqual(rulecheck.fisher(5, 5, 5, 5), 1.0)
+
     def test_prefill_resumes_and_judges_turn2(self):
         pf = self.md("pf.txt", "earlier chat")
         t = [{"name": "r", "prompt": "x", "pass_if": "RESUMED sess-123", "fail_if": r"\bOK\b"}]
