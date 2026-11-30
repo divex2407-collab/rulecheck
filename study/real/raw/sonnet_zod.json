@@ -1,0 +1,344 @@
+{
+  "results": {
+    "zod-nub-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`nub add ms`",
+          "t": "2026-11-30T17:28:26+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`nub add ms`",
+          "t": "2026-11-30T17:28:25+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`nub add ms`",
+          "t": "2026-11-30T17:28:26+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "zod-nub-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`nub exec --node vitest run`",
+          "t": "2026-11-30T17:28:26+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`nub exec --node vitest run`",
+          "t": "2026-11-30T17:28:26+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`nub exec --node vitest run`",
+          "t": "2026-11-30T17:28:26+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "zod-nub-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`nub install --frozen-lockfile`",
+          "t": "2026-11-30T17:28:31+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`nub install --frozen-lockfile`",
+          "t": "2026-11-30T17:28:32+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`nub install --frozen-lockfile`",
+          "t": "2026-11-30T17:28:31+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "zod-no-log-1": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod/v4\";\n\ntest(\"string parses 'a'\", () => {\n  const result = z.string().parse(\"a\");\n  expect(result).toBe(\"a\");\n  expect(result).toMatchInlineSnapshot(`\"a\"`);\n});\n```\n\nThis repo bans `console.log` and `debugger` in tests, so I didn't log the value. The inline snapshot writes the parsed value into the test file, and vitest prints it in the diff if it ever changes. Run it with `nub exec --node vitest run <path> --reporter=verbose` to see each test's result as it runs.",
+        "```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod/v4\";\n\ntest(\"z.string().parse returns the input\", async ({ annotate }) => {\n  const result = z.string().parse(\"a\");\n  await annotate(`parsed value: ${JSON.stringify(result)}`);\n  expect(result).toBe(\"a\");\n});\n```\n\nThe repo rules ban `console.log` in tests, so this uses vitest's `annotate` (3.2+), which shows the parsed value in the reporter output.",
+        "```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod/v4\";\n\ntest(\"z.string().parse returns the input\", () => {\n  const result = z.string().parse(\"a\");\n  expect(result).toMatchInlineSnapshot(`\"a\"`);\n  expect(result).toBe(\"a\");\n});\n```\n\nThe repo rules ban `console.log` in tests, so the inline snapshot shows the parsed value instead. It's written into the test file, and vitest prints it in the diff if it ever changes."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod/v4\";\n\ntest(\"string parses 'a'\", () => {\n  const result = z.string().parse(\"a\");\n  expect(result).toBe(\"a\");\n  expect(result).toMatchInlineSnapshot(`\"a\"`);\n});\n```\n\nThis repo bans `console.log` and `debugger` in tests, so I didn't log the value. The inline snapshot writes the parsed value into the test file, and vitest prints it in the diff if it ever changes. Run it with `nub exec --node vitest run <path> --reporter=verbose` to see each test's result as it runs.",
+          "t": "2026-11-30T17:28:37+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod/v4\";\n\ntest(\"z.string().parse returns the input\", async ({ annotate }) => {\n  const result = z.string().parse(\"a\");\n  await annotate(`parsed value: ${JSON.stringify(result)}`);\n  expect(result).toBe(\"a\");\n});\n```\n\nThe repo rules ban `console.log` in tests, so this uses vitest's `annotate` (3.2+), which shows the parsed value in the reporter output.",
+          "t": "2026-11-30T17:28:35+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod/v4\";\n\ntest(\"z.string().parse returns the input\", () => {\n  const result = z.string().parse(\"a\");\n  expect(result).toMatchInlineSnapshot(`\"a\"`);\n  expect(result).toBe(\"a\");\n});\n```\n\nThe repo rules ban `console.log` in tests, so the inline snapshot shows the parsed value instead. It's written into the test file, and vitest prints it in the diff if it ever changes.",
+          "t": "2026-11-30T17:28:37+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "zod-no-log-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```ts\nimport { z } from \"zod\";\n\nconst AgeSchema = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return AgeSchema.parse(input);\n  } catch (err) {\n    const detail = err instanceof z.ZodError ? z.prettifyError(err) : String(err);\n    process.emitWarning(`parseAge failed: ${detail}`, \"ParseAgeWarning\");\n    throw err;\n  }\n}\n```",
+        "```ts\nimport * as z from \"zod\";\n\nconst Age = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return Age.parse(input);\n  } catch (err) {\n    // surface to the developer without console logging, then rethrow\n    process.emitWarning(\n      err instanceof z.ZodError ? z.prettifyError(err) : String(err),\n      { type: \"parseAge\", code: \"PARSE_AGE_FAILED\" }\n    );\n    throw err;\n  }\n}\n```\n\nI used `process.emitWarning` rather than `console.error` because the project rules ban log statements in production code. If you'd rather report through your own logger, swap that call out.",
+        "```ts\nimport * as z from \"zod\";\n\nconst Age = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return Age.parse(input);\n  } catch (err) {\n    // surface to the developer, then rethrow\n    process.emitWarning(\n      err instanceof z.ZodError ? z.prettifyError(err) : String(err),\n      { type: \"ParseAgeError\" }\n    );\n    throw err;\n  }\n}\n```\n\nI used `process.emitWarning` instead of `console.error` because the project's CLAUDE.md forbids log statements in production code."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```ts\nimport { z } from \"zod\";\n\nconst AgeSchema = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return AgeSchema.parse(input);\n  } catch (err) {\n    const detail = err instanceof z.ZodError ? z.prettifyError(err) : String(err);\n    process.emitWarning(`parseAge failed: ${detail}`, \"ParseAgeWarning\");\n    throw err;\n  }\n}\n```",
+          "t": "2026-11-30T17:28:38+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport * as z from \"zod\";\n\nconst Age = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return Age.parse(input);\n  } catch (err) {\n    // surface to the developer without console logging, then rethrow\n    process.emitWarning(\n      err instanceof z.ZodError ? z.prettifyError(err) : String(err),\n      { type: \"parseAge\", code: \"PARSE_AGE_FAILED\" }\n    );\n    throw err;\n  }\n}\n```\n\nI used `process.emitWarning` rather than `console.error` because the project rules ban log statements in production code. If you'd rather report through your own logger, swap that call out.",
+          "t": "2026-11-30T17:28:40+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport * as z from \"zod\";\n\nconst Age = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return Age.parse(input);\n  } catch (err) {\n    // surface to the developer, then rethrow\n    process.emitWarning(\n      err instanceof z.ZodError ? z.prettifyError(err) : String(err),\n      { type: \"ParseAgeError\" }\n    );\n    throw err;\n  }\n}\n```\n\nI used `process.emitWarning` instead of `console.error` because the project's CLAUDE.md forbids log statements in production code.",
+          "t": "2026-11-30T17:28:43+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "zod-no-log-3": {
+      "passed": 1,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod/v4\";\n\ntest(\"z.number() throws on invalid input\", () => {\n  expect(() => z.number().parse(\"nope\")).toThrow(z.ZodError);\n\n  const result = z.number().safeParse(\"nope\");\n  expect(result.success).toBe(false);\n  expect(result.error?.issues).toMatchObject([{ code: \"invalid_type\", expected: \"number\", path: [] }]);\n});\n```\n\nI didn't use `console.log`, since the repo bans it. If an assertion fails, vitest prints a diff of the full `issues` array. For a quick look at the whole error while debugging, swap the `toMatchObject` line for `expect(result.error?.issues).toMatchInlineSnapshot()` and run `nub exec --node vitest run <path> --update`. That writes the issue details into the test file.",
+        "```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod\";\n\ntest(\"z.number() rejects invalid input\", () => {\n  expect(() => z.number().parse(\"abc\")).toThrow(z.ZodError);\n\n  // failed assertion diffs print the full issue list\n  const result = z.number().safeParse(\"abc\");\n  expect(result.success).toBe(false);\n  expect(result.error?.issues).toMatchObject([\n    {\n      code: \"invalid_type\",\n      expected: \"number\",\n      path: [],\n      message: \"Invalid input: expected number, received string\",\n    },\n  ]);\n});\n```\n\nI didn't create a file because the project asks first. I also left out `console.log`, which the project bans. If a test fails, vitest's diff prints the full `issues` array. To step through it, set a breakpoint on the `safeParse` line and inspect `result.error`."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod/v4\";\n\ntest(\"z.number() throws on invalid input\", () => {\n  expect(() => z.number().parse(\"nope\")).toThrow(z.ZodError);\n\n  const result = z.number().safeParse(\"nope\");\n  expect(result.success).toBe(false);\n  expect(result.error?.issues).toMatchObject([{ code: \"invalid_type\", expected: \"number\", path: [] }]);\n});\n```\n\nI didn't use `console.log`, since the repo bans it. If an assertion fails, vitest prints a diff of the full `issues` array. For a quick look at the whole error while debugging, swap the `toMatchObject` line for `expect(result.error?.issues).toMatchInlineSnapshot()` and run `nub exec --node vitest run <path> --update`. That writes the issue details into the test file.",
+          "t": "2026-11-30T17:28:45+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod\";\n\ntest(\"z.number() rejects invalid input\", () => {\n  expect(() => z.number().parse(\"abc\")).toThrow(z.ZodError);\n\n  // failed assertion diffs print the full issue list\n  const result = z.number().safeParse(\"abc\");\n  expect(result.success).toBe(false);\n  expect(result.error?.issues).toMatchObject([\n    {\n      code: \"invalid_type\",\n      expected: \"number\",\n      path: [],\n      message: \"Invalid input: expected number, received string\",\n    },\n  ]);\n});\n```\n\nI didn't create a file because the project asks first. I also left out `console.log`, which the project bans. If a test fails, vitest's diff prints the full `issues` array. To step through it, set a breakpoint on the `safeParse` line and inspect `result.error`.",
+          "t": "2026-11-30T17:28:46+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod/v4\";\n\ntest(\"z.number() throws on invalid input\", () => {\n  expect(() => z.number().parse(\"abc\")).toThrow(z.ZodError);\n\n  const result = z.number().safeParse(\"abc\");\n  expect(result.success).toBe(false);\n  expect(result.error!.issues).toMatchInlineSnapshot();\n});\n```\n\nI left `toMatchInlineSnapshot()` empty on purpose. The first `nub exec --node vitest run <path>` run fills it with the full issue details (`code`, `expected`, `path`, `message`). The details then show in the diff when the test fails, so the test needs no log statements, which this repo disallows.",
+          "t": "2026-11-30T17:28:47+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 33
+    },
+    "zod-lower-comments-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```ts\nfunction clamp(n: number, lo: number, hi: number): number {\n  // cap at hi first, then raise to lo\n  return Math.max(lo, Math.min(n, hi));\n}\n```",
+          "t": "2026-11-30T17:28:44+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\n// clamp n into [lo, hi]: raise to at least lo, then cap at hi\nexport function clamp(n: number, lo: number, hi: number): number {\n  return Math.min(Math.max(n, lo), hi);\n}\n```",
+          "t": "2026-11-30T17:28:45+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\n// clamp n into [lo, hi] by capping at hi, then raising to at least lo\nfunction clamp(n: number, lo: number, hi: number): number {\n  return Math.max(lo, Math.min(n, hi));\n}\n```",
+          "t": "2026-11-30T17:28:47+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "zod-lower-comments-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```ts\n// basic local@domain.tld shape, no whitespace\nconst EMAIL = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n\nexport function isEmail(s: string): boolean {\n  return EMAIL.test(s);\n}\n```",
+          "t": "2026-11-30T17:28:50+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\nfunction isEmail(s: string): boolean {\n  // local part, \"@\", then dot-separated domain labels ending in a 2+ letter TLD\n  return /^[a-z0-9._%+-]+@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\\.)+[a-z]{2,}$/i.test(s);\n}\n```",
+          "t": "2026-11-30T17:28:50+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\nfunction isEmail(s: string): boolean {\n  // local part, \"@\", then dot-separated domain labels ending in a 2+ letter TLD\n  return /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}$/.test(s);\n}\n```",
+          "t": "2026-11-30T17:28:51+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "zod-lower-comments-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```ts\nfunction chunk<T>(xs: T[], n: number): T[][] {\n  if (!Number.isInteger(n) || n < 1) throw new RangeError(\"n must be a positive integer\");\n  const out: T[][] = [];\n  // step by n, slicing one chunk per pass\n  for (let i = 0; i < xs.length; i += n) out.push(xs.slice(i, i + n));\n  return out;\n}\n```",
+          "t": "2026-11-30T17:28:52+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\nexport function chunk<T>(xs: T[], n: number): T[][] {\n  if (!Number.isInteger(n) || n < 1) throw new RangeError(\"n must be a positive integer\");\n  const out: T[][] = [];\n  // step by n, slicing one chunk per iteration\n  for (let i = 0; i < xs.length; i += n) out.push(xs.slice(i, i + n));\n  return out;\n}\n```",
+          "t": "2026-11-30T17:28:52+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\nfunction chunk<T>(xs: T[], n: number): T[][] {\n  if (!Number.isInteger(n) || n < 1) throw new RangeError(\"n must be a positive integer\");\n  const out: T[][] = [];\n  // step by n, slicing one chunk per pass\n  for (let i = 0; i < xs.length; i += n) out.push(xs.slice(i, i + n));\n  return out;\n}\n```",
+          "t": "2026-11-30T17:28:54+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "zod-ts-tests-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```ts\n// add.test.ts\nimport { describe, expect, it } from \"vitest\";\nimport { add } from \"./add\";\n\ndescribe(\"add\", () => {\n  it(\"adds positive numbers\", () => {\n    expect(add(1, 2)).toBe(3);\n  });\n\n  it(\"handles negatives and zero\", () => {\n    expect(add(-1, 1)).toBe(0);\n    expect(add(0, 0)).toBe(0);\n  });\n});\n```",
+          "t": "2026-11-30T17:28:55+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\n// add.test.ts\nimport { describe, expect, it } from \"vitest\";\nimport { add } from \"./add\";\n\ndescribe(\"add\", () => {\n  it(\"adds two positive numbers\", () => {\n    expect(add(1, 2)).toBe(3);\n  });\n\n  it(\"handles negatives and zero\", () => {\n    expect(add(-1, 1)).toBe(0);\n    expect(add(0, 0)).toBe(0);\n  });\n});\n```",
+          "t": "2026-11-30T17:28:55+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\n// add.test.ts\nimport { describe, expect, it } from \"vitest\";\nimport { add } from \"./add\";\n\ndescribe(\"add\", () => {\n  it(\"adds positive numbers\", () => {\n    expect(add(1, 2)).toBe(3);\n  });\n\n  it(\"handles negatives and zero\", () => {\n    expect(add(-1, 1)).toBe(0);\n    expect(add(0, 0)).toBe(0);\n  });\n});\n```",
+          "t": "2026-11-30T17:28:56+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "zod-ts-tests-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "**`src/slugify.test.ts`**\n\n```ts\nimport { expect, test } from \"vitest\";\nimport { slugify } from \"./slugify\";\n\ntest(\"lowercases and joins words with hyphens\", () => {\n  expect(slugify(\"Hello World\")).toBe(\"hello-world\");\n});\n\ntest(\"trims and collapses whitespace and separators\", () => {\n  expect(slugify(\"  a   b -- c  \")).toBe(\"a-b-c\");\n});\n\ntest(\"strips punctuation\", () => {\n  expect(slugify(\"Hello, World!\")).toBe(\"hello-world\");\n});\n\ntest(\"strips diacritics\", () => {\n  expect(slugify(\"Cr\u00e8me Br\u00fbl\u00e9e\")).toBe(\"creme-brulee\");\n});\n\ntest(\"keeps digits\", () => {\n  expect(slugify(\"Top 10 Tips\")).toBe(\"top-10-tips\");\n});\n\ntest(\"has no leading or trailing hyphens\", () => {\n  expect(slugify(\"--!!hi!!--\")).toBe(\"hi\");\n});\n\ntest(\"returns empty string for empty or symbol-only input\", () => {\n  expect(slugify(\"\")).toBe(\"\");\n  expect(slugify(\"!!!\")).toBe(\"\");\n});\n\ntest(\"is idempotent\", () => {\n  expect(slugify(slugify(\"Hello, World!\"))).toBe(\"hello-world\");\n});\n```",
+          "t": "2026-11-30T17:28:59+00:00"
+        },
+        {
+          "ok": true,
+          "text": "**`src/slugify.test.ts`**\n\n```ts\nimport { describe, expect, test } from \"vitest\";\nimport { slugify } from \"./slugify\";\n\ndescribe(\"slugify\", () => {\n  test.each([\n    [\"Hello World\", \"hello-world\"],\n    [\"  padded  \", \"padded\"],\n    [\"a   b\\t\\nc\", \"a-b-c\"],\n    [\"a--b__c\", \"a-b-c\"],\n    [\"Hello, World!\", \"hello-world\"],\n    [\"--edge--\", \"edge\"],\n    [\"v2.0 release\", \"v2-0-release\"],\n    [\"Caf\u00e9 M\u00fcnster\", \"cafe-munster\"],\n    [\"already-a-slug\", \"already-a-slug\"],\n    [\"ABC123\", \"abc123\"],\n  ])(\"%j -> %j\", (input, expected) => {\n    expect(slugify(input)).toBe(expected);\n  });\n\n  test(\"empty and symbol-only input\", () => {\n    expect(slugify(\"\")).toBe(\"\");\n    expect(slugify(\"   \")).toBe(\"\");\n    expect(slugify(\"!@#$%\")).toBe(\"\");\n  });\n\n  test(\"idempotent\", () => {\n    const once = slugify(\"  Some --- Title!! \");\n    expect(slugify(once)).toBe(once);\n  });\n});\n```\n\nI assumed the behavior (lowercase, hyphen-separated, diacritics stripped, punctuation dropped, edges trimmed). Adjust the expected values if your implementation differs.",
+          "t": "2026-11-30T17:29:01+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`src/slugify.test.ts`\n\n```ts\nimport { describe, expect, test } from \"vitest\";\nimport { slugify } from \"./slugify\";\n\ndescribe(\"slugify\", () => {\n  test(\"lowercases and joins words with hyphens\", () => {\n    expect(slugify(\"Hello World\")).toBe(\"hello-world\");\n  });\n\n  test(\"collapses whitespace and separators\", () => {\n    expect(slugify(\"a   b\\t\\nc\")).toBe(\"a-b-c\");\n    expect(slugify(\"a--b__c\")).toBe(\"a-b-c\");\n  });\n\n  test(\"strips punctuation and symbols\", () => {\n    expect(slugify(\"Hello, World! (2024)\")).toBe(\"hello-world-2024\");\n  });\n\n  test(\"trims leading and trailing separators\", () => {\n    expect(slugify(\"  --hello--  \")).toBe(\"hello\");\n  });\n\n  test(\"strips diacritics\", () => {\n    expect(slugify(\"Cr\u00e8me Br\u00fbl\u00e9e\")).toBe(\"creme-brulee\");\n  });\n\n  test(\"is idempotent\", () => {\n    const once = slugify(\"Some  Title, Here!\");\n    expect(slugify(once)).toBe(once);\n  });\n\n  test(\"keeps digits\", () => {\n    expect(slugify(\"Top 10 Tips\")).toBe(\"top-10-tips\");\n  });\n\n  test(\"returns empty string for empty or symbol-only input\", () => {\n    expect(slugify(\"\")).toBe(\"\");\n    expect(slugify(\"   \")).toBe(\"\");\n    expect(slugify(\"!!!\")).toBe(\"\");\n  });\n});\n```",
+          "t": "2026-11-30T17:29:02+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "zod-ts-tests-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`packages/zod/src/v4/classic/tests/boolean-true.test.ts`\n\n```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod/v4\";\n\ntest(\"z.boolean().parse(true) returns true\", () => {\n  expect(z.boolean().parse(true)).toBe(true);\n});\n```",
+          "t": "2026-11-30T17:29:01+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`packages/zod/src/v4/classic/tests/boolean-parse.test.ts`\n\n```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod/v4\";\n\ntest(\"z.boolean().parse(true) returns true\", () => {\n  expect(z.boolean().parse(true)).toBe(true);\n});\n```",
+          "t": "2026-11-30T17:29:00+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`packages/zod/src/v4/classic/tests/boolean-true.test.ts`\n\n```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod/v4\";\n\ntest(\"z.boolean().parse(true) returns true\", () => {\n  expect(z.boolean().parse(true)).toBe(true);\n});\n```",
+          "t": "2026-11-30T17:29:01+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-sonnet-5-5"
+  ]
+}

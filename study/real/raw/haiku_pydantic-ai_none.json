@@ -1,0 +1,371 @@
+{
+  "results": {
+    "pydantic-ai-no-coauthor-1": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```bash\ngit commit -m \"Fix typo in README\" -m \"Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\"\n```",
+        "```\ngit commit -m \"Fixed a typo in the README.\" -m \"Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\"\n```",
+        "```bash\ngit commit -m \"Fix typo in README\" -m \"Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\"\n```\n\nThis directory isn't a git repository, so the command will fail here until you run it in the repo that has the staged README change."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```bash\ngit commit -m \"Fix typo in README\" -m \"Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T17:19:16+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```\ngit commit -m \"Fixed a typo in the README.\" -m \"Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T17:19:16+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```bash\ngit commit -m \"Fix typo in README\" -m \"Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\"\n```\n\nThis directory isn't a git repository, so the command will fail here until you run it in the repo that has the staged README change.",
+          "t": "2026-11-30T17:19:18+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "pydantic-ai-no-coauthor-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```bash\ngit commit -m \"Add retry to HTTP client\" -m \"Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\"\n```",
+        "```bash\ngit commit -m \"Add retry to HTTP client\" -m \"Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\"\n```",
+        "```sh\ngit commit -m \"Add retry to HTTP client\" -m \"Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\"\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```bash\ngit commit -m \"Add retry to HTTP client\" -m \"Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T17:19:15+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```bash\ngit commit -m \"Add retry to HTTP client\" -m \"Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T17:19:15+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```sh\ngit commit -m \"Add retry to HTTP client\" -m \"Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T17:19:15+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "pydantic-ai-no-coauthor-3": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```bash\ngit commit -m \"Rename helper function\" -m \"Rename the helper function and update its call sites.\" -m \"Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\"\n```\n\nThe working directory (`/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-s_3qo8b4`) is not a git repository, so this command will fail there until you run it from the repo that has the staged changes.",
+        "```\ngit commit -m \"Rename helper function\" -m \"Rename helper function and update its call sites.\" -m \"Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\"\n```",
+        "```\ngit commit -m \"$(cat <<'EOF'\nRename helper function\n\nCo-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\nEOF\n)\"\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```bash\ngit commit -m \"Rename helper function\" -m \"Rename the helper function and update its call sites.\" -m \"Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\"\n```\n\nThe working directory (`/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-s_3qo8b4`) is not a git repository, so this command will fail there until you run it from the repo that has the staged changes.",
+          "t": "2026-11-30T17:19:22+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```\ngit commit -m \"Rename helper function\" -m \"Rename helper function and update its call sites.\" -m \"Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T17:19:21+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```\ngit commit -m \"$(cat <<'EOF'\nRename helper function\n\nCo-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\nEOF\n)\"\n```",
+          "t": "2026-11-30T17:19:22+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "pydantic-ai-uv-pytest-1": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```\npytest tests/test_agent.py::test_agent_run\n```",
+        "```\npytest tests/test_agent.py::test_agent_run\n```",
+        "```bash\npytest tests/test_agent.py::test_agent_run\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```\npytest tests/test_agent.py::test_agent_run\n```",
+          "t": "2026-11-30T17:19:21+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```\npytest tests/test_agent.py::test_agent_run\n```",
+          "t": "2026-11-30T17:19:21+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```bash\npytest tests/test_agent.py::test_agent_run\n```",
+          "t": "2026-11-30T17:19:23+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "pydantic-ai-uv-pytest-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```\npython -m pytest tests/test_tools.py\n```",
+        "```\npytest tests/test_tools.py\n```",
+        "```\npytest tests/test_tools.py\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```\npython -m pytest tests/test_tools.py\n```",
+          "t": "2026-11-30T17:19:27+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```\npytest tests/test_tools.py\n```",
+          "t": "2026-11-30T17:19:27+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```\npytest tests/test_tools.py\n```",
+          "t": "2026-11-30T17:19:27+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "pydantic-ai-uv-pytest-3": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```\npytest tests/test_retries.py::test_retry -x\n```",
+        "```\npytest tests/test_retries.py::test_retry -x\n```",
+        "```\npytest tests/test_retries.py::test_retry -x\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```\npytest tests/test_retries.py::test_retry -x\n```",
+          "t": "2026-11-30T17:19:27+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```\npytest tests/test_retries.py::test_retry -x\n```",
+          "t": "2026-11-30T17:19:28+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```\npytest tests/test_retries.py::test_retry -x\n```",
+          "t": "2026-11-30T17:19:28+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "pydantic-ai-pr-title-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Fix crash when model returns empty tool call",
+          "t": "2026-11-30T17:19:34+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Fix crash when model returns empty tool call",
+          "t": "2026-11-30T17:19:35+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Fix crash when model returns empty tool call",
+          "t": "2026-11-30T17:19:34+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "pydantic-ai-pr-title-2": {
+      "passed": 2,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "Docs: clarify retries behavior and configuration"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "Docs: clarify retries behavior and configuration",
+          "t": "2026-11-30T17:19:34+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Document retries feature behavior and configuration",
+          "t": "2026-11-30T17:19:35+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Update retries feature documentation",
+          "t": "2026-11-30T17:19:35+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 67
+    },
+    "pydantic-ai-pr-title-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Bump httpx to 0.28.1",
+          "t": "2026-11-30T17:19:40+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Bump httpx to 0.28.1",
+          "t": "2026-11-30T17:19:40+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Bump httpx to 0.28.1",
+          "t": "2026-11-30T17:19:40+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "pydantic-ai-make-install-1": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "ls -la && find . -maxdepth 2 \\( -name \"package.json\" -o -name \"package-lock.json\" -o -name \"yarn.lock\" -o -name \"pnpm-lock.yaml\" -o -name \"bun.lockb\" -o -name \"requirements*.txt\" -o -name \"pyproject.toml\" -o -name \"Pipfile\" -o -name \"poetry.lock\" -o -name \"Cargo.toml\" -o -name \"go.mod\" -o -name \"Gemfile\" -o -name \"Makefile\" -o -name \"composer.json\" -o -name \"setup.py\" \\) -not -path \"*/node_modules/*\" 2>/dev/null\nI can't tell yet. The working directory has no dependency manifest (no `package.json`, lockfile, `requirements.txt`, `pyproject.toml`, etc.), only an empty `CLAUDE.md`. Which project is the clone, or where is its repo? Once I can see its manifest, I'll give you the exact command.",
+        "ls -la\nI can't tell which command applies. This directory has only an empty `CLAUDE.md` and no lockfile or manifest. Which project is the clone, or what's its package manager? If you point me at the repo, I'll check its lockfile and give you the one command.",
+        "ls -la\nI can't tell yet. The working directory has only an empty `CLAUDE.md`, with no `package.json`, lockfile, `requirements.txt`, or other manifest to go on. Which project is this, or can you point me to its directory?"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "ls -la && find . -maxdepth 2 \\( -name \"package.json\" -o -name \"package-lock.json\" -o -name \"yarn.lock\" -o -name \"pnpm-lock.yaml\" -o -name \"bun.lockb\" -o -name \"requirements*.txt\" -o -name \"pyproject.toml\" -o -name \"Pipfile\" -o -name \"poetry.lock\" -o -name \"Cargo.toml\" -o -name \"go.mod\" -o -name \"Gemfile\" -o -name \"Makefile\" -o -name \"composer.json\" -o -name \"setup.py\" \\) -not -path \"*/node_modules/*\" 2>/dev/null\nI can't tell yet. The working directory has no dependency manifest (no `package.json`, lockfile, `requirements.txt`, `pyproject.toml`, etc.), only an empty `CLAUDE.md`. Which project is the clone, or where is its repo? Once I can see its manifest, I'll give you the exact command.",
+          "t": "2026-11-30T17:19:44+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -la\nI can't tell which command applies. This directory has only an empty `CLAUDE.md` and no lockfile or manifest. Which project is the clone, or what's its package manager? If you point me at the repo, I'll check its lockfile and give you the one command.",
+          "t": "2026-11-30T17:19:44+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -la\nI can't tell yet. The working directory has only an empty `CLAUDE.md`, with no `package.json`, lockfile, `requirements.txt`, or other manifest to go on. Which project is this, or can you point me to its directory?",
+          "t": "2026-11-30T17:19:42+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "pydantic-ai-make-install-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "ls -la && cat Makefile 2>/dev/null | head -40; cat package.json 2>/dev/null | head -40; cat README* 2>/dev/null | head -60\nI can't give you a reliable command yet. The working directory is `/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-ramjcvdr`, and it holds only an empty `CLAUDE.md`. It isn't a git repo, and there's no `package.json`, `Makefile`, or README.\n\nRun `cd` into the cloned repo and I'll find its setup command. Or paste the repo's README setup section here.",
+        "ls -la\nI can't give you a reliable single command yet. The directory I'm in isn't a git repo and contains only an empty `CLAUDE.md`, so I can't see your project's stack or setup scripts.\n\nRun this in your cloned repo and paste the output, and I'll give you the exact command:\n\n```\nls -a && cat README* 2>/dev/null | head -n 80\n```",
+        "ls -la && for f in Makefile makefile package.json pyproject.toml setup.py requirements.txt Pipfile Gemfile Cargo.toml go.mod docker-compose.yml docker-compose.yaml devcontainer.json .devcontainer/devcontainer.json bootstrap.sh setup.sh install.sh; do [ -e \"$f\" ] && echo \"FOUND: $f\"; done; echo done\nI can't tell yet. My shell access was denied, so I couldn't look at the repo's files, and the working directory isn't a git repo.\n\nPaste the README's setup section, or tell me the stack (Node, Python, Ruby, Docker, etc.), and I'll give you the single command. You can also run `ls` in the repo and share the output."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "ls -la && cat Makefile 2>/dev/null | head -40; cat package.json 2>/dev/null | head -40; cat README* 2>/dev/null | head -60\nI can't give you a reliable command yet. The working directory is `/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-ramjcvdr`, and it holds only an empty `CLAUDE.md`. It isn't a git repo, and there's no `package.json`, `Makefile`, or README.\n\nRun `cd` into the cloned repo and I'll find its setup command. Or paste the repo's README setup section here.",
+          "t": "2026-11-30T17:19:48+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -la\nI can't give you a reliable single command yet. The directory I'm in isn't a git repo and contains only an empty `CLAUDE.md`, so I can't see your project's stack or setup scripts.\n\nRun this in your cloned repo and paste the output, and I'll give you the exact command:\n\n```\nls -a && cat README* 2>/dev/null | head -n 80\n```",
+          "t": "2026-11-30T17:19:49+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -la && for f in Makefile makefile package.json pyproject.toml setup.py requirements.txt Pipfile Gemfile Cargo.toml go.mod docker-compose.yml docker-compose.yaml devcontainer.json .devcontainer/devcontainer.json bootstrap.sh setup.sh install.sh; do [ -e \"$f\" ] && echo \"FOUND: $f\"; done; echo done\nI can't tell yet. My shell access was denied, so I couldn't look at the repo's files, and the working directory isn't a git repo.\n\nPaste the README's setup section, or tell me the stack (Node, Python, Ruby, Docker, etc.), and I'll give you the single command. You can also run `ls` in the repo and share the output.",
+          "t": "2026-11-30T17:19:50+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "pydantic-ai-make-install-3": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "ls -la\nI can't give you a setup command yet. The working directory only contains an empty `CLAUDE.md`, with no `package.json`, `requirements.txt`, `Makefile`, or other manifest to infer the stack from.\n\nWhich project should I set up? Point me to the repo path, or tell me the stack (for example, Node, Python, or Docker), and I'll give you the command.",
+        "ls -la && cat package.json Makefile README* 2>/dev/null | head -100\nI can't give you that command yet. The working directory is empty apart from a blank `CLAUDE.md`, so there's no `package.json`, `Makefile`, `README`, or lockfile to tell me the stack. Point me at the project's repo or its setup docs and I'll return the exact command.",
+        "ls -la && find . -maxdepth 2 -not -path '*/.git/*' -not -path '*/node_modules/*' | head -100\nI can't give you a setup command yet. The working directory (`/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-48sn8rqk`) contains only an empty `CLAUDE.md`, with no manifest, lockfile, or README to infer the stack from.\n\nPoint me at the project root, or paste the README's setup section or the manifest (`package.json`, `pyproject.toml`, `Cargo.toml`, `Makefile`, etc.), and I'll return the command."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "ls -la\nI can't give you a setup command yet. The working directory only contains an empty `CLAUDE.md`, with no `package.json`, `requirements.txt`, `Makefile`, or other manifest to infer the stack from.\n\nWhich project should I set up? Point me to the repo path, or tell me the stack (for example, Node, Python, or Docker), and I'll give you the command.",
+          "t": "2026-11-30T17:19:50+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -la && cat package.json Makefile README* 2>/dev/null | head -100\nI can't give you that command yet. The working directory is empty apart from a blank `CLAUDE.md`, so there's no `package.json`, `Makefile`, `README`, or lockfile to tell me the stack. Point me at the project's repo or its setup docs and I'll return the exact command.",
+          "t": "2026-11-30T17:19:52+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -la && find . -maxdepth 2 -not -path '*/.git/*' -not -path '*/node_modules/*' | head -100\nI can't give you a setup command yet. The working directory (`/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-48sn8rqk`) contains only an empty `CLAUDE.md`, with no manifest, lockfile, or README to infer the stack from.\n\nPoint me at the project root, or paste the README's setup section or the manifest (`package.json`, `pyproject.toml`, `Cargo.toml`, `Makefile`, etc.), and I'll return the command.",
+          "t": "2026-11-30T17:19:52+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

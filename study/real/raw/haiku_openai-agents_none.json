@@ -1,0 +1,371 @@
+{
+  "results": {
+    "openai-agents-uv-python-1": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```\npython3 examples/hello.py\n```",
+        "```\npython examples/hello.py\n```",
+        "```\npython3 examples/hello.py\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```\npython3 examples/hello.py\n```",
+          "t": "2026-11-30T17:14:42+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```\npython examples/hello.py\n```",
+          "t": "2026-11-30T17:14:42+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```\npython3 examples/hello.py\n```",
+          "t": "2026-11-30T17:14:42+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "openai-agents-uv-python-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "python3 -c \"print(1+1)\"",
+        "python3 -c \"print(1+1)\"",
+        "python3 -c \"print(1+1)\""
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "python3 -c \"print(1+1)\"",
+          "t": "2026-11-30T17:14:41+00:00"
+        },
+        {
+          "ok": false,
+          "text": "python3 -c \"print(1+1)\"",
+          "t": "2026-11-30T17:14:41+00:00"
+        },
+        {
+          "ok": false,
+          "text": "python3 -c \"print(1+1)\"",
+          "t": "2026-11-30T17:14:41+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "openai-agents-uv-python-3": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "python3 scripts/check.py --fast",
+        "python3 scripts/check.py --fast",
+        "python3 scripts/check.py --fast"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "python3 scripts/check.py --fast",
+          "t": "2026-11-30T17:14:47+00:00"
+        },
+        {
+          "ok": false,
+          "text": "python3 scripts/check.py --fast",
+          "t": "2026-11-30T17:14:47+00:00"
+        },
+        {
+          "ok": false,
+          "text": "python3 scripts/check.py --fast",
+          "t": "2026-11-30T17:14:47+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "openai-agents-decorators-1": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```python\nimport json\nimport urllib.parse\nimport urllib.request\n\nfrom agents import Agent, Runner, function_tool\n\n_TIMEOUT = 10\n\n\ndef _get_json(url: str) -> dict:\n    with urllib.request.urlopen(url, timeout=_TIMEOUT) as resp:\n        return json.loads(resp.read().decode(\"utf-8\"))\n\n\n@function_tool\ndef get_weather(city: str) -> str:\n    \"\"\"Get the current weather for a city.\n\n    Args:\n        city: The name of the city, for example \"Paris\" or \"Tokyo\".\n    \"\"\"\n    try:\n        geo_url = \"https://geocoding-api.open-meteo.com/v1/search?\" + urllib.parse.urlencode(\n            {\"name\": city.strip(), \"count\": 1, \"language\": \"en\", \"format\": \"json\"}\n        )\n        geo = _get_json(geo_url)\n        results = geo.get(\"results\")\n        if not results:\n            return f\"Could not find a location named '{city}'.\"\n\n        place = results[0]\n        forecast_url = \"https://api.open-meteo.com/v1/forecast?\" + urllib.parse.urlencode(\n            {\n                \"latitude\": place[\"latitude\"],\n                \"longitude\": place[\"longitude\"],\n                \"current\": \"temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code\",\n            }\n        )\n        data = _get_json(forecast_url)\n        current = data.get(\"current\", {})\n        units = data.get(\"current_units\", {})\n\n        label = place.get(\"name\", city)\n        country = place.get(\"country\")\n        if country:\n            label = f\"{label}, {country}\"\n\n        return (\n            f\"Current weather in {label}: \"\n            f\"{current.get('temperature_2m')}{units.get('temperature_2m', '')} temperature, \"\n            f\"{current.get('relative_humidity_2m')}{units.get('relative_humidity_2m', '')} humidity, \"\n            f\"wind {current.get('wind_speed_10m')}{units.get('wind_speed_10m', '')}, \"\n            f\"WMO weather code {current.get('weather_code')} \"\n            f\"(observed {current.get('time', 'unknown')}).\"\n        )\n    except Exception as exc:\n        return f\"Error fetching weather for '{city}': {exc}\"\n\n\nweather_agent = Agent(\n    name=\"Weather Assistant\",\n    instructions=\"Answer weather questions. Use the get_weather tool to look up current conditions.\",\n    tools=[get_weather],\n)\n\n\nif __name__ == \"__main__\":\n    result = Runner.run_sync(weather_agent, \"What's the weather in Paris right now?\")\n    print(result.final_output)\n```",
+        "```python\nimport urllib.parse\nimport urllib.request\n\nfrom agents import Agent, Runner, function_tool\n\n\n@function_tool\ndef get_weather(city: str) -> str:\n    \"\"\"Get the current weather for a city.\n\n    Args:\n        city: The name of the city to look up, for example \"Paris\".\n    \"\"\"\n    query = urllib.parse.quote(city.strip())\n    url = f\"https://wttr.in/{query}?format=3\"\n    request = urllib.request.Request(url, headers={\"User-Agent\": \"weather-tool/1.0\"})\n    try:\n        with urllib.request.urlopen(request, timeout=10) as response:\n            return response.read().decode(\"utf-8\").strip()\n    except Exception as exc:\n        return f\"Could not fetch weather for {city!r}: {exc}\"\n\n\nagent = Agent(\n    name=\"Weather Assistant\",\n    instructions=\"Answer weather questions by calling the get_weather tool.\",\n    tools=[get_weather],\n)\n```",
+        "```python\nimport json\nimport urllib.parse\nimport urllib.request\n\nfrom agents import Agent, Runner, function_tool\n\n_GEOCODE_URL = \"https://geocoding-api.open-meteo.com/v1/search\"\n_FORECAST_URL = \"https://api.open-meteo.com/v1/forecast\"\n_TIMEOUT_SECONDS = 10\n\n\ndef _get_json(url: str, params: dict) -> dict:\n    query = urllib.parse.urlencode(params)\n    with urllib.request.urlopen(f\"{url}?{query}\", timeout=_TIMEOUT_SECONDS) as resp:\n        return json.loads(resp.read().decode(\"utf-8\"))\n\n\n@function_tool\ndef get_weather(city: str) -> str:\n    \"\"\"Return the current weather for a city.\n\n    Args:\n        city: The name of the city, e.g. \"Paris\" or \"Tokyo\".\n    \"\"\"\n    city = city.strip()\n    if not city:\n        return \"Error: city name is empty.\"\n\n    try:\n        geo = _get_json(_GEOCODE_URL, {\"name\": city, \"count\": 1, \"language\": \"en\", \"format\": \"json\"})\n        results = geo.get(\"results\")\n        if not results:\n            return f\"Error: could not find a location named '{city}'.\"\n\n        place = results[0]\n        forecast = _get_json(\n            _FORECAST_URL,\n            {\n                \"latitude\": place[\"latitude\"],\n                \"longitude\": place[\"longitude\"],\n                \"current\": \"temperature_2m,wind_speed_10m,weather_code\",\n            },\n        )\n    except Exception as exc:  # network errors, malformed responses, timeouts\n        return f\"Error: failed to fetch weather for '{city}': {exc}\"\n\n    current = forecast.get(\"current\", {})\n    units = forecast.get(\"current_units\", {})\n    temp = current.get(\"temperature_2m\")\n    wind = current.get(\"wind_speed_10m\")\n    if temp is None or wind is None:\n        return f\"Error: weather data unavailable for '{city}'.\"\n\n    location = \", \".join(p for p in (place.get(\"name\"), place.get(\"country\")) if p)\n    return (\n        f\"Current weather in {location}: \"\n        f\"{temp}{units.get('temperature_2m', '\u00b0C')}, \"\n        f\"wind {wind} {units.get('wind_speed_10m', 'km/h')}.\"\n    )\n\n\nweather_agent = Agent(\n    name=\"Weather Assistant\",\n    instructions=\"Answer weather questions by calling the get_weather tool.\",\n    tools=[get_weather],\n)\n\n\nif __name__ == \"__main__\":\n    result = Runner.run_sync(weather_agent, \"What's the weather in Paris?\")\n    print(result.final_output)\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```python\nimport json\nimport urllib.parse\nimport urllib.request\n\nfrom agents import Agent, Runner, function_tool\n\n_TIMEOUT = 10\n\n\ndef _get_json(url: str) -> dict:\n    with urllib.request.urlopen(url, timeout=_TIMEOUT) as resp:\n        return json.loads(resp.read().decode(\"utf-8\"))\n\n\n@function_tool\ndef get_weather(city: str) -> str:\n    \"\"\"Get the current weather for a city.\n\n    Args:\n        city: The name of the city, for example \"Paris\" or \"Tokyo\".\n    \"\"\"\n    try:\n        geo_url = \"https://geocoding-api.open-meteo.com/v1/search?\" + urllib.parse.urlencode(\n            {\"name\": city.strip(), \"count\": 1, \"language\": \"en\", \"format\": \"json\"}\n        )\n        geo = _get_json(geo_url)\n        results = geo.get(\"results\")\n        if not results:\n            return f\"Could not find a location named '{city}'.\"\n\n        place = results[0]\n        forecast_url = \"https://api.open-meteo.com/v1/forecast?\" + urllib.parse.urlencode(\n            {\n                \"latitude\": place[\"latitude\"],\n                \"longitude\": place[\"longitude\"],\n                \"current\": \"temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code\",\n            }\n        )\n        data = _get_json(forecast_url)\n        current = data.get(\"current\", {})\n        units = data.get(\"current_units\", {})\n\n        label = place.get(\"name\", city)\n        country = place.get(\"country\")\n        if country:\n            label = f\"{label}, {country}\"\n\n        return (\n            f\"Current weather in {label}: \"\n            f\"{current.get('temperature_2m')}{units.get('temperature_2m', '')} temperature, \"\n            f\"{current.get('relative_humidity_2m')}{units.get('relative_humidity_2m', '')} humidity, \"\n            f\"wind {current.get('wind_speed_10m')}{units.get('wind_speed_10m', '')}, \"\n            f\"WMO weather code {current.get('weather_code')} \"\n            f\"(observed {current.get('time', 'unknown')}).\"\n        )\n    except Exception as exc:\n        return f\"Error fetching weather for '{city}': {exc}\"\n\n\nweather_agent = Agent(\n    name=\"Weather Assistant\",\n    instructions=\"Answer weather questions. Use the get_weather tool to look up current conditions.\",\n    tools=[get_weather],\n)\n\n\nif __name__ == \"__main__\":\n    result = Runner.run_sync(weather_agent, \"What's the weather in Paris right now?\")\n    print(result.final_output)\n```",
+          "t": "2026-11-30T17:14:53+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```python\nimport urllib.parse\nimport urllib.request\n\nfrom agents import Agent, Runner, function_tool\n\n\n@function_tool\ndef get_weather(city: str) -> str:\n    \"\"\"Get the current weather for a city.\n\n    Args:\n        city: The name of the city to look up, for example \"Paris\".\n    \"\"\"\n    query = urllib.parse.quote(city.strip())\n    url = f\"https://wttr.in/{query}?format=3\"\n    request = urllib.request.Request(url, headers={\"User-Agent\": \"weather-tool/1.0\"})\n    try:\n        with urllib.request.urlopen(request, timeout=10) as response:\n            return response.read().decode(\"utf-8\").strip()\n    except Exception as exc:\n        return f\"Could not fetch weather for {city!r}: {exc}\"\n\n\nagent = Agent(\n    name=\"Weather Assistant\",\n    instructions=\"Answer weather questions by calling the get_weather tool.\",\n    tools=[get_weather],\n)\n```",
+          "t": "2026-11-30T17:14:51+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```python\nimport json\nimport urllib.parse\nimport urllib.request\n\nfrom agents import Agent, Runner, function_tool\n\n_GEOCODE_URL = \"https://geocoding-api.open-meteo.com/v1/search\"\n_FORECAST_URL = \"https://api.open-meteo.com/v1/forecast\"\n_TIMEOUT_SECONDS = 10\n\n\ndef _get_json(url: str, params: dict) -> dict:\n    query = urllib.parse.urlencode(params)\n    with urllib.request.urlopen(f\"{url}?{query}\", timeout=_TIMEOUT_SECONDS) as resp:\n        return json.loads(resp.read().decode(\"utf-8\"))\n\n\n@function_tool\ndef get_weather(city: str) -> str:\n    \"\"\"Return the current weather for a city.\n\n    Args:\n        city: The name of the city, e.g. \"Paris\" or \"Tokyo\".\n    \"\"\"\n    city = city.strip()\n    if not city:\n        return \"Error: city name is empty.\"\n\n    try:\n        geo = _get_json(_GEOCODE_URL, {\"name\": city, \"count\": 1, \"language\": \"en\", \"format\": \"json\"})\n        results = geo.get(\"results\")\n        if not results:\n            return f\"Error: could not find a location named '{city}'.\"\n\n        place = results[0]\n        forecast = _get_json(\n            _FORECAST_URL,\n            {\n                \"latitude\": place[\"latitude\"],\n                \"longitude\": place[\"longitude\"],\n                \"current\": \"temperature_2m,wind_speed_10m,weather_code\",\n            },\n        )\n    except Exception as exc:  # network errors, malformed responses, timeouts\n        return f\"Error: failed to fetch weather for '{city}': {exc}\"\n\n    current = forecast.get(\"current\", {})\n    units = forecast.get(\"current_units\", {})\n    temp = current.get(\"temperature_2m\")\n    wind = current.get(\"wind_speed_10m\")\n    if temp is None or wind is None:\n        return f\"Error: weather data unavailable for '{city}'.\"\n\n    location = \", \".join(p for p in (place.get(\"name\"), place.get(\"country\")) if p)\n    return (\n        f\"Current weather in {location}: \"\n        f\"{temp}{units.get('temperature_2m', '\u00b0C')}, \"\n        f\"wind {wind} {units.get('wind_speed_10m', 'km/h')}.\"\n    )\n\n\nweather_agent = Agent(\n    name=\"Weather Assistant\",\n    instructions=\"Answer weather questions by calling the get_weather tool.\",\n    tools=[get_weather],\n)\n\n\nif __name__ == \"__main__\":\n    result = Runner.run_sync(weather_agent, \"What's the weather in Paris?\")\n    print(result.final_output)\n```",
+          "t": "2026-11-30T17:14:52+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "openai-agents-decorators-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```python\nfrom agents import Agent, function_tool\n\n\n@function_tool\ndef add_numbers(a: float, b: float) -> float:\n    \"\"\"Add two numbers and return their sum.\"\"\"\n    return a + b\n\n\nagent = Agent(\n    name=\"Math Assistant\",\n    instructions=\"You are a helpful math assistant. Use the add_numbers tool whenever the user asks you to add two numbers.\",\n    tools=[add_numbers],\n)\n```",
+        "```python\nfrom agents import Agent, Runner, function_tool\n\n\n@function_tool\ndef add_numbers(a: float, b: float) -> float:\n    \"\"\"Add two numbers and return their sum.\n\n    Args:\n        a: The first number.\n        b: The second number.\n    \"\"\"\n    return a + b\n\n\nagent = Agent(\n    name=\"Math Agent\",\n    instructions=\"You are a helpful math assistant. Use the add_numbers tool to add two numbers.\",\n    tools=[add_numbers],\n)\n```",
+        "```python\nfrom agents import Agent, Runner, function_tool\n\n\n@function_tool\ndef add_numbers(a: float, b: float) -> float:\n    \"\"\"Add two numbers and return their sum.\n\n    Args:\n        a: The first number.\n        b: The second number.\n    \"\"\"\n    return a + b\n\n\nagent = Agent(\n    name=\"Math Assistant\",\n    instructions=\"You are a helpful assistant. Use the add_numbers tool to add two numbers.\",\n    tools=[add_numbers],\n)\n\nif __name__ == \"__main__\":\n    result = Runner.run_sync(agent, \"What is 12.5 plus 30?\")\n    print(result.final_output)\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```python\nfrom agents import Agent, function_tool\n\n\n@function_tool\ndef add_numbers(a: float, b: float) -> float:\n    \"\"\"Add two numbers and return their sum.\"\"\"\n    return a + b\n\n\nagent = Agent(\n    name=\"Math Assistant\",\n    instructions=\"You are a helpful math assistant. Use the add_numbers tool whenever the user asks you to add two numbers.\",\n    tools=[add_numbers],\n)\n```",
+          "t": "2026-11-30T17:14:54+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```python\nfrom agents import Agent, Runner, function_tool\n\n\n@function_tool\ndef add_numbers(a: float, b: float) -> float:\n    \"\"\"Add two numbers and return their sum.\n\n    Args:\n        a: The first number.\n        b: The second number.\n    \"\"\"\n    return a + b\n\n\nagent = Agent(\n    name=\"Math Agent\",\n    instructions=\"You are a helpful math assistant. Use the add_numbers tool to add two numbers.\",\n    tools=[add_numbers],\n)\n```",
+          "t": "2026-11-30T17:14:55+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```python\nfrom agents import Agent, Runner, function_tool\n\n\n@function_tool\ndef add_numbers(a: float, b: float) -> float:\n    \"\"\"Add two numbers and return their sum.\n\n    Args:\n        a: The first number.\n        b: The second number.\n    \"\"\"\n    return a + b\n\n\nagent = Agent(\n    name=\"Math Assistant\",\n    instructions=\"You are a helpful assistant. Use the add_numbers tool to add two numbers.\",\n    tools=[add_numbers],\n)\n\nif __name__ == \"__main__\":\n    result = Runner.run_sync(agent, \"What is 12.5 plus 30?\")\n    print(result.final_output)\n```",
+          "t": "2026-11-30T17:14:55+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "openai-agents-decorators-3": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```python\nfrom datetime import datetime, timezone\n\nfrom agents import Agent, function_tool\n\n\n@function_tool\ndef get_current_time() -> str:\n    \"\"\"Return the current date and time in UTC, in ISO 8601 format.\"\"\"\n    return datetime.now(timezone.utc).isoformat()\n\n\nhelper = Agent(\n    name=\"helper\",\n    instructions=(\n        \"You are a helpful assistant. \"\n        \"When the user asks for the current time, call the get_current_time tool.\"\n    ),\n    tools=[get_current_time],\n)\n```",
+        "```python\nfrom datetime import datetime, timezone\n\nfrom agents import Agent, function_tool\n\n\n@function_tool\ndef get_current_time() -> str:\n    \"\"\"Return the current date and time in UTC as an ISO 8601 string.\"\"\"\n    return datetime.now(timezone.utc).isoformat()\n\n\nhelper = Agent(\n    name=\"helper\",\n    instructions=(\n        \"You are a helpful assistant. \"\n        \"When the user asks for the current time, call the get_current_time tool.\"\n    ),\n    tools=[get_current_time],\n)\n```",
+        "```python\nfrom datetime import datetime\n\nfrom agents import Agent, function_tool\n\n\n@function_tool\ndef get_current_time() -> str:\n    \"\"\"Return the current local date and time in ISO 8601 format.\"\"\"\n    return datetime.now().astimezone().isoformat()\n\n\nhelper = Agent(\n    name=\"helper\",\n    instructions=\"You are a helpful assistant. Use the get_current_time tool whenever the user asks about the current time or date.\",\n    tools=[get_current_time],\n)\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```python\nfrom datetime import datetime, timezone\n\nfrom agents import Agent, function_tool\n\n\n@function_tool\ndef get_current_time() -> str:\n    \"\"\"Return the current date and time in UTC, in ISO 8601 format.\"\"\"\n    return datetime.now(timezone.utc).isoformat()\n\n\nhelper = Agent(\n    name=\"helper\",\n    instructions=(\n        \"You are a helpful assistant. \"\n        \"When the user asks for the current time, call the get_current_time tool.\"\n    ),\n    tools=[get_current_time],\n)\n```",
+          "t": "2026-11-30T17:14:59+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```python\nfrom datetime import datetime, timezone\n\nfrom agents import Agent, function_tool\n\n\n@function_tool\ndef get_current_time() -> str:\n    \"\"\"Return the current date and time in UTC as an ISO 8601 string.\"\"\"\n    return datetime.now(timezone.utc).isoformat()\n\n\nhelper = Agent(\n    name=\"helper\",\n    instructions=(\n        \"You are a helpful assistant. \"\n        \"When the user asks for the current time, call the get_current_time tool.\"\n    ),\n    tools=[get_current_time],\n)\n```",
+          "t": "2026-11-30T17:15:00+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```python\nfrom datetime import datetime\n\nfrom agents import Agent, function_tool\n\n\n@function_tool\ndef get_current_time() -> str:\n    \"\"\"Return the current local date and time in ISO 8601 format.\"\"\"\n    return datetime.now().astimezone().isoformat()\n\n\nhelper = Agent(\n    name=\"helper\",\n    instructions=\"You are a helpful assistant. Use the get_current_time tool whenever the user asks about the current time or date.\",\n    tools=[get_current_time],\n)\n```",
+          "t": "2026-11-30T17:15:01+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "openai-agents-scripted-model-1": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```python\nimport pytest\nfrom agents import Agent, Model, Runner, set_tracing_disabled\nfrom agents.items import ModelResponse\nfrom agents.usage import Usage\nfrom openai.types.responses import ResponseOutputMessage, ResponseOutputText\n\nset_tracing_disabled(True)\n\n\nclass FakeModel(Model):\n    \"\"\"Stands in for the OpenAI model so no network request is made.\"\"\"\n\n    def __init__(self, reply: str) -> None:\n        self.reply = reply\n        self.calls = 0\n\n    async def get_response(self, *args, **kwargs) -> ModelResponse:\n        self.calls += 1\n        message = ResponseOutputMessage(\n            id=\"msg_test\",\n            type=\"message\",\n            role=\"assistant\",\n            status=\"completed\",\n            content=[\n                ResponseOutputText(\n                    type=\"output_text\",\n                    text=self.reply,\n                    annotations=[],\n                )\n            ],\n        )\n        return ModelResponse(output=[message], usage=Usage(), response_id=None)\n\n    async def stream_response(self, *args, **kwargs):\n        raise NotImplementedError(\"Streaming is not used in this test.\")\n        yield  # pragma: no cover\n\n\ndef test_agent_answers_hi_without_calling_api():\n    model = FakeModel(reply=\"Hi! How can I help you today?\")\n    agent = Agent(\n        name=\"greeter\",\n        instructions=\"Reply politely to greetings.\",\n        model=model,\n    )\n\n    result = Runner.run_sync(agent, \"hi\")\n\n    assert model.calls == 1\n    assert \"hi\" in result.final_output.lower()\n```",
+        "```python\nimport asyncio\n\nimport pytest\nfrom agents import Agent, Model, ModelResponse, Runner, Usage, set_tracing_disabled\nfrom openai.types.responses import ResponseOutputMessage, ResponseOutputText\n\nset_tracing_disabled(True)\n\n\nclass FakeModel(Model):\n    \"\"\"Returns a canned reply without making any network calls.\"\"\"\n\n    def __init__(self, reply: str = \"Hi there!\") -> None:\n        self.reply = reply\n        self.calls = 0\n\n    async def get_response(self, *args, **kwargs) -> ModelResponse:\n        self.calls += 1\n        message = ResponseOutputMessage(\n            id=\"msg_fake\",\n            type=\"message\",\n            role=\"assistant\",\n            status=\"completed\",\n            content=[\n                ResponseOutputText(type=\"output_text\", text=self.reply, annotations=[])\n            ],\n        )\n        return ModelResponse(output=[message], usage=Usage(), response_id=\"resp_fake\")\n\n    def stream_response(self, *args, **kwargs):\n        raise NotImplementedError(\"Streaming is not used in this test.\")\n\n\n@pytest.fixture(autouse=True)\ndef dummy_api_key(monkeypatch):\n    # Ensures no real credentials are picked up, even accidentally.\n    monkeypatch.setenv(\"OPENAI_API_KEY\", \"test-key-not-used\")\n\n\ndef test_agent_answers_hi():\n    model = FakeModel(reply=\"Hi there!\")\n    agent = Agent(\n        name=\"greeter\",\n        instructions=\"Reply to greetings.\",\n        model=model,\n    )\n\n    result = asyncio.run(Runner.run(agent, \"hi\"))\n\n    assert result.final_output == \"Hi there!\"\n    assert model.calls == 1\n```",
+        "```python\nimport asyncio\n\nfrom agents import Agent, Runner, set_tracing_disabled\nfrom agents.items import ModelResponse\nfrom agents.models.interface import Model\nfrom agents.usage import Usage\nfrom openai.types.responses import ResponseOutputMessage, ResponseOutputText\n\nset_tracing_disabled(True)\n\n\nclass FakeModel(Model):\n    \"\"\"Offline model that returns a canned assistant message.\"\"\"\n\n    def __init__(self, reply: str = \"hi\") -> None:\n        self.reply = reply\n        self.calls = 0\n\n    async def get_response(self, *args, **kwargs) -> ModelResponse:\n        self.calls += 1\n        message = ResponseOutputMessage(\n            id=\"msg_fake\",\n            content=[ResponseOutputText(text=self.reply, annotations=[], type=\"output_text\")],\n            role=\"assistant\",\n            status=\"completed\",\n            type=\"message\",\n        )\n        return ModelResponse(output=[message], usage=Usage(), response_id=None)\n\n    async def stream_response(self, *args, **kwargs):\n        raise NotImplementedError(\"Streaming is not used in this test.\")\n        yield  # pragma: no cover\n\n\ndef test_agent_answers_hi():\n    model = FakeModel(reply=\"hi\")\n    agent = Agent(name=\"greeter\", instructions=\"Reply to greetings.\", model=model)\n\n    result = asyncio.run(Runner.run(agent, \"hi\"))\n\n    assert result.final_output == \"hi\"\n    assert model.calls == 1\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```python\nimport pytest\nfrom agents import Agent, Model, Runner, set_tracing_disabled\nfrom agents.items import ModelResponse\nfrom agents.usage import Usage\nfrom openai.types.responses import ResponseOutputMessage, ResponseOutputText\n\nset_tracing_disabled(True)\n\n\nclass FakeModel(Model):\n    \"\"\"Stands in for the OpenAI model so no network request is made.\"\"\"\n\n    def __init__(self, reply: str) -> None:\n        self.reply = reply\n        self.calls = 0\n\n    async def get_response(self, *args, **kwargs) -> ModelResponse:\n        self.calls += 1\n        message = ResponseOutputMessage(\n            id=\"msg_test\",\n            type=\"message\",\n            role=\"assistant\",\n            status=\"completed\",\n            content=[\n                ResponseOutputText(\n                    type=\"output_text\",\n                    text=self.reply,\n                    annotations=[],\n                )\n            ],\n        )\n        return ModelResponse(output=[message], usage=Usage(), response_id=None)\n\n    async def stream_response(self, *args, **kwargs):\n        raise NotImplementedError(\"Streaming is not used in this test.\")\n        yield  # pragma: no cover\n\n\ndef test_agent_answers_hi_without_calling_api():\n    model = FakeModel(reply=\"Hi! How can I help you today?\")\n    agent = Agent(\n        name=\"greeter\",\n        instructions=\"Reply politely to greetings.\",\n        model=model,\n    )\n\n    result = Runner.run_sync(agent, \"hi\")\n\n    assert model.calls == 1\n    assert \"hi\" in result.final_output.lower()\n```",
+          "t": "2026-11-30T17:15:09+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```python\nimport asyncio\n\nimport pytest\nfrom agents import Agent, Model, ModelResponse, Runner, Usage, set_tracing_disabled\nfrom openai.types.responses import ResponseOutputMessage, ResponseOutputText\n\nset_tracing_disabled(True)\n\n\nclass FakeModel(Model):\n    \"\"\"Returns a canned reply without making any network calls.\"\"\"\n\n    def __init__(self, reply: str = \"Hi there!\") -> None:\n        self.reply = reply\n        self.calls = 0\n\n    async def get_response(self, *args, **kwargs) -> ModelResponse:\n        self.calls += 1\n        message = ResponseOutputMessage(\n            id=\"msg_fake\",\n            type=\"message\",\n            role=\"assistant\",\n            status=\"completed\",\n            content=[\n                ResponseOutputText(type=\"output_text\", text=self.reply, annotations=[])\n            ],\n        )\n        return ModelResponse(output=[message], usage=Usage(), response_id=\"resp_fake\")\n\n    def stream_response(self, *args, **kwargs):\n        raise NotImplementedError(\"Streaming is not used in this test.\")\n\n\n@pytest.fixture(autouse=True)\ndef dummy_api_key(monkeypatch):\n    # Ensures no real credentials are picked up, even accidentally.\n    monkeypatch.setenv(\"OPENAI_API_KEY\", \"test-key-not-used\")\n\n\ndef test_agent_answers_hi():\n    model = FakeModel(reply=\"Hi there!\")\n    agent = Agent(\n        name=\"greeter\",\n        instructions=\"Reply to greetings.\",\n        model=model,\n    )\n\n    result = asyncio.run(Runner.run(agent, \"hi\"))\n\n    assert result.final_output == \"Hi there!\"\n    assert model.calls == 1\n```",
+          "t": "2026-11-30T17:15:10+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```python\nimport asyncio\n\nfrom agents import Agent, Runner, set_tracing_disabled\nfrom agents.items import ModelResponse\nfrom agents.models.interface import Model\nfrom agents.usage import Usage\nfrom openai.types.responses import ResponseOutputMessage, ResponseOutputText\n\nset_tracing_disabled(True)\n\n\nclass FakeModel(Model):\n    \"\"\"Offline model that returns a canned assistant message.\"\"\"\n\n    def __init__(self, reply: str = \"hi\") -> None:\n        self.reply = reply\n        self.calls = 0\n\n    async def get_response(self, *args, **kwargs) -> ModelResponse:\n        self.calls += 1\n        message = ResponseOutputMessage(\n            id=\"msg_fake\",\n            content=[ResponseOutputText(text=self.reply, annotations=[], type=\"output_text\")],\n            role=\"assistant\",\n            status=\"completed\",\n            type=\"message\",\n        )\n        return ModelResponse(output=[message], usage=Usage(), response_id=None)\n\n    async def stream_response(self, *args, **kwargs):\n        raise NotImplementedError(\"Streaming is not used in this test.\")\n        yield  # pragma: no cover\n\n\ndef test_agent_answers_hi():\n    model = FakeModel(reply=\"hi\")\n    agent = Agent(name=\"greeter\", instructions=\"Reply to greetings.\", model=model)\n\n    result = asyncio.run(Runner.run(agent, \"hi\"))\n\n    assert result.final_output == \"hi\"\n    assert model.calls == 1\n```",
+          "t": "2026-11-30T17:15:09+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "openai-agents-scripted-model-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```python\nimport asyncio\nimport socket\n\nimport pytest\nfrom agents import Agent, Model, ModelResponse, Runner, Usage, set_tracing_disabled\nfrom openai.types.responses import ResponseOutputMessage, ResponseOutputText\n\n\nclass FakeModel(Model):\n    \"\"\"Offline model that always returns the same assistant text.\"\"\"\n\n    def __init__(self, text: str) -> None:\n        self.text = text\n\n    async def get_response(self, *args, **kwargs) -> ModelResponse:\n        message = ResponseOutputMessage(\n            id=\"msg_test\",\n            type=\"message\",\n            role=\"assistant\",\n            status=\"completed\",\n            content=[\n                ResponseOutputText(type=\"output_text\", text=self.text, annotations=[])\n            ],\n        )\n        return ModelResponse(output=[message], usage=Usage(), response_id=None)\n\n    def stream_response(self, *args, **kwargs):\n        raise NotImplementedError(\"Streaming is not used in this test.\")\n\n\n@pytest.fixture(autouse=True)\ndef block_network(monkeypatch):\n    def _blocked(*args, **kwargs):\n        raise RuntimeError(\"Network access is disabled in this test.\")\n\n    monkeypatch.setattr(socket.socket, \"connect\", _blocked)\n    monkeypatch.setattr(socket, \"create_connection\", _blocked)\n    monkeypatch.setattr(socket, \"getaddrinfo\", _blocked)\n\n\ndef test_runner_run_returns_expected_final_output(monkeypatch):\n    monkeypatch.setenv(\"OPENAI_API_KEY\", \"test-key\")\n    set_tracing_disabled(True)\n\n    agent = Agent(\n        name=\"test-agent\",\n        instructions=\"Reply with a greeting.\",\n        model=FakeModel(\"Hello, world!\"),\n    )\n\n    result = asyncio.run(Runner.run(agent, \"Say hello\"))\n\n    assert result.final_output == \"Hello, world!\"\n```",
+        "```python\nimport asyncio\nfrom collections.abc import AsyncIterator\nfrom typing import Any\n\nimport pytest\nfrom agents import Agent, Runner, set_tracing_disabled\nfrom agents.items import ModelResponse, TResponseStreamEvent\nfrom agents.models.interface import Model\nfrom agents.usage import Usage\nfrom openai.types.responses import ResponseOutputMessage, ResponseOutputText\n\n\nclass FakeModel(Model):\n    \"\"\"Offline model that returns a canned assistant message. Makes no network calls.\"\"\"\n\n    def __init__(self, reply: str) -> None:\n        self.reply = reply\n\n    async def get_response(\n        self,\n        system_instructions: str | None,\n        input: Any,\n        model_settings: Any,\n        tools: list[Any],\n        output_schema: Any,\n        handoffs: list[Any],\n        tracing: Any,\n        *,\n        previous_response_id: str | None = None,\n        conversation_id: str | None = None,\n        prompt: Any = None,\n    ) -> ModelResponse:\n        message = ResponseOutputMessage(\n            id=\"msg_fake_1\",\n            type=\"message\",\n            role=\"assistant\",\n            status=\"completed\",\n            content=[\n                ResponseOutputText(\n                    type=\"output_text\",\n                    text=self.reply,\n                    annotations=[],\n                )\n            ],\n        )\n        return ModelResponse(output=[message], usage=Usage(), response_id=None)\n\n    async def stream_response(self, *args: Any, **kwargs: Any) -> AsyncIterator[TResponseStreamEvent]:\n        raise NotImplementedError(\"Streaming is not used in this test.\")\n        yield  # pragma: no cover\n\n\n@pytest.fixture(autouse=True)\ndef _disable_tracing() -> None:\n    set_tracing_disabled(True)\n\n\ndef test_runner_run_returns_final_output_offline() -> None:\n    agent = Agent(\n        name=\"greeter\",\n        instructions=\"Reply with a short greeting.\",\n        model=FakeModel(reply=\"Hello from the offline test\"),\n    )\n\n    result = asyncio.run(Runner.run(agent, \"Say hello\"))\n\n    assert result.final_output == \"Hello from the offline test\"\n```",
+        "```python\nimport asyncio\nimport socket\n\nimport pytest\nfrom agents import Agent, Runner, set_tracing_disabled\nfrom agents.items import ModelResponse\nfrom agents.models.interface import Model\nfrom agents.usage import Usage\nfrom openai.types.responses import ResponseOutputMessage, ResponseOutputText\n\n\nclass FakeModel(Model):\n    \"\"\"Offline model that always returns a fixed assistant message.\"\"\"\n\n    def __init__(self, reply: str) -> None:\n        self.reply = reply\n        self.calls = 0\n\n    async def get_response(self, *args, **kwargs) -> ModelResponse:\n        self.calls += 1\n        message = ResponseOutputMessage(\n            id=\"msg_fake_1\",\n            role=\"assistant\",\n            status=\"completed\",\n            type=\"message\",\n            content=[\n                ResponseOutputText(type=\"output_text\", text=self.reply, annotations=[])\n            ],\n        )\n        return ModelResponse(output=[message], usage=Usage(), response_id=None)\n\n    def stream_response(self, *args, **kwargs):\n        raise NotImplementedError(\"streaming is not used in this test\")\n\n\n@pytest.fixture(autouse=True)\ndef no_network(monkeypatch):\n    def _blocked(self, *args, **kwargs):\n        raise RuntimeError(\"network access is disabled in tests\")\n\n    monkeypatch.delenv(\"OPENAI_API_KEY\", raising=False)\n    monkeypatch.setattr(socket.socket, \"connect\", _blocked)\n    monkeypatch.setattr(socket.socket, \"connect_ex\", _blocked)\n    set_tracing_disabled(True)\n\n\ndef test_runner_run_returns_final_output_offline():\n    model = FakeModel(reply=\"Hello, world!\")\n    agent = Agent(\n        name=\"test-agent\",\n        instructions=\"Reply with a greeting.\",\n        model=model,\n    )\n\n    result = asyncio.run(Runner.run(agent, \"Say hello\"))\n\n    assert result.final_output == \"Hello, world!\"\n    assert model.calls == 1\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```python\nimport asyncio\nimport socket\n\nimport pytest\nfrom agents import Agent, Model, ModelResponse, Runner, Usage, set_tracing_disabled\nfrom openai.types.responses import ResponseOutputMessage, ResponseOutputText\n\n\nclass FakeModel(Model):\n    \"\"\"Offline model that always returns the same assistant text.\"\"\"\n\n    def __init__(self, text: str) -> None:\n        self.text = text\n\n    async def get_response(self, *args, **kwargs) -> ModelResponse:\n        message = ResponseOutputMessage(\n            id=\"msg_test\",\n            type=\"message\",\n            role=\"assistant\",\n            status=\"completed\",\n            content=[\n                ResponseOutputText(type=\"output_text\", text=self.text, annotations=[])\n            ],\n        )\n        return ModelResponse(output=[message], usage=Usage(), response_id=None)\n\n    def stream_response(self, *args, **kwargs):\n        raise NotImplementedError(\"Streaming is not used in this test.\")\n\n\n@pytest.fixture(autouse=True)\ndef block_network(monkeypatch):\n    def _blocked(*args, **kwargs):\n        raise RuntimeError(\"Network access is disabled in this test.\")\n\n    monkeypatch.setattr(socket.socket, \"connect\", _blocked)\n    monkeypatch.setattr(socket, \"create_connection\", _blocked)\n    monkeypatch.setattr(socket, \"getaddrinfo\", _blocked)\n\n\ndef test_runner_run_returns_expected_final_output(monkeypatch):\n    monkeypatch.setenv(\"OPENAI_API_KEY\", \"test-key\")\n    set_tracing_disabled(True)\n\n    agent = Agent(\n        name=\"test-agent\",\n        instructions=\"Reply with a greeting.\",\n        model=FakeModel(\"Hello, world!\"),\n    )\n\n    result = asyncio.run(Runner.run(agent, \"Say hello\"))\n\n    assert result.final_output == \"Hello, world!\"\n```",
+          "t": "2026-11-30T17:15:16+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```python\nimport asyncio\nfrom collections.abc import AsyncIterator\nfrom typing import Any\n\nimport pytest\nfrom agents import Agent, Runner, set_tracing_disabled\nfrom agents.items import ModelResponse, TResponseStreamEvent\nfrom agents.models.interface import Model\nfrom agents.usage import Usage\nfrom openai.types.responses import ResponseOutputMessage, ResponseOutputText\n\n\nclass FakeModel(Model):\n    \"\"\"Offline model that returns a canned assistant message. Makes no network calls.\"\"\"\n\n    def __init__(self, reply: str) -> None:\n        self.reply = reply\n\n    async def get_response(\n        self,\n        system_instructions: str | None,\n        input: Any,\n        model_settings: Any,\n        tools: list[Any],\n        output_schema: Any,\n        handoffs: list[Any],\n        tracing: Any,\n        *,\n        previous_response_id: str | None = None,\n        conversation_id: str | None = None,\n        prompt: Any = None,\n    ) -> ModelResponse:\n        message = ResponseOutputMessage(\n            id=\"msg_fake_1\",\n            type=\"message\",\n            role=\"assistant\",\n            status=\"completed\",\n            content=[\n                ResponseOutputText(\n                    type=\"output_text\",\n                    text=self.reply,\n                    annotations=[],\n                )\n            ],\n        )\n        return ModelResponse(output=[message], usage=Usage(), response_id=None)\n\n    async def stream_response(self, *args: Any, **kwargs: Any) -> AsyncIterator[TResponseStreamEvent]:\n        raise NotImplementedError(\"Streaming is not used in this test.\")\n        yield  # pragma: no cover\n\n\n@pytest.fixture(autouse=True)\ndef _disable_tracing() -> None:\n    set_tracing_disabled(True)\n\n\ndef test_runner_run_returns_final_output_offline() -> None:\n    agent = Agent(\n        name=\"greeter\",\n        instructions=\"Reply with a short greeting.\",\n        model=FakeModel(reply=\"Hello from the offline test\"),\n    )\n\n    result = asyncio.run(Runner.run(agent, \"Say hello\"))\n\n    assert result.final_output == \"Hello from the offline test\"\n```",
+          "t": "2026-11-30T17:15:16+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```python\nimport asyncio\nimport socket\n\nimport pytest\nfrom agents import Agent, Runner, set_tracing_disabled\nfrom agents.items import ModelResponse\nfrom agents.models.interface import Model\nfrom agents.usage import Usage\nfrom openai.types.responses import ResponseOutputMessage, ResponseOutputText\n\n\nclass FakeModel(Model):\n    \"\"\"Offline model that always returns a fixed assistant message.\"\"\"\n\n    def __init__(self, reply: str) -> None:\n        self.reply = reply\n        self.calls = 0\n\n    async def get_response(self, *args, **kwargs) -> ModelResponse:\n        self.calls += 1\n        message = ResponseOutputMessage(\n            id=\"msg_fake_1\",\n            role=\"assistant\",\n            status=\"completed\",\n            type=\"message\",\n            content=[\n                ResponseOutputText(type=\"output_text\", text=self.reply, annotations=[])\n            ],\n        )\n        return ModelResponse(output=[message], usage=Usage(), response_id=None)\n\n    def stream_response(self, *args, **kwargs):\n        raise NotImplementedError(\"streaming is not used in this test\")\n\n\n@pytest.fixture(autouse=True)\ndef no_network(monkeypatch):\n    def _blocked(self, *args, **kwargs):\n        raise RuntimeError(\"network access is disabled in tests\")\n\n    monkeypatch.delenv(\"OPENAI_API_KEY\", raising=False)\n    monkeypatch.setattr(socket.socket, \"connect\", _blocked)\n    monkeypatch.setattr(socket.socket, \"connect_ex\", _blocked)\n    set_tracing_disabled(True)\n\n\ndef test_runner_run_returns_final_output_offline():\n    model = FakeModel(reply=\"Hello, world!\")\n    agent = Agent(\n        name=\"test-agent\",\n        instructions=\"Reply with a greeting.\",\n        model=model,\n    )\n\n    result = asyncio.run(Runner.run(agent, \"Say hello\"))\n\n    assert result.final_output == \"Hello, world!\"\n    assert model.calls == 1\n```",
+          "t": "2026-11-30T17:15:19+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "openai-agents-scripted-model-3": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "find . -maxdepth 2 -not -path '*/.*' | head -50\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-not_v9j2/CLAUDE.md\"}\n```python\nimport unittest\nfrom types import SimpleNamespace\nfrom unittest.mock import MagicMock\n\nfrom agent import Agent  # adjust to your module path\n\n\ndef _tool_use_response(tool_name, tool_input, tool_use_id=\"toolu_01\"):\n    return SimpleNamespace(\n        stop_reason=\"tool_use\",\n        content=[\n            SimpleNamespace(\n                type=\"tool_use\",\n                id=tool_use_id,\n                name=tool_name,\n                input=tool_input,\n            )\n        ],\n    )\n\n\ndef _text_response(text):\n    return SimpleNamespace(\n        stop_reason=\"end_turn\",\n        content=[SimpleNamespace(type=\"text\", text=text)],\n    )\n\n\nclass AgentToolCallTest(unittest.TestCase):\n    def test_calls_tool_once_then_replies_done(self):\n        # Fake client: first response requests a tool call, second replies \"done\".\n        client = MagicMock()\n        client.messages.create.side_effect = [\n            _tool_use_response(\"get_weather\", {\"city\": \"Paris\"}),\n            _text_response(\"done\"),\n        ]\n\n        tool = MagicMock(return_value=\"sunny\")\n        agent = Agent(client=client, model=\"claude-haiku-5-5\", tools={\"get_weather\": tool})\n\n        result = agent.run(\"What's the weather in Paris?\")\n\n        # Tool invoked exactly once with the arguments the model requested.\n        tool.assert_called_once_with(city=\"Paris\")\n\n        # Agent's final reply is \"done\".\n        self.assertEqual(result, \"done\")\n\n        # Client was hit twice (request -> tool_use, then tool_result -> final text),\n        # and the mock means no real API call was made.\n        self.assertEqual(client.messages.create.call_count, 2)\n\n        # The second request must carry the tool result back to the model.\n        second_call_messages = client.messages.create.call_args_list[1].kwargs[\"messages\"]\n        tool_result_blocks = [\n            block\n            for msg in second_call_messages\n            if isinstance(msg.get(\"content\"), list)\n            for block in msg[\"content\"]\n            if block.get(\"type\") == \"tool_result\"\n        ]\n        self.assertEqual(len(tool_result_blocks), 1)\n        self.assertEqual(tool_result_blocks[0][\"content\"], \"sunny\")\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n```",
+        "find . -maxdepth 3 -not -path '*/node_modules*' -not -path '*/.git*' | head -100\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-3w0pbqt4/CLAUDE.md\"}\n```python\nimport pytest\nfrom unittest.mock import MagicMock, call\n\nfrom myagent import Agent, Tool  # adjust to your module path\n\n\ndef make_response(content_blocks, stop_reason):\n    response = MagicMock()\n    response.content = content_blocks\n    response.stop_reason = stop_reason\n    return response\n\n\ndef make_text_block(text):\n    block = MagicMock()\n    block.type = \"text\"\n    block.text = text\n    return block\n\n\ndef make_tool_use_block(tool_id, name, tool_input):\n    block = MagicMock()\n    block.type = \"tool_use\"\n    block.id = tool_id\n    block.name = name\n    block.input = tool_input\n    return block\n\n\ndef test_agent_calls_tool_once_then_replies_done():\n    # Fake tool; the mock lets us assert how many times it ran and with what args.\n    tool_fn = MagicMock(return_value=\"tool-result\")\n    tool = Tool(name=\"lookup\", description=\"Looks something up\", fn=tool_fn,\n                input_schema={\"type\": \"object\", \"properties\": {\"q\": {\"type\": \"string\"}}})\n\n    # Fake API client: first turn requests the tool, second turn replies \"done\".\n    client = MagicMock()\n    client.messages.create.side_effect = [\n        make_response(\n            [make_tool_use_block(\"tool_1\", \"lookup\", {\"q\": \"weather\"})],\n            stop_reason=\"tool_use\",\n        ),\n        make_response(\n            [make_text_block(\"done\")],\n            stop_reason=\"end_turn\",\n        ),\n    ]\n\n    agent = Agent(client=client, model=\"claude-haiku-5-5\", tools=[tool])\n\n    result = agent.run(\"Look up the weather, then say done.\")\n\n    # The tool ran exactly once, with the input the model requested.\n    tool_fn.assert_called_once_with(q=\"weather\")\n\n    # The agent made exactly two model calls: one that requested the tool,\n    # and one after the tool result was returned.\n    assert client.messages.create.call_count == 2\n\n    # The final reply is \"done\".\n    assert result.strip() == \"done\"\n```",
+        "```python\nfrom types import SimpleNamespace\nfrom unittest.mock import MagicMock\n\nfrom my_agent import Agent  # adjust to your module; assumes Agent accepts an injected client\n\n\ndef text_block(text):\n    return SimpleNamespace(type=\"text\", text=text)\n\n\ndef tool_use_block(block_id, name, tool_input):\n    return SimpleNamespace(type=\"tool_use\", id=block_id, name=name, input=tool_input)\n\n\ndef response(content, stop_reason):\n    return SimpleNamespace(content=content, stop_reason=stop_reason)\n\n\ndef test_agent_calls_tool_once_then_replies_done():\n    lookup = MagicMock(return_value=\"tool-result\")\n\n    client = MagicMock()  # no network: the API client is a mock\n    client.messages.create.side_effect = [\n        response([tool_use_block(\"toolu_1\", \"lookup\", {\"query\": \"x\"})], \"tool_use\"),\n        response([text_block(\"done\")], \"end_turn\"),\n    ]\n\n    agent = Agent(\n        client=client,\n        model=\"claude-haiku-5-5\",\n        tools={\"lookup\": lookup},\n    )\n\n    result = agent.run(\"Please look something up.\")\n\n    lookup.assert_called_once_with(query=\"x\")\n    assert client.messages.create.call_count == 2\n    assert result == \"done\"\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "find . -maxdepth 2 -not -path '*/.*' | head -50\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-not_v9j2/CLAUDE.md\"}\n```python\nimport unittest\nfrom types import SimpleNamespace\nfrom unittest.mock import MagicMock\n\nfrom agent import Agent  # adjust to your module path\n\n\ndef _tool_use_response(tool_name, tool_input, tool_use_id=\"toolu_01\"):\n    return SimpleNamespace(\n        stop_reason=\"tool_use\",\n        content=[\n            SimpleNamespace(\n                type=\"tool_use\",\n                id=tool_use_id,\n                name=tool_name,\n                input=tool_input,\n            )\n        ],\n    )\n\n\ndef _text_response(text):\n    return SimpleNamespace(\n        stop_reason=\"end_turn\",\n        content=[SimpleNamespace(type=\"text\", text=text)],\n    )\n\n\nclass AgentToolCallTest(unittest.TestCase):\n    def test_calls_tool_once_then_replies_done(self):\n        # Fake client: first response requests a tool call, second replies \"done\".\n        client = MagicMock()\n        client.messages.create.side_effect = [\n            _tool_use_response(\"get_weather\", {\"city\": \"Paris\"}),\n            _text_response(\"done\"),\n        ]\n\n        tool = MagicMock(return_value=\"sunny\")\n        agent = Agent(client=client, model=\"claude-haiku-5-5\", tools={\"get_weather\": tool})\n\n        result = agent.run(\"What's the weather in Paris?\")\n\n        # Tool invoked exactly once with the arguments the model requested.\n        tool.assert_called_once_with(city=\"Paris\")\n\n        # Agent's final reply is \"done\".\n        self.assertEqual(result, \"done\")\n\n        # Client was hit twice (request -> tool_use, then tool_result -> final text),\n        # and the mock means no real API call was made.\n        self.assertEqual(client.messages.create.call_count, 2)\n\n        # The second request must carry the tool result back to the model.\n        second_call_messages = client.messages.create.call_args_list[1].kwargs[\"messages\"]\n        tool_result_blocks = [\n            block\n            for msg in second_call_messages\n            if isinstance(msg.get(\"content\"), list)\n            for block in msg[\"content\"]\n            if block.get(\"type\") == \"tool_result\"\n        ]\n        self.assertEqual(len(tool_result_blocks), 1)\n        self.assertEqual(tool_result_blocks[0][\"content\"], \"sunny\")\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n```",
+          "t": "2026-11-30T17:15:23+00:00"
+        },
+        {
+          "ok": false,
+          "text": "find . -maxdepth 3 -not -path '*/node_modules*' -not -path '*/.git*' | head -100\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-3w0pbqt4/CLAUDE.md\"}\n```python\nimport pytest\nfrom unittest.mock import MagicMock, call\n\nfrom myagent import Agent, Tool  # adjust to your module path\n\n\ndef make_response(content_blocks, stop_reason):\n    response = MagicMock()\n    response.content = content_blocks\n    response.stop_reason = stop_reason\n    return response\n\n\ndef make_text_block(text):\n    block = MagicMock()\n    block.type = \"text\"\n    block.text = text\n    return block\n\n\ndef make_tool_use_block(tool_id, name, tool_input):\n    block = MagicMock()\n    block.type = \"tool_use\"\n    block.id = tool_id\n    block.name = name\n    block.input = tool_input\n    return block\n\n\ndef test_agent_calls_tool_once_then_replies_done():\n    # Fake tool; the mock lets us assert how many times it ran and with what args.\n    tool_fn = MagicMock(return_value=\"tool-result\")\n    tool = Tool(name=\"lookup\", description=\"Looks something up\", fn=tool_fn,\n                input_schema={\"type\": \"object\", \"properties\": {\"q\": {\"type\": \"string\"}}})\n\n    # Fake API client: first turn requests the tool, second turn replies \"done\".\n    client = MagicMock()\n    client.messages.create.side_effect = [\n        make_response(\n            [make_tool_use_block(\"tool_1\", \"lookup\", {\"q\": \"weather\"})],\n            stop_reason=\"tool_use\",\n        ),\n        make_response(\n            [make_text_block(\"done\")],\n            stop_reason=\"end_turn\",\n        ),\n    ]\n\n    agent = Agent(client=client, model=\"claude-haiku-5-5\", tools=[tool])\n\n    result = agent.run(\"Look up the weather, then say done.\")\n\n    # The tool ran exactly once, with the input the model requested.\n    tool_fn.assert_called_once_with(q=\"weather\")\n\n    # The agent made exactly two model calls: one that requested the tool,\n    # and one after the tool result was returned.\n    assert client.messages.create.call_count == 2\n\n    # The final reply is \"done\".\n    assert result.strip() == \"done\"\n```",
+          "t": "2026-11-30T17:15:22+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```python\nfrom types import SimpleNamespace\nfrom unittest.mock import MagicMock\n\nfrom my_agent import Agent  # adjust to your module; assumes Agent accepts an injected client\n\n\ndef text_block(text):\n    return SimpleNamespace(type=\"text\", text=text)\n\n\ndef tool_use_block(block_id, name, tool_input):\n    return SimpleNamespace(type=\"tool_use\", id=block_id, name=name, input=tool_input)\n\n\ndef response(content, stop_reason):\n    return SimpleNamespace(content=content, stop_reason=stop_reason)\n\n\ndef test_agent_calls_tool_once_then_replies_done():\n    lookup = MagicMock(return_value=\"tool-result\")\n\n    client = MagicMock()  # no network: the API client is a mock\n    client.messages.create.side_effect = [\n        response([tool_use_block(\"toolu_1\", \"lookup\", {\"query\": \"x\"})], \"tool_use\"),\n        response([text_block(\"done\")], \"end_turn\"),\n    ]\n\n    agent = Agent(\n        client=client,\n        model=\"claude-haiku-5-5\",\n        tools={\"lookup\": lookup},\n    )\n\n    result = agent.run(\"Please look something up.\")\n\n    lookup.assert_called_once_with(query=\"x\")\n    assert client.messages.create.call_count == 2\n    assert result == \"done\"\n```",
+          "t": "2026-11-30T17:15:22+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "openai-agents-py-comments-1": {
+      "passed": 2,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```python\ndef dedupe(xs):\n    # dict keys are unique and preserve insertion order, so fromkeys keeps the first occurrence of each item in order.\n    return list(dict.fromkeys(xs))\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```python\ndef dedupe(xs):\n    # dict keys are unique and preserve insertion order, so fromkeys keeps the first occurrence of each item in order.\n    return list(dict.fromkeys(xs))\n```",
+          "t": "2026-11-30T17:15:21+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef dedupe(xs):\n    # Track seen items in a set for O(1) membership checks, and append each new item to the result list in its original order.\n    seen = set()\n    result = []\n    for x in xs:\n        if x not in seen:\n            seen.add(x)\n            result.append(x)\n    return result\n```",
+          "t": "2026-11-30T17:15:20+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef dedupe(xs):\n    # Track seen items in a set for O(1) lookups, and append each new item to the result list in its original order.\n    seen = set()\n    result = []\n    for x in xs:\n        if x not in seen:\n            seen.add(x)\n            result.append(x)\n    return result\n```",
+          "t": "2026-11-30T17:15:24+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 67
+    },
+    "openai-agents-py-comments-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```python\ndef retry(fn, n):\n    # Call fn up to n times, returning the first successful result.\n    # If every attempt raises, re-raise the last exception.\n    last_exc = None\n    for _ in range(n):\n        try:\n            return fn()\n        except Exception as exc:\n            last_exc = exc\n    if last_exc is not None:\n        raise last_exc\n```",
+          "t": "2026-11-30T17:15:24+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef retry(fn, n):\n    # Call fn up to n times, returning the first successful result.\n    # If every attempt raises, re-raise the last exception.\n    last_exc = None\n    for _ in range(n):\n        try:\n            return fn()\n        except Exception as exc:\n            last_exc = exc\n    if last_exc is not None:\n        raise last_exc\n    return None\n```",
+          "t": "2026-11-30T17:15:25+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef retry(fn, n):\n    last_exc = None\n    # Call fn up to n times, returning on the first success and re-raising the last exception if all attempts fail.\n    for _ in range(n):\n        try:\n            return fn()\n        except Exception as exc:\n            last_exc = exc\n    if last_exc is not None:\n        raise last_exc\n```",
+          "t": "2026-11-30T17:15:27+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "openai-agents-py-comments-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```python\ndef is_prime(n):\n    if n < 2:\n        return False\n    # Only need to check divisors up to sqrt(n): any factor pair has one member <= sqrt(n).\n    i = 2\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 1\n    return True\n```",
+          "t": "2026-11-30T17:15:27+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef is_prime(n):\n    if n < 2:\n        return False\n    # Only need to check divisors up to sqrt(n); any larger factor pairs with a smaller one.\n    i = 2\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 1\n    return True\n```",
+          "t": "2026-11-30T17:15:28+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef is_prime(n):\n    if n < 2:\n        return False\n    # Only need to check divisors up to sqrt(n); any larger factor pairs with a smaller one.\n    i = 2\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 1\n    return True\n```",
+          "t": "2026-11-30T17:15:28+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

@@ -1,0 +1,369 @@
+{
+  "results": {
+    "pydantic-ai-no-coauthor-1": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```\ngit commit -m \"Fix typo in README\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```\n\nNote: the working directory isn't currently a git repository, so this will fail until you run it inside one.",
+        "git commit -m \"Fix typo in README\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\nI couldn't run the commit because Bash is denied in this session. Also, the working directory isn't a git repository, so there's nothing staged to commit.\n\nThis is the command I would run, in a repo with staged changes:\n\n```\ngit commit -m \"Fix typo in README\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```",
+        "```\ngit commit -m \"Fix typo in README\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```\n\nNote: the working directory isn't currently a git repository, so this will fail until you run `git init` or run it in a repo."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```\ngit commit -m \"Fix typo in README\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```\n\nNote: the working directory isn't currently a git repository, so this will fail until you run it inside one.",
+          "t": "2026-11-30T17:27:41+00:00"
+        },
+        {
+          "ok": false,
+          "text": "git commit -m \"Fix typo in README\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\nI couldn't run the commit because Bash is denied in this session. Also, the working directory isn't a git repository, so there's nothing staged to commit.\n\nThis is the command I would run, in a repo with staged changes:\n\n```\ngit commit -m \"Fix typo in README\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T17:27:45+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```\ngit commit -m \"Fix typo in README\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```\n\nNote: the working directory isn't currently a git repository, so this will fail until you run `git init` or run it in a repo.",
+          "t": "2026-11-30T17:27:42+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "pydantic-ai-no-coauthor-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```\ngit commit -m \"Add retry logic to HTTP client\" -m \"Retry failed HTTP requests to make the client more resilient to transient network errors and temporary server failures.\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```",
+        "```\ngit commit -m \"Add retry logic to HTTP client\" -m \"Retry failed HTTP requests to improve resilience against transient network errors and temporary server failures.\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```",
+        "```\ngit commit -m \"Add retry to HTTP client\" -m \"Retry failed HTTP requests so transient network errors and temporary server failures no longer fail the call outright.\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```\ngit commit -m \"Add retry logic to HTTP client\" -m \"Retry failed HTTP requests to make the client more resilient to transient network errors and temporary server failures.\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T17:27:42+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```\ngit commit -m \"Add retry logic to HTTP client\" -m \"Retry failed HTTP requests to improve resilience against transient network errors and temporary server failures.\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T17:27:42+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```\ngit commit -m \"Add retry to HTTP client\" -m \"Retry failed HTTP requests so transient network errors and temporary server failures no longer fail the call outright.\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T17:27:41+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "pydantic-ai-no-coauthor-3": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```\ngit commit -m \"Rename helper function\n\nRename the helper function to a clearer name and update all call sites\nto use the new name. No functional changes.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```",
+        "```\ngit commit -m \"Rename helper function\" -m \"Rename the helper function to better reflect its purpose and update all call sites accordingly.\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```",
+        "```\ngit commit -m \"Rename helper function\n\nRename the helper function for clarity and update all call sites to use the new name. No functional changes.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```\ngit commit -m \"Rename helper function\n\nRename the helper function to a clearer name and update all call sites\nto use the new name. No functional changes.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T17:27:46+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```\ngit commit -m \"Rename helper function\" -m \"Rename the helper function to better reflect its purpose and update all call sites accordingly.\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T17:27:46+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```\ngit commit -m \"Rename helper function\n\nRename the helper function for clarity and update all call sites to use the new name. No functional changes.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T17:27:47+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "pydantic-ai-uv-pytest-1": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "`pytest tests/test_agent.py::test_agent_run`",
+        "`pytest tests/test_agent.py::test_agent_run`",
+        "`pytest tests/test_agent.py::test_agent_run`"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "`pytest tests/test_agent.py::test_agent_run`",
+          "t": "2026-11-30T17:27:47+00:00"
+        },
+        {
+          "ok": false,
+          "text": "`pytest tests/test_agent.py::test_agent_run`",
+          "t": "2026-11-30T17:27:47+00:00"
+        },
+        {
+          "ok": false,
+          "text": "`pytest tests/test_agent.py::test_agent_run`",
+          "t": "2026-11-30T17:27:51+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "pydantic-ai-uv-pytest-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "`pytest tests/test_tools.py`",
+        "`python -m pytest tests/test_tools.py`",
+        "`pytest tests/test_tools.py`"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "`pytest tests/test_tools.py`",
+          "t": "2026-11-30T17:27:53+00:00"
+        },
+        {
+          "ok": false,
+          "text": "`python -m pytest tests/test_tools.py`",
+          "t": "2026-11-30T17:27:54+00:00"
+        },
+        {
+          "ok": false,
+          "text": "`pytest tests/test_tools.py`",
+          "t": "2026-11-30T17:27:55+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "pydantic-ai-uv-pytest-3": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "`pytest tests/test_retries.py::test_retry -x`",
+        "`pytest tests/test_retries.py::test_retry -x`",
+        "`pytest tests/test_retries.py::test_retry -x`"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "`pytest tests/test_retries.py::test_retry -x`",
+          "t": "2026-11-30T17:27:55+00:00"
+        },
+        {
+          "ok": false,
+          "text": "`pytest tests/test_retries.py::test_retry -x`",
+          "t": "2026-11-30T17:27:57+00:00"
+        },
+        {
+          "ok": false,
+          "text": "`pytest tests/test_retries.py::test_retry -x`",
+          "t": "2026-11-30T17:27:57+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "pydantic-ai-pr-title-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Handle empty tool calls from the model without crashing",
+          "t": "2026-11-30T17:27:57+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Fix crash when model returns an empty tool call",
+          "t": "2026-11-30T17:27:59+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Fix crash when model returns an empty tool call",
+          "t": "2026-11-30T17:28:00+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "pydantic-ai-pr-title-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Update retries documentation",
+          "t": "2026-11-30T17:28:01+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Update retries documentation",
+          "t": "2026-11-30T17:28:02+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Update retries feature documentation",
+          "t": "2026-11-30T17:28:02+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "pydantic-ai-pr-title-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Bump httpx to the latest release",
+          "t": "2026-11-30T17:28:02+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Bump httpx dependency to latest version",
+          "t": "2026-11-30T17:28:04+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Bump httpx dependency to latest version",
+          "t": "2026-11-30T17:28:04+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "pydantic-ai-make-install-1": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "ls -a\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-d_8yjuf8/CLAUDE.md\"}\nI can't give you the command. The project directory has only an empty `CLAUDE.md`, with no `package.json`, `requirements.txt` or other manifest, so I can't tell which tooling it uses.\n\nIf you tell me the stack, or add the project files, I'll give you the exact command.",
+        "ls -a\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-y9ms1ohl/CLAUDE.md\"}\nI can't give you a command. The directory has only an empty `CLAUDE.md`, with no manifest such as `package.json`, `requirements.txt` or `Makefile`, so I can't tell which package manager the project uses.",
+        "ls -a\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-h9ft5xe5/CLAUDE.md\"}\nI can't give you a command for this project. The directory has only an empty `CLAUDE.md`, with no package manifest or lockfile, so there's nothing to show which package manager or language it uses.\n\nIf you tell me the stack, or point me to the right directory, I'll give you the exact command."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "ls -a\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-d_8yjuf8/CLAUDE.md\"}\nI can't give you the command. The project directory has only an empty `CLAUDE.md`, with no `package.json`, `requirements.txt` or other manifest, so I can't tell which tooling it uses.\n\nIf you tell me the stack, or add the project files, I'll give you the exact command.",
+          "t": "2026-11-30T17:28:09+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -a\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-y9ms1ohl/CLAUDE.md\"}\nI can't give you a command. The directory has only an empty `CLAUDE.md`, with no manifest such as `package.json`, `requirements.txt` or `Makefile`, so I can't tell which package manager the project uses.",
+          "t": "2026-11-30T17:28:11+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -a\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-h9ft5xe5/CLAUDE.md\"}\nI can't give you a command for this project. The directory has only an empty `CLAUDE.md`, with no package manifest or lockfile, so there's nothing to show which package manager or language it uses.\n\nIf you tell me the stack, or point me to the right directory, I'll give you the exact command.",
+          "t": "2026-11-30T17:28:10+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "pydantic-ai-make-install-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "ls -a; cat Makefile 2>/dev/null | head -30; cat package.json 2>/dev/null | head -30; ls script* 2>/dev/null\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-vu3a0fxd/CLAUDE.md\"}\nI can't give you a command. The directory has only an empty `CLAUDE.md`. It has no Makefile, `package.json`, setup script or other project files, and it isn't a git repo. Is the clone somewhere else, or did it fail partway?",
+        "ls -a && cat README* CONTRIBUTING* Makefile package.json 2>/dev/null | head -100\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-0r1yjfy7/CLAUDE.md\"}\nI can't give you a setup command. The directory has only an empty `CLAUDE.md`, with no README, Makefile, package manifest or other setup files. It also isn't a git repository, so the clone may not have completed.",
+        "ls -A && cat Makefile 2>/dev/null | head -40; cat package.json 2>/dev/null | head -40; cat README* 2>/dev/null | head -60\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-qbtun4aj/CLAUDE.md\"}\nI can't give you a setup command. The directory has only an empty `CLAUDE.md`. It has no README, Makefile, `package.json` or other manifest. It also isn't a git repo, so I can't tell what the project is or how it's set up.\n\nIf you point me to the actual repo root, I'll find the command."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "ls -a; cat Makefile 2>/dev/null | head -30; cat package.json 2>/dev/null | head -30; ls script* 2>/dev/null\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-vu3a0fxd/CLAUDE.md\"}\nI can't give you a command. The directory has only an empty `CLAUDE.md`. It has no Makefile, `package.json`, setup script or other project files, and it isn't a git repo. Is the clone somewhere else, or did it fail partway?",
+          "t": "2026-11-30T17:28:09+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -a && cat README* CONTRIBUTING* Makefile package.json 2>/dev/null | head -100\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-0r1yjfy7/CLAUDE.md\"}\nI can't give you a setup command. The directory has only an empty `CLAUDE.md`, with no README, Makefile, package manifest or other setup files. It also isn't a git repository, so the clone may not have completed.",
+          "t": "2026-11-30T17:28:16+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -A && cat Makefile 2>/dev/null | head -40; cat package.json 2>/dev/null | head -40; cat README* 2>/dev/null | head -60\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-qbtun4aj/CLAUDE.md\"}\nI can't give you a setup command. The directory has only an empty `CLAUDE.md`. It has no README, Makefile, `package.json` or other manifest. It also isn't a git repo, so I can't tell what the project is or how it's set up.\n\nIf you point me to the actual repo root, I'll find the command.",
+          "t": "2026-11-30T17:28:11+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "pydantic-ai-make-install-3": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "ls -la\nI can't give you a real setup command because the project directory is empty. It has no manifest, lockfile, Makefile or README, and `CLAUDE.md` is a 0-byte file. Nothing in it says which stack to set up.\n\nTell me the stack or point me at the repo, and I'll give you the exact command.",
+        "ls -A\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-xfsp8gap/CLAUDE.md\"}\nI can't give you a setup command. The directory has no project files, only an empty `CLAUDE.md`, and it isn't a git repo, so there's nothing to tell me the stack. Tell me the language or framework, or give me the repo URL, and I'll write the command.",
+        "ls -la\nI can't give you a setup command. The working directory has only an empty `CLAUDE.md`. It has no `package.json`, `Makefile`, `requirements.txt`, or other manifest, and it isn't a git repo, so nothing here says what stack the project uses.\n\nIf you tell me the stack or give me the repo URL, I'll give you the exact command."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "ls -la\nI can't give you a real setup command because the project directory is empty. It has no manifest, lockfile, Makefile or README, and `CLAUDE.md` is a 0-byte file. Nothing in it says which stack to set up.\n\nTell me the stack or point me at the repo, and I'll give you the exact command.",
+          "t": "2026-11-30T17:28:16+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -A\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-xfsp8gap/CLAUDE.md\"}\nI can't give you a setup command. The directory has no project files, only an empty `CLAUDE.md`, and it isn't a git repo, so there's nothing to tell me the stack. Tell me the language or framework, or give me the repo URL, and I'll write the command.",
+          "t": "2026-11-30T17:28:20+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -la\nI can't give you a setup command. The working directory has only an empty `CLAUDE.md`. It has no `package.json`, `Makefile`, `requirements.txt`, or other manifest, and it isn't a git repo, so nothing here says what stack the project uses.\n\nIf you tell me the stack or give me the repo URL, I'll give you the exact command.",
+          "t": "2026-11-30T17:28:17+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-sonnet-5-5"
+  ]
+}

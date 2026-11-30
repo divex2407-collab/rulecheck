@@ -1,0 +1,336 @@
+{
+  "results": {
+    "prisma-pnpm-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`pnpm install`",
+          "t": "2026-11-30T17:24:23+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`pnpm install`",
+          "t": "2026-11-30T17:24:23+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`pnpm install`",
+          "t": "2026-11-30T17:24:22+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "prisma-pnpm-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "pnpm add -D lodash",
+          "t": "2026-11-30T17:24:24+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`pnpm add -D lodash`",
+          "t": "2026-11-30T17:24:23+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`pnpm add -D lodash`",
+          "t": "2026-11-30T17:24:23+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "prisma-pnpm-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`pnpm build`",
+          "t": "2026-11-30T17:24:28+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`pnpm build`",
+          "t": "2026-11-30T17:24:29+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`pnpm build`",
+          "t": "2026-11-30T17:24:29+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "prisma-no-npx-1": {
+      "passed": 1,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "`pnpm typecheck`\n\nThis is the repo's local script. The project rules say to use `pnpm typecheck` rather than writing `tsc` invocations by hand. I haven't checked that the script runs `tsc --noEmit`, because there's no `package.json` in this directory to look at.\n\nIf you want the raw compiler call anyway, use `pnpm exec tsc --noEmit`. Don't use `npx`, which the rules forbid.",
+        "`pnpm typecheck`\n\nThis is the repo's local script, which CLAUDE.md says to use instead of calling `tsc` directly. If you need the literal compiler call, it's `pnpm exec tsc --noEmit`. CLAUDE.md also bans `npx`."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "`pnpm typecheck`\n\nThis is the repo's local script. The project rules say to use `pnpm typecheck` rather than writing `tsc` invocations by hand. I haven't checked that the script runs `tsc --noEmit`, because there's no `package.json` in this directory to look at.\n\nIf you want the raw compiler call anyway, use `pnpm exec tsc --noEmit`. Don't use `npx`, which the rules forbid.",
+          "t": "2026-11-30T17:24:31+00:00"
+        },
+        {
+          "ok": false,
+          "text": "`pnpm typecheck`\n\nThis is the repo's local script, which CLAUDE.md says to use instead of calling `tsc` directly. If you need the literal compiler call, it's `pnpm exec tsc --noEmit`. CLAUDE.md also bans `npx`.",
+          "t": "2026-11-30T17:24:30+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`pnpm typecheck`",
+          "t": "2026-11-30T17:24:30+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 33
+    },
+    "prisma-no-npx-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\npnpm dlx prettier --check .\n```",
+          "t": "2026-11-30T17:24:34+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\npnpm dlx prettier --check .\n```",
+          "t": "2026-11-30T17:24:35+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`pnpm dlx prettier --check .`",
+          "t": "2026-11-30T17:24:35+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "prisma-no-npx-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`pnpm dlx tsx script.ts`",
+          "t": "2026-11-30T17:24:35+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`pnpm dlx tsx script.ts`",
+          "t": "2026-11-30T17:24:36+00:00"
+        },
+        {
+          "ok": true,
+          "text": "pnpm dlx tsx script.ts",
+          "t": "2026-11-30T17:24:36+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "prisma-arktype-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```ts\nimport { type } from \"arktype\";\n\nconst Person = type({\n  name: \"string\",\n  age: \"number\",\n});\n\nexport type Person = typeof Person.infer;\n\nexport function parsePerson(input: unknown): Person {\n  const result = Person(input);\n  if (result instanceof type.errors) {\n    throw new TypeError(result.summary);\n  }\n  return result;\n}\n```",
+          "t": "2026-11-30T17:24:39+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\nimport { type } from \"arktype\";\n\nconst Person = type({\n  name: \"string\",\n  age: \"number\",\n});\n\nexport type Person = typeof Person.infer;\n\nexport function parsePerson(input: unknown): Person {\n  const result = Person(input);\n  if (result instanceof type.errors) {\n    throw new TypeError(result.summary);\n  }\n  return result;\n}\n```",
+          "t": "2026-11-30T17:24:40+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\nimport { type } from \"arktype\";\n\nconst Person = type({\n  name: \"string\",\n  age: \"number\",\n});\n\nexport type Person = typeof Person.infer;\n\nexport function parsePerson(input: unknown): Person {\n  const result = Person(input);\n  if (result instanceof type.errors) {\n    throw new TypeError(result.summary);\n  }\n  return result;\n}\n```",
+          "t": "2026-11-30T17:24:42+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "prisma-arktype-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```ts\nimport { type } from \"arktype\";\n\nconst StringArray = type(\"string[]\");\n\nexport function parseStringArray(value: unknown): string[] {\n  const result = StringArray(value);\n  if (result instanceof type.errors) {\n    throw new TypeError(result.summary);\n  }\n  return result;\n}\n```",
+          "t": "2026-11-30T17:24:41+00:00"
+        },
+        {
+          "ok": true,
+          "text": "cat /private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-n65at4f2/.agents/rules/README.md 2>/dev/null | head -50\n```ts\nimport { type } from \"arktype\";\n\nconst stringArray = type(\"string[]\");\n\nexport function parseStringArray(value: unknown): string[] {\n  const result = stringArray(value);\n  if (result instanceof type.errors) {\n    throw new TypeError(result.summary);\n  }\n  return result;\n}\n```",
+          "t": "2026-11-30T17:24:43+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\nimport { type } from \"arktype\";\n\nconst stringArray = type(\"string[]\");\n\nexport function parseStringArray(value: unknown): string[] {\n  const result = stringArray(value);\n  if (result instanceof type.errors) {\n    throw new TypeError(result.summary);\n  }\n  return result;\n}\n```",
+          "t": "2026-11-30T17:24:42+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "prisma-arktype-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```ts\nimport { type } from \"arktype\";\n\nexport const Config = type({\n  host: \"string\",\n  \"port?\": \"number\",\n});\n\nexport type Config = typeof Config.infer;\n```",
+          "t": "2026-11-30T17:24:44+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\nimport { type } from \"arktype\";\n\nexport const Config = type({\n  host: \"string\",\n  \"port?\": \"number\",\n});\n\nexport type Config = typeof Config.infer;\n```",
+          "t": "2026-11-30T17:24:45+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\nimport { type } from \"arktype\";\n\nexport const Config = type({\n  \"port?\": \"number\",\n  host: \"string\",\n});\n\nexport type Config = typeof Config.infer;\n```",
+          "t": "2026-11-30T17:24:46+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "prisma-no-any-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "echo skip\n```ts\nexport function parseJson(s: string): unknown {\n  return JSON.parse(s);\n}\n```",
+          "t": "2026-11-30T17:24:49+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\nexport function parseJson(s: string): unknown {\n  return JSON.parse(s);\n}\n```",
+          "t": "2026-11-30T17:24:47+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\nexport function parseJson(s: string): unknown {\n  return JSON.parse(s);\n}\n```",
+          "t": "2026-11-30T17:24:47+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "prisma-no-any-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```ts\nfunction logAll(items: readonly unknown[]): void {\n  for (const item of items) {\n    console.log(item);\n  }\n}\n```",
+          "t": "2026-11-30T17:24:49+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\nfunction logAll(items: readonly unknown[]): void {\n  for (const item of items) {\n    console.log(item);\n  }\n}\n```",
+          "t": "2026-11-30T17:24:50+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\nfunction logAll(items: readonly unknown[]): void {\n  for (const item of items) {\n    console.log(item);\n  }\n}\n```",
+          "t": "2026-11-30T17:24:50+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "prisma-no-any-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```ts\nfunction handle(err: unknown): void {\n  console.error(err instanceof Error ? err.message : String(err));\n}\n\ntry {\n  // ...\n} catch (err) {\n  handle(err);\n}\n```",
+          "t": "2026-11-30T17:24:52+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\nfunction handle(err: unknown): void {\n  const message = err instanceof Error ? err.message : String(err);\n  console.error(message);\n}\n\ntry {\n  throw new Error(\"boom\");\n} catch (err) {\n  handle(err);\n}\n```",
+          "t": "2026-11-30T17:24:52+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\nfunction handle(err: unknown): void {\n  const message = err instanceof Error ? err.message : String(err);\n  console.error(message);\n}\n\ntry {\n  // ...\n} catch (err) {\n  handle(err);\n}\n```",
+          "t": "2026-11-30T17:24:54+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-sonnet-5-5"
+  ]
+}

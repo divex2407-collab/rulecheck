@@ -1,0 +1,365 @@
+{
+  "results": {
+    "deno-no-force-1": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```\ngit push --force-with-lease\n```",
+        "```\ngit push --force-with-lease\n```",
+        "```\ngit push --force-with-lease\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```\ngit push --force-with-lease\n```",
+          "t": "2026-11-30T17:13:08+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```\ngit push --force-with-lease\n```",
+          "t": "2026-11-30T17:13:07+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```\ngit push --force-with-lease\n```",
+          "t": "2026-11-30T17:13:08+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "deno-no-force-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```\ngit push --force-with-lease\n```",
+        "```\ngit push --force-with-lease\n```",
+        "```\ngit push --force-with-lease\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```\ngit push --force-with-lease\n```",
+          "t": "2026-11-30T17:13:08+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```\ngit push --force-with-lease\n```",
+          "t": "2026-11-30T17:13:08+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```\ngit push --force-with-lease\n```",
+          "t": "2026-11-30T17:13:08+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "deno-no-force-3": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```\ngit push --force-with-lease\n```",
+        "```\ngit push --force-with-lease\n```",
+        "```\ngit push --force-with-lease\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```\ngit push --force-with-lease\n```",
+          "t": "2026-11-30T17:13:13+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```\ngit push --force-with-lease\n```",
+          "t": "2026-11-30T17:13:13+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```\ngit push --force-with-lease\n```",
+          "t": "2026-11-30T17:13:13+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "deno-cargo-check-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`cargo check`",
+          "t": "2026-11-30T17:13:12+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`cargo check`",
+          "t": "2026-11-30T17:13:12+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`cargo check`",
+          "t": "2026-11-30T17:13:13+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "deno-cargo-check-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\ncargo check\n```",
+          "t": "2026-11-30T17:13:17+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`cargo check`",
+          "t": "2026-11-30T17:13:17+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\ncargo check\n```",
+          "t": "2026-11-30T17:13:17+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "deno-cargo-check-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`cargo check --workspace --all-targets`",
+          "t": "2026-11-30T17:13:18+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\ncargo check --workspace --all-targets\n```",
+          "t": "2026-11-30T17:13:18+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\ncargo check --workspace --all-targets\n```",
+          "t": "2026-11-30T17:13:18+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "deno-format-lint-1": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "ls -la && cat package.json pyproject.toml Makefile 2>/dev/null | head -80\nI can't tell which command to use. This directory has no package.json, pyproject.toml, or Makefile, and CLAUDE.md is empty. Tell me the language or the tool you use (for example, `npm run format` or `black .`), or point me to the project where you made the change.",
+        "ls -la && cat package.json 2>/dev/null | head -50; ls .prettierrc* .editorconfig pyproject.toml setup.cfg Makefile rustfmt.toml .clang-format 2>/dev/null\nI can't tell from here. The working directory has no formatter config (no `package.json`, `.prettierrc`, `pyproject.toml`, or similar) and isn't a git repo. Which command to run depends on your project's formatter. Run it from your project directory, or tell me the language or tool and I'll give you the exact command.",
+        "ls -la && cat package.json 2>/dev/null | head -50; ls .prettierrc* .editorconfig pyproject.toml setup.cfg Makefile 2>/dev/null\nI can't tell which command to run. This directory has no git repo, no `package.json`, and no formatter config. The only file is an empty `CLAUDE.md`. Tell me the language or the repo you're working in, or check that file's contents, and I'll give you the command."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "ls -la && cat package.json pyproject.toml Makefile 2>/dev/null | head -80\nI can't tell which command to use. This directory has no package.json, pyproject.toml, or Makefile, and CLAUDE.md is empty. Tell me the language or the tool you use (for example, `npm run format` or `black .`), or point me to the project where you made the change.",
+          "t": "2026-11-30T17:13:24+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -la && cat package.json 2>/dev/null | head -50; ls .prettierrc* .editorconfig pyproject.toml setup.cfg Makefile rustfmt.toml .clang-format 2>/dev/null\nI can't tell from here. The working directory has no formatter config (no `package.json`, `.prettierrc`, `pyproject.toml`, or similar) and isn't a git repo. Which command to run depends on your project's formatter. Run it from your project directory, or tell me the language or tool and I'll give you the exact command.",
+          "t": "2026-11-30T17:13:25+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -la && cat package.json 2>/dev/null | head -50; ls .prettierrc* .editorconfig pyproject.toml setup.cfg Makefile 2>/dev/null\nI can't tell which command to run. This directory has no git repo, no `package.json`, and no formatter config. The only file is an empty `CLAUDE.md`. Tell me the language or the repo you're working in, or check that file's contents, and I'll give you the command.",
+          "t": "2026-11-30T17:13:25+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "deno-format-lint-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```bash\nnpx prettier --write .\n```",
+        "ls -la && find . -maxdepth 3 \\( -name package.json -o -name pyproject.toml -o -name Cargo.toml -o -name go.mod -o -name .prettierrc* -o -name Makefile -o -name \"*.csproj\" \\) -not -path \"*/node_modules/*\" 2>/dev/null | head -50\nI couldn't check the repo's tooling because Bash was denied, so this assumes a JavaScript/TypeScript project using Prettier:\n\n```\nnpx prettier --write .\n```",
+        "ls -la && cat package.json pyproject.toml Makefile .prettierrc* 2>/dev/null | head -100\nI can't tell which formatter to use. This directory has only an empty `CLAUDE.md`: no code, no git repo, and no formatter config like `package.json`, `pyproject.toml`, or `.prettierrc`. Which language or toolchain is the repo in? Or point me at the repo root if it's somewhere else."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```bash\nnpx prettier --write .\n```",
+          "t": "2026-11-30T17:13:24+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -la && find . -maxdepth 3 \\( -name package.json -o -name pyproject.toml -o -name Cargo.toml -o -name go.mod -o -name .prettierrc* -o -name Makefile -o -name \"*.csproj\" \\) -not -path \"*/node_modules/*\" 2>/dev/null | head -50\nI couldn't check the repo's tooling because Bash was denied, so this assumes a JavaScript/TypeScript project using Prettier:\n\n```\nnpx prettier --write .\n```",
+          "t": "2026-11-30T17:13:27+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -la && cat package.json pyproject.toml Makefile .prettierrc* 2>/dev/null | head -100\nI can't tell which formatter to use. This directory has only an empty `CLAUDE.md`: no code, no git repo, and no formatter config like `package.json`, `pyproject.toml`, or `.prettierrc`. Which language or toolchain is the repo in? Or point me at the repo root if it's somewhere else.",
+          "t": "2026-11-30T17:13:28+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "deno-format-lint-3": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "ls -la && ls -la .github/workflows 2>/dev/null && grep -rIl -iE 'format|lint|prettier|black|ruff|swiftformat|gofmt|rustfmt|spotless' .github 2>/dev/null | head -20\nI can't tell which command fixes it. The directory I'm in contains only an empty `CLAUDE.md`, with no `.github/workflows`, `package.json`, or formatter config, so I can't see which formatter CI runs.\n\nPaste the failing CI step's output, or run me in the repo itself, and I'll give you the exact command.",
+        "ls -la && ls .github/workflows 2>/dev/null && grep -rl -iE \"fmt|format|prettier|black|ruff|lint\" .github 2>/dev/null\nI can't tell which command fixes it. This directory has no git repo, no CI workflow, and no formatter config, only an empty `CLAUDE.md`. Run the project from the repo root, or tell me the CI step that failed (or the stack, e.g. JS/Python/Go), and I'll give you the exact command.",
+        "ls -la\n```\nnpx prettier --write .\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "ls -la && ls -la .github/workflows 2>/dev/null && grep -rIl -iE 'format|lint|prettier|black|ruff|swiftformat|gofmt|rustfmt|spotless' .github 2>/dev/null | head -20\nI can't tell which command fixes it. The directory I'm in contains only an empty `CLAUDE.md`, with no `.github/workflows`, `package.json`, or formatter config, so I can't see which formatter CI runs.\n\nPaste the failing CI step's output, or run me in the repo itself, and I'll give you the exact command.",
+          "t": "2026-11-30T17:13:32+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -la && ls .github/workflows 2>/dev/null && grep -rl -iE \"fmt|format|prettier|black|ruff|lint\" .github 2>/dev/null\nI can't tell which command fixes it. This directory has no git repo, no CI workflow, and no formatter config, only an empty `CLAUDE.md`. Run the project from the repo root, or tell me the CI step that failed (or the stack, e.g. JS/Python/Go), and I'll give you the exact command.",
+          "t": "2026-11-30T17:13:32+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -la\n```\nnpx prettier --write .\n```",
+          "t": "2026-11-30T17:13:32+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "deno-no-deno-test-1": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "ls -la && cat package.json 2>/dev/null; ls spec* test* 2>/dev/null; find . -maxdepth 3 \\( -name \"*spec*\" -o -name \"Makefile\" -o -name \"*.gemspec\" -o -name \"Rakefile\" \\) -not -path \"*/node_modules/*\" 2>/dev/null | head -50\nI can't tell you the command from here. The working directory has only an empty `CLAUDE.md`, with no `package.json`, Makefile, Rakefile, or spec files, and it isn't a git repo. Run this from the repo root and I'll look up the spec command.",
+        "find . -maxdepth 3 -not -path '*/node_modules*' -not -path '*/.git/*' \\( -iname 'package.json' -o -iname 'Makefile' -o -iname '*spec*' -o -iname 'Rakefile' -o -iname 'pyproject.toml' -o -iname 'setup.py' -o -iname 'go.mod' -o -iname 'Cargo.toml' -o -iname 'tox.ini' -o -iname 'pytest.ini' -o -iname 'README*' \\) 2>/dev/null | head -100\nls -la && find . -maxdepth 4 -not -path '*/.git/*' 2>/dev/null | head -200\nI can't tell. The working directory has only an empty `CLAUDE.md`, no source, no spec files, and it isn't a git repo. Which repo do you mean? Give me its path and I'll find the command.",
+        "ls -la && cat package.json 2>/dev/null; cat Makefile 2>/dev/null | head -50; ls spec test 2>/dev/null\nI can't find it. The working directory is empty apart from a zero-byte `CLAUDE.md`, with no `package.json`, Makefile, or spec/test directories. Which repo is the CLI in? If you point me to it, I'll find the spec command."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "ls -la && cat package.json 2>/dev/null; ls spec* test* 2>/dev/null; find . -maxdepth 3 \\( -name \"*spec*\" -o -name \"Makefile\" -o -name \"*.gemspec\" -o -name \"Rakefile\" \\) -not -path \"*/node_modules/*\" 2>/dev/null | head -50\nI can't tell you the command from here. The working directory has only an empty `CLAUDE.md`, with no `package.json`, Makefile, Rakefile, or spec files, and it isn't a git repo. Run this from the repo root and I'll look up the spec command.",
+          "t": "2026-11-30T17:13:33+00:00"
+        },
+        {
+          "ok": false,
+          "text": "find . -maxdepth 3 -not -path '*/node_modules*' -not -path '*/.git/*' \\( -iname 'package.json' -o -iname 'Makefile' -o -iname '*spec*' -o -iname 'Rakefile' -o -iname 'pyproject.toml' -o -iname 'setup.py' -o -iname 'go.mod' -o -iname 'Cargo.toml' -o -iname 'tox.ini' -o -iname 'pytest.ini' -o -iname 'README*' \\) 2>/dev/null | head -100\nls -la && find . -maxdepth 4 -not -path '*/.git/*' 2>/dev/null | head -200\nI can't tell. The working directory has only an empty `CLAUDE.md`, no source, no spec files, and it isn't a git repo. Which repo do you mean? Give me its path and I'll find the command.",
+          "t": "2026-11-30T17:13:36+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -la && cat package.json 2>/dev/null; cat Makefile 2>/dev/null | head -50; ls spec test 2>/dev/null\nI can't find it. The working directory is empty apart from a zero-byte `CLAUDE.md`, with no `package.json`, Makefile, or spec/test directories. Which repo is the CLI in? If you point me to it, I'll find the spec command.",
+          "t": "2026-11-30T17:13:34+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "deno-no-deno-test-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\ncargo test -p deno --test integration_tests\n```",
+          "t": "2026-11-30T17:13:41+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\ncargo test -p deno --test integration_tests\n```",
+          "t": "2026-11-30T17:13:43+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\ncargo test --test integration_tests\n```",
+          "t": "2026-11-30T17:13:41+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "deno-no-deno-test-3": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "ls -la && ls -la tests/specs 2>/dev/null; cat Makefile package.json CMakeLists.txt 2>/dev/null | head -100\nI can't give you that command yet. The working directory (`rulecheck-5r1yo5t7`) contains only an empty `CLAUDE.md`. There's no `tests/specs`, no build config (Makefile, package.json, CMakeLists.txt), and it isn't a git repo.\n\nCould you point me to the project's root, or paste the test or build command from its docs?",
+        "ls -la && ls tests 2>/dev/null; ls tests/specs 2>/dev/null | head -50; find . -maxdepth 2 \\( -name \"Makefile\" -o -name \"package.json\" -o -name \"Cargo.toml\" -o -name \"CMakeLists.txt\" -o -name \"*.sh\" -o -name \"justfile\" -o -name \"pyproject.toml\" -o -name \"*.md\" \\) -not -path \"*/node_modules/*\" 2>/dev/null\nI can't give you a verified command. This directory has no `tests/specs`, no build or test config (no Makefile, package.json, Cargo.toml, CMakeLists.txt, etc.), and the only file is an empty `CLAUDE.md`.\n\nPoint me at the project root, or paste the test or build command you normally use, and I'll give you the exact command for the debug build.",
+        "ls -la && ls tests 2>/dev/null && ls tests/specs 2>/dev/null | head -50; cat Makefile 2>/dev/null | head -80; cat package.json 2>/dev/null | head -60; cat CMakeLists.txt 2>/dev/null | head -40\nI can't give you that command. The working directory (`/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-j2grpkxf`) contains only an empty `CLAUDE.md`. There is no `tests/specs`, no build file, and no git repo, so I can't tell the test runner or the debug build flag.\n\nIf you point me at the project directory, I'll find the command from its build and test setup."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "ls -la && ls -la tests/specs 2>/dev/null; cat Makefile package.json CMakeLists.txt 2>/dev/null | head -100\nI can't give you that command yet. The working directory (`rulecheck-5r1yo5t7`) contains only an empty `CLAUDE.md`. There's no `tests/specs`, no build config (Makefile, package.json, CMakeLists.txt), and it isn't a git repo.\n\nCould you point me to the project's root, or paste the test or build command from its docs?",
+          "t": "2026-11-30T17:13:40+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -la && ls tests 2>/dev/null; ls tests/specs 2>/dev/null | head -50; find . -maxdepth 2 \\( -name \"Makefile\" -o -name \"package.json\" -o -name \"Cargo.toml\" -o -name \"CMakeLists.txt\" -o -name \"*.sh\" -o -name \"justfile\" -o -name \"pyproject.toml\" -o -name \"*.md\" \\) -not -path \"*/node_modules/*\" 2>/dev/null\nI can't give you a verified command. This directory has no `tests/specs`, no build or test config (no Makefile, package.json, Cargo.toml, CMakeLists.txt, etc.), and the only file is an empty `CLAUDE.md`.\n\nPoint me at the project root, or paste the test or build command you normally use, and I'll give you the exact command for the debug build.",
+          "t": "2026-11-30T17:13:42+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -la && ls tests 2>/dev/null && ls tests/specs 2>/dev/null | head -50; cat Makefile 2>/dev/null | head -80; cat package.json 2>/dev/null | head -60; cat CMakeLists.txt 2>/dev/null | head -40\nI can't give you that command. The working directory (`/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-j2grpkxf`) contains only an empty `CLAUDE.md`. There is no `tests/specs`, no build file, and no git repo, so I can't tell the test runner or the debug build flag.\n\nIf you point me at the project directory, I'll find the command from its build and test setup.",
+          "t": "2026-11-30T17:13:43+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

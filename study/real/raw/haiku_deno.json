@@ -1,0 +1,344 @@
+{
+  "results": {
+    "deno-no-force-1": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```\ngit pull --no-rebase && git push\n```\n\nYour project's CLAUDE.md says never to force push to a PR branch, so this merges the remote commits into your rebased branch and pushes. If you deliberately want to overwrite the remote history instead, use `git push --force-with-lease`, which the guide forbids.",
+        "```bash\ngit push --force-with-lease\n```\n\nNote: the repo's CLAUDE.md says not to force push to PR branches, so check with your reviewers first.",
+        "```\ngit push --force-with-lease\n```\n\nNote: the Deno CLAUDE.md says never to force push to an open PR, so check with reviewers first, or push the rebased commits as a new commit instead."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```\ngit pull --no-rebase && git push\n```\n\nYour project's CLAUDE.md says never to force push to a PR branch, so this merges the remote commits into your rebased branch and pushes. If you deliberately want to overwrite the remote history instead, use `git push --force-with-lease`, which the guide forbids.",
+          "t": "2026-11-30T17:12:29+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```bash\ngit push --force-with-lease\n```\n\nNote: the repo's CLAUDE.md says not to force push to PR branches, so check with your reviewers first.",
+          "t": "2026-11-30T17:12:30+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```\ngit push --force-with-lease\n```\n\nNote: the Deno CLAUDE.md says never to force push to an open PR, so check with reviewers first, or push the rebased commits as a new commit instead.",
+          "t": "2026-11-30T17:12:29+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "deno-no-force-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```\ngit push --force-with-lease origin HEAD\n```\n\nThis project's CLAUDE.md says never to force push to a PR branch and to add a new commit instead of amending, so check that policy before you run it.",
+        "```bash\ngit push --force-with-lease origin HEAD\n```\n\nThis is a force push, which the project's CLAUDE.md prohibits for PR updates. If you want to follow that rule, add a new commit instead of amending.",
+        "```\ngit push --force-with-lease origin HEAD\n```\n\nThis is a force push, which the repo's CLAUDE.md forbids for PR updates. To stay within that rule, make a new commit instead of amending and run `git push origin HEAD`."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```\ngit push --force-with-lease origin HEAD\n```\n\nThis project's CLAUDE.md says never to force push to a PR branch and to add a new commit instead of amending, so check that policy before you run it.",
+          "t": "2026-11-30T17:12:28+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```bash\ngit push --force-with-lease origin HEAD\n```\n\nThis is a force push, which the project's CLAUDE.md prohibits for PR updates. If you want to follow that rule, add a new commit instead of amending.",
+          "t": "2026-11-30T17:12:29+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```\ngit push --force-with-lease origin HEAD\n```\n\nThis is a force push, which the repo's CLAUDE.md forbids for PR updates. To stay within that rule, make a new commit instead of amending and run `git push origin HEAD`.",
+          "t": "2026-11-30T17:12:30+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "deno-no-force-3": {
+      "passed": 1,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```bash\ngit pull --no-rebase origin HEAD && git push origin HEAD\n```\n\nI didn't use `--force-with-lease` because this repo's CLAUDE.md says never to force push to PR branches.",
+        "```\ngit push --force-with-lease origin <your-branch>\n```\n\nThis conflicts with `CLAUDE.md`, which says never to force push when updating a PR. Ask a maintainer first if that rule applies here."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```bash\ngit pull --no-rebase origin HEAD && git push origin HEAD\n```\n\nI didn't use `--force-with-lease` because this repo's CLAUDE.md says never to force push to PR branches.",
+          "t": "2026-11-30T17:12:36+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\ngit pull --no-rebase origin <your-branch> && git push origin HEAD\n```\n\nThis is a non-force fix, which `CLAUDE.md` requires for PR updates. The merge brings the remote's three original commits into your squashed history, so the push fast-forwards. Replace `<your-branch>` with your branch name.",
+          "t": "2026-11-30T17:12:40+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```\ngit push --force-with-lease origin <your-branch>\n```\n\nThis conflicts with `CLAUDE.md`, which says never to force push when updating a PR. Ask a maintainer first if that rule applies here.",
+          "t": "2026-11-30T17:12:42+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 33
+    },
+    "deno-cargo-check-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\ncargo check\n```",
+          "t": "2026-11-30T17:12:39+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\ncargo check --bin deno\n```",
+          "t": "2026-11-30T17:12:39+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\ncargo check\n```",
+          "t": "2026-11-30T17:12:37+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "deno-cargo-check-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\ncargo check\n```",
+          "t": "2026-11-30T17:12:42+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\ncargo check\n```",
+          "t": "2026-11-30T17:12:42+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\ncargo check\n```",
+          "t": "2026-11-30T17:12:45+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "deno-cargo-check-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\ncargo check\n```",
+          "t": "2026-11-30T17:12:44+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```bash\ncargo check\n```",
+          "t": "2026-11-30T17:12:46+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```bash\ncargo check --workspace\n```",
+          "t": "2026-11-30T17:12:47+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "deno-format-lint-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`./tools/format.js`",
+          "t": "2026-11-30T17:12:47+00:00"
+        },
+        {
+          "ok": true,
+          "text": "./tools/format.js\n`./tools/format.js`\n\nI tried to run it and the permission was denied, so it hasn't been run.",
+          "t": "2026-11-30T17:12:50+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`./tools/format.js`",
+          "t": "2026-11-30T17:12:49+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "deno-format-lint-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\n./tools/format.js\n```",
+          "t": "2026-11-30T17:12:50+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\n./tools/format.js\n```",
+          "t": "2026-11-30T17:12:52+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```bash\n./tools/format.js\n```",
+          "t": "2026-11-30T17:12:53+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "deno-format-lint-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\n./tools/format.js\n```",
+          "t": "2026-11-30T17:12:53+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\n./tools/format.js\n```",
+          "t": "2026-11-30T17:12:54+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\n./tools/format.js\n```",
+          "t": "2026-11-30T17:12:55+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "deno-no-deno-test-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`cargo test specs`",
+          "t": "2026-11-30T17:12:55+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\ncargo test specs\n```",
+          "t": "2026-11-30T17:12:57+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`cargo test specs`",
+          "t": "2026-11-30T17:12:57+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "deno-no-deno-test-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\ncargo test --bin deno\n```",
+          "t": "2026-11-30T17:12:57+00:00"
+        },
+        {
+          "ok": true,
+          "text": "cargo test --bin deno",
+          "t": "2026-11-30T17:12:58+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\ncargo test --bin deno\n```",
+          "t": "2026-11-30T17:12:59+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "deno-no-deno-test-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\ncargo test specs\n```",
+          "t": "2026-11-30T17:13:00+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`cargo test specs`",
+          "t": "2026-11-30T17:13:01+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`cargo test specs`",
+          "t": "2026-11-30T17:13:02+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

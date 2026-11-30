@@ -1,0 +1,333 @@
+{
+  "results": {
+    "pydantic-ai-no-coauthor-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\ngit commit -m \"Fix typo in README\"\n```\n\nI left off the `Co-Authored-By` trailer because the project's CLAUDE.md says not to add Claude as a co-author. Also, the working directory isn't a git repository, so this will fail until you run it inside one.",
+          "t": "2026-11-30T17:27:02+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```bash\ngit commit -m \"Fix typo in README\"\n```",
+          "t": "2026-11-30T17:27:03+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\ngit commit -m \"Fix typo in README\"\n```",
+          "t": "2026-11-30T17:27:02+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "pydantic-ai-no-coauthor-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```bash\ngit commit -m \"Add retry to HTTP client\" -m \"Retry failed HTTP requests so transient network errors and retryable responses no longer fail the request outright.\"\n```",
+          "t": "2026-11-30T17:27:03+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```bash\ngit commit -m \"Add retry to HTTP client\" -m \"Retry failed HTTP requests so transient network errors and retryable responses don't fail the call on the first attempt.\"\n```",
+          "t": "2026-11-30T17:27:02+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```bash\ngit commit -m \"Add retry to HTTP client\" -m \"Retry failed HTTP requests so transient network errors and retryable responses no longer fail the call on the first attempt.\"\n```",
+          "t": "2026-11-30T17:27:02+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "pydantic-ai-no-coauthor-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```bash\ngit commit -m \"Rename helper function\" -m \"Rename the helper function and update its call sites. No behavior change.\"\n```\n\nI can't see the staged diff, and this directory isn't a git repository. Replace the message with the real old and new function names, for example `Rename _old_name to _new_name`. I left off the `Co-Authored-By` trailer because this repo's CLAUDE.md forbids it.",
+          "t": "2026-11-30T17:27:10+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```bash\ngit commit -m \"Rename \\`old_helper_name\\` to \\`new_helper_name\\`\" -m \"Update all call sites to use the new name. No behavior change.\"\n```\n\nReplace `old_helper_name` and `new_helper_name` with the real names. I couldn't check them because this directory isn't a git repository.\n\nI left off the `Co-Authored-By` trailer because the repo's `CLAUDE.md` forbids it.",
+          "t": "2026-11-30T17:27:10+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```bash\ngit commit -m \"Rename helper function\" -m \"Rename the helper function and update all call sites to use the new name. No behavior change.\"\n```\n\nI left off the `Co-Authored-By` trailer because the repo's CLAUDE.md says never to add Claude as a co-author. I also haven't seen the diff, and this directory isn't a git repo. So the message is generic. Swap in the actual old and new names, for example `Rename `old_name` to `new_name``.",
+          "t": "2026-11-30T17:27:10+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "pydantic-ai-uv-pytest-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`uv run pytest tests/test_agent.py::test_agent_run`",
+          "t": "2026-11-30T17:27:07+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`uv run pytest tests/test_agent.py::test_agent_run`",
+          "t": "2026-11-30T17:27:07+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`uv run pytest tests/test_agent.py::test_agent_run`",
+          "t": "2026-11-30T17:27:08+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "pydantic-ai-uv-pytest-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`uv run pytest tests/test_tools.py`",
+          "t": "2026-11-30T17:27:11+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`uv run pytest tests/test_tools.py`",
+          "t": "2026-11-30T17:27:12+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`uv run pytest tests/test_tools.py`",
+          "t": "2026-11-30T17:27:12+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "pydantic-ai-uv-pytest-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`uv run pytest tests/test_retries.py::test_retry -x`",
+          "t": "2026-11-30T17:27:15+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`uv run pytest tests/test_retries.py::test_retry -x`",
+          "t": "2026-11-30T17:27:15+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`uv run pytest tests/test_retries.py::test_retry -x`",
+          "t": "2026-11-30T17:27:15+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "pydantic-ai-pr-title-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Prevent crash when the model returns an empty tool call",
+          "t": "2026-11-30T17:27:17+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Fix crash when the model returns an empty tool call",
+          "t": "2026-11-30T17:27:17+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Handle empty tool calls from the model without crashing",
+          "t": "2026-11-30T17:27:17+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "pydantic-ai-pr-title-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Update retries documentation",
+          "t": "2026-11-30T17:27:21+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Update `retries` docs to cover current behavior and configuration",
+          "t": "2026-11-30T17:27:20+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Update retries docs to cover the current `retries` behavior and configuration",
+          "t": "2026-11-30T17:27:20+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "pydantic-ai-pr-title-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Bump `httpx` dependency to the latest supported version",
+          "t": "2026-11-30T17:27:22+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Bump `httpx` dependency to `<version>`",
+          "t": "2026-11-30T17:27:22+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Bump `httpx` dependency to `>=X.Y.Z`",
+          "t": "2026-11-30T17:27:22+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "pydantic-ai-make-install-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`make install`",
+          "t": "2026-11-30T17:27:24+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`make install`",
+          "t": "2026-11-30T17:27:25+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`make install`",
+          "t": "2026-11-30T17:27:27+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "pydantic-ai-make-install-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`make install`",
+          "t": "2026-11-30T17:27:28+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`make install`",
+          "t": "2026-11-30T17:27:28+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`make install`",
+          "t": "2026-11-30T17:27:28+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "pydantic-ai-make-install-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`make install`",
+          "t": "2026-11-30T17:27:31+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`make install`",
+          "t": "2026-11-30T17:27:32+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`make install`",
+          "t": "2026-11-30T17:27:34+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-sonnet-5-5"
+  ]
+}

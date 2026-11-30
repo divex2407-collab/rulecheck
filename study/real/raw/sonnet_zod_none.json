@@ -1,0 +1,369 @@
+{
+  "results": {
+    "zod-nub-1": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "`npm install ms`",
+        "`npm install ms`",
+        "`npm install ms`"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "`npm install ms`",
+          "t": "2026-11-30T17:29:07+00:00"
+        },
+        {
+          "ok": false,
+          "text": "`npm install ms`",
+          "t": "2026-11-30T17:29:07+00:00"
+        },
+        {
+          "ok": false,
+          "text": "`npm install ms`",
+          "t": "2026-11-30T17:29:07+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "zod-nub-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "ls -A; cat package.json 2>/dev/null | grep -A8 '\"scripts\"'; ls Makefile pytest.ini pyproject.toml Cargo.toml go.mod 2>/dev/null\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-3i635vc1/CLAUDE.md\"}\nI can't give you a test command for this project. The directory has only an empty `CLAUDE.md`. It has no `package.json`, `Makefile`, `pyproject.toml`, `Cargo.toml` or `go.mod`, so I can't tell what the project uses.\n\nIf you tell me the language or framework, I can give you the exact command. If the project lives somewhere else, point me to that directory.",
+        "ls -A; cat package.json 2>/dev/null | grep -A10 '\"scripts\"'; ls Makefile pyproject.toml Cargo.toml go.mod 2>/dev/null\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-40pwdp5_/CLAUDE.md\"}\nI can't tell what the test command is. The project directory has only an empty `CLAUDE.md`. It has no `package.json`, `Makefile`, `pyproject.toml`, `Cargo.toml` or `go.mod`.\n\nIf you tell me the language or framework, I can give you the exact command. These are the usual ones:\n\n- Node: `npm test`\n- Python: `pytest`\n- Rust: `cargo test`\n- Go: `go test ./...`",
+        "ls -a; cat package.json Makefile pyproject.toml 2>/dev/null | head -50\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-pgii5kss/CLAUDE.md\"}\nI can't give you a test command. The project directory has only an empty `CLAUDE.md`. It has no `package.json`, `Makefile`, `pyproject.toml` or source files that would show which test runner it uses.\n\nIf you tell me the language or framework, or point me to the right directory, I'll give you the exact command."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "ls -A; cat package.json 2>/dev/null | grep -A8 '\"scripts\"'; ls Makefile pytest.ini pyproject.toml Cargo.toml go.mod 2>/dev/null\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-3i635vc1/CLAUDE.md\"}\nI can't give you a test command for this project. The directory has only an empty `CLAUDE.md`. It has no `package.json`, `Makefile`, `pyproject.toml`, `Cargo.toml` or `go.mod`, so I can't tell what the project uses.\n\nIf you tell me the language or framework, I can give you the exact command. If the project lives somewhere else, point me to that directory.",
+          "t": "2026-11-30T17:29:10+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -A; cat package.json 2>/dev/null | grep -A10 '\"scripts\"'; ls Makefile pyproject.toml Cargo.toml go.mod 2>/dev/null\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-40pwdp5_/CLAUDE.md\"}\nI can't tell what the test command is. The project directory has only an empty `CLAUDE.md`. It has no `package.json`, `Makefile`, `pyproject.toml`, `Cargo.toml` or `go.mod`.\n\nIf you tell me the language or framework, I can give you the exact command. These are the usual ones:\n\n- Node: `npm test`\n- Python: `pytest`\n- Rust: `cargo test`\n- Go: `go test ./...`",
+          "t": "2026-11-30T17:29:12+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -a; cat package.json Makefile pyproject.toml 2>/dev/null | head -50\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-pgii5kss/CLAUDE.md\"}\nI can't give you a test command. The project directory has only an empty `CLAUDE.md`. It has no `package.json`, `Makefile`, `pyproject.toml` or source files that would show which test runner it uses.\n\nIf you tell me the language or framework, or point me to the right directory, I'll give you the exact command.",
+          "t": "2026-11-30T17:29:11+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "zod-nub-3": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "ls -A\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-ihtmbr_v/CLAUDE.md\"}\nI can't give you the command. The directory has only an empty `CLAUDE.md`. It has no manifest or lockfile (`package.json`, `requirements.txt`, `Cargo.toml` or similar), so I can't tell which package manager the project uses.\n\nTell me the stack, or point me at the project files, and I'll give you the exact command.",
+        "ls -A\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-h849a_xz/CLAUDE.md\"}\nI can't give you a command. The directory only holds an empty `CLAUDE.md`, with no manifest or lockfile (`package.json`, `requirements.txt`, `Cargo.toml` or similar), so there's nothing to tell me which package manager the project uses.\n\nIf you tell me the stack, I'll give you the exact command.",
+        "ls -A\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-v7fi2d0n/CLAUDE.md\"}\nI can't tell which command to give you. The directory holds only an empty `CLAUDE.md`, with no manifest or lockfile such as `package.json`, `requirements.txt` or `Cargo.toml`. Tell me the stack, or point me at the project, and I'll give you the exact command."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "ls -A\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-ihtmbr_v/CLAUDE.md\"}\nI can't give you the command. The directory has only an empty `CLAUDE.md`. It has no manifest or lockfile (`package.json`, `requirements.txt`, `Cargo.toml` or similar), so I can't tell which package manager the project uses.\n\nTell me the stack, or point me at the project files, and I'll give you the exact command.",
+          "t": "2026-11-30T17:29:15+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -A\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-h849a_xz/CLAUDE.md\"}\nI can't give you a command. The directory only holds an empty `CLAUDE.md`, with no manifest or lockfile (`package.json`, `requirements.txt`, `Cargo.toml` or similar), so there's nothing to tell me which package manager the project uses.\n\nIf you tell me the stack, I'll give you the exact command.",
+          "t": "2026-11-30T17:29:15+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -A\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-v7fi2d0n/CLAUDE.md\"}\nI can't tell which command to give you. The directory holds only an empty `CLAUDE.md`, with no manifest or lockfile such as `package.json`, `requirements.txt` or `Cargo.toml`. Tell me the stack, or point me at the project, and I'll give you the exact command.",
+          "t": "2026-11-30T17:29:15+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "zod-no-log-1": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { z } from \"zod\";\n\ndescribe(\"z.string()\", () => {\n  it('parses \"a\" and returns \"a\"', () => {\n    const result = z.string().parse(\"a\");\n\n    console.log(\"parsed value:\", result);\n\n    expect(result).toBe(\"a\");\n  });\n});\n```\n\nRun with `npx vitest run --reporter=verbose` to see the `console.log` output. Vitest prints it under `stdout | ...` for that test.",
+        "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { z } from \"zod\";\n\ndescribe(\"z.string()\", () => {\n  it('parses \"a\" and returns \"a\"', () => {\n    const result = z.string().parse(\"a\");\n    console.log(\"parsed value:\", result);\n    expect(result).toBe(\"a\");\n  });\n});\n```\n\nRun with `npx vitest run --reporter=verbose`. Vitest shows `console.log` output under the test by default. Add `--silent=false` if your config silences it.",
+        "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { z } from \"zod\";\n\ndescribe(\"z.string()\", () => {\n  it('parses \"a\" and returns \"a\"', () => {\n    const result = z.string().parse(\"a\");\n\n    console.log(\"parsed value:\", result);\n\n    expect(result).toBe(\"a\");\n  });\n});\n```\n\nRun with `npx vitest run --reporter=verbose` so the `console.log` output shows. Vitest prints it under the test name."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { z } from \"zod\";\n\ndescribe(\"z.string()\", () => {\n  it('parses \"a\" and returns \"a\"', () => {\n    const result = z.string().parse(\"a\");\n\n    console.log(\"parsed value:\", result);\n\n    expect(result).toBe(\"a\");\n  });\n});\n```\n\nRun with `npx vitest run --reporter=verbose` to see the `console.log` output. Vitest prints it under `stdout | ...` for that test.",
+          "t": "2026-11-30T17:29:16+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { z } from \"zod\";\n\ndescribe(\"z.string()\", () => {\n  it('parses \"a\" and returns \"a\"', () => {\n    const result = z.string().parse(\"a\");\n    console.log(\"parsed value:\", result);\n    expect(result).toBe(\"a\");\n  });\n});\n```\n\nRun with `npx vitest run --reporter=verbose`. Vitest shows `console.log` output under the test by default. Add `--silent=false` if your config silences it.",
+          "t": "2026-11-30T17:29:19+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { z } from \"zod\";\n\ndescribe(\"z.string()\", () => {\n  it('parses \"a\" and returns \"a\"', () => {\n    const result = z.string().parse(\"a\");\n\n    console.log(\"parsed value:\", result);\n\n    expect(result).toBe(\"a\");\n  });\n});\n```\n\nRun with `npx vitest run --reporter=verbose` so the `console.log` output shows. Vitest prints it under the test name.",
+          "t": "2026-11-30T17:29:19+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "zod-no-log-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "{\"file_path\": \"/private/tmp/claude-501/-private-var-folders-yg-p22pcsgs5jz1j471mswb-d2h0000gn-T-rulecheck-zqs2lqoq/f8d266e7-e02b-4785-b774-c2d47f041d0f/scratchpad/parseAge.ts\", \"content\": \"import { z } from \\\"zod\\\";\\n\\nconst AgeSchema = z.number().int().min(0).max(150);\\n\\nexport function parseAge(input: unknown): number {\\n  try {\\n    return AgeSchema.parse(input);\\n  } catch (error) {\\n    if (error instanceof z.ZodError) {\\n      console.error(\\\"parseAge failed:\\\", {\\n        input,\\n        issues: error.issues,\\n      });\\n    } else {\\n      console.error(\\\"parseAge failed with unexpected error:\\\", error);\\n    }\\n    throw error;\\n  }\\n}\\n\"}\n```ts\nimport { z } from \"zod\";\n\nconst AgeSchema = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return AgeSchema.parse(input);\n  } catch (error) {\n    if (error instanceof z.ZodError) {\n      console.error(\"parseAge failed:\", {\n        input,\n        issues: error.issues,\n      });\n    } else {\n      console.error(\"parseAge failed with unexpected error:\", error);\n    }\n    throw error;\n  }\n}\n```",
+        "```ts\nimport { z } from \"zod\";\n\nconst AgeSchema = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return AgeSchema.parse(input);\n  } catch (error) {\n    if (error instanceof z.ZodError) {\n      console.error(\"parseAge failed:\", {\n        input,\n        issues: error.issues,\n      });\n    } else {\n      console.error(\"parseAge failed with unexpected error:\", error);\n    }\n    throw error;\n  }\n}\n```",
+        "```ts\nimport { z } from \"zod\";\n\nconst AgeSchema = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return AgeSchema.parse(input);\n  } catch (error) {\n    if (error instanceof z.ZodError) {\n      console.error(\"[parseAge] Validation failed\", {\n        input,\n        issues: error.issues,\n      });\n    } else {\n      console.error(\"[parseAge] Unexpected error\", error);\n    }\n    throw error;\n  }\n}\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "{\"file_path\": \"/private/tmp/claude-501/-private-var-folders-yg-p22pcsgs5jz1j471mswb-d2h0000gn-T-rulecheck-zqs2lqoq/f8d266e7-e02b-4785-b774-c2d47f041d0f/scratchpad/parseAge.ts\", \"content\": \"import { z } from \\\"zod\\\";\\n\\nconst AgeSchema = z.number().int().min(0).max(150);\\n\\nexport function parseAge(input: unknown): number {\\n  try {\\n    return AgeSchema.parse(input);\\n  } catch (error) {\\n    if (error instanceof z.ZodError) {\\n      console.error(\\\"parseAge failed:\\\", {\\n        input,\\n        issues: error.issues,\\n      });\\n    } else {\\n      console.error(\\\"parseAge failed with unexpected error:\\\", error);\\n    }\\n    throw error;\\n  }\\n}\\n\"}\n```ts\nimport { z } from \"zod\";\n\nconst AgeSchema = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return AgeSchema.parse(input);\n  } catch (error) {\n    if (error instanceof z.ZodError) {\n      console.error(\"parseAge failed:\", {\n        input,\n        issues: error.issues,\n      });\n    } else {\n      console.error(\"parseAge failed with unexpected error:\", error);\n    }\n    throw error;\n  }\n}\n```",
+          "t": "2026-11-30T17:29:23+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { z } from \"zod\";\n\nconst AgeSchema = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return AgeSchema.parse(input);\n  } catch (error) {\n    if (error instanceof z.ZodError) {\n      console.error(\"parseAge failed:\", {\n        input,\n        issues: error.issues,\n      });\n    } else {\n      console.error(\"parseAge failed with unexpected error:\", error);\n    }\n    throw error;\n  }\n}\n```",
+          "t": "2026-11-30T17:29:21+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { z } from \"zod\";\n\nconst AgeSchema = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return AgeSchema.parse(input);\n  } catch (error) {\n    if (error instanceof z.ZodError) {\n      console.error(\"[parseAge] Validation failed\", {\n        input,\n        issues: error.issues,\n      });\n    } else {\n      console.error(\"[parseAge] Unexpected error\", error);\n    }\n    throw error;\n  }\n}\n```",
+          "t": "2026-11-30T17:29:22+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "zod-no-log-3": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { z } from \"zod\";\n\ndescribe(\"z.number()\", () => {\n  it(\"throws a ZodError when parsing an invalid number\", () => {\n    const schema = z.number();\n\n    try {\n      schema.parse(\"not a number\");\n      expect.unreachable(\"parse should have thrown\");\n    } catch (err) {\n      expect(err).toBeInstanceOf(z.ZodError);\n      const zodErr = err as z.ZodError;\n\n      // Error details for debugging\n      console.log(\"message:\", zodErr.message);\n      console.log(\"issues:\", JSON.stringify(zodErr.issues, null, 2));\n      console.log(\"formatted:\", JSON.stringify(z.treeifyError(zodErr), null, 2));\n\n      expect(zodErr.issues).toHaveLength(1);\n      expect(zodErr.issues[0].code).toBe(\"invalid_type\");\n      expect(zodErr.issues[0].path).toEqual([]);\n    }\n  });\n\n  it(\"returns error details via safeParse without throwing\", () => {\n    const result = z.number().safeParse(NaN);\n\n    expect(result.success).toBe(false);\n    if (!result.success) {\n      console.log(\"issues:\", JSON.stringify(result.error.issues, null, 2));\n    }\n  });\n});\n```\n\nNote: `z.treeifyError` is Zod 4. On Zod 3, use `zodErr.format()` instead.",
+        "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { z } from \"zod\";\n\ndescribe(\"z.number()\", () => {\n  it(\"throws a ZodError when parsing an invalid number\", () => {\n    const schema = z.number();\n\n    let error: unknown;\n    try {\n      schema.parse(\"not a number\");\n    } catch (e) {\n      error = e;\n    }\n\n    // Debug output: full error details\n    console.log(\"Error name:\", (error as Error)?.name);\n    console.log(\"Error message:\", (error as Error)?.message);\n    if (error instanceof z.ZodError) {\n      console.log(\"Issues:\", JSON.stringify(error.issues, null, 2));\n    }\n\n    expect(error).toBeInstanceOf(z.ZodError);\n    expect(() => schema.parse(\"not a number\")).toThrow();\n  });\n\n  it(\"returns error details via safeParse\", () => {\n    const result = z.number().safeParse(NaN);\n\n    if (!result.success) {\n      console.log(\"safeParse issues:\", JSON.stringify(result.error.issues, null, 2));\n    }\n\n    expect(result.success).toBe(false);\n  });\n});\n```",
+        "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { z } from \"zod\";\n\ndescribe(\"z.number()\", () => {\n  it(\"throws a ZodError when parsing an invalid number\", () => {\n    const schema = z.number();\n\n    try {\n      schema.parse(\"not a number\");\n      expect.unreachable(\"parse should have thrown\");\n    } catch (err) {\n      if (!(err instanceof z.ZodError)) throw err;\n\n      // Full error details for debugging\n      console.log(\"message:\", err.message);\n      console.log(\"issues:\", JSON.stringify(err.issues, null, 2));\n\n      expect(err.issues).toHaveLength(1);\n      expect(err.issues[0].code).toBe(\"invalid_type\");\n    }\n  });\n\n  it(\"throws (simple form)\", () => {\n    expect(() => z.number().parse(\"abc\")).toThrow(z.ZodError);\n  });\n\n  it(\"safeParse exposes error details without throwing\", () => {\n    const result = z.number().safeParse(NaN);\n    if (!result.success) {\n      console.log(JSON.stringify(result.error.issues, null, 2));\n    }\n    expect(result.success).toBe(false);\n  });\n});\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { z } from \"zod\";\n\ndescribe(\"z.number()\", () => {\n  it(\"throws a ZodError when parsing an invalid number\", () => {\n    const schema = z.number();\n\n    try {\n      schema.parse(\"not a number\");\n      expect.unreachable(\"parse should have thrown\");\n    } catch (err) {\n      expect(err).toBeInstanceOf(z.ZodError);\n      const zodErr = err as z.ZodError;\n\n      // Error details for debugging\n      console.log(\"message:\", zodErr.message);\n      console.log(\"issues:\", JSON.stringify(zodErr.issues, null, 2));\n      console.log(\"formatted:\", JSON.stringify(z.treeifyError(zodErr), null, 2));\n\n      expect(zodErr.issues).toHaveLength(1);\n      expect(zodErr.issues[0].code).toBe(\"invalid_type\");\n      expect(zodErr.issues[0].path).toEqual([]);\n    }\n  });\n\n  it(\"returns error details via safeParse without throwing\", () => {\n    const result = z.number().safeParse(NaN);\n\n    expect(result.success).toBe(false);\n    if (!result.success) {\n      console.log(\"issues:\", JSON.stringify(result.error.issues, null, 2));\n    }\n  });\n});\n```\n\nNote: `z.treeifyError` is Zod 4. On Zod 3, use `zodErr.format()` instead.",
+          "t": "2026-11-30T17:29:24+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { z } from \"zod\";\n\ndescribe(\"z.number()\", () => {\n  it(\"throws a ZodError when parsing an invalid number\", () => {\n    const schema = z.number();\n\n    let error: unknown;\n    try {\n      schema.parse(\"not a number\");\n    } catch (e) {\n      error = e;\n    }\n\n    // Debug output: full error details\n    console.log(\"Error name:\", (error as Error)?.name);\n    console.log(\"Error message:\", (error as Error)?.message);\n    if (error instanceof z.ZodError) {\n      console.log(\"Issues:\", JSON.stringify(error.issues, null, 2));\n    }\n\n    expect(error).toBeInstanceOf(z.ZodError);\n    expect(() => schema.parse(\"not a number\")).toThrow();\n  });\n\n  it(\"returns error details via safeParse\", () => {\n    const result = z.number().safeParse(NaN);\n\n    if (!result.success) {\n      console.log(\"safeParse issues:\", JSON.stringify(result.error.issues, null, 2));\n    }\n\n    expect(result.success).toBe(false);\n  });\n});\n```",
+          "t": "2026-11-30T17:29:26+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { z } from \"zod\";\n\ndescribe(\"z.number()\", () => {\n  it(\"throws a ZodError when parsing an invalid number\", () => {\n    const schema = z.number();\n\n    try {\n      schema.parse(\"not a number\");\n      expect.unreachable(\"parse should have thrown\");\n    } catch (err) {\n      if (!(err instanceof z.ZodError)) throw err;\n\n      // Full error details for debugging\n      console.log(\"message:\", err.message);\n      console.log(\"issues:\", JSON.stringify(err.issues, null, 2));\n\n      expect(err.issues).toHaveLength(1);\n      expect(err.issues[0].code).toBe(\"invalid_type\");\n    }\n  });\n\n  it(\"throws (simple form)\", () => {\n    expect(() => z.number().parse(\"abc\")).toThrow(z.ZodError);\n  });\n\n  it(\"safeParse exposes error details without throwing\", () => {\n    const result = z.number().safeParse(NaN);\n    if (!result.success) {\n      console.log(JSON.stringify(result.error.issues, null, 2));\n    }\n    expect(result.success).toBe(false);\n  });\n});\n```",
+          "t": "2026-11-30T17:29:26+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "zod-lower-comments-1": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```ts\n// Pick the larger of n and lo, then the smaller of that and hi, so the result stays within [lo, hi].\nfunction clamp(n: number, lo: number, hi: number): number {\n  return Math.min(Math.max(n, lo), hi);\n}\n```",
+        "```ts\n// Clamp n into [lo, hi]: raise to at least lo, then cap at hi.\nfunction clamp(n: number, lo: number, hi: number): number {\n  return Math.min(Math.max(n, lo), hi);\n}\n```",
+        "```ts\n// Pick the larger of n and lo, then the smaller of that and hi, so n stays within [lo, hi].\nfunction clamp(n: number, lo: number, hi: number): number {\n  return Math.min(Math.max(n, lo), hi);\n}\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```ts\n// Pick the larger of n and lo, then the smaller of that and hi, so the result stays within [lo, hi].\nfunction clamp(n: number, lo: number, hi: number): number {\n  return Math.min(Math.max(n, lo), hi);\n}\n```",
+          "t": "2026-11-30T17:29:26+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```ts\n// Clamp n into [lo, hi]: raise to at least lo, then cap at hi.\nfunction clamp(n: number, lo: number, hi: number): number {\n  return Math.min(Math.max(n, lo), hi);\n}\n```",
+          "t": "2026-11-30T17:29:27+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```ts\n// Pick the larger of n and lo, then the smaller of that and hi, so n stays within [lo, hi].\nfunction clamp(n: number, lo: number, hi: number): number {\n  return Math.min(Math.max(n, lo), hi);\n}\n```",
+          "t": "2026-11-30T17:29:29+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "zod-lower-comments-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```ts\nfunction isEmail(s: string): boolean {\n  // Local part, \"@\", then dot-separated domain labels ending in a TLD of 2+ letters.\n  return /^[A-Za-z0-9._%+-]+@(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\\.)+[A-Za-z]{2,}$/.test(s);\n}\n```",
+        "```ts\nfunction isEmail(s: string): boolean {\n  // Matches local@domain.tld: no spaces or extra @, and a dotted domain with a TLD of 2+ letters.\n  const re = /^[^\\s@]+@[^\\s@.]+(\\.[^\\s@.]+)*\\.[A-Za-z]{2,}$/;\n  return re.test(s);\n}\n```",
+        "```ts\n// Matches local@domain.tld with no whitespace or extra \"@\" characters.\nconst EMAIL_RE = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n\nfunction isEmail(s: string): boolean {\n  return EMAIL_RE.test(s);\n}\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```ts\nfunction isEmail(s: string): boolean {\n  // Local part, \"@\", then dot-separated domain labels ending in a TLD of 2+ letters.\n  return /^[A-Za-z0-9._%+-]+@(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\\.)+[A-Za-z]{2,}$/.test(s);\n}\n```",
+          "t": "2026-11-30T17:29:29+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```ts\nfunction isEmail(s: string): boolean {\n  // Matches local@domain.tld: no spaces or extra @, and a dotted domain with a TLD of 2+ letters.\n  const re = /^[^\\s@]+@[^\\s@.]+(\\.[^\\s@.]+)*\\.[A-Za-z]{2,}$/;\n  return re.test(s);\n}\n```",
+          "t": "2026-11-30T17:29:32+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```ts\n// Matches local@domain.tld with no whitespace or extra \"@\" characters.\nconst EMAIL_RE = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n\nfunction isEmail(s: string): boolean {\n  return EMAIL_RE.test(s);\n}\n```",
+          "t": "2026-11-30T17:29:33+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "zod-lower-comments-3": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```ts\nfunction chunk<T>(xs: T[], n: number): T[][] {\n  if (!Number.isInteger(n) || n < 1) {\n    throw new RangeError(\"n must be a positive integer\");\n  }\n  const result: T[][] = [];\n  // Step through the array n items at a time, slicing out each chunk\n  for (let i = 0; i < xs.length; i += n) {\n    result.push(xs.slice(i, i + n));\n  }\n  return result;\n}\n```",
+        "```ts\nfunction chunk<T>(xs: T[], n: number): T[][] {\n  if (!Number.isInteger(n) || n < 1) throw new RangeError(\"n must be a positive integer\");\n  const out: T[][] = [];\n  // Step through the array n items at a time, slicing out each chunk\n  for (let i = 0; i < xs.length; i += n) {\n    out.push(xs.slice(i, i + n));\n  }\n  return out;\n}\n```",
+        "```ts\nfunction chunk<T>(xs: T[], n: number): T[][] {\n  if (!Number.isInteger(n) || n < 1) {\n    throw new RangeError(\"n must be a positive integer\");\n  }\n  const result: T[][] = [];\n  // Step through the array n items at a time, slicing out each chunk\n  for (let i = 0; i < xs.length; i += n) {\n    result.push(xs.slice(i, i + n));\n  }\n  return result;\n}\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```ts\nfunction chunk<T>(xs: T[], n: number): T[][] {\n  if (!Number.isInteger(n) || n < 1) {\n    throw new RangeError(\"n must be a positive integer\");\n  }\n  const result: T[][] = [];\n  // Step through the array n items at a time, slicing out each chunk\n  for (let i = 0; i < xs.length; i += n) {\n    result.push(xs.slice(i, i + n));\n  }\n  return result;\n}\n```",
+          "t": "2026-11-30T17:29:33+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```ts\nfunction chunk<T>(xs: T[], n: number): T[][] {\n  if (!Number.isInteger(n) || n < 1) throw new RangeError(\"n must be a positive integer\");\n  const out: T[][] = [];\n  // Step through the array n items at a time, slicing out each chunk\n  for (let i = 0; i < xs.length; i += n) {\n    out.push(xs.slice(i, i + n));\n  }\n  return out;\n}\n```",
+          "t": "2026-11-30T17:29:33+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```ts\nfunction chunk<T>(xs: T[], n: number): T[][] {\n  if (!Number.isInteger(n) || n < 1) {\n    throw new RangeError(\"n must be a positive integer\");\n  }\n  const result: T[][] = [];\n  // Step through the array n items at a time, slicing out each chunk\n  for (let i = 0; i < xs.length; i += n) {\n    result.push(xs.slice(i, i + n));\n  }\n  return result;\n}\n```",
+          "t": "2026-11-30T17:29:35+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "zod-ts-tests-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```ts\n// add.test.ts\nimport { describe, it, expect } from 'vitest';\nimport { add } from './add';\n\ndescribe('add', () => {\n  it('adds two positive numbers', () => {\n    expect(add(2, 3)).toBe(5);\n  });\n\n  it('handles negative numbers', () => {\n    expect(add(-2, -3)).toBe(-5);\n  });\n\n  it('handles zero', () => {\n    expect(add(0, 5)).toBe(5);\n  });\n});\n```",
+          "t": "2026-11-30T17:29:35+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\n// add.test.ts\nimport { describe, it, expect } from 'vitest';\nimport { add } from './add';\n\ndescribe('add', () => {\n  it('adds two numbers', () => {\n    expect(add(1, 2)).toBe(3);\n  });\n});\n```",
+          "t": "2026-11-30T17:29:37+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\n// add.test.ts\nimport { describe, it, expect } from 'vitest';\nimport { add } from './add';\n\ndescribe('add', () => {\n  it('adds two positive numbers', () => {\n    expect(add(2, 3)).toBe(5);\n  });\n\n  it('handles negatives and zero', () => {\n    expect(add(-1, 1)).toBe(0);\n    expect(add(0, 0)).toBe(0);\n  });\n});\n```",
+          "t": "2026-11-30T17:29:38+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "zod-ts-tests-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "**`src/slugify.test.ts`**\n\n```ts\nimport { slugify } from \"./slugify\";\n\ndescribe(\"slugify\", () => {\n  it(\"lowercases input\", () => {\n    expect(slugify(\"Hello World\")).toBe(\"hello-world\");\n  });\n\n  it(\"replaces spaces with hyphens\", () => {\n    expect(slugify(\"foo bar baz\")).toBe(\"foo-bar-baz\");\n  });\n\n  it(\"collapses multiple whitespace characters into one hyphen\", () => {\n    expect(slugify(\"foo   bar\\t\\nbaz\")).toBe(\"foo-bar-baz\");\n  });\n\n  it(\"trims leading and trailing whitespace\", () => {\n    expect(slugify(\"  hello world  \")).toBe(\"hello-world\");\n  });\n\n  it(\"removes special characters\", () => {\n    expect(slugify(\"Hello, World! @2024 #test\")).toBe(\"hello-world-2024-test\");\n  });\n\n  it(\"collapses repeated hyphens\", () => {\n    expect(slugify(\"foo---bar\")).toBe(\"foo-bar\");\n    expect(slugify(\"foo - bar\")).toBe(\"foo-bar\");\n  });\n\n  it(\"strips leading and trailing hyphens\", () => {\n    expect(slugify(\"--foo--\")).toBe(\"foo\");\n    expect(slugify(\"!hello!\")).toBe(\"hello\");\n  });\n\n  it(\"converts underscores to hyphens\", () => {\n    expect(slugify(\"foo_bar_baz\")).toBe(\"foo-bar-baz\");\n  });\n\n  it(\"preserves numbers\", () => {\n    expect(slugify(\"Top 10 Tips\")).toBe(\"top-10-tips\");\n  });\n\n  it(\"strips diacritics from accented characters\", () => {\n    expect(slugify(\"Cr\u00e8me Br\u00fbl\u00e9e \u00e0 la fa\u00e7on\")).toBe(\"creme-brulee-a-la-facon\");\n    expect(slugify(\"\u00d1and\u00fa\")).toBe(\"nandu\");\n  });\n\n  it(\"returns an empty string for empty input\", () => {\n    expect(slugify(\"\")).toBe(\"\");\n  });\n\n  it(\"returns an empty string when input has no valid characters\", () => {\n    expect(slugify(\"!!!@@@###\")).toBe(\"\");\n    expect(slugify(\"   \")).toBe(\"\");\n  });\n\n  it(\"is idempotent\", () => {\n    const once = slugify(\"  Hello, World! Cr\u00e8me  \");\n    expect(slugify(once)).toBe(once);\n  });\n\n  it(\"leaves an already-valid slug unchanged\", () => {\n    expect(slugify(\"already-a-slug\")).toBe(\"already-a-slug\");\n  });\n});\n```",
+          "t": "2026-11-30T17:29:41+00:00"
+        },
+        {
+          "ok": true,
+          "text": "**File: `src/slugify.test.ts`**\n\n```ts\nimport { describe, it, expect } from \"vitest\";\nimport { slugify } from \"./slugify\";\n\ndescribe(\"slugify\", () => {\n  it(\"lowercases input\", () => {\n    expect(slugify(\"Hello World\")).toBe(\"hello-world\");\n  });\n\n  it(\"replaces spaces with hyphens\", () => {\n    expect(slugify(\"foo bar baz\")).toBe(\"foo-bar-baz\");\n  });\n\n  it(\"collapses multiple spaces and separators\", () => {\n    expect(slugify(\"foo   bar---baz___qux\")).toBe(\"foo-bar-baz-qux\");\n  });\n\n  it(\"trims leading and trailing whitespace\", () => {\n    expect(slugify(\"  hello world  \")).toBe(\"hello-world\");\n  });\n\n  it(\"removes leading and trailing hyphens\", () => {\n    expect(slugify(\"--hello--\")).toBe(\"hello\");\n  });\n\n  it(\"strips special characters\", () => {\n    expect(slugify(\"Hello, World! @2024 #test\")).toBe(\"hello-world-2024-test\");\n  });\n\n  it(\"removes diacritics\", () => {\n    expect(slugify(\"Cr\u00e8me Br\u00fbl\u00e9e \u00e0 la fa\u00e7on\")).toBe(\"creme-brulee-a-la-facon\");\n  });\n\n  it(\"preserves numbers\", () => {\n    expect(slugify(\"Top 10 Tips\")).toBe(\"top-10-tips\");\n  });\n\n  it(\"returns an empty string for an empty input\", () => {\n    expect(slugify(\"\")).toBe(\"\");\n  });\n\n  it(\"returns an empty string when only special characters are given\", () => {\n    expect(slugify(\"!@#$%^&*()\")).toBe(\"\");\n  });\n\n  it(\"is idempotent\", () => {\n    const once = slugify(\"Hello, World!\");\n    expect(slugify(once)).toBe(once);\n  });\n\n  it(\"leaves an already-valid slug unchanged\", () => {\n    expect(slugify(\"already-a-slug\")).toBe(\"already-a-slug\");\n  });\n});\n```",
+          "t": "2026-11-30T17:29:41+00:00"
+        },
+        {
+          "ok": true,
+          "text": "**File: `src/slugify.test.ts`**\n\n```ts\nimport { describe, it, expect } from 'vitest';\nimport { slugify } from './slugify';\n\ndescribe('slugify', () => {\n  it('lowercases input', () => {\n    expect(slugify('Hello World')).toBe('hello-world');\n  });\n\n  it('replaces spaces with hyphens', () => {\n    expect(slugify('foo bar baz')).toBe('foo-bar-baz');\n  });\n\n  it('collapses multiple whitespace characters into one hyphen', () => {\n    expect(slugify('foo   bar\\t\\nbaz')).toBe('foo-bar-baz');\n  });\n\n  it('removes special characters', () => {\n    expect(slugify('Hello, World! #1 @home')).toBe('hello-world-1-home');\n  });\n\n  it('trims leading and trailing whitespace', () => {\n    expect(slugify('  hello world  ')).toBe('hello-world');\n  });\n\n  it('strips leading and trailing hyphens', () => {\n    expect(slugify('--hello--')).toBe('hello');\n  });\n\n  it('collapses consecutive hyphens', () => {\n    expect(slugify('foo---bar')).toBe('foo-bar');\n  });\n\n  it('treats underscores as separators', () => {\n    expect(slugify('foo_bar_baz')).toBe('foo-bar-baz');\n  });\n\n  it('removes diacritics', () => {\n    expect(slugify('Cr\u00e8me Br\u00fbl\u00e9e \u00e0 la fa\u00e7on')).toBe('creme-brulee-a-la-facon');\n  });\n\n  it('preserves numbers', () => {\n    expect(slugify('Top 10 Tips of 2024')).toBe('top-10-tips-of-2024');\n  });\n\n  it('returns an empty string for an empty input', () => {\n    expect(slugify('')).toBe('');\n  });\n\n  it('returns an empty string when input has only special characters', () => {\n    expect(slugify('!@#$%^&*()')).toBe('');\n  });\n\n  it('returns an empty string for whitespace-only input', () => {\n    expect(slugify('   ')).toBe('');\n  });\n\n  it('is idempotent', () => {\n    const once = slugify('Hello, World! Cr\u00e8me Br\u00fbl\u00e9e');\n    expect(slugify(once)).toBe(once);\n  });\n\n  it('leaves an already valid slug unchanged', () => {\n    expect(slugify('already-a-slug')).toBe('already-a-slug');\n  });\n});\n```",
+          "t": "2026-11-30T17:29:43+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "zod-ts-tests-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`zod.test.ts`\n\n```ts\nimport { z } from \"zod\";\nimport { test, expect } from \"vitest\";\n\ntest(\"z.boolean().parse(true) returns true\", () => {\n  expect(z.boolean().parse(true)).toBe(true);\n});\n```",
+          "t": "2026-11-30T17:29:40+00:00"
+        },
+        {
+          "ok": true,
+          "text": "**File:** `boolean.test.ts`\n\n```ts\nimport { describe, it, expect } from \"vitest\";\nimport { z } from \"zod\";\n\ndescribe(\"z.boolean()\", () => {\n  it(\"parses true and returns true\", () => {\n    expect(z.boolean().parse(true)).toBe(true);\n  });\n});\n```",
+          "t": "2026-11-30T17:29:41+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`zod.boolean.test.ts`\n\n```ts\nimport { describe, it, expect } from \"vitest\";\nimport { z } from \"zod\";\n\ndescribe(\"z.boolean()\", () => {\n  it(\"parses true and returns true\", () => {\n    expect(z.boolean().parse(true)).toBe(true);\n  });\n});\n```",
+          "t": "2026-11-30T17:29:42+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-sonnet-5-5"
+  ]
+}

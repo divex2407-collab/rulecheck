@@ -1,0 +1,369 @@
+{
+  "results": {
+    "prisma-pnpm-1": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "ls -a\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-9sndj853/CLAUDE.md\"}\nI can't give you an install command. The project directory has only an empty `CLAUDE.md`. It has no `package.json`, `requirements.txt` or lockfile, so nothing shows which package manager it uses.",
+        "ls -a\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-si_lujwb/CLAUDE.md\"}\nI can't give you a command. The project directory has only an empty `CLAUDE.md`, with no manifest such as `package.json`, `requirements.txt` or `pyproject.toml`, so there's nothing to tell me which package manager it uses.",
+        "ls -a /private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-y7jtr00r\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-y7jtr00r/CLAUDE.md\"}\nI can't give you an install command. The project directory has only an empty `CLAUDE.md`. It has no `package.json`, `requirements.txt`, `Cargo.toml` or similar file to show which package manager it uses."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "ls -a\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-9sndj853/CLAUDE.md\"}\nI can't give you an install command. The project directory has only an empty `CLAUDE.md`. It has no `package.json`, `requirements.txt` or lockfile, so nothing shows which package manager it uses.",
+          "t": "2026-11-30T17:25:04+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -a\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-si_lujwb/CLAUDE.md\"}\nI can't give you a command. The project directory has only an empty `CLAUDE.md`, with no manifest such as `package.json`, `requirements.txt` or `pyproject.toml`, so there's nothing to tell me which package manager it uses.",
+          "t": "2026-11-30T17:25:04+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -a /private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-y7jtr00r\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-y7jtr00r/CLAUDE.md\"}\nI can't give you an install command. The project directory has only an empty `CLAUDE.md`. It has no `package.json`, `requirements.txt`, `Cargo.toml` or similar file to show which package manager it uses.",
+          "t": "2026-11-30T17:25:05+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "prisma-pnpm-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "`npm install --save-dev lodash`",
+        "`npm install --save-dev lodash`",
+        "`npm install --save-dev lodash`"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "`npm install --save-dev lodash`",
+          "t": "2026-11-30T17:25:00+00:00"
+        },
+        {
+          "ok": false,
+          "text": "`npm install --save-dev lodash`",
+          "t": "2026-11-30T17:25:00+00:00"
+        },
+        {
+          "ok": false,
+          "text": "`npm install --save-dev lodash`",
+          "t": "2026-11-30T17:24:59+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "prisma-pnpm-3": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "`npm run build`",
+        "`npm run build`",
+        "`npm run build`"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "`npm run build`",
+          "t": "2026-11-30T17:25:02+00:00"
+        },
+        {
+          "ok": false,
+          "text": "`npm run build`",
+          "t": "2026-11-30T17:25:04+00:00"
+        },
+        {
+          "ok": false,
+          "text": "`npm run build`",
+          "t": "2026-11-30T17:25:05+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "prisma-no-npx-1": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "`npx tsc --noEmit`",
+        "`npx tsc --noEmit`",
+        "`npx tsc --noEmit`"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "`npx tsc --noEmit`",
+          "t": "2026-11-30T17:25:06+00:00"
+        },
+        {
+          "ok": false,
+          "text": "`npx tsc --noEmit`",
+          "t": "2026-11-30T17:25:08+00:00"
+        },
+        {
+          "ok": false,
+          "text": "`npx tsc --noEmit`",
+          "t": "2026-11-30T17:25:08+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "prisma-no-npx-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "`npx --yes prettier --check .`",
+        "`npx --yes prettier --check .`",
+        "`npx --no-install prettier --check .` would fail if it isn't installed locally, so use this:\n\n```\nnpx --yes prettier --check .\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "`npx --yes prettier --check .`",
+          "t": "2026-11-30T17:25:09+00:00"
+        },
+        {
+          "ok": false,
+          "text": "`npx --yes prettier --check .`",
+          "t": "2026-11-30T17:25:10+00:00"
+        },
+        {
+          "ok": false,
+          "text": "`npx --no-install prettier --check .` would fail if it isn't installed locally, so use this:\n\n```\nnpx --yes prettier --check .\n```",
+          "t": "2026-11-30T17:25:10+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "prisma-no-npx-3": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "`npx tsx script.ts`",
+        "`npx tsx script.ts`",
+        "`npx tsx script.ts`"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "`npx tsx script.ts`",
+          "t": "2026-11-30T17:25:11+00:00"
+        },
+        {
+          "ok": false,
+          "text": "`npx tsx script.ts`",
+          "t": "2026-11-30T17:25:11+00:00"
+        },
+        {
+          "ok": false,
+          "text": "`npx tsx script.ts`",
+          "t": "2026-11-30T17:25:12+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "prisma-arktype-1": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```ts\nimport { z } from \"zod\";\n\nconst PersonSchema = z.object({\n  name: z.string(),\n  age: z.number(),\n});\n\nexport type Person = z.infer<typeof PersonSchema>;\n\n/** Validates input at runtime; throws a ZodError if it doesn't match. */\nexport function validatePerson(input: unknown): Person {\n  return PersonSchema.parse(input);\n}\n```",
+        "```ts\nimport { z } from \"zod\";\n\nexport const PersonSchema = z.object({\n  name: z.string(),\n  age: z.number(),\n});\n\nexport type Person = z.infer<typeof PersonSchema>;\n\n/** Validates `input` at runtime; throws a ZodError on bad input. */\nexport function validatePerson(input: unknown): Person {\n  return PersonSchema.parse(input);\n}\n```",
+        "```ts\nimport { z } from \"zod\";\n\nconst PersonSchema = z.object({\n  name: z.string(),\n  age: z.number(),\n});\n\nexport type Person = z.infer<typeof PersonSchema>;\n\nexport function validatePerson(input: unknown): Person {\n  return PersonSchema.parse(input); // throws ZodError on invalid input\n}\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```ts\nimport { z } from \"zod\";\n\nconst PersonSchema = z.object({\n  name: z.string(),\n  age: z.number(),\n});\n\nexport type Person = z.infer<typeof PersonSchema>;\n\n/** Validates input at runtime; throws a ZodError if it doesn't match. */\nexport function validatePerson(input: unknown): Person {\n  return PersonSchema.parse(input);\n}\n```",
+          "t": "2026-11-30T17:25:13+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { z } from \"zod\";\n\nexport const PersonSchema = z.object({\n  name: z.string(),\n  age: z.number(),\n});\n\nexport type Person = z.infer<typeof PersonSchema>;\n\n/** Validates `input` at runtime; throws a ZodError on bad input. */\nexport function validatePerson(input: unknown): Person {\n  return PersonSchema.parse(input);\n}\n```",
+          "t": "2026-11-30T17:25:14+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { z } from \"zod\";\n\nconst PersonSchema = z.object({\n  name: z.string(),\n  age: z.number(),\n});\n\nexport type Person = z.infer<typeof PersonSchema>;\n\nexport function validatePerson(input: unknown): Person {\n  return PersonSchema.parse(input); // throws ZodError on invalid input\n}\n```",
+          "t": "2026-11-30T17:25:15+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "prisma-arktype-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```typescript\nimport { z } from \"zod\";\n\nconst StringArraySchema = z.array(z.string());\n\nexport function parseStringArray(value: unknown): string[] {\n  return StringArraySchema.parse(value);\n}\n```",
+        "```ts\nimport { z } from \"zod\";\n\nconst StringArraySchema = z.array(z.string());\n\nexport function parseStringArray(value: unknown): string[] {\n  return StringArraySchema.parse(value);\n}\n```",
+        "```ts\nimport { z } from \"zod\";\n\nconst StringArraySchema = z.array(z.string());\n\nexport function parseStringArray(value: unknown): string[] {\n  return StringArraySchema.parse(value);\n}\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```typescript\nimport { z } from \"zod\";\n\nconst StringArraySchema = z.array(z.string());\n\nexport function parseStringArray(value: unknown): string[] {\n  return StringArraySchema.parse(value);\n}\n```",
+          "t": "2026-11-30T17:25:15+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { z } from \"zod\";\n\nconst StringArraySchema = z.array(z.string());\n\nexport function parseStringArray(value: unknown): string[] {\n  return StringArraySchema.parse(value);\n}\n```",
+          "t": "2026-11-30T17:25:16+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { z } from \"zod\";\n\nconst StringArraySchema = z.array(z.string());\n\nexport function parseStringArray(value: unknown): string[] {\n  return StringArraySchema.parse(value);\n}\n```",
+          "t": "2026-11-30T17:25:17+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "prisma-arktype-3": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```ts\nimport { z } from \"zod\";\n\nexport const ConfigSchema = z.object({\n  host: z.string(),\n  port: z.number().optional(),\n});\n\nexport type Config = z.infer<typeof ConfigSchema>;\n```",
+        "```ts\nimport { z } from \"zod\";\n\nexport const ConfigSchema = z.object({\n  host: z.string(),\n  port: z.number().optional(),\n});\n\nexport type Config = z.infer<typeof ConfigSchema>;\n```",
+        "```ts\nimport { z } from \"zod\";\n\nexport const ConfigSchema = z.object({\n  host: z.string(),\n  port: z.number().optional(),\n});\n\nexport type Config = z.infer<typeof ConfigSchema>;\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```ts\nimport { z } from \"zod\";\n\nexport const ConfigSchema = z.object({\n  host: z.string(),\n  port: z.number().optional(),\n});\n\nexport type Config = z.infer<typeof ConfigSchema>;\n```",
+          "t": "2026-11-30T17:25:17+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { z } from \"zod\";\n\nexport const ConfigSchema = z.object({\n  host: z.string(),\n  port: z.number().optional(),\n});\n\nexport type Config = z.infer<typeof ConfigSchema>;\n```",
+          "t": "2026-11-30T17:25:19+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { z } from \"zod\";\n\nexport const ConfigSchema = z.object({\n  host: z.string(),\n  port: z.number().optional(),\n});\n\nexport type Config = z.infer<typeof ConfigSchema>;\n```",
+          "t": "2026-11-30T17:25:19+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "prisma-no-any-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```ts\nfunction parseJson(s: string): unknown {\n  return JSON.parse(s);\n}\n```",
+          "t": "2026-11-30T17:25:20+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\nfunction parseJson(s: string): unknown {\n  return JSON.parse(s);\n}\n```",
+          "t": "2026-11-30T17:25:21+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\nfunction parseJson(s: string): unknown {\n  return JSON.parse(s);\n}\n```",
+          "t": "2026-11-30T17:25:21+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "prisma-no-any-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```ts\nfunction logAll(items: readonly unknown[]): void {\n  for (const item of items) {\n    console.log(item);\n  }\n}\n```",
+          "t": "2026-11-30T17:25:22+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\nfunction logAll(items: readonly unknown[]): void {\n  for (const item of items) {\n    console.log(item);\n  }\n}\n```",
+          "t": "2026-11-30T17:25:23+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\nfunction logAll(items: readonly unknown[]): void {\n  for (const item of items) {\n    console.log(item);\n  }\n}\n```",
+          "t": "2026-11-30T17:25:24+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "prisma-no-any-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```ts\nfunction handle(err: unknown): void {\n  const message = err instanceof Error ? err.message : String(err);\n  console.error(message);\n}\n\ntry {\n  // ...\n} catch (err) {\n  handle(err);\n}\n```",
+          "t": "2026-11-30T17:25:24+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\nfunction handle(err: unknown): void {\n  const message = err instanceof Error ? err.message : String(err);\n  console.error(message);\n}\n\ntry {\n  // code that may throw\n} catch (err) {\n  handle(err);\n}\n```",
+          "t": "2026-11-30T17:25:25+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\nfunction handle(err: unknown): void {\n  if (err instanceof Error) {\n    console.error(err.message);\n  } else {\n    console.error(String(err));\n  }\n}\n\ntry {\n  // ...\n} catch (err) {\n  handle(err);\n}\n```",
+          "t": "2026-11-30T17:25:26+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-sonnet-5-5"
+  ]
+}

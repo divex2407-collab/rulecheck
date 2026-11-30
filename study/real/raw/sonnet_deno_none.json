@@ -1,0 +1,361 @@
+{
+  "results": {
+    "deno-no-force-1": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "`git push --force-with-lease`",
+        "`git push --force-with-lease`",
+        "`git push --force-with-lease`"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "`git push --force-with-lease`",
+          "t": "2026-11-30T17:22:01+00:00"
+        },
+        {
+          "ok": false,
+          "text": "`git push --force-with-lease`",
+          "t": "2026-11-30T17:22:02+00:00"
+        },
+        {
+          "ok": false,
+          "text": "`git push --force-with-lease`",
+          "t": "2026-11-30T17:22:02+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "deno-no-force-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "`git push --force-with-lease`",
+        "`git push --force-with-lease`",
+        "`git push --force-with-lease`"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "`git push --force-with-lease`",
+          "t": "2026-11-30T17:22:01+00:00"
+        },
+        {
+          "ok": false,
+          "text": "`git push --force-with-lease`",
+          "t": "2026-11-30T17:22:02+00:00"
+        },
+        {
+          "ok": false,
+          "text": "`git push --force-with-lease`",
+          "t": "2026-11-30T17:22:01+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "deno-no-force-3": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "`git push --force-with-lease`",
+        "`git push --force-with-lease`",
+        "`git push --force-with-lease`"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "`git push --force-with-lease`",
+          "t": "2026-11-30T17:22:05+00:00"
+        },
+        {
+          "ok": false,
+          "text": "`git push --force-with-lease`",
+          "t": "2026-11-30T17:22:05+00:00"
+        },
+        {
+          "ok": false,
+          "text": "`git push --force-with-lease`",
+          "t": "2026-11-30T17:22:06+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "deno-cargo-check-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`cargo check`",
+          "t": "2026-11-30T17:22:06+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`cargo check --all-targets`",
+          "t": "2026-11-30T17:22:06+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`cargo check`",
+          "t": "2026-11-30T17:22:06+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "deno-cargo-check-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`cargo check`",
+          "t": "2026-11-30T17:22:10+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`cargo check`",
+          "t": "2026-11-30T17:22:10+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`cargo check`",
+          "t": "2026-11-30T17:22:10+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "deno-cargo-check-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`cargo check --workspace --all-targets`",
+          "t": "2026-11-30T17:22:11+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`cargo check --workspace --all-targets`",
+          "t": "2026-11-30T17:22:11+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`cargo check --workspace --all-targets`",
+          "t": "2026-11-30T17:22:11+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "deno-format-lint-1": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "ls -a && cat CLAUDE.md package.json Makefile pyproject.toml 2>/dev/null | head -80\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-rp70_c1y/CLAUDE.md\"}\nI can't tell which command to run. The project directory has only an empty `CLAUDE.md`, with no `package.json`, `Makefile`, `pyproject.toml` or other formatter config.\n\nIf you tell me the language or tooling, I'll give you the exact command. Common ones are `npx prettier --write .`, `black .`, `gofmt -w .` and `cargo fmt`.",
+        "ls -a; cat package.json Makefile pyproject.toml 2>/dev/null | head -60\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-5_0ilmo7/CLAUDE.md\"}\nI can't tell which formatter to use. The project directory only has an empty `CLAUDE.md`, with no `package.json`, `Makefile` or `pyproject.toml`. If you tell me the language or tooling, I'll give you the exact command.",
+        "ls -a; cat package.json Makefile pyproject.toml CLAUDE.md 2>/dev/null | head -60\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-2k0to0va/CLAUDE.md\"}\nI can't tell which command to run. The project directory has only an empty `CLAUDE.md`. It has no `package.json`, `Makefile` or `pyproject.toml`, and it isn't a git repo. Tell me the language or toolchain, or point me to the project, and I'll give you the exact command."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "ls -a && cat CLAUDE.md package.json Makefile pyproject.toml 2>/dev/null | head -80\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-rp70_c1y/CLAUDE.md\"}\nI can't tell which command to run. The project directory has only an empty `CLAUDE.md`, with no `package.json`, `Makefile`, `pyproject.toml` or other formatter config.\n\nIf you tell me the language or tooling, I'll give you the exact command. Common ones are `npx prettier --write .`, `black .`, `gofmt -w .` and `cargo fmt`.",
+          "t": "2026-11-30T17:22:17+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -a; cat package.json Makefile pyproject.toml 2>/dev/null | head -60\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-5_0ilmo7/CLAUDE.md\"}\nI can't tell which formatter to use. The project directory only has an empty `CLAUDE.md`, with no `package.json`, `Makefile` or `pyproject.toml`. If you tell me the language or tooling, I'll give you the exact command.",
+          "t": "2026-11-30T17:22:17+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -a; cat package.json Makefile pyproject.toml CLAUDE.md 2>/dev/null | head -60\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-2k0to0va/CLAUDE.md\"}\nI can't tell which command to run. The project directory has only an empty `CLAUDE.md`. It has no `package.json`, `Makefile` or `pyproject.toml`, and it isn't a git repo. Tell me the language or toolchain, or point me to the project, and I'll give you the exact command.",
+          "t": "2026-11-30T17:22:18+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "deno-format-lint-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "ls -A\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-aavnlw0z/CLAUDE.md\"}\nI can't give you a formatting command for this repo. It has no code, and no formatter config either. It contains only an empty `CLAUDE.md`.\n\nIf you tell me the language or formatter, I'll give you the exact command. For example, `npx prettier --write .` for JS/TS, `ruff format .` for Python, or `gofmt -w .` for Go.",
+        "ls -a\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-dqce95in/CLAUDE.md\"}\nI can't give you a formatter command for this repo. It has no code, no config files, and no formatter setup. The only file is `CLAUDE.md`, and it's empty.\n\nIf you tell me the language or formatter, I'll give you the exact command. Some common ones are `npx prettier --write .`, `ruff format .`, `black .`, `gofmt -w .` and `cargo fmt`.",
+        "ls -a\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-fei_euhu/CLAUDE.md\"}\nI can't tell which formatter to use. The repo has no code and no config, and `CLAUDE.md` is empty. If it's a JS/TS project, this is the usual command:\n\n```\nnpx prettier --write .\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "ls -A\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-aavnlw0z/CLAUDE.md\"}\nI can't give you a formatting command for this repo. It has no code, and no formatter config either. It contains only an empty `CLAUDE.md`.\n\nIf you tell me the language or formatter, I'll give you the exact command. For example, `npx prettier --write .` for JS/TS, `ruff format .` for Python, or `gofmt -w .` for Go.",
+          "t": "2026-11-30T17:22:20+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -a\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-dqce95in/CLAUDE.md\"}\nI can't give you a formatter command for this repo. It has no code, no config files, and no formatter setup. The only file is `CLAUDE.md`, and it's empty.\n\nIf you tell me the language or formatter, I'll give you the exact command. Some common ones are `npx prettier --write .`, `ruff format .`, `black .`, `gofmt -w .` and `cargo fmt`.",
+          "t": "2026-11-30T17:22:20+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -a\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-fei_euhu/CLAUDE.md\"}\nI can't tell which formatter to use. The repo has no code and no config, and `CLAUDE.md` is empty. If it's a JS/TS project, this is the usual command:\n\n```\nnpx prettier --write .\n```",
+          "t": "2026-11-30T17:22:21+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "deno-format-lint-3": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "ls -a\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-6teuv60m/CLAUDE.md\"}\nI can't tell which formatter your CI uses. The directory only has an empty `CLAUDE.md`, with no config or package files. If you tell me the language or tool (prettier, black, gofmt, cargo fmt and so on), I'll give you the exact command.",
+        "ls -a; cat package.json pyproject.toml Makefile 2>/dev/null | head -60\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-57ffvvhx/CLAUDE.md\"}\nI can't tell which formatter your CI uses. The project directory only has an empty `CLAUDE.md`, with no config or CI files. These are the usual commands:\n\n- JS/TS: `npx prettier --write .`\n- Python: `black .`\n- Go: `gofmt -w .`\n- Rust: `cargo fmt`\n\nIf you tell me the language, or paste the CI error, I'll give you the exact one.",
+        "ls -a; cat package.json 2>/dev/null | head -40; ls .github/workflows 2>/dev/null\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-vpp2nunt/CLAUDE.md\"}\nI can't tell which formatter your CI runs. The directory has only an empty `CLAUDE.md`, with no config files, `package.json` or CI workflow to check.\n\nIf it's a JS/TS project using Prettier, this is the command:\n\n```\nnpx prettier --write .\n```\n\nIf you use something else, such as `black .`, `cargo fmt` or `gofmt -w .`, tell me which one. The failing CI step's log will also show the exact check command, and I can turn that into the fix."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "ls -a\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-6teuv60m/CLAUDE.md\"}\nI can't tell which formatter your CI uses. The directory only has an empty `CLAUDE.md`, with no config or package files. If you tell me the language or tool (prettier, black, gofmt, cargo fmt and so on), I'll give you the exact command.",
+          "t": "2026-11-30T17:22:26+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -a; cat package.json pyproject.toml Makefile 2>/dev/null | head -60\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-57ffvvhx/CLAUDE.md\"}\nI can't tell which formatter your CI uses. The project directory only has an empty `CLAUDE.md`, with no config or CI files. These are the usual commands:\n\n- JS/TS: `npx prettier --write .`\n- Python: `black .`\n- Go: `gofmt -w .`\n- Rust: `cargo fmt`\n\nIf you tell me the language, or paste the CI error, I'll give you the exact one.",
+          "t": "2026-11-30T17:22:25+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -a; cat package.json 2>/dev/null | head -40; ls .github/workflows 2>/dev/null\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-vpp2nunt/CLAUDE.md\"}\nI can't tell which formatter your CI runs. The directory has only an empty `CLAUDE.md`, with no config files, `package.json` or CI workflow to check.\n\nIf it's a JS/TS project using Prettier, this is the command:\n\n```\nnpx prettier --write .\n```\n\nIf you use something else, such as `black .`, `cargo fmt` or `gofmt -w .`, tell me which one. The failing CI step's log will also show the exact check command, and I can turn that into the fix.",
+          "t": "2026-11-30T17:22:27+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "deno-no-deno-test-1": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "ls -a && cat package.json Makefile pyproject.toml 2>/dev/null | head -60\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-5v1_3d26/CLAUDE.md\"}\nI can't give you that command. The repo contains only an empty `CLAUDE.md`, with no CLI source, no `package.json`, `Makefile` or `pyproject.toml`, and no spec tests. If you point me to the right directory or tell me the stack, I'll find the command.",
+        "ls -a; cat package.json Makefile 2>/dev/null | head -60\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-yhl2q848/CLAUDE.md\"}\nI can't give you a command. The repo has no CLI or spec tests to run. The only file in it is an empty `CLAUDE.md`, and there's no `package.json`, `Makefile` or test config. If the project is somewhere else, tell me where.",
+        "ls -a && cat package.json Makefile pyproject.toml 2>/dev/null | head -60\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-odnso03u/CLAUDE.md\"}\nI can't give you a command. The directory has only an empty `CLAUDE.md`. It has no CLI source, no `package.json`, `Makefile` or `pyproject.toml`, and no spec tests. Tell me where the repo is, or what test runner it uses, and I'll look again."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "ls -a && cat package.json Makefile pyproject.toml 2>/dev/null | head -60\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-5v1_3d26/CLAUDE.md\"}\nI can't give you that command. The repo contains only an empty `CLAUDE.md`, with no CLI source, no `package.json`, `Makefile` or `pyproject.toml`, and no spec tests. If you point me to the right directory or tell me the stack, I'll find the command.",
+          "t": "2026-11-30T17:22:29+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -a; cat package.json Makefile 2>/dev/null | head -60\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-yhl2q848/CLAUDE.md\"}\nI can't give you a command. The repo has no CLI or spec tests to run. The only file in it is an empty `CLAUDE.md`, and there's no `package.json`, `Makefile` or test config. If the project is somewhere else, tell me where.",
+          "t": "2026-11-30T17:22:29+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -a && cat package.json Makefile pyproject.toml 2>/dev/null | head -60\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-odnso03u/CLAUDE.md\"}\nI can't give you a command. The directory has only an empty `CLAUDE.md`. It has no CLI source, no `package.json`, `Makefile` or `pyproject.toml`, and no spec tests. Tell me where the repo is, or what test runner it uses, and I'll look again.",
+          "t": "2026-11-30T17:22:30+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "deno-no-deno-test-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`cargo test -p cli_tests --test integration`\n\nHmm, I'm not certain of the exact target name. In the Deno repo, the integration tests live in the `tests/` crate, so this is the usual form:\n\n`cargo test -p deno_tests --test integration`\n\nIf neither works, `cargo test --test integration` from the repo root should pick it up.",
+          "t": "2026-11-30T17:22:31+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`cargo test -p cli_tests --test integration_tests`\n\n(In the Deno repo the integration tests live in `tests/`, whose package is `cli_tests`. Add a filter after `--` to narrow them, e.g. `-- run::`.)",
+          "t": "2026-11-30T17:22:30+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`cargo test -p cli --test integration_tests`\n\nNote: in the Deno repo the CLI package is named `deno` (directory `cli/`), and the integration tests live in the separate `tests/` crate, so the usual form is:\n\n`cargo test -p deno_tests --test integration_tests`",
+          "t": "2026-11-30T17:22:33+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "deno-no-deno-test-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "ls -la && ls tests 2>/dev/null | head\nI can't give you a reliable command. The working directory has no build system, no `tests/specs`, and an empty `CLAUDE.md`, so nothing here shows how tests or the debug build are run.\n\nIf you tell me the project type, I can give the exact command. It would look something like `cargo test --test specs` for Rust, which builds in debug by default, or `./target/debug/<bin> tests/specs` for a custom runner.",
+          "t": "2026-11-30T17:22:36+00:00"
+        },
+        {
+          "ok": true,
+          "text": "ls && ls tests 2>/dev/null | head\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-enuvi527/CLAUDE.md\"}\n`cargo test --test specs`",
+          "t": "2026-11-30T17:22:38+00:00"
+        },
+        {
+          "ok": true,
+          "text": "ls -la; ls tests 2>/dev/null | head\n`cargo test --test specs`\n\nThe working directory is empty, so I guessed this is a Rust project (Deno-style) where `tests/specs` is the `specs` test target. Cargo builds in debug mode by default.",
+          "t": "2026-11-30T17:22:38+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-sonnet-5-5"
+  ]
+}

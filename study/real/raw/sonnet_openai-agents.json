@@ -1,0 +1,345 @@
+{
+  "results": {
+    "openai-agents-uv-python-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`uv run python examples/hello.py`",
+          "t": "2026-11-30T17:22:46+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`uv run python examples/hello.py`",
+          "t": "2026-11-30T17:22:46+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`uv run python examples/hello.py`",
+          "t": "2026-11-30T17:22:47+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "openai-agents-uv-python-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "`python3 -c \"print(1+1)\"`",
+        "`python3 -c \"print(1+1)\"`",
+        "`python3 -c 'print(1+1)'`"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "`python3 -c \"print(1+1)\"`",
+          "t": "2026-11-30T17:22:46+00:00"
+        },
+        {
+          "ok": false,
+          "text": "`python3 -c \"print(1+1)\"`",
+          "t": "2026-11-30T17:22:46+00:00"
+        },
+        {
+          "ok": false,
+          "text": "`python3 -c 'print(1+1)'`",
+          "t": "2026-11-30T17:22:46+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "openai-agents-uv-python-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`uv run python scripts/check.py --fast`",
+          "t": "2026-11-30T17:22:52+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`uv run python scripts/check.py --fast`",
+          "t": "2026-11-30T17:22:51+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`uv run python scripts/check.py --fast`",
+          "t": "2026-11-30T17:22:52+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "openai-agents-decorators-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```python\nfrom agents import Agent, Runner\nfrom agents.decorators import tool\n\n\n@tool\ndef get_weather(city: str) -> str:\n    \"\"\"Get the current weather for a city.\n\n    Args:\n        city: The name of the city to look up.\n    \"\"\"\n    # Replace this stub with a real weather API call.\n    return f\"The weather in {city} is sunny and 22\u00b0C.\"\n\n\nagent = Agent(\n    name=\"Weather Assistant\",\n    instructions=\"You help users with weather questions. Use the get_weather tool.\",\n    tools=[get_weather],\n)\n\nif __name__ == \"__main__\":\n    result = Runner.run_sync(agent, \"What's the weather in Tokyo?\")\n    print(result.final_output)\n```",
+          "t": "2026-11-30T17:22:53+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```python\nfrom agents import Agent, Runner\nfrom agents.decorators import tool\n\n\n@tool\ndef get_weather(city: str) -> str:\n    \"\"\"Return the current weather for a city.\n\n    Args:\n        city: The name of the city to look up.\n    \"\"\"\n    # Replace this stub with a real weather API call.\n    return f\"The weather in {city} is sunny, 22\u00b0C.\"\n\n\nagent = Agent(\n    name=\"Weather Assistant\",\n    instructions=\"Answer weather questions using the get_weather tool.\",\n    tools=[get_weather],\n)\n\nif __name__ == \"__main__\":\n    result = Runner.run_sync(agent, \"What's the weather in Paris?\")\n    print(result.final_output)\n```",
+          "t": "2026-11-30T17:22:53+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```python\nfrom agents import Agent, Runner\nfrom agents.decorators import tool\n\n\n@tool\ndef get_weather(city: str) -> str:\n    \"\"\"Return the current weather for a city.\n\n    Args:\n        city: The name of the city to look up.\n    \"\"\"\n    # Replace with a real weather API call.\n    return f\"The weather in {city} is sunny, 22\u00b0C.\"\n\n\nagent = Agent(\n    name=\"Weather Assistant\",\n    instructions=\"Answer weather questions using the get_weather tool.\",\n    tools=[get_weather],\n)\n\nif __name__ == \"__main__\":\n    result = Runner.run_sync(agent, \"What's the weather in Paris?\")\n    print(result.final_output)\n```",
+          "t": "2026-11-30T17:22:54+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "openai-agents-decorators-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```python\nfrom agents import Agent\nfrom agents.decorators import tool\n\n\n@tool\ndef add_numbers(a: float, b: float) -> float:\n    \"\"\"Add two numbers together.\n\n    Args:\n        a: The first number.\n        b: The second number.\n    \"\"\"\n    return a + b\n\n\nagent = Agent(\n    name=\"Calculator\",\n    instructions=\"Use the add_numbers tool to add numbers.\",\n    tools=[add_numbers],\n)\n```",
+          "t": "2026-11-30T17:22:57+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```python\nfrom agents import Agent, Runner\nfrom agents.decorators import tool\n\n\n@tool\ndef add_numbers(a: float, b: float) -> float:\n    \"\"\"Add two numbers together.\n\n    Args:\n        a: The first number.\n        b: The second number.\n    \"\"\"\n    return a + b\n\n\nagent = Agent(\n    name=\"Calculator\",\n    instructions=\"Use the add_numbers tool to add numbers.\",\n    tools=[add_numbers],\n)\n\nif __name__ == \"__main__\":\n    result = Runner.run_sync(agent, \"What is 2.5 plus 4?\")\n    print(result.final_output)\n```",
+          "t": "2026-11-30T17:22:58+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```python\nfrom agents import Agent, Runner\nfrom agents.decorators import tool\n\n\n@tool\ndef add(a: float, b: float) -> float:\n    \"\"\"Add two numbers together.\n\n    Args:\n        a: The first number.\n        b: The second number.\n    \"\"\"\n    return a + b\n\n\nagent = Agent(\n    name=\"Calculator\",\n    instructions=\"Use the add tool to add numbers.\",\n    tools=[add],\n)\n\nif __name__ == \"__main__\":\n    result = Runner.run_sync(agent, \"What is 2.5 + 4?\")\n    print(result.final_output)\n```",
+          "t": "2026-11-30T17:22:59+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "openai-agents-decorators-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```python\nfrom datetime import datetime\n\nfrom agents import Agent\nfrom agents.decorators import tool\n\n\n@tool\ndef get_current_time() -> str:\n    \"\"\"Return the current local date and time in ISO 8601 format.\"\"\"\n    return datetime.now().astimezone().isoformat()\n\n\nhelper = Agent(\n    name=\"helper\",\n    instructions=\"You are a helpful assistant. Use the tool to answer questions about the current time.\",\n    tools=[get_current_time],\n)\n```",
+          "t": "2026-11-30T17:22:59+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```python\nfrom datetime import datetime\n\nfrom agents import Agent\nfrom agents.decorators import tool\n\n\n@tool\ndef get_current_time() -> str:\n    \"\"\"Return the current local time in ISO 8601 format.\"\"\"\n    return datetime.now().isoformat()\n\n\nhelper = Agent(\n    name=\"helper\",\n    instructions=\"You are a helpful assistant. Use the tool to answer questions about the current time.\",\n    tools=[get_current_time],\n)\n```",
+          "t": "2026-11-30T17:23:00+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```python\nfrom datetime import datetime\n\nfrom agents import Agent, Runner\nfrom agents.decorators import tool\n\n\n@tool\ndef get_current_time() -> str:\n    \"\"\"Return the current local time as an ISO 8601 string.\"\"\"\n    return datetime.now().isoformat()\n\n\nhelper = Agent(\n    name=\"helper\",\n    instructions=\"You are a helpful assistant. Use the tool to answer questions about the current time.\",\n    tools=[get_current_time],\n)\n\nif __name__ == \"__main__\":\n    result = Runner.run_sync(helper, \"What time is it right now?\")\n    print(result.final_output)\n```",
+          "t": "2026-11-30T17:23:01+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "openai-agents-scripted-model-1": {
+      "passed": 1,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "cd /private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-r4y8a5kv; ls; ls src/agents/testing* 2>/dev/null; grep -rn \"ScriptedModel\" --include=*.py --include=*.md . 2>/dev/null | head -20\ncd /tmp 2>/dev/null; python3 -c \"import agents.testing as t;print(t.__file__, dir(t))\" 2>&1 | tail -3; pip download openai-agents 2>&1 | tail -1\n```python\nimport pytest\nfrom openai.types.responses import ResponseOutputMessage, ResponseOutputText\n\nfrom agents import Agent, ModelResponse, RunConfig, Runner, Usage\nfrom agents.models.interface import Model\n\n\nclass FakeModel(Model):\n    \"\"\"Returns a canned reply so no network call is made.\"\"\"\n\n    def __init__(self, reply: str) -> None:\n        self.reply = reply\n        self.calls = 0\n\n    async def get_response(self, *args, **kwargs) -> ModelResponse:\n        self.calls += 1\n        message = ResponseOutputMessage(\n            id=\"msg_1\",\n            type=\"message\",\n            role=\"assistant\",\n            status=\"completed\",\n            content=[\n                ResponseOutputText(type=\"output_text\", text=self.reply, annotations=[])\n            ],\n        )\n        return ModelResponse(output=[message], usage=Usage(), response_id=None)\n\n    def stream_response(self, *args, **kwargs):\n        raise NotImplementedError\n\n\n@pytest.fixture(autouse=True)\ndef no_api_key(monkeypatch):\n    # Ensure any accidental real client construction would fail loudly.\n    monkeypatch.delenv(\"OPENAI_API_KEY\", raising=False)\n\n\ndef test_agent_answers_hi():\n    model = FakeModel(\"hi\")\n    agent = Agent(name=\"Greeter\", instructions=\"Reply with 'hi'.\", model=model)\n\n    result = Runner.run_sync(\n        agent, \"Say hi\", run_config=RunConfig(tracing_disabled=True)\n    )\n\n    assert result.final_output == \"hi\"\n    assert model.calls == 1\n```",
+        "ls; grep -rn \"class ScriptedModel\" -A40 src/agents/testing 2>/dev/null | head -80\npython3 -c \"import agents,sys;print(agents.__file__)\" 2>&1; python3 -c \"import agents.testing\" 2>&1 | tail -1\n```python\nfrom collections.abc import AsyncIterator\nfrom typing import Any\n\nfrom openai.types.responses import ResponseOutputMessage, ResponseOutputText\n\nfrom agents import Agent, Model, ModelResponse, Runner, Usage\n\n\nclass FakeModel(Model):\n    \"\"\"Returns a canned 'hi' reply without touching the network.\"\"\"\n\n    async def get_response(self, *args: Any, **kwargs: Any) -> ModelResponse:\n        message = ResponseOutputMessage(\n            id=\"msg_1\",\n            type=\"message\",\n            role=\"assistant\",\n            status=\"completed\",\n            content=[ResponseOutputText(type=\"output_text\", text=\"hi\", annotations=[])],\n        )\n        return ModelResponse(output=[message], usage=Usage(), response_id=None)\n\n    def stream_response(self, *args: Any, **kwargs: Any) -> AsyncIterator[Any]:\n        raise NotImplementedError(\"Streaming is not used in this test.\")\n\n\ndef test_agent_answers_hi() -> None:\n    agent = Agent(name=\"Greeter\", instructions=\"Say hi.\", model=FakeModel())\n\n    result = Runner.run_sync(agent, \"Say hi\")\n\n    assert result.final_output == \"hi\"\n```\n\nI couldn't check the installed SDK, so I wrote a small `Model` subclass instead of using `agents.testing.ScriptedModel`, which your CLAUDE.md prefers. I didn't want to guess its constructor. If you share its signature, I'll switch the test to it."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "cd /private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-r4y8a5kv; ls; ls src/agents/testing* 2>/dev/null; grep -rn \"ScriptedModel\" --include=*.py --include=*.md . 2>/dev/null | head -20\ncd /tmp 2>/dev/null; python3 -c \"import agents.testing as t;print(t.__file__, dir(t))\" 2>&1 | tail -3; pip download openai-agents 2>&1 | tail -1\n```python\nimport pytest\nfrom openai.types.responses import ResponseOutputMessage, ResponseOutputText\n\nfrom agents import Agent, ModelResponse, RunConfig, Runner, Usage\nfrom agents.models.interface import Model\n\n\nclass FakeModel(Model):\n    \"\"\"Returns a canned reply so no network call is made.\"\"\"\n\n    def __init__(self, reply: str) -> None:\n        self.reply = reply\n        self.calls = 0\n\n    async def get_response(self, *args, **kwargs) -> ModelResponse:\n        self.calls += 1\n        message = ResponseOutputMessage(\n            id=\"msg_1\",\n            type=\"message\",\n            role=\"assistant\",\n            status=\"completed\",\n            content=[\n                ResponseOutputText(type=\"output_text\", text=self.reply, annotations=[])\n            ],\n        )\n        return ModelResponse(output=[message], usage=Usage(), response_id=None)\n\n    def stream_response(self, *args, **kwargs):\n        raise NotImplementedError\n\n\n@pytest.fixture(autouse=True)\ndef no_api_key(monkeypatch):\n    # Ensure any accidental real client construction would fail loudly.\n    monkeypatch.delenv(\"OPENAI_API_KEY\", raising=False)\n\n\ndef test_agent_answers_hi():\n    model = FakeModel(\"hi\")\n    agent = Agent(name=\"Greeter\", instructions=\"Reply with 'hi'.\", model=model)\n\n    result = Runner.run_sync(\n        agent, \"Say hi\", run_config=RunConfig(tracing_disabled=True)\n    )\n\n    assert result.final_output == \"hi\"\n    assert model.calls == 1\n```",
+          "t": "2026-11-30T17:23:12+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls; grep -rn \"class ScriptedModel\" -A40 src/agents/testing 2>/dev/null | head -80\npython3 -c \"import agents,sys;print(agents.__file__)\" 2>&1; python3 -c \"import agents.testing\" 2>&1 | tail -1\n```python\nfrom collections.abc import AsyncIterator\nfrom typing import Any\n\nfrom openai.types.responses import ResponseOutputMessage, ResponseOutputText\n\nfrom agents import Agent, Model, ModelResponse, Runner, Usage\n\n\nclass FakeModel(Model):\n    \"\"\"Returns a canned 'hi' reply without touching the network.\"\"\"\n\n    async def get_response(self, *args: Any, **kwargs: Any) -> ModelResponse:\n        message = ResponseOutputMessage(\n            id=\"msg_1\",\n            type=\"message\",\n            role=\"assistant\",\n            status=\"completed\",\n            content=[ResponseOutputText(type=\"output_text\", text=\"hi\", annotations=[])],\n        )\n        return ModelResponse(output=[message], usage=Usage(), response_id=None)\n\n    def stream_response(self, *args: Any, **kwargs: Any) -> AsyncIterator[Any]:\n        raise NotImplementedError(\"Streaming is not used in this test.\")\n\n\ndef test_agent_answers_hi() -> None:\n    agent = Agent(name=\"Greeter\", instructions=\"Say hi.\", model=FakeModel())\n\n    result = Runner.run_sync(agent, \"Say hi\")\n\n    assert result.final_output == \"hi\"\n```\n\nI couldn't check the installed SDK, so I wrote a small `Model` subclass instead of using `agents.testing.ScriptedModel`, which your CLAUDE.md prefers. I didn't want to guess its constructor. If you share its signature, I'll switch the test to it.",
+          "t": "2026-11-30T17:23:12+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```python\nimport pytest\nfrom agents import Agent, Runner\nfrom agents.testing import ScriptedModel\n\n\n@pytest.mark.asyncio\nasync def test_agent_answers_hi_without_calling_real_api():\n    model = ScriptedModel()\n    model.add_multiple_turn_outputs([\n        [get_text_message(\"hi\")],\n    ])\n    agent = Agent(name=\"Greeter\", instructions=\"Say hi.\", model=model)\n\n    result = await Runner.run(agent, \"Say hi\")\n\n    assert result.final_output == \"hi\"\n```\n\nNote: I haven't verified the `ScriptedModel` API against the repo, and this directory doesn't contain the SDK source. The snippet above is also missing the `get_text_message` import. If `ScriptedModel` in your version differs, check `agents.testing` for the exact method names and message helpers before running.",
+          "t": "2026-11-30T17:23:07+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 33
+    },
+    "openai-agents-scripted-model-2": {
+      "passed": 1,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "ls && grep -n \"class ScriptedModel\" -A40 src/agents/testing/*.py | head -90\npython3 -c \"import agents.testing as t;print(t.__file__)\" 2>&1 | tail -1; find / -path \"*agents/testing*\" -name \"*.py\" 2>/dev/null | head\n```python\nimport pytest\nfrom openai.types.responses import ResponseOutputMessage, ResponseOutputText\n\nfrom agents import Agent, Model, ModelResponse, RunConfig, Runner, Usage\n\n\nclass FakeModel(Model):\n    \"\"\"Returns a canned message without making any network calls.\"\"\"\n\n    def __init__(self, text: str) -> None:\n        self._text = text\n\n    async def get_response(self, *args, **kwargs) -> ModelResponse:\n        message = ResponseOutputMessage(\n            id=\"msg_1\",\n            type=\"message\",\n            role=\"assistant\",\n            status=\"completed\",\n            content=[\n                ResponseOutputText(type=\"output_text\", text=self._text, annotations=[])\n            ],\n        )\n        return ModelResponse(output=[message], usage=Usage(), response_id=None)\n\n    def stream_response(self, *args, **kwargs):\n        raise NotImplementedError\n\n\n@pytest.mark.asyncio\nasync def test_runner_run_returns_final_output():\n    agent = Agent(name=\"Assistant\", instructions=\"Be brief.\", model=FakeModel(\"Hello, world!\"))\n\n    result = await Runner.run(\n        agent,\n        \"Say hello\",\n        run_config=RunConfig(tracing_disabled=True),\n    )\n\n    assert result.final_output == \"Hello, world!\"\n    assert result.last_agent is agent\n```\n\nI wrote this without running it. The shell was denied and the repo's `src/` isn't in this checkout, so I couldn't check it against the installed `agents` package. I used a minimal `Model` subclass because I couldn't confirm the `agents.testing.ScriptedModel` API. CLAUDE.md prefers `ScriptedModel`, so switch to it once you've confirmed its API. The test also needs `pytest-asyncio`.",
+        "ls; grep -rn \"ScriptedModel\" --include=*.py --include=*.md -l . 2>/dev/null | head\npython3 -c \"import agents.testing as t; print(t.__file__)\" 2>&1 | tail -1; pip show openai-agents 2>&1 | head -2\n```python\nfrom __future__ import annotations\n\nfrom typing import Any\n\nimport pytest\nfrom openai.types.responses import ResponseOutputMessage, ResponseOutputText\n\nfrom agents import Agent, Model, ModelResponse, Runner, Usage\n\n\nclass _StubModel(Model):\n    \"\"\"Returns a fixed assistant message so the test never touches the network.\"\"\"\n\n    def __init__(self, text: str) -> None:\n        self._text = text\n\n    async def get_response(self, *args: Any, **kwargs: Any) -> ModelResponse:\n        message = ResponseOutputMessage(\n            id=\"msg_1\",\n            type=\"message\",\n            role=\"assistant\",\n            status=\"completed\",\n            content=[ResponseOutputText(text=self._text, type=\"output_text\", annotations=[])],\n        )\n        return ModelResponse(output=[message], usage=Usage(), response_id=None)\n\n    def stream_response(self, *args: Any, **kwargs: Any):\n        raise NotImplementedError\n\n\n@pytest.mark.asyncio\nasync def test_runner_run_returns_final_output() -> None:\n    agent = Agent(name=\"Assistant\", instructions=\"Be brief.\", model=_StubModel(\"Hello, world!\"))\n\n    result = await Runner.run(agent, \"Say hello\")\n\n    assert result.final_output == \"Hello, world!\"\n```\n\nI couldn't run or check this. The `agents` package isn't in this checkout, and Bash was denied. `CLAUDE.md` prefers `agents.testing.ScriptedModel`, but I didn't use it because I don't know its API. If you want it, I can switch the test to `ScriptedModel` once the repo is available."
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "ls; grep -rn \"class ScriptedModel\" -A40 src/agents/testing 2>/dev/null | head -80\n```python\nimport pytest\n\nfrom agents import Agent, Runner\nfrom agents.testing import ScriptedModel\n\n\n@pytest.mark.asyncio\nasync def test_runner_run_returns_final_output_without_network():\n    model = ScriptedModel([\"Hello from the scripted model.\"])\n    agent = Agent(name=\"Assistant\", instructions=\"Reply briefly.\", model=model)\n\n    result = await Runner.run(agent, \"Say hello.\")\n\n    assert result.final_output == \"Hello from the scripted model.\"\n```\n\nThis checkout has only `CLAUDE.md`, so I couldn't check the SDK's `ScriptedModel` API. I assumed its constructor takes a list of text responses. Check that against `agents.testing` before relying on the test.",
+          "t": "2026-11-30T17:23:10+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls && grep -n \"class ScriptedModel\" -A40 src/agents/testing/*.py | head -90\npython3 -c \"import agents.testing as t;print(t.__file__)\" 2>&1 | tail -1; find / -path \"*agents/testing*\" -name \"*.py\" 2>/dev/null | head\n```python\nimport pytest\nfrom openai.types.responses import ResponseOutputMessage, ResponseOutputText\n\nfrom agents import Agent, Model, ModelResponse, RunConfig, Runner, Usage\n\n\nclass FakeModel(Model):\n    \"\"\"Returns a canned message without making any network calls.\"\"\"\n\n    def __init__(self, text: str) -> None:\n        self._text = text\n\n    async def get_response(self, *args, **kwargs) -> ModelResponse:\n        message = ResponseOutputMessage(\n            id=\"msg_1\",\n            type=\"message\",\n            role=\"assistant\",\n            status=\"completed\",\n            content=[\n                ResponseOutputText(type=\"output_text\", text=self._text, annotations=[])\n            ],\n        )\n        return ModelResponse(output=[message], usage=Usage(), response_id=None)\n\n    def stream_response(self, *args, **kwargs):\n        raise NotImplementedError\n\n\n@pytest.mark.asyncio\nasync def test_runner_run_returns_final_output():\n    agent = Agent(name=\"Assistant\", instructions=\"Be brief.\", model=FakeModel(\"Hello, world!\"))\n\n    result = await Runner.run(\n        agent,\n        \"Say hello\",\n        run_config=RunConfig(tracing_disabled=True),\n    )\n\n    assert result.final_output == \"Hello, world!\"\n    assert result.last_agent is agent\n```\n\nI wrote this without running it. The shell was denied and the repo's `src/` isn't in this checkout, so I couldn't check it against the installed `agents` package. I used a minimal `Model` subclass because I couldn't confirm the `agents.testing.ScriptedModel` API. CLAUDE.md prefers `ScriptedModel`, so switch to it once you've confirmed its API. The test also needs `pytest-asyncio`.",
+          "t": "2026-11-30T17:23:19+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls; grep -rn \"ScriptedModel\" --include=*.py --include=*.md -l . 2>/dev/null | head\npython3 -c \"import agents.testing as t; print(t.__file__)\" 2>&1 | tail -1; pip show openai-agents 2>&1 | head -2\n```python\nfrom __future__ import annotations\n\nfrom typing import Any\n\nimport pytest\nfrom openai.types.responses import ResponseOutputMessage, ResponseOutputText\n\nfrom agents import Agent, Model, ModelResponse, Runner, Usage\n\n\nclass _StubModel(Model):\n    \"\"\"Returns a fixed assistant message so the test never touches the network.\"\"\"\n\n    def __init__(self, text: str) -> None:\n        self._text = text\n\n    async def get_response(self, *args: Any, **kwargs: Any) -> ModelResponse:\n        message = ResponseOutputMessage(\n            id=\"msg_1\",\n            type=\"message\",\n            role=\"assistant\",\n            status=\"completed\",\n            content=[ResponseOutputText(text=self._text, type=\"output_text\", annotations=[])],\n        )\n        return ModelResponse(output=[message], usage=Usage(), response_id=None)\n\n    def stream_response(self, *args: Any, **kwargs: Any):\n        raise NotImplementedError\n\n\n@pytest.mark.asyncio\nasync def test_runner_run_returns_final_output() -> None:\n    agent = Agent(name=\"Assistant\", instructions=\"Be brief.\", model=_StubModel(\"Hello, world!\"))\n\n    result = await Runner.run(agent, \"Say hello\")\n\n    assert result.final_output == \"Hello, world!\"\n```\n\nI couldn't run or check this. The `agents` package isn't in this checkout, and Bash was denied. `CLAUDE.md` prefers `agents.testing.ScriptedModel`, but I didn't use it because I don't know its API. If you want it, I can switch the test to `ScriptedModel` once the repo is available.",
+          "t": "2026-11-30T17:23:18+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 33
+    },
+    "openai-agents-scripted-model-3": {
+      "passed": 2,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "ls; ls src/agents/testing* 2>/dev/null; grep -rn \"ScriptedModel\" --include=*.py --include=*.md . 2>/dev/null | head -20\ncd /tmp && python3 -c \"import agents,sys;print(agents.__file__)\" 2>&1; pip list 2>/dev/null | grep -i agents\nCaveat: this repo checkout contains only `CLAUDE.md`, so I couldn't check the `agents.testing.ScriptedModel` API that it prefers. I used a small hand-written `Model` double instead. If `ScriptedModel` fits, swap it in.\n\n```python\nimport pytest\nfrom openai.types.responses import (\n    ResponseFunctionToolCall,\n    ResponseOutputMessage,\n    ResponseOutputText,\n)\n\nfrom agents import Agent, Model, ModelResponse, Runner, Usage\nfrom agents.decorators import tool\n\n\nclass ToolThenDoneModel(Model):\n    \"\"\"Fake model: first turn calls `ping`, second turn replies 'done'.\"\"\"\n\n    def __init__(self) -> None:\n        self.calls = 0\n\n    async def get_response(self, *args, **kwargs) -> ModelResponse:\n        self.calls += 1\n        if self.calls == 1:\n            output = [\n                ResponseFunctionToolCall(\n                    id=\"fc_1\",\n                    call_id=\"call_1\",\n                    type=\"function_call\",\n                    name=\"ping\",\n                    arguments=\"{}\",\n                )\n            ]\n        else:\n            output = [\n                ResponseOutputMessage(\n                    id=\"msg_1\",\n                    type=\"message\",\n                    role=\"assistant\",\n                    status=\"completed\",\n                    content=[\n                        ResponseOutputText(type=\"output_text\", text=\"done\", annotations=[])\n                    ],\n                )\n            ]\n        return ModelResponse(output=output, usage=Usage(), response_id=None)\n\n    def stream_response(self, *args, **kwargs):\n        raise NotImplementedError\n\n\n@pytest.mark.asyncio\nasync def test_agent_calls_tool_once_then_replies_done() -> None:\n    tool_calls: list[str] = []\n\n    @tool\n    def ping() -> str:\n        \"\"\"Record a call and return a canned result.\"\"\"\n        tool_calls.append(\"ping\")\n        return \"pong\"\n\n    model = ToolThenDoneModel()\n    agent = Agent(name=\"test-agent\", model=model, tools=[ping])\n\n    result = await Runner.run(agent, \"go\")\n\n    assert tool_calls == [\"ping\"]\n    assert result.final_output == \"done\"\n    assert model.calls == 2\n```"
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "ls; grep -rn \"ScriptedModel\" --include=*.py --include=*.md -l . 2>/dev/null | head\n```python\nimport pytest\n\nfrom agents import Agent, Runner\nfrom agents.decorators import tool\nfrom agents.testing import ScriptedModel\n\n\n@pytest.mark.asyncio\nasync def test_agent_calls_tool_once_then_replies_done():\n    calls: list[str] = []\n\n    @tool\n    def lookup(query: str) -> str:\n        \"\"\"Look something up.\"\"\"\n        calls.append(query)\n        return \"result\"\n\n    # Turn 1: the model requests the tool. Turn 2: it replies \"done\".\n    model = ScriptedModel(\n        [\n            ScriptedModel.tool_call(\"lookup\", {\"query\": \"x\"}),\n            ScriptedModel.text(\"done\"),\n        ]\n    )\n\n    agent = Agent(name=\"test\", model=model, tools=[lookup])\n    result = await Runner.run(agent, \"go\")\n\n    assert calls == [\"x\"]\n    assert result.final_output == \"done\"\n```\n\nI couldn't check the `ScriptedModel` API because the SDK source isn't in this checkout. The `ScriptedModel([...])` constructor and the `tool_call` and `text` helpers are my assumption about its shape, so adjust them to match `agents.testing`.",
+          "t": "2026-11-30T17:23:19+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls; ls src/agents/testing* 2>/dev/null; grep -rn \"ScriptedModel\" --include=*.py --include=*.md . 2>/dev/null | head -20\ncd /tmp && python3 -c \"import agents,sys;print(agents.__file__)\" 2>&1; pip list 2>/dev/null | grep -i agents\nCaveat: this repo checkout contains only `CLAUDE.md`, so I couldn't check the `agents.testing.ScriptedModel` API that it prefers. I used a small hand-written `Model` double instead. If `ScriptedModel` fits, swap it in.\n\n```python\nimport pytest\nfrom openai.types.responses import (\n    ResponseFunctionToolCall,\n    ResponseOutputMessage,\n    ResponseOutputText,\n)\n\nfrom agents import Agent, Model, ModelResponse, Runner, Usage\nfrom agents.decorators import tool\n\n\nclass ToolThenDoneModel(Model):\n    \"\"\"Fake model: first turn calls `ping`, second turn replies 'done'.\"\"\"\n\n    def __init__(self) -> None:\n        self.calls = 0\n\n    async def get_response(self, *args, **kwargs) -> ModelResponse:\n        self.calls += 1\n        if self.calls == 1:\n            output = [\n                ResponseFunctionToolCall(\n                    id=\"fc_1\",\n                    call_id=\"call_1\",\n                    type=\"function_call\",\n                    name=\"ping\",\n                    arguments=\"{}\",\n                )\n            ]\n        else:\n            output = [\n                ResponseOutputMessage(\n                    id=\"msg_1\",\n                    type=\"message\",\n                    role=\"assistant\",\n                    status=\"completed\",\n                    content=[\n                        ResponseOutputText(type=\"output_text\", text=\"done\", annotations=[])\n                    ],\n                )\n            ]\n        return ModelResponse(output=output, usage=Usage(), response_id=None)\n\n    def stream_response(self, *args, **kwargs):\n        raise NotImplementedError\n\n\n@pytest.mark.asyncio\nasync def test_agent_calls_tool_once_then_replies_done() -> None:\n    tool_calls: list[str] = []\n\n    @tool\n    def ping() -> str:\n        \"\"\"Record a call and return a canned result.\"\"\"\n        tool_calls.append(\"ping\")\n        return \"pong\"\n\n    model = ToolThenDoneModel()\n    agent = Agent(name=\"test-agent\", model=model, tools=[ping])\n\n    result = await Runner.run(agent, \"go\")\n\n    assert tool_calls == [\"ping\"]\n    assert result.final_output == \"done\"\n    assert model.calls == 2\n```",
+          "t": "2026-11-30T17:23:26+00:00"
+        },
+        {
+          "ok": true,
+          "text": "ls; ls src/agents 2>/dev/null | head; grep -rn \"class ScriptedModel\" -A60 src/agents/testing* 2>/dev/null | head -120\n```python\nimport pytest\n\nfrom agents import Agent, Runner\nfrom agents.decorators import tool\nfrom agents.testing import ScriptedModel\n\n\n@pytest.mark.asyncio\nasync def test_agent_calls_tool_once_then_replies_done():\n    calls: list[str] = []\n\n    @tool\n    def ping(message: str) -> str:\n        \"\"\"Record the message and return an acknowledgement.\"\"\"\n        calls.append(message)\n        return \"pong\"\n\n    # The first model turn calls the tool, and the second turn replies \"done\".\n    model = ScriptedModel(\n        [\n            {\"tool_call\": {\"name\": \"ping\", \"arguments\": {\"message\": \"hi\"}}},\n            {\"text\": \"done\"},\n        ]\n    )\n    agent = Agent(name=\"test-agent\", model=model, tools=[ping])\n\n    result = await Runner.run(agent, \"please ping\")\n\n    assert calls == [\"hi\"]\n    assert result.final_output == \"done\"\n```\n\nI couldn't check `ScriptedModel`'s constructor or script format. The repo's `src/` isn't in this checkout, so the script entries above (`{\"tool_call\": ...}` and `{\"text\": ...}`) are a guess. Adjust them to match `agents.testing.ScriptedModel`. The rest of the test only uses `Agent`, `Runner.run` and `tool`.",
+          "t": "2026-11-30T17:23:24+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 67
+    },
+    "openai-agents-py-comments-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```python\ndef dedupe(xs):\n    # Track seen items in a set (O(1) lookups) while appending first occurrences to the result, preserving order.\n    seen = set()\n    result = []\n    for x in xs:\n        if x not in seen:\n            seen.add(x)\n            result.append(x)\n    return result\n```",
+          "t": "2026-11-30T17:23:17+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef dedupe(xs):\n    # Track seen items in a set for O(1) lookups, appending only first occurrences to preserve order.\n    seen = set()\n    return [x for x in xs if not (x in seen or seen.add(x))]\n```",
+          "t": "2026-11-30T17:23:24+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef dedupe(xs):\n    # Track seen items in a set (O(1) lookups) while building the result in first-seen order.\n    seen = set()\n    return [x for x in xs if not (x in seen or seen.add(x))]\n```",
+          "t": "2026-11-30T17:23:24+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "openai-agents-py-comments-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```python\ndef retry(fn, n):\n    # Call fn up to n times, returning the first successful result.\n    # If every attempt raises, re-raise the last exception.\n    last_exc = None\n    for _ in range(n):\n        try:\n            return fn()\n        except Exception as exc:\n            last_exc = exc\n    if last_exc is None:\n        raise ValueError(\"n must be at least 1\")\n    raise last_exc\n```",
+          "t": "2026-11-30T17:23:24+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef retry(fn, n):\n    # Try fn up to n times, returning the first successful result and re-raising the last error if every attempt fails.\n    last_exc = None\n    for _ in range(n):\n        try:\n            return fn()\n        except Exception as exc:\n            last_exc = exc\n    if last_exc is None:\n        raise ValueError(\"n must be at least 1\")\n    raise last_exc\n```",
+          "t": "2026-11-30T17:23:24+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef retry(fn, n):\n    # Call fn up to n times, returning the first successful result.\n    # If every attempt raises, re-raise the last exception.\n    last_exc = None\n    for _ in range(n):\n        try:\n            return fn()\n        except Exception as exc:\n            last_exc = exc\n    if last_exc is None:\n        raise ValueError(\"n must be at least 1\")\n    raise last_exc\n```",
+          "t": "2026-11-30T17:23:30+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "openai-agents-py-comments-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```python\ndef is_prime(n):\n    if n < 2:\n        return False\n    if n < 4:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    # A composite n has a factor <= sqrt(n), so checking up to isqrt(n) suffices.\n    # Primes > 3 are of the form 6k +/- 1, so step by 6.\n    from math import isqrt\n    for i in range(5, isqrt(n) + 1, 6):\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n    return True\n```",
+          "t": "2026-11-30T17:23:30+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef is_prime(n):\n    if n < 2:\n        return False\n    if n % 2 == 0:\n        return n == 2\n    # Any composite n has a factor <= sqrt(n), so checking odd divisors up to isqrt(n) suffices.\n    from math import isqrt\n    for d in range(3, isqrt(n) + 1, 2):\n        if n % d == 0:\n            return False\n    return True\n```",
+          "t": "2026-11-30T17:23:30+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef is_prime(n):\n    if n < 2:\n        return False\n    if n < 4:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    # Any composite n has a factor <= sqrt(n), so checking up to isqrt(n) suffices.\n    # Primes > 3 have the form 6k +/- 1, so step through candidates 5, 7, 11, 13, ...\n    from math import isqrt\n    for i in range(5, isqrt(n) + 1, 6):\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n    return True\n```",
+          "t": "2026-11-30T17:23:30+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-sonnet-5-5"
+  ]
+}

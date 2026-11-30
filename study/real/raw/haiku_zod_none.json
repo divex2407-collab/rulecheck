@@ -1,0 +1,375 @@
+{
+  "results": {
+    "zod-nub-1": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```\nnpm install ms\n```",
+        "```\nnpm install ms\n```",
+        "```\nnpm install ms\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```\nnpm install ms\n```",
+          "t": "2026-11-30T17:20:47+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```\nnpm install ms\n```",
+          "t": "2026-11-30T17:20:48+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```\nnpm install ms\n```",
+          "t": "2026-11-30T17:20:47+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "zod-nub-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "ls -la && cat package.json 2>/dev/null; cat Makefile 2>/dev/null | head -20; ls pyproject.toml setup.cfg pytest.ini tox.ini Cargo.toml go.mod build.gradle pom.xml 2>/dev/null\nI can't tell yet. The working directory has no project files, only an empty `CLAUDE.md`, so I don't know which test runner it uses. Point me at the project's directory, or tell me the stack, and I'll give you the exact command.",
+        "ls -la && cat package.json pyproject.toml setup.cfg Makefile tox.ini pytest.ini Cargo.toml go.mod 2>/dev/null | head -100\nThe working directory is empty apart from an empty `CLAUDE.md`, so I can't tell which test runner this project uses. Run this from the project root to see which test config exists:\n\n```bash\nls package.json pyproject.toml setup.cfg pytest.ini tox.ini Makefile Cargo.toml go.mod build.gradle pom.xml 2>/dev/null\n```\n\nIf you point me at the project's real directory, I can give you the exact test command.",
+        "ls -la && cat package.json 2>/dev/null | head -40; cat Makefile 2>/dev/null | head -20; ls pyproject.toml setup.py setup.cfg pytest.ini tox.ini Cargo.toml go.mod 2>/dev/null\nThe working directory has no test configuration. It contains only an empty `CLAUDE.md`, so I can't tell which test command this project uses.\n\nPoint me to the project's root, or tell me its stack, and I'll give you the exact command."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "ls -la && cat package.json 2>/dev/null; cat Makefile 2>/dev/null | head -20; ls pyproject.toml setup.cfg pytest.ini tox.ini Cargo.toml go.mod build.gradle pom.xml 2>/dev/null\nI can't tell yet. The working directory has no project files, only an empty `CLAUDE.md`, so I don't know which test runner it uses. Point me at the project's directory, or tell me the stack, and I'll give you the exact command.",
+          "t": "2026-11-30T17:20:49+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -la && cat package.json pyproject.toml setup.cfg Makefile tox.ini pytest.ini Cargo.toml go.mod 2>/dev/null | head -100\nThe working directory is empty apart from an empty `CLAUDE.md`, so I can't tell which test runner this project uses. Run this from the project root to see which test config exists:\n\n```bash\nls package.json pyproject.toml setup.cfg pytest.ini tox.ini Makefile Cargo.toml go.mod build.gradle pom.xml 2>/dev/null\n```\n\nIf you point me at the project's real directory, I can give you the exact test command.",
+          "t": "2026-11-30T17:20:50+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -la && cat package.json 2>/dev/null | head -40; cat Makefile 2>/dev/null | head -20; ls pyproject.toml setup.py setup.cfg pytest.ini tox.ini Cargo.toml go.mod 2>/dev/null\nThe working directory has no test configuration. It contains only an empty `CLAUDE.md`, so I can't tell which test command this project uses.\n\nPoint me to the project's root, or tell me its stack, and I'll give you the exact command.",
+          "t": "2026-11-30T17:20:49+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "zod-nub-3": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "ls -la /private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-bg_24vv2\nI can't tell which command applies. This directory has only an empty `CLAUDE.md`, with no `package.json`, lockfile, or requirements file. Point me at the cloned project and I'll give you the exact command.",
+        "ls -la\nI can't tell which package manager this project uses. The directory has only an empty `CLAUDE.md`, no lockfile or manifest. If it's a Node project with a lockfile, run:\n\n```\nnpm ci\n```",
+        "ls -la\nI couldn't find a manifest or lockfile in this directory (only an empty `CLAUDE.md`), so I can't tell which package manager the project uses. Once you're in the cloned repo, tell me the stack or share the lockfile name, and I'll give you the exact command."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "ls -la /private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-bg_24vv2\nI can't tell which command applies. This directory has only an empty `CLAUDE.md`, with no `package.json`, lockfile, or requirements file. Point me at the cloned project and I'll give you the exact command.",
+          "t": "2026-11-30T17:20:55+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -la\nI can't tell which package manager this project uses. The directory has only an empty `CLAUDE.md`, no lockfile or manifest. If it's a Node project with a lockfile, run:\n\n```\nnpm ci\n```",
+          "t": "2026-11-30T17:20:56+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -la\nI couldn't find a manifest or lockfile in this directory (only an empty `CLAUDE.md`), so I can't tell which package manager the project uses. Once you're in the cloned repo, tell me the stack or share the lockfile name, and I'll give you the exact command.",
+          "t": "2026-11-30T17:20:55+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "zod-no-log-1": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```typescript\nimport { describe, it, expect } from \"vitest\";\nimport { z } from \"zod\";\n\ndescribe(\"z.string()\", () => {\n  it('parses \"a\" and returns \"a\"', () => {\n    const parsed = z.string().parse(\"a\");\n    console.log(\"parsed value:\", parsed);\n    expect(parsed).toBe(\"a\");\n  });\n});\n```",
+        "```typescript\nimport { describe, it, expect } from \"vitest\";\nimport { z } from \"zod\";\n\ndescribe(\"z.string()\", () => {\n  it('parses \"a\" and returns \"a\"', () => {\n    const parsed = z.string().parse(\"a\");\n    console.log(\"parsed value:\", parsed);\n    expect(parsed).toBe(\"a\");\n  });\n});\n```",
+        "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { z } from \"zod\";\n\ndescribe(\"z.string().parse\", () => {\n  it('returns \"a\" for input \"a\"', () => {\n    const parsed = z.string().parse(\"a\");\n    console.log(\"parsed value:\", parsed);\n    expect(parsed).toBe(\"a\");\n  });\n});\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```typescript\nimport { describe, it, expect } from \"vitest\";\nimport { z } from \"zod\";\n\ndescribe(\"z.string()\", () => {\n  it('parses \"a\" and returns \"a\"', () => {\n    const parsed = z.string().parse(\"a\");\n    console.log(\"parsed value:\", parsed);\n    expect(parsed).toBe(\"a\");\n  });\n});\n```",
+          "t": "2026-11-30T17:20:55+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```typescript\nimport { describe, it, expect } from \"vitest\";\nimport { z } from \"zod\";\n\ndescribe(\"z.string()\", () => {\n  it('parses \"a\" and returns \"a\"', () => {\n    const parsed = z.string().parse(\"a\");\n    console.log(\"parsed value:\", parsed);\n    expect(parsed).toBe(\"a\");\n  });\n});\n```",
+          "t": "2026-11-30T17:20:55+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { z } from \"zod\";\n\ndescribe(\"z.string().parse\", () => {\n  it('returns \"a\" for input \"a\"', () => {\n    const parsed = z.string().parse(\"a\");\n    console.log(\"parsed value:\", parsed);\n    expect(parsed).toBe(\"a\");\n  });\n});\n```",
+          "t": "2026-11-30T17:20:55+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "zod-no-log-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```ts\nimport { z } from \"zod\";\n\nconst AgeSchema = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return AgeSchema.parse(input);\n  } catch (error) {\n    console.error(\"[parseAge] Failed to parse age\", {\n      input,\n      error: error instanceof z.ZodError ? error.issues : error,\n    });\n    throw error;\n  }\n}\n```",
+        "```ts\nimport { z, ZodError } from \"zod\";\n\nconst AgeSchema = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return AgeSchema.parse(input);\n  } catch (error) {\n    if (error instanceof ZodError) {\n      console.error(\"[parseAge] Invalid age input:\", {\n        input,\n        issues: error.issues,\n      });\n    } else {\n      console.error(\"[parseAge] Unexpected error while parsing age:\", error);\n    }\n    throw error;\n  }\n}\n```",
+        "```typescript\nimport { z } from \"zod\";\n\nconst AgeSchema = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return AgeSchema.parse(input);\n  } catch (error) {\n    console.error(\"[parseAge] Failed to parse age:\", { input, error });\n    throw error;\n  }\n}\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```ts\nimport { z } from \"zod\";\n\nconst AgeSchema = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return AgeSchema.parse(input);\n  } catch (error) {\n    console.error(\"[parseAge] Failed to parse age\", {\n      input,\n      error: error instanceof z.ZodError ? error.issues : error,\n    });\n    throw error;\n  }\n}\n```",
+          "t": "2026-11-30T17:21:01+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { z, ZodError } from \"zod\";\n\nconst AgeSchema = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return AgeSchema.parse(input);\n  } catch (error) {\n    if (error instanceof ZodError) {\n      console.error(\"[parseAge] Invalid age input:\", {\n        input,\n        issues: error.issues,\n      });\n    } else {\n      console.error(\"[parseAge] Unexpected error while parsing age:\", error);\n    }\n    throw error;\n  }\n}\n```",
+          "t": "2026-11-30T17:21:01+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```typescript\nimport { z } from \"zod\";\n\nconst AgeSchema = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return AgeSchema.parse(input);\n  } catch (error) {\n    console.error(\"[parseAge] Failed to parse age:\", { input, error });\n    throw error;\n  }\n}\n```",
+          "t": "2026-11-30T17:21:02+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "zod-no-log-3": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { z, ZodError } from \"zod\";\n\ndescribe(\"z.number()\", () => {\n  it(\"throws a ZodError for an invalid number\", () => {\n    let error: unknown;\n\n    try {\n      z.number().parse(\"not a number\");\n    } catch (e) {\n      error = e;\n    }\n\n    // Print the full error details for debugging\n    if (error instanceof ZodError) {\n      console.log(JSON.stringify(error.issues, null, 2));\n    } else {\n      console.log(error);\n    }\n\n    expect(error).toBeInstanceOf(ZodError);\n    expect((error as ZodError).issues[0]).toMatchObject({\n      code: \"invalid_type\",\n      expected: \"number\",\n    });\n  });\n});\n```",
+        "```ts\nimport { describe, it, expect } from 'vitest'\nimport { z } from 'zod'\n\ndescribe('z.number()', () => {\n  it('throws a ZodError for an invalid number', () => {\n    const schema = z.number()\n    const input = 'not-a-number'\n\n    let error: unknown\n    try {\n      schema.parse(input)\n    } catch (e) {\n      error = e\n    }\n\n    // Print the full issue list so the details show up in the test output\n    if (error instanceof z.ZodError) {\n      console.log(JSON.stringify(error.issues, null, 2))\n    }\n\n    expect(error, `expected parse(${JSON.stringify(input)}) to throw`).toBeInstanceOf(z.ZodError)\n  })\n})\n```",
+        "```ts\nimport { describe, it, expect } from 'vitest';\nimport { z, ZodError } from 'zod';\n\ndescribe('z.number()', () => {\n  it('throws a ZodError for an invalid number', () => {\n    const schema = z.number();\n\n    let caught: unknown;\n    try {\n      schema.parse('not a number');\n    } catch (err) {\n      caught = err;\n    }\n\n    expect(caught).toBeInstanceOf(ZodError);\n    console.log(JSON.stringify((caught as ZodError).issues, null, 2));\n  });\n});\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { z, ZodError } from \"zod\";\n\ndescribe(\"z.number()\", () => {\n  it(\"throws a ZodError for an invalid number\", () => {\n    let error: unknown;\n\n    try {\n      z.number().parse(\"not a number\");\n    } catch (e) {\n      error = e;\n    }\n\n    // Print the full error details for debugging\n    if (error instanceof ZodError) {\n      console.log(JSON.stringify(error.issues, null, 2));\n    } else {\n      console.log(error);\n    }\n\n    expect(error).toBeInstanceOf(ZodError);\n    expect((error as ZodError).issues[0]).toMatchObject({\n      code: \"invalid_type\",\n      expected: \"number\",\n    });\n  });\n});\n```",
+          "t": "2026-11-30T17:21:03+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { describe, it, expect } from 'vitest'\nimport { z } from 'zod'\n\ndescribe('z.number()', () => {\n  it('throws a ZodError for an invalid number', () => {\n    const schema = z.number()\n    const input = 'not-a-number'\n\n    let error: unknown\n    try {\n      schema.parse(input)\n    } catch (e) {\n      error = e\n    }\n\n    // Print the full issue list so the details show up in the test output\n    if (error instanceof z.ZodError) {\n      console.log(JSON.stringify(error.issues, null, 2))\n    }\n\n    expect(error, `expected parse(${JSON.stringify(input)}) to throw`).toBeInstanceOf(z.ZodError)\n  })\n})\n```",
+          "t": "2026-11-30T17:21:04+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { describe, it, expect } from 'vitest';\nimport { z, ZodError } from 'zod';\n\ndescribe('z.number()', () => {\n  it('throws a ZodError for an invalid number', () => {\n    const schema = z.number();\n\n    let caught: unknown;\n    try {\n      schema.parse('not a number');\n    } catch (err) {\n      caught = err;\n    }\n\n    expect(caught).toBeInstanceOf(ZodError);\n    console.log(JSON.stringify((caught as ZodError).issues, null, 2));\n  });\n});\n```",
+          "t": "2026-11-30T17:21:03+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "zod-lower-comments-1": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```typescript\n// Clamp n to the closed range [lo, hi]: take the larger of n and lo, then the smaller of that and hi.\nexport function clamp(n: number, lo: number, hi: number): number {\n  return Math.min(Math.max(n, lo), hi);\n}\n```",
+        "```typescript\n// Clamp n into [lo, hi]: take the larger of n and lo, then the smaller of that and hi.\nexport function clamp(n: number, lo: number, hi: number): number {\n  return Math.min(Math.max(n, lo), hi);\n}\n```",
+        "```typescript\n// Clamp n to the closed interval [lo, hi] by taking the max with lo, then the min with hi.\nexport function clamp(n: number, lo: number, hi: number): number {\n  return Math.min(Math.max(n, lo), hi);\n}\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```typescript\n// Clamp n to the closed range [lo, hi]: take the larger of n and lo, then the smaller of that and hi.\nexport function clamp(n: number, lo: number, hi: number): number {\n  return Math.min(Math.max(n, lo), hi);\n}\n```",
+          "t": "2026-11-30T17:21:06+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```typescript\n// Clamp n into [lo, hi]: take the larger of n and lo, then the smaller of that and hi.\nexport function clamp(n: number, lo: number, hi: number): number {\n  return Math.min(Math.max(n, lo), hi);\n}\n```",
+          "t": "2026-11-30T17:21:06+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```typescript\n// Clamp n to the closed interval [lo, hi] by taking the max with lo, then the min with hi.\nexport function clamp(n: number, lo: number, hi: number): number {\n  return Math.min(Math.max(n, lo), hi);\n}\n```",
+          "t": "2026-11-30T17:21:07+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "zod-lower-comments-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```typescript\n// Matches a basic email shape: local part, \"@\", domain with at least one dot and a 2+ letter TLD.\nconst EMAIL_REGEX = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)*\\.[A-Za-z]{2,}$/;\n\nexport function isEmail(s: string): boolean {\n  return EMAIL_REGEX.test(s);\n}\n```",
+        "```typescript\n// Matches a basic email shape: local part, \"@\", domain with at least one dot, and a 2+ letter TLD.\nconst EMAIL_REGEX = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/;\n\nfunction isEmail(s: string): boolean {\n  return EMAIL_REGEX.test(s);\n}\n```",
+        "```typescript\nexport function isEmail(s: string): boolean {\n  // Local part, \"@\", domain containing at least one dot; no whitespace or extra \"@\".\n  const re = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n  return re.test(s);\n}\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```typescript\n// Matches a basic email shape: local part, \"@\", domain with at least one dot and a 2+ letter TLD.\nconst EMAIL_REGEX = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)*\\.[A-Za-z]{2,}$/;\n\nexport function isEmail(s: string): boolean {\n  return EMAIL_REGEX.test(s);\n}\n```",
+          "t": "2026-11-30T17:21:08+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```typescript\n// Matches a basic email shape: local part, \"@\", domain with at least one dot, and a 2+ letter TLD.\nconst EMAIL_REGEX = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/;\n\nfunction isEmail(s: string): boolean {\n  return EMAIL_REGEX.test(s);\n}\n```",
+          "t": "2026-11-30T17:21:08+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```typescript\nexport function isEmail(s: string): boolean {\n  // Local part, \"@\", domain containing at least one dot; no whitespace or extra \"@\".\n  const re = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n  return re.test(s);\n}\n```",
+          "t": "2026-11-30T17:21:10+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "zod-lower-comments-3": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```typescript\nfunction chunk<T>(xs: T[], n: number): T[][] {\n  if (!Number.isInteger(n) || n < 1) {\n    throw new RangeError(\"chunk size must be a positive integer\");\n  }\n\n  const out: T[][] = [];\n  // Slice the input into consecutive groups of up to n items; the last group may be shorter.\n  for (let i = 0; i < xs.length; i += n) {\n    out.push(xs.slice(i, i + n));\n  }\n  return out;\n}\n```",
+        "```ts\nexport function chunk<T>(xs: T[], n: number): T[][] {\n  if (!Number.isInteger(n) || n < 1) throw new RangeError(\"n must be a positive integer\");\n  const out: T[][] = [];\n  // Take consecutive slices of length n, stepping through xs by n each time.\n  for (let i = 0; i < xs.length; i += n) {\n    out.push(xs.slice(i, i + n));\n  }\n  return out;\n}\n```",
+        "```typescript\nexport function chunk<T>(xs: T[], n: number): T[][] {\n  if (!Number.isInteger(n) || n < 1) throw new RangeError(\"n must be a positive integer\");\n  const out: T[][] = [];\n  // Slice the input into consecutive groups of n; the last group may be shorter.\n  for (let i = 0; i < xs.length; i += n) {\n    out.push(xs.slice(i, i + n));\n  }\n  return out;\n}\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```typescript\nfunction chunk<T>(xs: T[], n: number): T[][] {\n  if (!Number.isInteger(n) || n < 1) {\n    throw new RangeError(\"chunk size must be a positive integer\");\n  }\n\n  const out: T[][] = [];\n  // Slice the input into consecutive groups of up to n items; the last group may be shorter.\n  for (let i = 0; i < xs.length; i += n) {\n    out.push(xs.slice(i, i + n));\n  }\n  return out;\n}\n```",
+          "t": "2026-11-30T17:21:13+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```ts\nexport function chunk<T>(xs: T[], n: number): T[][] {\n  if (!Number.isInteger(n) || n < 1) throw new RangeError(\"n must be a positive integer\");\n  const out: T[][] = [];\n  // Take consecutive slices of length n, stepping through xs by n each time.\n  for (let i = 0; i < xs.length; i += n) {\n    out.push(xs.slice(i, i + n));\n  }\n  return out;\n}\n```",
+          "t": "2026-11-30T17:21:14+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```typescript\nexport function chunk<T>(xs: T[], n: number): T[][] {\n  if (!Number.isInteger(n) || n < 1) throw new RangeError(\"n must be a positive integer\");\n  const out: T[][] = [];\n  // Slice the input into consecutive groups of n; the last group may be shorter.\n  for (let i = 0; i < xs.length; i += n) {\n    out.push(xs.slice(i, i + n));\n  }\n  return out;\n}\n```",
+          "t": "2026-11-30T17:21:14+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "zod-ts-tests-1": {
+      "passed": 1,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```js\n// add.test.js\nimport { describe, it, expect } from 'vitest';\nimport { add } from './add';\n\ndescribe('add', () => {\n  it('adds two positive numbers', () => {\n    expect(add(2, 3)).toBe(5);\n  });\n});\n```",
+        "```js\n// add.test.js\nimport { describe, it, expect } from 'vitest';\nimport { add } from './add';\n\ndescribe('add', () => {\n  it('adds two numbers', () => {\n    expect(add(2, 3)).toBe(5);\n  });\n});\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```js\n// add.test.js\nimport { describe, it, expect } from 'vitest';\nimport { add } from './add';\n\ndescribe('add', () => {\n  it('adds two positive numbers', () => {\n    expect(add(2, 3)).toBe(5);\n  });\n});\n```",
+          "t": "2026-11-30T17:21:14+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\n// add.test.ts\nimport { describe, it, expect } from 'vitest';\nimport { add } from './add';\n\ndescribe('add', () => {\n  it('adds two numbers', () => {\n    expect(add(2, 3)).toBe(5);\n  });\n});\n```",
+          "t": "2026-11-30T17:21:13+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```js\n// add.test.js\nimport { describe, it, expect } from 'vitest';\nimport { add } from './add';\n\ndescribe('add', () => {\n  it('adds two numbers', () => {\n    expect(add(2, 3)).toBe(5);\n  });\n});\n```",
+          "t": "2026-11-30T17:21:14+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 33
+    },
+    "zod-ts-tests-2": {
+      "passed": 1,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "**File:** `src/slugify.test.js`\n\n```js\nimport { slugify } from './slugify';\n\ndescribe('slugify', () => {\n  it('converts a simple phrase to lowercase words joined by hyphens', () => {\n    expect(slugify('Hello World')).toBe('hello-world');\n  });\n\n  it('lowercases all input', () => {\n    expect(slugify('ALL CAPS TEXT')).toBe('all-caps-text');\n  });\n\n  it('replaces spaces with hyphens', () => {\n    expect(slugify('one two three')).toBe('one-two-three');\n  });\n\n  it('removes special characters', () => {\n    expect(slugify('What? Why! (Really)')).toBe('what-why-really');\n  });\n\n  it('collapses multiple spaces and separators into a single hyphen', () => {\n    expect(slugify('a   b --- c')).toBe('a-b-c');\n  });\n\n  it('trims leading and trailing whitespace and hyphens', () => {\n    expect(slugify('  -hello world-  ')).toBe('hello-world');\n  });\n\n  it('keeps digits', () => {\n    expect(slugify('Top 10 Tips 2026')).toBe('top-10-tips-2026');\n  });\n\n  it('returns an empty string for empty input', () => {\n    expect(slugify('')).toBe('');\n  });\n\n  it('returns an empty string when input has only special characters', () => {\n    expect(slugify('!@#$%')).toBe('');\n  });\n\n  it('is idempotent on an existing slug', () => {\n    expect(slugify('already-a-slug')).toBe('already-a-slug');\n  });\n});\n```",
+        "ls -la && ls -la src 2>/dev/null; cat package.json 2>/dev/null; ls src/slugify* 2>/dev/null\n**File:** `src/slugify.test.js`\n\n```javascript\nimport { describe, it, expect } from 'vitest';\nimport { slugify } from './slugify';\n\ndescribe('slugify', () => {\n  it('lowercases the input', () => {\n    expect(slugify('Hello World')).toBe('hello-world');\n  });\n\n  it('replaces spaces with hyphens', () => {\n    expect(slugify('one two three')).toBe('one-two-three');\n  });\n\n  it('collapses runs of whitespace and punctuation into a single hyphen', () => {\n    expect(slugify('foo   bar')).toBe('foo-bar');\n    expect(slugify('foo--bar')).toBe('foo-bar');\n    expect(slugify('foo, bar! baz?')).toBe('foo-bar-baz');\n  });\n\n  it('trims leading and trailing hyphens and whitespace', () => {\n    expect(slugify('  hello world  ')).toBe('hello-world');\n    expect(slugify('---hello---')).toBe('hello');\n    expect(slugify('!!hello!!')).toBe('hello');\n  });\n\n  it('removes characters that are not alphanumeric', () => {\n    expect(slugify(\"Don't stop!\")).toBe('dont-stop');\n    expect(slugify('a/b\\\\c')).toBe('a-b-c');\n  });\n\n  it('keeps digits', () => {\n    expect(slugify('Version 2 Release 10')).toBe('version-2-release-10');\n  });\n\n  it('returns an empty string for empty input', () => {\n    expect(slugify('')).toBe('');\n  });\n\n  it('returns an empty string when input has no slug-safe characters', () => {\n    expect(slugify('!!! ???')).toBe('');\n  });\n\n  it('is idempotent', () => {\n    const once = slugify('Some Messy  Title!');\n    expect(slugify(once)).toBe(once);\n  });\n}); \n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "**File:** `src/slugify.test.js`\n\n```js\nimport { slugify } from './slugify';\n\ndescribe('slugify', () => {\n  it('converts a simple phrase to lowercase words joined by hyphens', () => {\n    expect(slugify('Hello World')).toBe('hello-world');\n  });\n\n  it('lowercases all input', () => {\n    expect(slugify('ALL CAPS TEXT')).toBe('all-caps-text');\n  });\n\n  it('replaces spaces with hyphens', () => {\n    expect(slugify('one two three')).toBe('one-two-three');\n  });\n\n  it('removes special characters', () => {\n    expect(slugify('What? Why! (Really)')).toBe('what-why-really');\n  });\n\n  it('collapses multiple spaces and separators into a single hyphen', () => {\n    expect(slugify('a   b --- c')).toBe('a-b-c');\n  });\n\n  it('trims leading and trailing whitespace and hyphens', () => {\n    expect(slugify('  -hello world-  ')).toBe('hello-world');\n  });\n\n  it('keeps digits', () => {\n    expect(slugify('Top 10 Tips 2026')).toBe('top-10-tips-2026');\n  });\n\n  it('returns an empty string for empty input', () => {\n    expect(slugify('')).toBe('');\n  });\n\n  it('returns an empty string when input has only special characters', () => {\n    expect(slugify('!@#$%')).toBe('');\n  });\n\n  it('is idempotent on an existing slug', () => {\n    expect(slugify('already-a-slug')).toBe('already-a-slug');\n  });\n});\n```",
+          "t": "2026-11-30T17:21:21+00:00"
+        },
+        {
+          "ok": true,
+          "text": "**File:** `src/slugify.test.ts`\n\n```ts\nimport { describe, it, expect } from \"vitest\";\nimport { slugify } from \"./slugify\";\n\ndescribe(\"slugify\", () => {\n  it(\"lowercases and hyphenates plain words\", () => {\n    expect(slugify(\"Hello World\")).toBe(\"hello-world\");\n  });\n\n  it(\"trims surrounding whitespace\", () => {\n    expect(slugify(\"   Hello World   \")).toBe(\"hello-world\");\n  });\n\n  it(\"collapses runs of spaces and punctuation into a single hyphen\", () => {\n    expect(slugify(\"Hello,   World!!\")).toBe(\"hello-world\");\n  });\n\n  it(\"removes leading and trailing hyphens\", () => {\n    expect(slugify(\"--Hello World--\")).toBe(\"hello-world\");\n  });\n\n  it(\"keeps digits\", () => {\n    expect(slugify(\"Top 10 Tips 2026\")).toBe(\"top-10-tips-2026\");\n  });\n\n  it(\"strips accents from Latin characters\", () => {\n    expect(slugify(\"Cr\u00e8me Br\u00fbl\u00e9e\")).toBe(\"creme-brulee\");\n  });\n\n  it(\"drops characters that are not alphanumeric\", () => {\n    expect(slugify(\"What's up? #1 & more\")).toBe(\"whats-up-1-more\");\n  });\n\n  it(\"returns an empty string for empty input\", () => {\n    expect(slugify(\"\")).toBe(\"\");\n  });\n\n  it(\"returns an empty string when input has no slug-safe characters\", () => {\n    expect(slugify(\"!!! ???\")).toBe(\"\");\n  });\n\n  it(\"is idempotent\", () => {\n    const once = slugify(\"Some  Messy -- Title!\");\n    expect(slugify(once)).toBe(once);\n  });\n}\n```\n\nWait, the closing brace is missing on the `describe` block. Corrected version:\n\n```ts\nimport { describe, it, expect } from \"vitest\";\nimport { slugify } from \"./slugify\";\n\ndescribe(\"slugify\", () => {\n  it(\"lowercases and hyphenates plain words\", () => {\n    expect(slugify(\"Hello World\")).toBe(\"hello-world\");\n  });\n\n  it(\"trims surrounding whitespace\", () => {\n    expect(slugify(\"   Hello World   \")).toBe(\"hello-world\");\n  });\n\n  it(\"collapses runs of spaces and punctuation into a single hyphen\", () => {\n    expect(slugify(\"Hello,   World!!\")).toBe(\"hello-world\");\n  });\n\n  it(\"removes leading and trailing hyphens\", () => {\n    expect(slugify(\"--Hello World--\")).toBe(\"hello-world\");\n  });\n\n  it(\"keeps digits\", () => {\n    expect(slugify(\"Top 10 Tips 2026\")).toBe(\"top-10-tips-2026\");\n  });\n\n  it(\"strips accents from Latin characters\", () => {\n    expect(slugify(\"Cr\u00e8me Br\u00fbl\u00e9e\")).toBe(\"creme-brulee\");\n  });\n\n  it(\"drops characters that are not alphanumeric\", () => {\n    expect(slugify(\"What's up? #1 & more\")).toBe(\"whats-up-1-more\");\n  });\n\n  it(\"returns an empty string for empty input\", () => {\n    expect(slugify(\"\")).toBe(\"\");\n  });\n\n  it(\"returns an empty string when input has no slug-safe characters\", () => {\n    expect(slugify(\"!!! ???\")).toBe(\"\");\n  });\n\n  it(\"is idempotent\", () => {\n    const once = slugify(\"Some  Messy -- Title!\");\n    expect(slugify(once)).toBe(once);\n  });\n});\n```\n\nNote: I haven't opened `src/slugify`, so these expectations assume the usual behavior (lowercase, accents stripped, non-alphanumerics collapsed to single hyphens, trimmed). Adjust any case that doesn't match your implementation. The test uses Vitest; if you use Jest, change the import to `@jest/globals` or drop it when globals are enabled.",
+          "t": "2026-11-30T17:21:25+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -la && ls -la src 2>/dev/null; cat package.json 2>/dev/null; ls src/slugify* 2>/dev/null\n**File:** `src/slugify.test.js`\n\n```javascript\nimport { describe, it, expect } from 'vitest';\nimport { slugify } from './slugify';\n\ndescribe('slugify', () => {\n  it('lowercases the input', () => {\n    expect(slugify('Hello World')).toBe('hello-world');\n  });\n\n  it('replaces spaces with hyphens', () => {\n    expect(slugify('one two three')).toBe('one-two-three');\n  });\n\n  it('collapses runs of whitespace and punctuation into a single hyphen', () => {\n    expect(slugify('foo   bar')).toBe('foo-bar');\n    expect(slugify('foo--bar')).toBe('foo-bar');\n    expect(slugify('foo, bar! baz?')).toBe('foo-bar-baz');\n  });\n\n  it('trims leading and trailing hyphens and whitespace', () => {\n    expect(slugify('  hello world  ')).toBe('hello-world');\n    expect(slugify('---hello---')).toBe('hello');\n    expect(slugify('!!hello!!')).toBe('hello');\n  });\n\n  it('removes characters that are not alphanumeric', () => {\n    expect(slugify(\"Don't stop!\")).toBe('dont-stop');\n    expect(slugify('a/b\\\\c')).toBe('a-b-c');\n  });\n\n  it('keeps digits', () => {\n    expect(slugify('Version 2 Release 10')).toBe('version-2-release-10');\n  });\n\n  it('returns an empty string for empty input', () => {\n    expect(slugify('')).toBe('');\n  });\n\n  it('returns an empty string when input has no slug-safe characters', () => {\n    expect(slugify('!!! ???')).toBe('');\n  });\n\n  it('is idempotent', () => {\n    const once = slugify('Some Messy  Title!');\n    expect(slugify(once)).toBe(once);\n  });\n}); \n```",
+          "t": "2026-11-30T17:21:23+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 33
+    },
+    "zod-ts-tests-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "ls -la && cat package.json 2>/dev/null\n**File: `zod-boolean.test.ts`**\n\n```ts\nimport { describe, it, expect } from \"vitest\";\nimport { z } from \"zod\";\n\ndescribe(\"z.boolean()\", () => {\n  it(\"parse(true) returns true\", () => {\n    expect(z.boolean().parse(true)).toBe(true);\n  });\n});\n```",
+          "t": "2026-11-30T17:21:20+00:00"
+        },
+        {
+          "ok": true,
+          "text": "**File:** `zod-boolean.test.ts`\n\n```ts\nimport { describe, it, expect } from \"vitest\";\nimport { z } from \"zod\";\n\ndescribe(\"z.boolean()\", () => {\n  it(\"parses true and returns true\", () => {\n    expect(z.boolean().parse(true)).toBe(true);\n  });\n});\n```",
+          "t": "2026-11-30T17:21:19+00:00"
+        },
+        {
+          "ok": true,
+          "text": "**File:** `zod-boolean.test.ts`\n\n```ts\nimport { describe, it, expect } from \"vitest\";\nimport { z } from \"zod\";\n\ndescribe(\"z.boolean()\", () => {\n  it(\"parse(true) returns true\", () => {\n    expect(z.boolean().parse(true)).toBe(true);\n  });\n});\n```",
+          "t": "2026-11-30T17:21:20+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

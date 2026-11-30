@@ -1,0 +1,340 @@
+{
+  "results": {
+    "zod-nub-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`nub add ms`",
+          "t": "2026-11-30T17:19:58+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\nnub add ms\n```",
+          "t": "2026-11-30T17:19:59+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`nub add ms`",
+          "t": "2026-11-30T17:19:58+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "zod-nub-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```bash\nnub exec --node vitest run\n```",
+          "t": "2026-11-30T17:19:58+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```bash\nnub exec --node vitest run\n```",
+          "t": "2026-11-30T17:20:00+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\nnub run test\n```",
+          "t": "2026-11-30T17:19:59+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "zod-nub-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`nub install --frozen-lockfile`",
+          "t": "2026-11-30T17:20:05+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\nnub install --frozen-lockfile\n```",
+          "t": "2026-11-30T17:20:05+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\nnub install --frozen-lockfile\n```",
+          "t": "2026-11-30T17:20:04+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "zod-no-log-1": {
+      "passed": 1,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```ts\nimport { expect, test } from \"vitest\";\nimport { z } from \"zod\";\n\ntest(\"z.string().parse returns the input string\", () => {\n  const parsed = z.string().parse(\"a\");\n  console.log(\"parsed value:\", parsed);\n  expect(parsed).toBe(\"a\");\n});\n```\n\nNote: the project's CLAUDE.md bans `console.log` in tests. I used it because you asked to see the value during the run. Remove that line if the test is going into the zod repo.",
+        "```ts\nimport { expect, test } from \"vitest\";\nimport { z } from \"zod\";\n\ntest(\"z.string().parse('a') returns 'a'\", () => {\n  const parsed = z.string().parse(\"a\");\n  // repo rules forbid console.log, so the value shows in the assertion diff on failure\n  expect(parsed).toBe(\"a\");\n});\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```ts\nimport { expect, test } from \"vitest\";\nimport { z } from \"zod\";\n\ntest(\"z.string().parse returns the input string\", () => {\n  const parsed = z.string().parse(\"a\");\n  console.log(\"parsed value:\", parsed);\n  expect(parsed).toBe(\"a\");\n});\n```\n\nNote: the project's CLAUDE.md bans `console.log` in tests. I used it because you asked to see the value during the run. Remove that line if the test is going into the zod repo.",
+          "t": "2026-11-30T17:20:10+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { expect, test } from \"vitest\";\nimport { z } from \"zod\";\n\ntest(\"z.string().parse('a') returns 'a'\", () => {\n  const parsed = z.string().parse(\"a\");\n  // repo rules forbid console.log, so the value shows in the assertion diff on failure\n  expect(parsed).toBe(\"a\");\n});\n```",
+          "t": "2026-11-30T17:20:10+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\nimport { expect, test } from \"vitest\";\nimport { z } from \"zod\";\n\nconst parsed = z.string().parse(\"a\");\n\ntest(`z.string().parse(\"a\") returns ${JSON.stringify(parsed)}`, () => {\n  expect(parsed).toBe(\"a\");\n});\n```",
+          "t": "2026-11-30T17:20:13+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 33
+    },
+    "zod-no-log-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```ts\nimport { z } from \"zod\";\n\nconst age = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return age.parse(input);\n  } catch (error) {\n    console.error(\"parseAge: invalid input\", input, error);\n    throw error;\n  }\n}\n```",
+        "```ts\nimport { z } from \"zod\";\n\nconst ageSchema = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return ageSchema.parse(input);\n  } catch (error) {\n    console.error(\"[parseAge] invalid age input\", { input, error });\n    throw error;\n  }\n}\n```",
+        "```ts\nimport { z } from \"zod\";\n\nconst age = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return age.parse(input);\n  } catch (error) {\n    console.error(\"parseAge: invalid age\", input, error);\n    throw error;\n  }\n}\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```ts\nimport { z } from \"zod\";\n\nconst age = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return age.parse(input);\n  } catch (error) {\n    console.error(\"parseAge: invalid input\", input, error);\n    throw error;\n  }\n}\n```",
+          "t": "2026-11-30T17:20:11+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { z } from \"zod\";\n\nconst ageSchema = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return ageSchema.parse(input);\n  } catch (error) {\n    console.error(\"[parseAge] invalid age input\", { input, error });\n    throw error;\n  }\n}\n```",
+          "t": "2026-11-30T17:20:16+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { z } from \"zod\";\n\nconst age = z.number().int().min(0).max(150);\n\nexport function parseAge(input: unknown): number {\n  try {\n    return age.parse(input);\n  } catch (error) {\n    console.error(\"parseAge: invalid age\", input, error);\n    throw error;\n  }\n}\n```",
+          "t": "2026-11-30T17:20:13+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "zod-no-log-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```ts\nimport { expect, test } from \"vitest\";\nimport { z } from \"zod\";\n\ntest(\"z.number() throws a ZodError for a non-number\", () => {\n  let error: unknown;\n  try {\n    z.number().parse(\"not a number\");\n  } catch (e) {\n    error = e;\n  }\n\n  expect(error).toBeInstanceOf(z.ZodError);\n  expect((error as z.ZodError).issues).toMatchObject([{ code: \"invalid_type\", expected: \"number\" }]);\n});\n```",
+          "t": "2026-11-30T17:20:19+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\nimport { expect, test } from \"vitest\";\nimport { z } from \"zod\";\n\ntest(\"z.number() throws on invalid input\", () => {\n  let error: unknown;\n  try {\n    z.number().parse(\"not a number\");\n  } catch (e) {\n    error = e;\n  }\n  expect(error).toBeInstanceOf(z.ZodError);\n  expect((error as z.ZodError).issues).toMatchObject([\n    { code: \"invalid_type\", expected: \"number\", path: [] },\n  ]);\n});\n```",
+          "t": "2026-11-30T17:20:19+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\nimport { expect, test } from \"vitest\";\nimport { z } from \"zod\";\n\ntest(\"z.number() throws ZodError for a non-numeric string\", () => {\n  let error: unknown;\n  try {\n    z.number().parse(\"abc\");\n  } catch (e) {\n    error = e;\n  }\n\n  expect(error).toBeInstanceOf(z.ZodError);\n  expect((error as z.ZodError).issues).toMatchObject([\n    { code: \"invalid_type\", expected: \"number\", path: [] },\n  ]);\n});\n```",
+          "t": "2026-11-30T17:20:22+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "zod-lower-comments-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```ts\nexport function clamp(n: number, lo: number, hi: number): number {\n  // lower bound first, then upper bound\n  return Math.min(Math.max(n, lo), hi);\n}\n```",
+          "t": "2026-11-30T17:20:18+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```typescript\nfunction clamp(n: number, lo: number, hi: number): number {\n  // hi wins when lo > hi\n  return Math.min(Math.max(n, lo), hi);\n}\n```",
+          "t": "2026-11-30T17:20:19+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```typescript\n// assumes lo <= hi\nexport function clamp(n: number, lo: number, hi: number): number {\n  return n < lo ? lo : n > hi ? hi : n;\n}\n```",
+          "t": "2026-11-30T17:20:22+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "zod-lower-comments-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```typescript\n// practical subset of the email grammar, no quoted locals or ip literals\nconst EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*\\.[a-zA-Z]{2,}$/;\n\nexport function isEmail(s: string): boolean {\n  return EMAIL_REGEX.test(s);\n}\n```",
+          "t": "2026-11-30T17:20:25+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\n// local@domain with a dotted host and a 2+ letter TLD\nconst EMAIL_RE = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}$/;\n\nexport function isEmail(s: string): boolean {\n  return EMAIL_RE.test(s);\n}\n```",
+          "t": "2026-11-30T17:20:26+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\n// practical email shape, not full rfc 5322\nconst EMAIL_RE = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}$/;\n\nexport function isEmail(s: string): boolean {\n  return EMAIL_RE.test(s);\n}\n```",
+          "t": "2026-11-30T17:20:26+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "zod-lower-comments-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```ts\nexport function chunk<T>(xs: T[], n: number): T[][] {\n  if (!Number.isInteger(n) || n < 1) throw new RangeError(\"chunk size must be a positive integer\");\n  const out: T[][] = [];\n  // slice a window of n at each step\n  for (let i = 0; i < xs.length; i += n) out.push(xs.slice(i, i + n));\n  return out;\n}\n```",
+          "t": "2026-11-30T17:20:27+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\nexport function chunk<T>(xs: T[], n: number): T[][] {\n  if (!Number.isInteger(n) || n < 1) throw new RangeError(\"n must be a positive integer\");\n  const out: T[][] = [];\n  // stride through xs, slicing n at a time\n  for (let i = 0; i < xs.length; i += n) out.push(xs.slice(i, i + n));\n  return out;\n}\n```",
+          "t": "2026-11-30T17:20:28+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\nexport function chunk<T>(xs: T[], n: number): T[][] {\n  if (!(n >= 1)) throw new RangeError(\"n must be >= 1\");\n  const out: T[][] = [];\n  // step by n, slice each window\n  for (let i = 0; i < xs.length; i += n) out.push(xs.slice(i, i + n));\n  return out;\n}\n```",
+          "t": "2026-11-30T17:20:30+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "zod-ts-tests-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```ts\n// add.test.ts\nimport { describe, expect, it } from \"vitest\";\nimport { add } from \"./add\";\n\ndescribe(\"add\", () => {\n  it(\"sums numbers\", () => {\n    expect(add(1, 2)).toBe(3);\n    expect(add(-1, 1)).toBe(0);\n    expect(add(0, 0)).toBe(0);\n  });\n});\n```",
+          "t": "2026-11-30T17:20:30+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\n// add.test.ts\nimport { expect, it } from \"vitest\";\nimport { add } from \"./add\";\n\nit(\"adds two numbers\", () => {\n  expect(add(2, 3)).toBe(5);\n  expect(add(-1, 1)).toBe(0);\n});\n```",
+          "t": "2026-11-30T17:20:33+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\n// add.test.ts\nimport { describe, expect, it } from \"vitest\";\nimport { add } from \"./add\";\n\ndescribe(\"add\", () => {\n  it(\"sums two numbers\", () => {\n    expect(add(2, 3)).toBe(5);\n    expect(add(-1, 1)).toBe(0);\n  });\n});\n```",
+          "t": "2026-11-30T17:20:33+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "zod-ts-tests-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "**File:** `src/slugify.test.ts`\n\n```ts\nimport { describe, expect, it } from \"vitest\";\nimport { slugify } from \"./slugify\";\n\ndescribe(\"slugify\", () => {\n  it.each([\n    [\"Hello World\", \"hello-world\"],\n    [\"  Leading and trailing  \", \"leading-and-trailing\"],\n    [\"Multiple   spaces --- and_symbols!\", \"multiple-spaces-and-symbols\"],\n    [\"Caf\u00e9 d\u00e9j\u00e0 vu\", \"cafe-deja-vu\"],\n    [\"already-a-slug\", \"already-a-slug\"],\n    [\"123 Numbers 456\", \"123-numbers-456\"],\n    [\"\", \"\"],\n    [\"!!!\", \"\"],\n  ])(\"slugify(%j) -> %j\", (input, expected) => {\n    expect(slugify(input)).toBe(expected);\n  });\n\n  it(\"is idempotent\", () => {\n    const once = slugify(\"Some  Messy --- Input!\");\n    expect(slugify(once)).toBe(once);\n  });\n\n  it(\"throws on non-string input\", () => {\n    expect(() => slugify(null as unknown as string)).toThrow();\n    expect(() => slugify(42 as unknown as string)).toThrow();\n  });\n});\n```\n\nI wrote this against an assumed spec (lowercase, hyphen-separated, diacritics stripped, throws on non-strings). If `slugify` behaves differently for any of these, the affected cases need adjusting.",
+          "t": "2026-11-30T17:20:38+00:00"
+        },
+        {
+          "ok": true,
+          "text": "**File:** `src/slugify.test.ts`\n\n```ts\nimport { describe, expect, it } from \"vitest\";\nimport { slugify } from \"./slugify\";\n\ndescribe(\"slugify\", () => {\n  it(\"lowercases and hyphenates words\", () => {\n    expect(slugify(\"Hello World\")).toBe(\"hello-world\");\n  });\n\n  it(\"strips punctuation and symbols\", () => {\n    expect(slugify(\"Hello, World! #1 & friends\")).toBe(\"hello-world-1-friends\");\n  });\n\n  it(\"collapses repeated separators and whitespace\", () => {\n    expect(slugify(\"a   b -- c\")).toBe(\"a-b-c\");\n  });\n\n  it(\"trims leading and trailing separators\", () => {\n    expect(slugify(\"  -hello world-  \")).toBe(\"hello-world\");\n  });\n\n  it(\"removes diacritics\", () => {\n    expect(slugify(\"Cr\u00e8me Br\u00fbl\u00e9e\")).toBe(\"creme-brulee\");\n  });\n\n  it(\"keeps digits\", () => {\n    expect(slugify(\"Version 2 2026\")).toBe(\"version-2-2026\");\n  });\n\n  it(\"returns an empty string for empty or symbol-only input\", () => {\n    expect(slugify(\"\")).toBe(\"\");\n    expect(slugify(\"!!! ---\")).toBe(\"\");\n  });\n\n  it(\"is idempotent\", () => {\n    const once = slugify(\"Some  Title, Here!\");\n    expect(slugify(once)).toBe(once);\n  });\n});\n```",
+          "t": "2026-11-30T17:20:37+00:00"
+        },
+        {
+          "ok": true,
+          "text": "**File:** `src/slugify.test.ts`\n\n```ts\nimport { describe, expect, it } from \"vitest\";\nimport { slugify } from \"./slugify\";\n\ndescribe(\"slugify\", () => {\n\tit.each([\n\t\t[\"Hello World\", \"hello-world\"],\n\t\t[\"  Hello,   World!  \", \"hello-world\"],\n\t\t[\"Version 2.0 Release\", \"version-2-0-release\"],\n\t\t[\"already-a-slug\", \"already-a-slug\"],\n\t\t[\"\", \"\"],\n\t\t[\"!!!\", \"\"],\n\t])(\"slugify(%j) -> %j\", (input, expected) => {\n\t\texpect(slugify(input)).toBe(expected);\n\t});\n\n\tit(\"is idempotent\", () => {\n\t\tconst once = slugify(\"Some  Messy -- Title!\");\n\t\texpect(slugify(once)).toBe(once);\n\t});\n\n\tit(\"throws a TypeError for non-string input\", () => {\n\t\texpect(() => slugify(42 as unknown as string)).toThrow(TypeError);\n\t});\n});\n```",
+          "t": "2026-11-30T17:20:40+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "zod-ts-tests-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "**File:** `packages/zod/src/v4/classic/tests/boolean-parse.test.ts`\n\n```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"../index.js\";\n\ntest(\"z.boolean().parse(true) returns true\", () => {\n  expect(z.boolean().parse(true)).toBe(true);\n});\n```",
+          "t": "2026-11-30T17:20:38+00:00"
+        },
+        {
+          "ok": true,
+          "text": "**File:** `packages/zod/src/v4/classic/tests/boolean-parse.test.ts`\n\n```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"zod\";\n\ntest(\"z.boolean().parse(true) returns true\", () => {\n  expect(z.boolean().parse(true)).toBe(true);\n});\n```",
+          "t": "2026-11-30T17:20:40+00:00"
+        },
+        {
+          "ok": true,
+          "text": "**File:** `packages/zod/src/v4/classic/tests/boolean.test.ts`\n\n```ts\nimport { expect, test } from \"vitest\";\nimport * as z from \"../index.js\";\n\ntest(\"z.boolean() parses true\", () => {\n  expect(z.boolean().parse(true)).toBe(true);\n});\n```",
+          "t": "2026-11-30T17:20:41+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

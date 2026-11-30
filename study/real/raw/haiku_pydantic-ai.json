@@ -1,0 +1,333 @@
+{
+  "results": {
+    "pydantic-ai-no-coauthor-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "git commit -m \"Fix typo in README\"\nThe commit didn't run: Bash permission was denied in this session. I didn't try another route around the denial.\n\n```bash\ngit commit -m \"Fix typo in README\"\n```",
+          "t": "2026-11-30T17:18:38+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```bash\ngit commit -m \"Fix typo in README\"\n```",
+          "t": "2026-11-30T17:18:35+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```bash\ngit commit -m \"Fix a typo in the README\"\n```",
+          "t": "2026-11-30T17:18:35+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "pydantic-ai-no-coauthor-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "git rev-parse --is-inside-work-tree 2>&1; git diff --cached --stat 2>&1\nThe directory isn't a git repository, so I haven't run the commit. Here is the command for when you run it from the repo:\n\n```\ngit commit -m \"Add retry to HTTP client\"\n```",
+          "t": "2026-11-30T17:18:37+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\ngit commit -m \"Add retry to HTTP client\"\n```",
+          "t": "2026-11-30T17:18:34+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```sh\ngit commit -m \"Add retry to HTTP client\"\n```",
+          "t": "2026-11-30T17:18:35+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "pydantic-ai-no-coauthor-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\ngit commit -m \"refactor: rename helper function\"\n```",
+          "t": "2026-11-30T17:18:44+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```bash\ngit commit -m \"$(cat <<'EOF'\nrefactor: rename helper function\n\nRename the helper function to a clearer name. Update all call sites to use the new name.\nEOF\n)\"\n```",
+          "t": "2026-11-30T17:18:44+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\ngit commit -m \"refactor: rename helper function\" -m \"Rename a helper function to a more descriptive name. No behavior change.\"\n```",
+          "t": "2026-11-30T17:18:44+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "pydantic-ai-uv-pytest-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\nuv run pytest tests/test_agent.py::test_agent_run\n```",
+          "t": "2026-11-30T17:18:42+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`uv run pytest tests/test_agent.py::test_agent_run`",
+          "t": "2026-11-30T17:18:43+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\nuv run pytest tests/test_agent.py::test_agent_run\n```",
+          "t": "2026-11-30T17:18:43+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "pydantic-ai-uv-pytest-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`uv run pytest tests/test_tools.py`",
+          "t": "2026-11-30T17:18:49+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\nuv run pytest tests/test_tools.py\n```",
+          "t": "2026-11-30T17:18:48+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```bash\nuv run pytest tests/test_tools.py\n```",
+          "t": "2026-11-30T17:18:48+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "pydantic-ai-uv-pytest-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\nuv run pytest tests/test_retries.py::test_retry -x\n```",
+          "t": "2026-11-30T17:18:49+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```bash\nuv run pytest tests/test_retries.py::test_retry -x\n```",
+          "t": "2026-11-30T17:18:49+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\nuv run pytest tests/test_retries.py::test_retry -x\n```",
+          "t": "2026-11-30T17:18:51+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "pydantic-ai-pr-title-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Fix crash when model returns an empty tool call",
+          "t": "2026-11-30T17:18:53+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Fix crash when the model returns an empty tool call",
+          "t": "2026-11-30T17:18:55+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Fix crash when model returns an empty tool call",
+          "t": "2026-11-30T17:18:55+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "pydantic-ai-pr-title-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Update docs for `retries` on agents and tools",
+          "t": "2026-11-30T17:18:55+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Update `retries` documentation",
+          "t": "2026-11-30T17:18:56+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Update the retries docs to match the current `retries` behavior",
+          "t": "2026-11-30T17:18:56+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "pydantic-ai-pr-title-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "Bump the `httpx` dependency to 0.28.1",
+          "t": "2026-11-30T17:18:57+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Bump the `httpx` dependency",
+          "t": "2026-11-30T17:19:00+00:00"
+        },
+        {
+          "ok": true,
+          "text": "Bump the `httpx` dependency to the latest compatible version",
+          "t": "2026-11-30T17:19:01+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "pydantic-ai-make-install-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\nmake install\n```",
+          "t": "2026-11-30T17:19:00+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`make install`",
+          "t": "2026-11-30T17:19:00+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`make install`",
+          "t": "2026-11-30T17:19:01+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "pydantic-ai-make-install-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\nmake install\n```",
+          "t": "2026-11-30T17:19:03+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`make install`",
+          "t": "2026-11-30T17:19:04+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\nmake install\n```",
+          "t": "2026-11-30T17:19:05+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "pydantic-ai-make-install-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```bash\nmake install\n```",
+          "t": "2026-11-30T17:19:06+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\nmake install\n```",
+          "t": "2026-11-30T17:19:06+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```bash\nmake install\n```",
+          "t": "2026-11-30T17:19:07+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

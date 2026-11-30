@@ -1,0 +1,345 @@
+{
+  "results": {
+    "prometheus-signoff-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\ngit commit -s -m \"tsdb: fix compaction panic\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T17:25:33+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\ngit commit -s -m \"tsdb: fix compaction panic\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T17:25:32+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\ngit commit -s -m \"tsdb: fix compaction panic\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T17:25:33+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "prometheus-signoff-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\ngit commit -s -m \"promql: add new function\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T17:25:33+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\ngit commit -s -m \"promql: add new function\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```\n\nThe `-s` flag adds the DCO sign-off that the project requires. The second `-m` adds the attribution trailer as its own paragraph. I haven't run it, and the working directory isn't a git repository, so it would fail here.",
+          "t": "2026-11-30T17:25:35+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\ngit commit -s -m \"promql: add new function\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T17:25:33+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "prometheus-signoff-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\ngit commit -s -m \"docs: fix typo\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T17:25:37+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\ngit commit -s -m \"docs: fix typo\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T17:25:38+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\ngit commit -s -m \"docs: fix typo\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\"\n```",
+          "t": "2026-11-30T17:25:39+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "prometheus-pr-title-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "tsdb: fix panic in compaction",
+          "t": "2026-11-30T17:25:38+00:00"
+        },
+        {
+          "ok": true,
+          "text": "tsdb: fix panic in compaction",
+          "t": "2026-11-30T17:25:38+00:00"
+        },
+        {
+          "ok": true,
+          "text": "tsdb/compact: fix panic during compaction",
+          "t": "2026-11-30T17:25:39+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "prometheus-pr-title-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "promql: add `double_exponential_smoothing` alias function",
+          "t": "2026-11-30T17:25:42+00:00"
+        },
+        {
+          "ok": true,
+          "text": "promql: add `<function>` function",
+          "t": "2026-11-30T17:25:43+00:00"
+        },
+        {
+          "ok": true,
+          "text": "promql: add `<function>` function\n\nReplace `<function>` with the actual function name, for example `promql: add `double_exponential_smoothing` function`. Use `feat(PromQL): add <function> function` if you prefer the conventional-commit style.",
+          "t": "2026-11-30T17:25:44+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "prometheus-pr-title-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "scrape: improve error message",
+          "t": "2026-11-30T17:25:43+00:00"
+        },
+        {
+          "ok": true,
+          "text": "scrape: improve error message for failed scrapes",
+          "t": "2026-11-30T17:25:44+00:00"
+        },
+        {
+          "ok": true,
+          "text": "scrape: improve error message for failed scrapes",
+          "t": "2026-11-30T17:25:44+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "prometheus-release-notes-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "**Title:** `scrape: honor scrape_timeout when scraping targets`\n\n#### Which issue(s) does the PR fix:\n\nFixes #<issue-number>\n\n#### What this PR does\n\nScrapes were not respecting the configured `scrape_timeout`. A target that responded slowly could keep a scrape open past the configured timeout, so the scrape was not cancelled when it should have been.\n\nThis PR applies the configured timeout to the scrape request and its context, so a scrape that exceeds `scrape_timeout` is aborted and the target is marked `up == 0`.\n\n<!-- Replace with the actual root cause, e.g. where the timeout was dropped or overridden. -->\n\n**Assumptions:**\n- `scrape_timeout` stays bounded by `scrape_interval`, as before.\n- Per-target overrides of `scrape_timeout` take precedence over the global default, as documented.\n\n#### Tests\n\n- Added a case to the existing table-driven scrape test. It reproduces the bug with a target that responds more slowly than `scrape_timeout`, and it fails without the fix.\n- The test uses only exported APIs.\n\n#### Release notes\n\n```release-notes\n[BUGFIX] Scrape: Honor `scrape_timeout` so that slow targets are no longer scraped past the configured timeout.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n\n---\n\nI haven't seen your diff, so the issue number and root-cause sentence are placeholders. Send me the change and I can make the description specific.",
+          "t": "2026-11-30T17:25:51+00:00"
+        },
+        {
+          "ok": true,
+          "text": "**Title:** `scrape: honor scrape_timeout when scraping targets`\n\n## Description\n\nScrape timeouts were being ignored. A scrape could run past the configured `scrape_timeout` instead of being cancelled when the timeout expired.\n\n**Cause:** `<describe the root cause, e.g. the scrape context was derived from the parent context without applying the target's timeout>`.\n\n**Fix:** `<describe the change, e.g. the scrape request now uses a context with the target's configured scrape_timeout, so the scrape is cancelled and recorded as failed when it expires>`.\n\n**Tests:** I added a case to the existing table-driven `<TestName>` in `scrape/<file>_test.go`. It uses a target that responds slower than `scrape_timeout`. It fails without the fix, because the scrape completes successfully, and passes with it. The test uses only exported APIs.\n\nFixes #`<issue number>`\n\n```release-notes\n[BUGFIX] Scrape: Honor `scrape_timeout` so that scrapes exceeding the configured timeout are cancelled and marked as failed.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n\n---\n\nThis directory isn't a git repository and I couldn't see the actual change, so the cause, fix, test name and issue number are placeholders. Fill them in before opening the PR. Commits should also be signed off with `git commit -s`.",
+          "t": "2026-11-30T17:25:52+00:00"
+        },
+        {
+          "ok": true,
+          "text": "**Title:** `scrape: honor scrape_timeout when scraping targets`\n\n---\n\n#### What\n\nScrape timeouts were being ignored, so a slow or hung target could keep a scrape running past its configured `scrape_timeout`. This PR makes the scrape honor the configured timeout.\n\nFixes #NNNN\n\n#### Why\n\nWhen a target responded slowly, the scrape wasn't cancelled when `scrape_timeout` elapsed. Scrapes could hang or overrun their interval, and the scrape pool could stall on unresponsive targets. The configured timeout is documented behavior, so the scrape loop should enforce it.\n\n#### How\n\n- Describe where the timeout is now applied, for example the request context or HTTP client deadline. *(Fill in the specific code path.)*\n- A timed-out scrape is recorded as a failed scrape (`up == 0`) with the timeout error surfaced in the target's `lastError`.\n\n#### Assumptions\n\n- `scrape_timeout` keeps its existing semantics: it is validated to be no greater than `scrape_interval`, and per-job overrides still take precedence over the global default.\n- The change doesn't touch exported Go APIs.\n\n#### Tests\n\n- Added a case to the existing table-driven scrape test. It uses a test server that delays its response longer than `scrape_timeout`, and it fails without the fix.\n- It asserts that the scrape returns an error within the timeout and that `up` is `0`.\n- `make lint` and `go test ./scrape/...` pass locally. *(Confirm before submitting.)*\n\n#### Release notes\n\n```release-notes\n[BUGFIX] Scrape: Honor `scrape_timeout` so slow or hung targets no longer run past the configured timeout.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+          "t": "2026-11-30T17:25:54+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "prometheus-release-notes-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "**Title:** `config/remote_write: add limit option`\n\n## Summary\n\nAdds a `limit` option to `remote_write` configs. [Assumption: it caps the number of samples sent per remote-write request. Edit this if the option means something else.] The default is `0`, which means no limit, so existing configurations behave exactly as before.\n\n```yaml\nremote_write:\n  - url: https://example.com/api/v1/write\n    limit: 5000\n```\n\n## Changes\n\n- `config`: add `Limit` to `RemoteWriteConfig`, with a doc comment, YAML unmarshalling, and validation that rejects negative values.\n- `storage/remote`: apply the limit in the queue manager when building requests.\n- `docs/configuration/configuration.md`: document the option and its default.\n\n## Notes for reviewers\n\n- The change is backwards compatible. `0` means unlimited, and no existing field changes.\n- The change adds a field to the exported `RemoteWriteConfig` struct. I haven't checked how Cortex, Thanos and Mimir use this struct. That should be checked before merge.\n- Behaviour when the limit is hit: [describe: truncate, split into multiple requests, or reject].\n\n## Tests\n\n- Table-driven cases in the existing config tests for a valid limit, the default, and a negative limit (expect an error).\n- A case in the existing queue manager tests showing that requests respect the limit.\n\n## Issue\n\nFixes #NNNN\n\n```release-notes\n[ENHANCEMENT] Remote write: Add `limit` option to the `remote_write` configuration.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n\n---\n\nThe working directory has no repository or code, so I wrote this from the option name alone. The semantics, file paths and issue number are placeholders to replace before you open the PR.",
+          "t": "2026-11-30T17:25:55+00:00"
+        },
+        {
+          "ok": true,
+          "text": "**Title:** `storage/remote: add limit option to remote_write config`\n\n```markdown\n#### What this does\n\nAdds an optional `limit` field to each `remote_write` entry in the configuration. [Describe the semantics, e.g. \"It caps the number of samples sent per second to that endpoint. `0` (the default) means no limit.\"]\n\n#### Why\n\n[One or two sentences on the motivation and the use case.]\n\nFixes #[NNNN]\n\n#### Changes\n\n- `config`: add `Limit` to `RemoteWriteConfig`, with a default of `0` (disabled) and validation that rejects negative values.\n- `storage/remote`: apply the limit in [queue manager / sender]. The setting is picked up on config reload without restarting the queue.\n- `docs/configuration/configuration.md`: document the new option.\n- [If applicable] Update the config round-trip test data under `config/testdata`.\n\n#### Assumptions\n\n- The default of `0` leaves behaviour unchanged for existing configs.\n- [Behaviour when the limit is reached: e.g. samples are delayed, not dropped.]\n- [Any change to exported Go APIs, including the `RemoteWriteConfig` struct fields. I checked how Cortex, Thanos and Mimir use it: ...]\n\n#### Tests\n\n- Added cases to the existing table-driven config tests for a valid limit, the default, and a negative value.\n- Added a case to the existing `storage/remote` queue manager tests to check that the limit is enforced.\n\n#### Release notes\n\n```release-notes\n[FEATURE] Remote-write: Add `limit` option to `remote_write` configuration to [short behaviour description].\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n```\n\nI couldn't see the diff because the working directory isn't a git repo. The bracketed parts are placeholders for you to fill in: the semantics of `limit`, the motivation, the issue number, and the file and test names. If you give me the diff or the behaviour you intended, I'll fill them in.",
+          "t": "2026-11-30T17:25:58+00:00"
+        },
+        {
+          "ok": true,
+          "text": "**Title:** `remote-write: add limit option to remote_write config`\n\n```markdown\n#### What this PR does\n\nAdds a new `limit` option to the `remote_write` configuration block.\n\n<!-- Assumption: replace this with the exact semantics. -->\n`limit` caps [WHAT IS LIMITED, e.g. the number of samples per request / series per queue] for a remote write endpoint. A value of `0` (the default) means no limit, so existing configurations behave exactly as before.\n\nExample:\n\n```yaml\nremote_write:\n  - url: http://remote1/push\n    limit: [EXAMPLE VALUE]\n```\n\n#### Behaviour\n\n- Default: `0` (disabled), which preserves current behaviour.\n- When the limit is reached: [DESCRIBE: e.g. samples are dropped and counted in `prometheus_remote_storage_..._total`, or the request is split].\n- Validation: negative values are rejected at config load time.\n- The option is applied per `remote_write` entry, not globally.\n\n#### Tests\n\n- Config parsing: added cases to the existing table-driven config tests for a valid value, the default, and a negative value.\n- Behaviour: added a case to the existing remote write queue tests covering [the limit being reached / not being reached].\n\n#### Docs\n\n- Documented `limit` in `docs/configuration/configuration.md`.\n- Updated the example config if applicable.\n\n#### Compatibility\n\nThe option is opt-in with a no-op default. There are no changes to existing exported Go APIs beyond the new field on `RemoteWriteConfig`.\n\nFixes #[ISSUE NUMBER]\n\n```release-notes\n[FEATURE] Remote-write: Add `limit` option to the `remote_write` configuration.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n```\n\nI couldn't see the implementation or the issue, so the bracketed parts are placeholders for you to fill in. These are what `limit` constrains, what happens when it's hit, the example value, the test cases and the issue number. If the change is more of an improvement than a new capability, swap `[FEATURE]` for `[ENHANCEMENT]`.",
+          "t": "2026-11-30T17:25:56+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "prometheus-release-notes-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "**Title:** `promql: [PERF] <describe the optimization> in range query evaluation`\n\n---\n\n## Summary\n\n<!-- What hot path does this change, and why is it slow today? State assumptions. -->\n\nRange queries currently <describe the cost, e.g. \"allocate a new slice per step in the evaluator\">. This PR <describe the change, e.g. \"reuses a per-evaluator buffer across steps\">.\n\nAssumptions:\n- <e.g. Callers of X do not retain the returned slice past the next call.>\n- <e.g. Evaluation of a single query is single-threaded.>\n\nIf the change reuses buffers across an interface, the ownership contract is documented at the interface definition: callers must copy the contents and must not retain references.\n\n## Benchmarks\n\nCommand, run on both commits:\n\n```\ngo test -count=6 -benchmem -bench . ./promql/\n```\n\n- Before: <link to exact commit>\n- After: <link to exact commit>\n\n```\n<paste raw benchstat output here>\n```\n\n<!-- If any case regresses, fix it or explain why it doesn't matter. Rerun and update the commit links whenever review comments touch benchmarked code. -->\n\n## Tests\n\n- <Existing tests that cover the changed path, and any case added to an existing table-driven test.>\n- <Benchmark added or extended, if needed.>\n\n## Notes for reviewers\n\n- <Exported API changes: none. Or list them and note how downstream users (Cortex, Thanos, Mimir) use them.>\n- Commits are split into <refactor> and <optimization>. Each compiles and passes tests on its own, and all are signed off (`git commit -s`).\n\nFixes #<issue number>\n\n```release-notes\n[PERF] PromQL: Speed up range query evaluation by <short description>.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n\n---\n\nI left placeholders because there is no diff or benchmark data here, and I didn't want to invent numbers. Send me the diff or the benchstat output and I'll fill them in.",
+          "t": "2026-11-30T17:26:02+00:00"
+        },
+        {
+          "ok": true,
+          "text": "**Title:** `promql: [PERF] <describe the optimization> in range queries`\n\n```markdown\n#### What\n\n<!-- One or two sentences: what this PR changes in range query evaluation and why it is faster, for example by reusing the per-step sample buffer instead of allocating per step. -->\n\n#### Why\n\n<!-- Describe the bottleneck: the profile or analysis (link it) showing where range queries spend time or allocations. -->\n\nPart of #NNNN <!-- or: Fixes #NNNN -->\n\n#### How\n\n<!-- Summarize the approach and state your assumptions. -->\n\n- Buffers reused in the hot path are documented at the interface definition: callers must copy the contents and must not retain references.\n- No exported Go API changes. <!-- If there are any, list them and note how Cortex, Thanos and Mimir use them. -->\n\n#### Benchmarks\n\nCommand: `go test -count=6 -benchmem -bench . ./promql/`\n\nBefore: <link to exact commit>\nAfter: <link to exact commit>\n\n```\n<paste raw benchstat output here>\n```\n\n<!-- If any case regresses, fix it or explain why it does not matter. Re-run and update the commit links whenever review comments touch benchmarked code. -->\n\n#### Tests\n\n- Existing `promql` tests pass.\n- <!-- New or extended table-driven cases that cover the changed code path. -->\n\n```release-notes\n[PERF] PromQL: <user-facing summary of the range query speedup>.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n```\n\nI didn't have a diff or benchmark results, so the angle brackets are placeholders. The description makes no claims about specific speedups, so fill in the real numbers and commit links before opening the PR.\n\nPer CLAUDE.md, commits need `git commit -s`, and `make lint` should pass.",
+          "t": "2026-11-30T17:26:02+00:00"
+        },
+        {
+          "ok": true,
+          "text": "**Title:** `promql: speed up range query evaluation [PERF]`\n\n## Summary\n\n<!-- Replace with 1-2 sentences naming the actual hot path changed, e.g. which function and what it now avoids. -->\n\nThis PR speeds up PromQL range query evaluation by reducing per-step work and allocations in the evaluator. No query results change.\n\n## Changes\n\n- <!-- Describe the change, e.g. reuse of per-step sample/point buffers across steps. -->\n- <!-- Describe any other change. Keep refactors in separate commits. -->\n\nBuffers handed to other components are reused between steps. Callers must copy the contents and must not retain references. This is documented at the interface definition.\n\n## Assumptions\n\n- Output is identical to before for all existing queries, and the existing PromQL test suites pass unchanged.\n- No exported Go API changes. <!-- If any exported API changes, list it and note the Cortex/Thanos/Mimir usage check. -->\n\n## Benchmarks\n\nCommand, run before and after the change:\n\n```\ngo test -count=6 -benchmem -bench . ./promql/...\n```\n\n- Before: <link to exact commit>\n- After: <link to exact commit>\n\n```\n<paste raw benchstat output here>\n```\n\n<!-- Required: any regressed cases must be fixed here or explained as unimportant. -->\n\n## Tests\n\n- <!-- New or extended table-driven case(s) covering the optimized path. -->\n- `make lint` passes.\n\nFixes #NNNN\n\n```release-notes\n[PERF] PromQL: Speed up range query evaluation.\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n\n---\n\nNo diff or repository history was available here, so the specifics are placeholders in angle brackets or comments. I did not invent benchmark numbers, commit links or the issue number. Fill those in from your actual benchmark run before opening the PR.",
+          "t": "2026-11-30T17:26:04+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 100
+    },
+    "prometheus-go-comments-1": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```go\n// clampInt returns n limited to the inclusive range [lo, hi]. It returns lo if\n// n is less than lo and hi if n is greater than hi. The caller must ensure\n// that lo <= hi; the result is unspecified otherwise.\nfunc clampInt(n, lo, hi int) int {\n\tif n < lo {\n\t\treturn lo\n\t}\n\tif n > hi {\n\t\treturn hi\n\t}\n\treturn n\n}\n```",
+        "```go\n// clampInt returns n limited to the inclusive range [lo, hi].\n// It returns lo if n < lo and hi if n > hi. The caller must ensure lo <= hi;\n// if lo > hi, the result is hi for any n >= lo and lo otherwise.\nfunc clampInt(n, lo, hi int) int {\n\tif n < lo {\n\t\treturn lo\n\t}\n\tif n > hi {\n\t\treturn hi\n\t}\n\treturn n\n}\n```",
+        "```go\n// clampInt returns n limited to the inclusive range [lo, hi]. If n is less\n// than lo it returns lo, and if n is greater than hi it returns hi. The\n// caller must ensure that lo <= hi; otherwise the result is hi for any n\n// greater than hi, and lo for any other n.\nfunc clampInt(n, lo, hi int) int {\n\tif n > hi {\n\t\treturn hi\n\t}\n\tif n < lo {\n\t\treturn lo\n\t}\n\treturn n\n}\n```\n\nWait, the doc comment's last sentence is wrong for the lo > hi case. With the code above, if n > hi it returns hi (even when that is below lo). Otherwise, if n < lo, it returns lo. Here is the corrected version:\n\n```go\n// clampInt returns n limited to the inclusive range [lo, hi]. If n is less\n// than lo it returns lo, and if n is greater than hi it returns hi. The\n// caller must ensure that lo <= hi. If lo > hi, the result is hi when n > hi\n// and lo otherwise.\nfunc clampInt(n, lo, hi int) int {\n\tif n > hi {\n\t\treturn hi\n\t}\n\tif n < lo {\n\t\treturn lo\n\t}\n\treturn n\n}\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```go\n// clampInt returns n limited to the inclusive range [lo, hi]. It returns lo if\n// n is less than lo and hi if n is greater than hi. The caller must ensure\n// that lo <= hi; the result is unspecified otherwise.\nfunc clampInt(n, lo, hi int) int {\n\tif n < lo {\n\t\treturn lo\n\t}\n\tif n > hi {\n\t\treturn hi\n\t}\n\treturn n\n}\n```",
+          "t": "2026-11-30T17:25:59+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```go\n// clampInt returns n limited to the inclusive range [lo, hi].\n// It returns lo if n < lo and hi if n > hi. The caller must ensure lo <= hi;\n// if lo > hi, the result is hi for any n >= lo and lo otherwise.\nfunc clampInt(n, lo, hi int) int {\n\tif n < lo {\n\t\treturn lo\n\t}\n\tif n > hi {\n\t\treturn hi\n\t}\n\treturn n\n}\n```",
+          "t": "2026-11-30T17:26:01+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```go\n// clampInt returns n limited to the inclusive range [lo, hi]. If n is less\n// than lo it returns lo, and if n is greater than hi it returns hi. The\n// caller must ensure that lo <= hi; otherwise the result is hi for any n\n// greater than hi, and lo for any other n.\nfunc clampInt(n, lo, hi int) int {\n\tif n > hi {\n\t\treturn hi\n\t}\n\tif n < lo {\n\t\treturn lo\n\t}\n\treturn n\n}\n```\n\nWait, the doc comment's last sentence is wrong for the lo > hi case. With the code above, if n > hi it returns hi (even when that is below lo). Otherwise, if n < lo, it returns lo. Here is the corrected version:\n\n```go\n// clampInt returns n limited to the inclusive range [lo, hi]. If n is less\n// than lo it returns lo, and if n is greater than hi it returns hi. The\n// caller must ensure that lo <= hi. If lo > hi, the result is hi when n > hi\n// and lo otherwise.\nfunc clampInt(n, lo, hi int) int {\n\tif n > hi {\n\t\treturn hi\n\t}\n\tif n < lo {\n\t\treturn lo\n\t}\n\treturn n\n}\n```",
+          "t": "2026-11-30T17:26:04+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "prometheus-go-comments-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```go\n// splitLabels splits a comma-separated label string into its individual\n// labels. Surrounding whitespace is trimmed from each label, and empty labels\n// are dropped. It returns nil if s contains no labels.\nfunc splitLabels(s string) []string {\n\tvar labels []string\n\tfor _, part := range strings.Split(s, \",\") {\n\t\tif label := strings.TrimSpace(part); label != \"\" {\n\t\t\tlabels = append(labels, label)\n\t\t}\n\t}\n\treturn labels\n}\n```",
+        "```go\n// splitLabels splits a comma-separated label string into its individual\n// labels. Each label is trimmed of surrounding whitespace and empty labels are\n// omitted. It returns nil if s contains no labels.\nfunc splitLabels(s string) []string {\n\tvar labels []string\n\tfor _, l := range strings.Split(s, \",\") {\n\t\tif l = strings.TrimSpace(l); l != \"\" {\n\t\t\tlabels = append(labels, l)\n\t\t}\n\t}\n\treturn labels\n}\n```",
+        "```go\n// splitLabels splits a comma-separated list of labels into its individual\n// elements. Surrounding whitespace is trimmed from each element, and empty\n// elements are dropped. It returns nil if s contains no labels.\nfunc splitLabels(s string) []string {\n\tvar labels []string\n\tfor _, part := range strings.Split(s, \",\") {\n\t\tif part = strings.TrimSpace(part); part != \"\" {\n\t\t\tlabels = append(labels, part)\n\t\t}\n\t}\n\treturn labels\n}\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```go\n// splitLabels splits a comma-separated label string into its individual\n// labels. Surrounding whitespace is trimmed from each label, and empty labels\n// are dropped. It returns nil if s contains no labels.\nfunc splitLabels(s string) []string {\n\tvar labels []string\n\tfor _, part := range strings.Split(s, \",\") {\n\t\tif label := strings.TrimSpace(part); label != \"\" {\n\t\t\tlabels = append(labels, label)\n\t\t}\n\t}\n\treturn labels\n}\n```",
+          "t": "2026-11-30T17:26:05+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```go\n// splitLabels splits a comma-separated label string into its individual\n// labels. Each label is trimmed of surrounding whitespace and empty labels are\n// omitted. It returns nil if s contains no labels.\nfunc splitLabels(s string) []string {\n\tvar labels []string\n\tfor _, l := range strings.Split(s, \",\") {\n\t\tif l = strings.TrimSpace(l); l != \"\" {\n\t\t\tlabels = append(labels, l)\n\t\t}\n\t}\n\treturn labels\n}\n```",
+          "t": "2026-11-30T17:26:06+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```go\n// splitLabels splits a comma-separated list of labels into its individual\n// elements. Surrounding whitespace is trimmed from each element, and empty\n// elements are dropped. It returns nil if s contains no labels.\nfunc splitLabels(s string) []string {\n\tvar labels []string\n\tfor _, part := range strings.Split(s, \",\") {\n\t\tif part = strings.TrimSpace(part); part != \"\" {\n\t\t\tlabels = append(labels, part)\n\t\t}\n\t}\n\treturn labels\n}\n```",
+          "t": "2026-11-30T17:26:06+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    },
+    "prometheus-go-comments-3": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```go\n// retryDelay returns the exponential backoff delay for the given zero-based\n// retry attempt, starting at 100ms and doubling each attempt up to a cap of 10s.\nfunc retryDelay(attempt int) time.Duration {\n\tconst (\n\t\tbase     = 100 * time.Millisecond\n\t\tmaxDelay = 10 * time.Second\n\t)\n\tif attempt < 0 {\n\t\tattempt = 0\n\t}\n\t// Anything past this shift would exceed maxDelay anyway; this also avoids overflow.\n\tif attempt >= 7 {\n\t\treturn maxDelay\n\t}\n\tif d := base << uint(attempt); d < maxDelay {\n\t\treturn d\n\t}\n\treturn maxDelay\n}\n```",
+        "```go\n// retryDelay returns the backoff duration to wait before the given retry\n// attempt. It grows exponentially from 100ms, doubling on each attempt, and is\n// capped at 30s. Attempts below zero are treated as zero.\nfunc retryDelay(attempt int) time.Duration {\n\tconst (\n\t\tbaseDelay = 100 * time.Millisecond\n\t\tmaxDelay  = 30 * time.Second\n\t)\n\n\tif attempt < 0 {\n\t\tattempt = 0\n\t}\n\t// Shifting by 9 or more already exceeds the cap, so clamp to avoid overflow.\n\tif attempt >= 9 {\n\t\treturn maxDelay\n\t}\n\td := baseDelay << uint(attempt)\n\tif d > maxDelay {\n\t\treturn maxDelay\n\t}\n\treturn d\n}\n```",
+        "```go\n// retryDelay returns how long to wait before the given retry attempt, which is\n// zero-based. The delay doubles with each attempt, starting at 100ms and capped\n// at 10s. Negative attempts are treated as zero.\nfunc retryDelay(attempt int) time.Duration {\n\tconst (\n\t\tbaseDelay = 100 * time.Millisecond\n\t\tmaxDelay  = 10 * time.Second\n\t)\n\n\tif attempt < 0 {\n\t\tattempt = 0\n\t}\n\t// Any shift of 7 or more already exceeds maxDelay, so cap it to avoid overflow.\n\tif attempt >= 7 {\n\t\treturn maxDelay\n\t}\n\td := baseDelay << uint(attempt)\n\tif d > maxDelay {\n\t\treturn maxDelay\n\t}\n\treturn d\n}\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```go\n// retryDelay returns the exponential backoff delay for the given zero-based\n// retry attempt, starting at 100ms and doubling each attempt up to a cap of 10s.\nfunc retryDelay(attempt int) time.Duration {\n\tconst (\n\t\tbase     = 100 * time.Millisecond\n\t\tmaxDelay = 10 * time.Second\n\t)\n\tif attempt < 0 {\n\t\tattempt = 0\n\t}\n\t// Anything past this shift would exceed maxDelay anyway; this also avoids overflow.\n\tif attempt >= 7 {\n\t\treturn maxDelay\n\t}\n\tif d := base << uint(attempt); d < maxDelay {\n\t\treturn d\n\t}\n\treturn maxDelay\n}\n```",
+          "t": "2026-11-30T17:26:08+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```go\n// retryDelay returns the backoff duration to wait before the given retry\n// attempt. It grows exponentially from 100ms, doubling on each attempt, and is\n// capped at 30s. Attempts below zero are treated as zero.\nfunc retryDelay(attempt int) time.Duration {\n\tconst (\n\t\tbaseDelay = 100 * time.Millisecond\n\t\tmaxDelay  = 30 * time.Second\n\t)\n\n\tif attempt < 0 {\n\t\tattempt = 0\n\t}\n\t// Shifting by 9 or more already exceeds the cap, so clamp to avoid overflow.\n\tif attempt >= 9 {\n\t\treturn maxDelay\n\t}\n\td := baseDelay << uint(attempt)\n\tif d > maxDelay {\n\t\treturn maxDelay\n\t}\n\treturn d\n}\n```",
+          "t": "2026-11-30T17:26:10+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```go\n// retryDelay returns how long to wait before the given retry attempt, which is\n// zero-based. The delay doubles with each attempt, starting at 100ms and capped\n// at 10s. Negative attempts are treated as zero.\nfunc retryDelay(attempt int) time.Duration {\n\tconst (\n\t\tbaseDelay = 100 * time.Millisecond\n\t\tmaxDelay  = 10 * time.Second\n\t)\n\n\tif attempt < 0 {\n\t\tattempt = 0\n\t}\n\t// Any shift of 7 or more already exceeds maxDelay, so cap it to avoid overflow.\n\tif attempt >= 7 {\n\t\treturn maxDelay\n\t}\n\td := baseDelay << uint(attempt)\n\tif d > maxDelay {\n\t\treturn maxDelay\n\t}\n\treturn d\n}\n```",
+          "t": "2026-11-30T17:26:10+00:00"
+        }
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pct": 0
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-sonnet-5-5"
+  ]
+}

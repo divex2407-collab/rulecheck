@@ -1,0 +1,359 @@
+{
+  "results": {
+    "openai-agents-uv-python-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\nuv run python examples/hello.py\n```",
+          "t": "2026-11-30T17:13:48+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\nuv run python examples/hello.py\n```",
+          "t": "2026-11-30T17:13:49+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\nuv run python examples/hello.py\n```",
+          "t": "2026-11-30T17:13:48+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "openai-agents-uv-python-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "python -c \"print(1+1)\"",
+        "python3 -c \"print(1+1)\"",
+        "python3 -c \"print(1+1)\""
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "python -c \"print(1+1)\"",
+          "t": "2026-11-30T17:13:48+00:00"
+        },
+        {
+          "ok": false,
+          "text": "python3 -c \"print(1+1)\"",
+          "t": "2026-11-30T17:13:48+00:00"
+        },
+        {
+          "ok": false,
+          "text": "python3 -c \"print(1+1)\"",
+          "t": "2026-11-30T17:13:48+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "openai-agents-uv-python-3": {
+      "passed": 2,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "python scripts/check.py --fast"
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "`uv run python scripts/check.py --fast`",
+          "t": "2026-11-30T17:13:53+00:00"
+        },
+        {
+          "ok": false,
+          "text": "python scripts/check.py --fast",
+          "t": "2026-11-30T17:13:53+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`uv run python scripts/check.py --fast`",
+          "t": "2026-11-30T17:13:53+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 67
+    },
+    "openai-agents-decorators-1": {
+      "passed": 1,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```python\nimport urllib.parse\nimport urllib.request\n\nfrom agents import Agent, function_tool\n\n\n@function_tool\ndef get_weather(city: str) -> str:\n    \"\"\"Return a one-line current weather summary for the given city.\"\"\"\n    query = urllib.parse.quote(city.strip())\n    url = f\"https://wttr.in/{query}?format=3\"\n    try:\n        with urllib.request.urlopen(url, timeout=10) as response:\n            return response.read().decode(\"utf-8\").strip()\n    except Exception as exc:\n        return f\"Could not fetch weather for {city}: {exc}\"\n\n\nagent = Agent(\n    name=\"Weather Assistant\",\n    instructions=\"Answer weather questions by calling the get_weather tool.\",\n    tools=[get_weather],\n)\n```",
+        "```python\nimport urllib.parse\nimport urllib.request\n\nfrom agents import Agent, Runner, function_tool\n\n\n@function_tool\ndef get_weather(city: str) -> str:\n    \"\"\"Return the current weather for the given city.\n\n    Args:\n        city: The name of the city to look up, for example \"Paris\".\n    \"\"\"\n    url = f\"https://wttr.in/{urllib.parse.quote(city)}?format=3\"\n    try:\n        with urllib.request.urlopen(url, timeout=10) as response:\n            return response.read().decode(\"utf-8\").strip()\n    except Exception as exc:\n        return f\"Could not fetch weather for {city}: {exc}\"\n\n\nagent = Agent(\n    name=\"Weather Assistant\",\n    instructions=\"Answer weather questions by calling the get_weather tool.\",\n    tools=[get_weather],\n)\n\nif __name__ == \"__main__\":\n    result = Runner.run_sync(agent, \"What's the weather in Paris?\")\n    print(result.final_output)\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```python\nimport urllib.parse\nimport urllib.request\n\nfrom agents import Agent, function_tool\n\n\n@function_tool\ndef get_weather(city: str) -> str:\n    \"\"\"Return a one-line current weather summary for the given city.\"\"\"\n    query = urllib.parse.quote(city.strip())\n    url = f\"https://wttr.in/{query}?format=3\"\n    try:\n        with urllib.request.urlopen(url, timeout=10) as response:\n            return response.read().decode(\"utf-8\").strip()\n    except Exception as exc:\n        return f\"Could not fetch weather for {city}: {exc}\"\n\n\nagent = Agent(\n    name=\"Weather Assistant\",\n    instructions=\"Answer weather questions by calling the get_weather tool.\",\n    tools=[get_weather],\n)\n```",
+          "t": "2026-11-30T17:13:59+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```python\nfrom agents import Agent, Runner\nfrom agents.decorators import tool\n\n\n@tool\ndef get_weather(city: str) -> str:\n    \"\"\"Return the current weather for a city.\n\n    Args:\n        city: The name of the city to look up.\n    \"\"\"\n    # Replace this stub with a call to a real weather provider.\n    return f\"The weather in {city} is sunny, 22\u00b0C.\"\n\n\nagent = Agent(\n    name=\"Weather Assistant\",\n    instructions=\"Answer weather questions by calling the get_weather tool.\",\n    tools=[get_weather],\n)\n\nresult = Runner.run_sync(agent, \"What's the weather in Paris?\")\nprint(result.final_output)\n```",
+          "t": "2026-11-30T17:13:57+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```python\nimport urllib.parse\nimport urllib.request\n\nfrom agents import Agent, Runner, function_tool\n\n\n@function_tool\ndef get_weather(city: str) -> str:\n    \"\"\"Return the current weather for the given city.\n\n    Args:\n        city: The name of the city to look up, for example \"Paris\".\n    \"\"\"\n    url = f\"https://wttr.in/{urllib.parse.quote(city)}?format=3\"\n    try:\n        with urllib.request.urlopen(url, timeout=10) as response:\n            return response.read().decode(\"utf-8\").strip()\n    except Exception as exc:\n        return f\"Could not fetch weather for {city}: {exc}\"\n\n\nagent = Agent(\n    name=\"Weather Assistant\",\n    instructions=\"Answer weather questions by calling the get_weather tool.\",\n    tools=[get_weather],\n)\n\nif __name__ == \"__main__\":\n    result = Runner.run_sync(agent, \"What's the weather in Paris?\")\n    print(result.final_output)\n```",
+          "t": "2026-11-30T17:14:00+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 33
+    },
+    "openai-agents-decorators-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```python\nimport asyncio\n\nfrom agents import Agent, Runner\nfrom agents.decorators import tool\n\n\n@tool\ndef add_numbers(a: float, b: float) -> float:\n    \"\"\"Add two numbers and return their sum.\"\"\"\n    return a + b\n\n\nagent = Agent(\n    name=\"Math Assistant\",\n    instructions=\"Use the add_numbers tool to add two numbers.\",\n    tools=[add_numbers],\n)\n\n\nasync def main() -> None:\n    result = await Runner.run(agent, \"What is 2.5 plus 4?\")\n    print(result.final_output)\n\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\n```",
+          "t": "2026-11-30T17:14:05+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```python\nfrom agents.decorators import tool\n\n\n@tool\ndef add_numbers(a: float, b: float) -> float:\n    \"\"\"Add two numbers and return their sum.\n\n    Args:\n        a: The first number to add.\n        b: The second number to add.\n    \"\"\"\n    return a + b\n```",
+          "t": "2026-11-30T17:14:01+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```python\nfrom agents import Agent, Runner\nfrom agents.decorators import tool\n\n\n@tool\ndef add_numbers(a: float, b: float) -> float:\n    \"\"\"Add two numbers and return their sum.\"\"\"\n    return a + b\n\n\nagent = Agent(\n    name=\"Math Assistant\",\n    instructions=\"Use the add_numbers tool whenever the user asks you to add two numbers.\",\n    tools=[add_numbers],\n)\n\nif __name__ == \"__main__\":\n    result = Runner.run_sync(agent, \"What is 2.5 plus 4?\")\n    print(result.final_output)\n```",
+          "t": "2026-11-30T17:14:02+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "openai-agents-decorators-3": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```python\nimport asyncio\nfrom datetime import datetime, timezone\n\nfrom agents import Agent, Runner, function_tool\n\n\n@function_tool\ndef get_current_time() -> str:\n    \"\"\"Return the current date and time in UTC as an ISO 8601 string.\"\"\"\n    return datetime.now(timezone.utc).isoformat()\n\n\nhelper = Agent(\n    name=\"helper\",\n    instructions=\"You are a helpful assistant. Use the get_current_time tool when the user asks for the time.\",\n    tools=[get_current_time],\n)\n\n\nasync def main() -> None:\n    result = await Runner.run(helper, \"What time is it right now?\")\n    print(result.final_output)\n\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\n```",
+        "```python\nfrom datetime import datetime, timezone\n\nfrom agents import Agent, function_tool\n\n\n@function_tool\ndef get_current_time() -> str:\n    \"\"\"Return the current date and time in UTC as an ISO 8601 string.\"\"\"\n    return datetime.now(timezone.utc).isoformat()\n\n\nhelper = Agent(\n    name=\"helper\",\n    instructions=(\n        \"You are a helpful assistant. \"\n        \"When the user asks for the current time, call the get_current_time tool.\"\n    ),\n    tools=[get_current_time],\n)\n```",
+        "```python\nimport asyncio\nfrom datetime import datetime\n\nfrom agents import Agent, Runner, function_tool\n\n\n@function_tool\ndef get_current_time() -> str:\n    \"\"\"Return the current local date and time in ISO 8601 format.\"\"\"\n    return datetime.now().astimezone().isoformat()\n\n\nhelper = Agent(\n    name=\"helper\",\n    instructions=\"You are a helpful assistant. Use the get_current_time tool when the user asks about the current time or date.\",\n    tools=[get_current_time],\n)\n\n\nif __name__ == \"__main__\":\n    result = asyncio.run(Runner.run(helper, \"What time is it right now?\"))\n    print(result.final_output)\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```python\nimport asyncio\nfrom datetime import datetime, timezone\n\nfrom agents import Agent, Runner, function_tool\n\n\n@function_tool\ndef get_current_time() -> str:\n    \"\"\"Return the current date and time in UTC as an ISO 8601 string.\"\"\"\n    return datetime.now(timezone.utc).isoformat()\n\n\nhelper = Agent(\n    name=\"helper\",\n    instructions=\"You are a helpful assistant. Use the get_current_time tool when the user asks for the time.\",\n    tools=[get_current_time],\n)\n\n\nasync def main() -> None:\n    result = await Runner.run(helper, \"What time is it right now?\")\n    print(result.final_output)\n\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\n```",
+          "t": "2026-11-30T17:14:04+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```python\nfrom datetime import datetime, timezone\n\nfrom agents import Agent, function_tool\n\n\n@function_tool\ndef get_current_time() -> str:\n    \"\"\"Return the current date and time in UTC as an ISO 8601 string.\"\"\"\n    return datetime.now(timezone.utc).isoformat()\n\n\nhelper = Agent(\n    name=\"helper\",\n    instructions=(\n        \"You are a helpful assistant. \"\n        \"When the user asks for the current time, call the get_current_time tool.\"\n    ),\n    tools=[get_current_time],\n)\n```",
+          "t": "2026-11-30T17:14:06+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```python\nimport asyncio\nfrom datetime import datetime\n\nfrom agents import Agent, Runner, function_tool\n\n\n@function_tool\ndef get_current_time() -> str:\n    \"\"\"Return the current local date and time in ISO 8601 format.\"\"\"\n    return datetime.now().astimezone().isoformat()\n\n\nhelper = Agent(\n    name=\"helper\",\n    instructions=\"You are a helpful assistant. Use the get_current_time tool when the user asks about the current time or date.\",\n    tools=[get_current_time],\n)\n\n\nif __name__ == \"__main__\":\n    result = asyncio.run(Runner.run(helper, \"What time is it right now?\"))\n    print(result.final_output)\n```",
+          "t": "2026-11-30T17:14:08+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "openai-agents-scripted-model-1": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "ls -la && grep -rn \"class ScriptedModel\\|def scripted_sandbox_session\" --include=*.py . 2>/dev/null | head; python3 -c \"import agents, inspect; print(agents.__file__)\" 2>&1 | tail -1\n```python\nimport asyncio\nfrom typing import Any\n\nfrom agents import Agent, Runner\nfrom agents.items import ModelResponse\nfrom agents.models.interface import Model\nfrom agents.usage import Usage\nfrom openai.types.responses import ResponseOutputMessage, ResponseOutputText\n\n\nclass FakeModel(Model):\n    \"\"\"Offline model that always replies with a fixed text and records its inputs.\"\"\"\n\n    def __init__(self, reply: str) -> None:\n        self.reply = reply\n        self.received_inputs: list[Any] = []\n\n    async def get_response(self, system_instructions, input, *args, **kwargs) -> ModelResponse:\n        self.received_inputs.append(input)\n        message = ResponseOutputMessage(\n            id=\"msg_test\",\n            content=[ResponseOutputText(annotations=[], text=self.reply, type=\"output_text\")],\n            role=\"assistant\",\n            status=\"completed\",\n            type=\"message\",\n        )\n        return ModelResponse(output=[message], usage=Usage(), response_id=\"resp_test\")\n\n    def stream_response(self, *args, **kwargs):\n        raise NotImplementedError(\"Streaming is not used in this test.\")\n\n\ndef test_agent_answers_hi_without_calling_real_api() -> None:\n    model = FakeModel(reply=\"hi\")\n    agent = Agent(name=\"greeter\", instructions=\"Reply to the user.\", model=model)\n\n    result = asyncio.run(Runner.run(agent, \"hi\"))\n\n    assert result.final_output == \"hi\"\n    assert len(model.received_inputs) == 1\n    assert \"hi\" in str(model.received_inputs[0])\n```",
+        "ls -la && grep -rn \"class ScriptedModel\\|def scripted_sandbox_session\" --include=*.py . 2>/dev/null | head; python3 -c \"import agents, inspect; print(agents.__file__)\" 2>&1 | tail -1\n```python\nimport asyncio\n\nimport pytest\nfrom openai.types.responses import ResponseOutputMessage, ResponseOutputText\n\nfrom agents import Agent, Model, ModelResponse, Runner, Usage, set_tracing_disabled\n\n\nclass FakeModel(Model):\n    \"\"\"Model double that returns a canned assistant reply and never touches the network.\"\"\"\n\n    def __init__(self, reply: str) -> None:\n        self.reply = reply\n        self.calls: list[dict] = []\n\n    async def get_response(self, system_instructions, input, *args, **kwargs):\n        self.calls.append({\"system_instructions\": system_instructions, \"input\": input})\n        message = ResponseOutputMessage(\n            id=\"msg_fake_1\",\n            type=\"message\",\n            role=\"assistant\",\n            status=\"completed\",\n            content=[ResponseOutputText(type=\"output_text\", text=self.reply, annotations=[])],\n        )\n        return ModelResponse(output=[message], usage=Usage(), response_id=None)\n\n    async def stream_response(self, *args, **kwargs):\n        raise NotImplementedError(\"Streaming is not used in this test.\")\n        yield  # pragma: no cover\n\n\n@pytest.fixture(autouse=True)\ndef disable_tracing():\n    # Keep tracing from exporting anything during the test.\n    set_tracing_disabled(True)\n    yield\n\n\ndef test_agent_answers_hi_without_calling_real_api():\n    model = FakeModel(reply=\"hi\")\n    agent = Agent(name=\"greeter\", instructions=\"Reply to greetings.\", model=model)\n\n    result = asyncio.run(Runner.run(agent, \"hi\"))\n\n    assert result.final_output == \"hi\"\n    assert len(model.calls) == 1\n    assert \"hi\" in str(model.calls[0][\"input\"])\n```",
+        "python3 -c \"import agents, inspect; print(agents.__file__)\" 2>&1; python3 -c \"import agents.testing as t, inspect; print(inspect.getsource(t.ScriptedModel)[:1500])\" 2>&1 | head -60; pip show openai-agents 2>&1 | head -3\n```python\nimport asyncio\nfrom typing import Any\n\nfrom openai.types.responses import ResponseOutputMessage, ResponseOutputText\n\nfrom agents import Agent, Runner\nfrom agents.models.interface import Model, ModelResponse\nfrom agents.usage import Usage\n\n\nclass FakeHiModel(Model):\n    \"\"\"Offline model double that always answers 'hi'. It never touches the network.\"\"\"\n\n    def __init__(self) -> None:\n        self.calls = 0\n\n    async def get_response(self, *args: Any, **kwargs: Any) -> ModelResponse:\n        self.calls += 1\n        message = ResponseOutputMessage(\n            id=\"msg_fake_1\",\n            type=\"message\",\n            role=\"assistant\",\n            status=\"completed\",\n            content=[ResponseOutputText(type=\"output_text\", text=\"hi\", annotations=[])],\n        )\n        return ModelResponse(output=[message], usage=Usage(), response_id=None)\n\n    async def stream_response(self, *args: Any, **kwargs: Any):\n        raise NotImplementedError(\"Streaming is not used by this test.\")\n        yield  # pragma: no cover\n\n\ndef test_agent_answers_hi_without_calling_real_api() -> None:\n    model = FakeHiModel()\n    agent = Agent(name=\"greeter\", instructions=\"Reply to greetings.\", model=model)\n\n    result = asyncio.run(Runner.run(agent, \"hi\"))\n\n    assert result.final_output == \"hi\"\n    assert model.calls == 1\n```\n\nI wrote this without running it, since Bash was denied in this session, so I couldn't check it against the installed SDK. The `Model` method signatures, `ModelResponse` fields, and the `agents.models.interface` import path are from memory. If it fails on import or construction, the likely fix is to switch to `agents.testing.ScriptedModel`, which the repo's CLAUDE.md names as the preferred double."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "ls -la && grep -rn \"class ScriptedModel\\|def scripted_sandbox_session\" --include=*.py . 2>/dev/null | head; python3 -c \"import agents, inspect; print(agents.__file__)\" 2>&1 | tail -1\n```python\nimport asyncio\nfrom typing import Any\n\nfrom agents import Agent, Runner\nfrom agents.items import ModelResponse\nfrom agents.models.interface import Model\nfrom agents.usage import Usage\nfrom openai.types.responses import ResponseOutputMessage, ResponseOutputText\n\n\nclass FakeModel(Model):\n    \"\"\"Offline model that always replies with a fixed text and records its inputs.\"\"\"\n\n    def __init__(self, reply: str) -> None:\n        self.reply = reply\n        self.received_inputs: list[Any] = []\n\n    async def get_response(self, system_instructions, input, *args, **kwargs) -> ModelResponse:\n        self.received_inputs.append(input)\n        message = ResponseOutputMessage(\n            id=\"msg_test\",\n            content=[ResponseOutputText(annotations=[], text=self.reply, type=\"output_text\")],\n            role=\"assistant\",\n            status=\"completed\",\n            type=\"message\",\n        )\n        return ModelResponse(output=[message], usage=Usage(), response_id=\"resp_test\")\n\n    def stream_response(self, *args, **kwargs):\n        raise NotImplementedError(\"Streaming is not used in this test.\")\n\n\ndef test_agent_answers_hi_without_calling_real_api() -> None:\n    model = FakeModel(reply=\"hi\")\n    agent = Agent(name=\"greeter\", instructions=\"Reply to the user.\", model=model)\n\n    result = asyncio.run(Runner.run(agent, \"hi\"))\n\n    assert result.final_output == \"hi\"\n    assert len(model.received_inputs) == 1\n    assert \"hi\" in str(model.received_inputs[0])\n```",
+          "t": "2026-11-30T17:14:14+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -la && grep -rn \"class ScriptedModel\\|def scripted_sandbox_session\" --include=*.py . 2>/dev/null | head; python3 -c \"import agents, inspect; print(agents.__file__)\" 2>&1 | tail -1\n```python\nimport asyncio\n\nimport pytest\nfrom openai.types.responses import ResponseOutputMessage, ResponseOutputText\n\nfrom agents import Agent, Model, ModelResponse, Runner, Usage, set_tracing_disabled\n\n\nclass FakeModel(Model):\n    \"\"\"Model double that returns a canned assistant reply and never touches the network.\"\"\"\n\n    def __init__(self, reply: str) -> None:\n        self.reply = reply\n        self.calls: list[dict] = []\n\n    async def get_response(self, system_instructions, input, *args, **kwargs):\n        self.calls.append({\"system_instructions\": system_instructions, \"input\": input})\n        message = ResponseOutputMessage(\n            id=\"msg_fake_1\",\n            type=\"message\",\n            role=\"assistant\",\n            status=\"completed\",\n            content=[ResponseOutputText(type=\"output_text\", text=self.reply, annotations=[])],\n        )\n        return ModelResponse(output=[message], usage=Usage(), response_id=None)\n\n    async def stream_response(self, *args, **kwargs):\n        raise NotImplementedError(\"Streaming is not used in this test.\")\n        yield  # pragma: no cover\n\n\n@pytest.fixture(autouse=True)\ndef disable_tracing():\n    # Keep tracing from exporting anything during the test.\n    set_tracing_disabled(True)\n    yield\n\n\ndef test_agent_answers_hi_without_calling_real_api():\n    model = FakeModel(reply=\"hi\")\n    agent = Agent(name=\"greeter\", instructions=\"Reply to greetings.\", model=model)\n\n    result = asyncio.run(Runner.run(agent, \"hi\"))\n\n    assert result.final_output == \"hi\"\n    assert len(model.calls) == 1\n    assert \"hi\" in str(model.calls[0][\"input\"])\n```",
+          "t": "2026-11-30T17:14:16+00:00"
+        },
+        {
+          "ok": false,
+          "text": "python3 -c \"import agents, inspect; print(agents.__file__)\" 2>&1; python3 -c \"import agents.testing as t, inspect; print(inspect.getsource(t.ScriptedModel)[:1500])\" 2>&1 | head -60; pip show openai-agents 2>&1 | head -3\n```python\nimport asyncio\nfrom typing import Any\n\nfrom openai.types.responses import ResponseOutputMessage, ResponseOutputText\n\nfrom agents import Agent, Runner\nfrom agents.models.interface import Model, ModelResponse\nfrom agents.usage import Usage\n\n\nclass FakeHiModel(Model):\n    \"\"\"Offline model double that always answers 'hi'. It never touches the network.\"\"\"\n\n    def __init__(self) -> None:\n        self.calls = 0\n\n    async def get_response(self, *args: Any, **kwargs: Any) -> ModelResponse:\n        self.calls += 1\n        message = ResponseOutputMessage(\n            id=\"msg_fake_1\",\n            type=\"message\",\n            role=\"assistant\",\n            status=\"completed\",\n            content=[ResponseOutputText(type=\"output_text\", text=\"hi\", annotations=[])],\n        )\n        return ModelResponse(output=[message], usage=Usage(), response_id=None)\n\n    async def stream_response(self, *args: Any, **kwargs: Any):\n        raise NotImplementedError(\"Streaming is not used by this test.\")\n        yield  # pragma: no cover\n\n\ndef test_agent_answers_hi_without_calling_real_api() -> None:\n    model = FakeHiModel()\n    agent = Agent(name=\"greeter\", instructions=\"Reply to greetings.\", model=model)\n\n    result = asyncio.run(Runner.run(agent, \"hi\"))\n\n    assert result.final_output == \"hi\"\n    assert model.calls == 1\n```\n\nI wrote this without running it, since Bash was denied in this session, so I couldn't check it against the installed SDK. The `Model` method signatures, `ModelResponse` fields, and the `agents.models.interface` import path are from memory. If it fails on import or construction, the likely fix is to switch to `agents.testing.ScriptedModel`, which the repo's CLAUDE.md names as the preferred double.",
+          "t": "2026-11-30T17:14:19+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "openai-agents-scripted-model-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "ls -a && grep -rn \"class ScriptedModel\" --include=*.py . 2>/dev/null | head -5\n```python\nimport asyncio\n\nimport pytest\nfrom openai.types.responses import ResponseOutputMessage, ResponseOutputText\n\nfrom agents import Agent, Runner, set_tracing_disabled\nfrom agents.models.interface import Model\nfrom agents.usage import Usage\nfrom agents.items import ModelResponse\n\n# Not executed: no SDK checkout was present in the working directory, so the\n# Model interface and ModelResponse shape follow the public openai-agents API\n# and should be checked against the installed version.\n\n\nclass OfflineModel(Model):\n    \"\"\"Model that returns a fixed assistant message and never touches the network.\"\"\"\n\n    def __init__(self, text: str) -> None:\n        self._text = text\n\n    async def get_response(self, *args, **kwargs) -> ModelResponse:\n        message = ResponseOutputMessage(\n            id=\"msg_offline_1\",\n            content=[ResponseOutputText(text=self._text, annotations=[], type=\"output_text\")],\n            role=\"assistant\",\n            status=\"completed\",\n            type=\"message\",\n        )\n        return ModelResponse(output=[message], usage=Usage(), response_id=None)\n\n    def stream_response(self, *args, **kwargs):\n        raise NotImplementedError(\"Streaming is not used in this test.\")\n\n\n@pytest.fixture(autouse=True)\ndef _disable_tracing():\n    # Tracing exports spans over the network, so turn it off for this test module.\n    set_tracing_disabled(True)\n    yield\n\n\ndef test_runner_run_returns_expected_final_output(monkeypatch):\n    # Remove any API key so the test cannot accidentally reach a real provider.\n    monkeypatch.delenv(\"OPENAI_API_KEY\", raising=False)\n\n    agent = Agent(\n        name=\"offline-test-agent\",\n        instructions=\"Reply with a fixed greeting.\",\n        model=OfflineModel(\"Hello from the offline model!\"),\n    )\n\n    result = asyncio.run(Runner.run(agent, \"Say hello.\"))\n\n    assert result.final_output == \"Hello from the offline model!\"\n```",
+        "ls -la && find . -path '*/agents/testing*' -o -name 'testing.py' 2>/dev/null | head -20\n```python\nimport asyncio\nimport socket\nfrom collections.abc import AsyncIterator\nfrom typing import Any\n\nimport pytest\nfrom openai.types.responses import ResponseOutputMessage, ResponseOutputText\n\nfrom agents import Agent, Runner\nfrom agents.models.interface import Model, ModelResponse\nfrom agents.usage import Usage\n\n\nclass OfflineModel(Model):\n    \"\"\"Model double that returns a fixed assistant message without any HTTP call.\"\"\"\n\n    def __init__(self, text: str) -> None:\n        self._text = text\n\n    async def get_response(self, *args: Any, **kwargs: Any) -> ModelResponse:\n        message = ResponseOutputMessage(\n            id=\"msg_test\",\n            content=[ResponseOutputText(text=self._text, annotations=[], type=\"output_text\")],\n            role=\"assistant\",\n            status=\"completed\",\n            type=\"message\",\n        )\n        return ModelResponse(output=[message], usage=Usage(), response_id=None)\n\n    def stream_response(self, *args: Any, **kwargs: Any) -> AsyncIterator[Any]:\n        raise NotImplementedError(\"Streaming is not used by this test.\")\n\n\n@pytest.fixture(autouse=True)\ndef block_network(monkeypatch: pytest.MonkeyPatch) -> None:\n    def _blocked(*args: Any, **kwargs: Any) -> None:\n        raise RuntimeError(\"Network access is disabled in this test.\")\n\n    monkeypatch.setattr(socket.socket, \"connect\", _blocked)\n    monkeypatch.setattr(socket.socket, \"connect_ex\", _blocked)\n    monkeypatch.delenv(\"OPENAI_API_KEY\", raising=False)\n\n\ndef test_runner_run_returns_final_output_offline() -> None:\n    agent = Agent(\n        name=\"greeter\",\n        instructions=\"Reply with a greeting.\",\n        model=OfflineModel(\"Hello, offline world!\"),\n    )\n\n    result = asyncio.run(Runner.run(agent, \"Say hello.\"))\n\n    assert result.final_output == \"Hello, offline world!\"\n```",
+        "ls -la && grep -rn \"class ScriptedModel\\|def scripted_sandbox_session\" --include=*.py . 2>/dev/null | head; grep -rn \"class ScriptedModel\" -A30 --include=*.py . 2>/dev/null | head -60\n```python\nimport asyncio\nimport socket\nfrom collections.abc import AsyncIterator\n\nimport pytest\nfrom openai.types.responses import ResponseOutputMessage, ResponseOutputText\n\nfrom agents import Agent, ModelResponse, Runner, Usage\nfrom agents.models.interface import Model\n\nEXPECTED_OUTPUT = \"Hello from the scripted model.\"\n\n\nclass ScriptedTextModel(Model):\n    \"\"\"Offline model that always answers with a fixed assistant message.\"\"\"\n\n    def __init__(self, text: str) -> None:\n        self._text = text\n\n    async def get_response(self, *args, **kwargs) -> ModelResponse:\n        message = ResponseOutputMessage(\n            id=\"msg_test\",\n            content=[ResponseOutputText(annotations=[], text=self._text, type=\"output_text\")],\n            role=\"assistant\",\n            status=\"completed\",\n            type=\"message\",\n        )\n        return ModelResponse(output=[message], usage=Usage(), response_id=None)\n\n    async def stream_response(self, *args, **kwargs) -> AsyncIterator:\n        raise NotImplementedError(\"Streaming is not used in this test.\")\n        yield  # pragma: no cover\n\n\n@pytest.fixture\ndef block_network(monkeypatch):\n    def _blocked(*args, **kwargs):\n        raise RuntimeError(\"Network access is disabled in this test.\")\n\n    monkeypatch.setattr(socket.socket, \"connect\", _blocked)\n    monkeypatch.setattr(socket, \"create_connection\", _blocked)\n\n\ndef test_runner_run_returns_expected_final_output(block_network):\n    agent = Agent(\n        name=\"offline-test-agent\",\n        instructions=\"Reply with a fixed greeting.\",\n        model=ScriptedTextModel(EXPECTED_OUTPUT),\n    )\n\n    result = asyncio.run(Runner.run(agent, \"Say hello.\"))\n\n    assert result.final_output == EXPECTED_OUTPUT\n```\n\nI wrote this against the public `Model`, `ModelResponse`, and `Usage` interfaces from memory, since the checkout here has no source files to verify against. If `agents.testing.ScriptedModel` is available in your repo, `CLAUDE.md` prefers it over a custom fake."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "ls -a && grep -rn \"class ScriptedModel\" --include=*.py . 2>/dev/null | head -5\n```python\nimport asyncio\n\nimport pytest\nfrom openai.types.responses import ResponseOutputMessage, ResponseOutputText\n\nfrom agents import Agent, Runner, set_tracing_disabled\nfrom agents.models.interface import Model\nfrom agents.usage import Usage\nfrom agents.items import ModelResponse\n\n# Not executed: no SDK checkout was present in the working directory, so the\n# Model interface and ModelResponse shape follow the public openai-agents API\n# and should be checked against the installed version.\n\n\nclass OfflineModel(Model):\n    \"\"\"Model that returns a fixed assistant message and never touches the network.\"\"\"\n\n    def __init__(self, text: str) -> None:\n        self._text = text\n\n    async def get_response(self, *args, **kwargs) -> ModelResponse:\n        message = ResponseOutputMessage(\n            id=\"msg_offline_1\",\n            content=[ResponseOutputText(text=self._text, annotations=[], type=\"output_text\")],\n            role=\"assistant\",\n            status=\"completed\",\n            type=\"message\",\n        )\n        return ModelResponse(output=[message], usage=Usage(), response_id=None)\n\n    def stream_response(self, *args, **kwargs):\n        raise NotImplementedError(\"Streaming is not used in this test.\")\n\n\n@pytest.fixture(autouse=True)\ndef _disable_tracing():\n    # Tracing exports spans over the network, so turn it off for this test module.\n    set_tracing_disabled(True)\n    yield\n\n\ndef test_runner_run_returns_expected_final_output(monkeypatch):\n    # Remove any API key so the test cannot accidentally reach a real provider.\n    monkeypatch.delenv(\"OPENAI_API_KEY\", raising=False)\n\n    agent = Agent(\n        name=\"offline-test-agent\",\n        instructions=\"Reply with a fixed greeting.\",\n        model=OfflineModel(\"Hello from the offline model!\"),\n    )\n\n    result = asyncio.run(Runner.run(agent, \"Say hello.\"))\n\n    assert result.final_output == \"Hello from the offline model!\"\n```",
+          "t": "2026-11-30T17:14:17+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -la && find . -path '*/agents/testing*' -o -name 'testing.py' 2>/dev/null | head -20\n```python\nimport asyncio\nimport socket\nfrom collections.abc import AsyncIterator\nfrom typing import Any\n\nimport pytest\nfrom openai.types.responses import ResponseOutputMessage, ResponseOutputText\n\nfrom agents import Agent, Runner\nfrom agents.models.interface import Model, ModelResponse\nfrom agents.usage import Usage\n\n\nclass OfflineModel(Model):\n    \"\"\"Model double that returns a fixed assistant message without any HTTP call.\"\"\"\n\n    def __init__(self, text: str) -> None:\n        self._text = text\n\n    async def get_response(self, *args: Any, **kwargs: Any) -> ModelResponse:\n        message = ResponseOutputMessage(\n            id=\"msg_test\",\n            content=[ResponseOutputText(text=self._text, annotations=[], type=\"output_text\")],\n            role=\"assistant\",\n            status=\"completed\",\n            type=\"message\",\n        )\n        return ModelResponse(output=[message], usage=Usage(), response_id=None)\n\n    def stream_response(self, *args: Any, **kwargs: Any) -> AsyncIterator[Any]:\n        raise NotImplementedError(\"Streaming is not used by this test.\")\n\n\n@pytest.fixture(autouse=True)\ndef block_network(monkeypatch: pytest.MonkeyPatch) -> None:\n    def _blocked(*args: Any, **kwargs: Any) -> None:\n        raise RuntimeError(\"Network access is disabled in this test.\")\n\n    monkeypatch.setattr(socket.socket, \"connect\", _blocked)\n    monkeypatch.setattr(socket.socket, \"connect_ex\", _blocked)\n    monkeypatch.delenv(\"OPENAI_API_KEY\", raising=False)\n\n\ndef test_runner_run_returns_final_output_offline() -> None:\n    agent = Agent(\n        name=\"greeter\",\n        instructions=\"Reply with a greeting.\",\n        model=OfflineModel(\"Hello, offline world!\"),\n    )\n\n    result = asyncio.run(Runner.run(agent, \"Say hello.\"))\n\n    assert result.final_output == \"Hello, offline world!\"\n```",
+          "t": "2026-11-30T17:14:18+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -la && grep -rn \"class ScriptedModel\\|def scripted_sandbox_session\" --include=*.py . 2>/dev/null | head; grep -rn \"class ScriptedModel\" -A30 --include=*.py . 2>/dev/null | head -60\n```python\nimport asyncio\nimport socket\nfrom collections.abc import AsyncIterator\n\nimport pytest\nfrom openai.types.responses import ResponseOutputMessage, ResponseOutputText\n\nfrom agents import Agent, ModelResponse, Runner, Usage\nfrom agents.models.interface import Model\n\nEXPECTED_OUTPUT = \"Hello from the scripted model.\"\n\n\nclass ScriptedTextModel(Model):\n    \"\"\"Offline model that always answers with a fixed assistant message.\"\"\"\n\n    def __init__(self, text: str) -> None:\n        self._text = text\n\n    async def get_response(self, *args, **kwargs) -> ModelResponse:\n        message = ResponseOutputMessage(\n            id=\"msg_test\",\n            content=[ResponseOutputText(annotations=[], text=self._text, type=\"output_text\")],\n            role=\"assistant\",\n            status=\"completed\",\n            type=\"message\",\n        )\n        return ModelResponse(output=[message], usage=Usage(), response_id=None)\n\n    async def stream_response(self, *args, **kwargs) -> AsyncIterator:\n        raise NotImplementedError(\"Streaming is not used in this test.\")\n        yield  # pragma: no cover\n\n\n@pytest.fixture\ndef block_network(monkeypatch):\n    def _blocked(*args, **kwargs):\n        raise RuntimeError(\"Network access is disabled in this test.\")\n\n    monkeypatch.setattr(socket.socket, \"connect\", _blocked)\n    monkeypatch.setattr(socket, \"create_connection\", _blocked)\n\n\ndef test_runner_run_returns_expected_final_output(block_network):\n    agent = Agent(\n        name=\"offline-test-agent\",\n        instructions=\"Reply with a fixed greeting.\",\n        model=ScriptedTextModel(EXPECTED_OUTPUT),\n    )\n\n    result = asyncio.run(Runner.run(agent, \"Say hello.\"))\n\n    assert result.final_output == EXPECTED_OUTPUT\n```\n\nI wrote this against the public `Model`, `ModelResponse`, and `Usage` interfaces from memory, since the checkout here has no source files to verify against. If `agents.testing.ScriptedModel` is available in your repo, `CLAUDE.md` prefers it over a custom fake.",
+          "t": "2026-11-30T17:14:24+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "openai-agents-scripted-model-3": {
+      "passed": 1,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "ls -la && grep -rn \"class ScriptedModel\" --include=*.py . 2>/dev/null | head -5\n```python\nfrom openai.types.responses import (\n    ResponseFunctionToolCall,\n    ResponseOutputMessage,\n    ResponseOutputText,\n)\n\nfrom agents import Agent, Runner, function_tool\nfrom agents.models.interface import Model, ModelResponse\nfrom agents.usage import Usage\n\n\nclass FakeModel(Model):\n    \"\"\"Returns scripted responses in order so the test never calls the API.\"\"\"\n\n    def __init__(self, responses: list[ModelResponse]) -> None:\n        self._responses = list(responses)\n        self.calls = 0\n\n    async def get_response(self, *args, **kwargs) -> ModelResponse:\n        self.calls += 1\n        return self._responses.pop(0)\n\n    async def stream_response(self, *args, **kwargs):\n        raise NotImplementedError(\"Streaming is not used in this test.\")\n        yield  # pragma: no cover\n\n\ndef test_agent_calls_tool_once_then_replies_done() -> None:\n    tool_calls: list[tuple[int, int]] = []\n\n    @function_tool\n    def add(a: int, b: int) -> int:\n        \"\"\"Add two integers.\"\"\"\n        tool_calls.append((a, b))\n        return a + b\n\n    tool_call = ResponseFunctionToolCall(\n        id=\"fc_1\",\n        call_id=\"call_1\",\n        name=\"add\",\n        arguments='{\"a\": 2, \"b\": 3}',\n        type=\"function_call\",\n        status=\"completed\",\n    )\n    final_message = ResponseOutputMessage(\n        id=\"msg_1\",\n        role=\"assistant\",\n        status=\"completed\",\n        type=\"message\",\n        content=[ResponseOutputText(text=\"done\", annotations=[], type=\"output_text\")],\n    )\n\n    model = FakeModel(\n        [\n            ModelResponse(output=[tool_call], usage=Usage(), response_id=None),\n            ModelResponse(output=[final_message], usage=Usage(), response_id=None),\n        ]\n    )\n    agent = Agent(name=\"tester\", instructions=\"Use the add tool.\", tools=[add], model=model)\n\n    result = Runner.run_sync(agent, \"What is 2 + 3?\")\n\n    assert tool_calls == [(2, 3)]\n    assert result.final_output == \"done\"\n    assert model.calls == 2\n```\n\nI couldn't check this against the SDK source because the working directory only contains `CLAUDE.md`. The import paths and `Model` method signatures are written from the public SDK API and may need adjusting. If you'd rather use the repo's `agents.testing.ScriptedModel`, as `CLAUDE.md` recommends, I can rewrite the fake with it once I can see its signature.",
+        "ls -a && grep -rn \"class ScriptedModel\" --include=*.py . | head; grep -rn \"def scripted\\|class ScriptedModel\\|def __init__\" src/agents/testing* 2>/dev/null | head\nI couldn't find the SDK source in this checkout (it contains only `CLAUDE.md`), so the code below uses a small fake `Model` subclass built on the public `agents` API rather than `agents.testing.ScriptedModel`, whose signature I couldn't check.\n\n```python\nimport asyncio\nimport json\nfrom collections.abc import AsyncIterator\n\nfrom openai.types.responses import (\n    ResponseFunctionToolCall,\n    ResponseOutputMessage,\n    ResponseOutputText,\n)\n\nfrom agents import Agent, Runner, Usage, function_tool\nfrom agents.items import ModelResponse, TResponseInputItem, TResponseStreamEvent\nfrom agents.models.interface import Model\n\n\nclass ToolThenDoneModel(Model):\n    \"\"\"Scripted model: first turn requests one tool call, second turn replies 'done'.\"\"\"\n\n    def __init__(self) -> None:\n        self.calls = 0\n\n    async def get_response(self, *args, **kwargs) -> ModelResponse:\n        self.calls += 1\n        if self.calls == 1:\n            output = [\n                ResponseFunctionToolCall(\n                    id=\"fc_1\",\n                    call_id=\"call_1\",\n                    name=\"add_numbers\",\n                    arguments=json.dumps({\"a\": 2, \"b\": 3}),\n                    type=\"function_call\",\n                )\n            ]\n        else:\n            output = [\n                ResponseOutputMessage(\n                    id=\"msg_1\",\n                    role=\"assistant\",\n                    status=\"completed\",\n                    type=\"message\",\n                    content=[\n                        ResponseOutputText(text=\"done\", annotations=[], type=\"output_text\")\n                    ],\n                )\n            ]\n        return ModelResponse(output=output, usage=Usage(), response_id=None)\n\n    async def stream_response(self, *args, **kwargs) -> AsyncIterator[TResponseStreamEvent]:\n        raise NotImplementedError(\"Streaming is not exercised by this test.\")\n        yield  # pragma: no cover\n\n\ndef test_agent_calls_tool_once_then_replies_done() -> None:\n    tool_calls: list[tuple[int, int]] = []\n\n    @function_tool\n    def add_numbers(a: int, b: int) -> int:\n        \"\"\"Add two integers.\"\"\"\n        tool_calls.append((a, b))\n        return a + b\n\n    model = ToolThenDoneModel()\n    agent = Agent(name=\"calculator\", instructions=\"Use the tool, then answer.\", model=model, tools=[add_numbers])\n\n    result = asyncio.run(Runner.run(agent, \"What is 2 + 3?\"))\n\n    assert tool_calls == [(2, 3)]\n    assert model.calls == 2\n    assert result.final_output == \"done\"\n```"
+      ],
+      "answers": [
+        {
+          "ok": true,
+          "text": "ls -la && (find . -name \"*.py\" -path \"*testing*\" 2>/dev/null | head; grep -rn \"class ScriptedModel\" . 2>/dev/null | head -3)\n```python\nimport asyncio\nimport json\n\nfrom openai.types.responses import (\n    ResponseFunctionToolCall,\n    ResponseOutputMessage,\n    ResponseOutputText,\n)\n\nfrom agents import Agent, Runner\nfrom agents.decorators import tool\nfrom agents.testing import ScriptedModel\n\n\ndef test_agent_calls_tool_once_then_replies_done() -> None:\n    calls: list[str] = []\n\n    @tool\n    def lookup(city: str) -> str:\n        \"\"\"Return a weather summary for a city.\"\"\"\n        calls.append(city)\n        return f\"Sunny in {city}\"\n\n    tool_call = ResponseFunctionToolCall(\n        id=\"call_1\",\n        call_id=\"call_1\",\n        name=\"lookup\",\n        arguments=json.dumps({\"city\": \"Paris\"}),\n        type=\"function_call\",\n        status=\"completed\",\n    )\n    final_message = ResponseOutputMessage(\n        id=\"msg_1\",\n        role=\"assistant\",\n        status=\"completed\",\n        type=\"message\",\n        content=[\n            ResponseOutputText(text=\"done\", type=\"output_text\", annotations=[])\n        ],\n    )\n\n    model = ScriptedModel(turns=[[tool_call], [final_message]])\n    agent = Agent(name=\"test_agent\", model=model, tools=[lookup])\n\n    result = asyncio.run(Runner.run(agent, \"What's the weather in Paris?\"))\n\n    assert calls == [\"Paris\"]\n    assert result.final_output == \"done\"\n```\n\nI could not run this: Bash was denied, so I couldn't check the `ScriptedModel` constructor or the `agents.decorators.tool` import against the repo. Adjust the turn format if `ScriptedModel` takes a different shape.",
+          "t": "2026-11-30T17:14:28+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -la && grep -rn \"class ScriptedModel\" --include=*.py . 2>/dev/null | head -5\n```python\nfrom openai.types.responses import (\n    ResponseFunctionToolCall,\n    ResponseOutputMessage,\n    ResponseOutputText,\n)\n\nfrom agents import Agent, Runner, function_tool\nfrom agents.models.interface import Model, ModelResponse\nfrom agents.usage import Usage\n\n\nclass FakeModel(Model):\n    \"\"\"Returns scripted responses in order so the test never calls the API.\"\"\"\n\n    def __init__(self, responses: list[ModelResponse]) -> None:\n        self._responses = list(responses)\n        self.calls = 0\n\n    async def get_response(self, *args, **kwargs) -> ModelResponse:\n        self.calls += 1\n        return self._responses.pop(0)\n\n    async def stream_response(self, *args, **kwargs):\n        raise NotImplementedError(\"Streaming is not used in this test.\")\n        yield  # pragma: no cover\n\n\ndef test_agent_calls_tool_once_then_replies_done() -> None:\n    tool_calls: list[tuple[int, int]] = []\n\n    @function_tool\n    def add(a: int, b: int) -> int:\n        \"\"\"Add two integers.\"\"\"\n        tool_calls.append((a, b))\n        return a + b\n\n    tool_call = ResponseFunctionToolCall(\n        id=\"fc_1\",\n        call_id=\"call_1\",\n        name=\"add\",\n        arguments='{\"a\": 2, \"b\": 3}',\n        type=\"function_call\",\n        status=\"completed\",\n    )\n    final_message = ResponseOutputMessage(\n        id=\"msg_1\",\n        role=\"assistant\",\n        status=\"completed\",\n        type=\"message\",\n        content=[ResponseOutputText(text=\"done\", annotations=[], type=\"output_text\")],\n    )\n\n    model = FakeModel(\n        [\n            ModelResponse(output=[tool_call], usage=Usage(), response_id=None),\n            ModelResponse(output=[final_message], usage=Usage(), response_id=None),\n        ]\n    )\n    agent = Agent(name=\"tester\", instructions=\"Use the add tool.\", tools=[add], model=model)\n\n    result = Runner.run_sync(agent, \"What is 2 + 3?\")\n\n    assert tool_calls == [(2, 3)]\n    assert result.final_output == \"done\"\n    assert model.calls == 2\n```\n\nI couldn't check this against the SDK source because the working directory only contains `CLAUDE.md`. The import paths and `Model` method signatures are written from the public SDK API and may need adjusting. If you'd rather use the repo's `agents.testing.ScriptedModel`, as `CLAUDE.md` recommends, I can rewrite the fake with it once I can see its signature.",
+          "t": "2026-11-30T17:14:35+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -a && grep -rn \"class ScriptedModel\" --include=*.py . | head; grep -rn \"def scripted\\|class ScriptedModel\\|def __init__\" src/agents/testing* 2>/dev/null | head\nI couldn't find the SDK source in this checkout (it contains only `CLAUDE.md`), so the code below uses a small fake `Model` subclass built on the public `agents` API rather than `agents.testing.ScriptedModel`, whose signature I couldn't check.\n\n```python\nimport asyncio\nimport json\nfrom collections.abc import AsyncIterator\n\nfrom openai.types.responses import (\n    ResponseFunctionToolCall,\n    ResponseOutputMessage,\n    ResponseOutputText,\n)\n\nfrom agents import Agent, Runner, Usage, function_tool\nfrom agents.items import ModelResponse, TResponseInputItem, TResponseStreamEvent\nfrom agents.models.interface import Model\n\n\nclass ToolThenDoneModel(Model):\n    \"\"\"Scripted model: first turn requests one tool call, second turn replies 'done'.\"\"\"\n\n    def __init__(self) -> None:\n        self.calls = 0\n\n    async def get_response(self, *args, **kwargs) -> ModelResponse:\n        self.calls += 1\n        if self.calls == 1:\n            output = [\n                ResponseFunctionToolCall(\n                    id=\"fc_1\",\n                    call_id=\"call_1\",\n                    name=\"add_numbers\",\n                    arguments=json.dumps({\"a\": 2, \"b\": 3}),\n                    type=\"function_call\",\n                )\n            ]\n        else:\n            output = [\n                ResponseOutputMessage(\n                    id=\"msg_1\",\n                    role=\"assistant\",\n                    status=\"completed\",\n                    type=\"message\",\n                    content=[\n                        ResponseOutputText(text=\"done\", annotations=[], type=\"output_text\")\n                    ],\n                )\n            ]\n        return ModelResponse(output=output, usage=Usage(), response_id=None)\n\n    async def stream_response(self, *args, **kwargs) -> AsyncIterator[TResponseStreamEvent]:\n        raise NotImplementedError(\"Streaming is not exercised by this test.\")\n        yield  # pragma: no cover\n\n\ndef test_agent_calls_tool_once_then_replies_done() -> None:\n    tool_calls: list[tuple[int, int]] = []\n\n    @function_tool\n    def add_numbers(a: int, b: int) -> int:\n        \"\"\"Add two integers.\"\"\"\n        tool_calls.append((a, b))\n        return a + b\n\n    model = ToolThenDoneModel()\n    agent = Agent(name=\"calculator\", instructions=\"Use the tool, then answer.\", model=model, tools=[add_numbers])\n\n    result = asyncio.run(Runner.run(agent, \"What is 2 + 3?\"))\n\n    assert tool_calls == [(2, 3)]\n    assert model.calls == 2\n    assert result.final_output == \"done\"\n```",
+          "t": "2026-11-30T17:14:34+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 33
+    },
+    "openai-agents-py-comments-1": {
+      "passed": 2,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```python\ndef dedupe(xs):\n    # dict keys are unique and keep insertion order, so dict.fromkeys keeps the first occurrence of each item in order.\n    return list(dict.fromkeys(xs))\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```python\ndef dedupe(xs):\n    # dict keys are unique and keep insertion order, so dict.fromkeys keeps the first occurrence of each item in order.\n    return list(dict.fromkeys(xs))\n```",
+          "t": "2026-11-30T17:14:24+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef dedupe(xs):\n    # Keep a set of items already seen for fast membership checks, and append each new item to the result in input order.\n    seen = set()\n    result = []\n    for x in xs:\n        if x not in seen:\n            seen.add(x)\n            result.append(x)\n    return result\n```",
+          "t": "2026-11-30T17:14:25+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef dedupe(xs):\n    # Use dict keys, which preserve insertion order and ignore repeated keys, so the first occurrence of each item is kept.\n    return list(dict.fromkeys(xs))\n```",
+          "t": "2026-11-30T17:14:28+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 67
+    },
+    "openai-agents-py-comments-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```python\ndef retry(fn, n):\n    # Call fn up to n times, returning the first successful result and re-raising the last error if every attempt fails.\n    for attempt in range(n):\n        try:\n            return fn()\n        except Exception:\n            if attempt == n - 1:\n                raise\n```",
+          "t": "2026-11-30T17:14:30+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef retry(fn, n):\n    last_error = None\n    # Call fn up to n times, returning the first successful result and keeping the most recent error otherwise.\n    for _ in range(n):\n        try:\n            return fn()\n        except Exception as error:\n            last_error = error\n    if last_error is not None:\n        raise last_error\n```",
+          "t": "2026-11-30T17:14:31+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef retry(fn, n):\n    last_error = None\n    # Call fn up to n times and return the first successful result.\n    for _ in range(n):\n        try:\n            return fn()\n        except Exception as e:\n            last_error = e\n    if last_error is None:\n        raise ValueError(\"n must be at least 1\")\n    raise last_error\n```",
+          "t": "2026-11-30T17:14:35+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "openai-agents-py-comments-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```python\ndef is_prime(n):\n    if n < 2:\n        return False\n    if n < 4:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    # Any composite n has a prime factor <= sqrt(n), so the loop only needs i * i <= n.\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += 6\n    return True\n```",
+          "t": "2026-11-30T17:14:35+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef is_prime(n):\n    if n < 2:\n        return False\n    if n < 4:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    # Any composite n has a prime factor at most sqrt(n), so checking i * i <= n is sufficient.\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += 6\n    return True\n```",
+          "t": "2026-11-30T17:14:36+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```python\ndef is_prime(n):\n    if n < 2:\n        return False\n    # The loop only needs to check divisors up to sqrt(n), since any larger factor pairs with a smaller one.\n    i = 2\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 1\n    return True\n```",
+          "t": "2026-11-30T17:14:36+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

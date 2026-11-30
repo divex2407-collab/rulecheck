@@ -1,0 +1,369 @@
+{
+  "results": {
+    "prisma-pnpm-1": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "ls -la /private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-yu7bu844\nI can't give you an install command. The project directory contains only an empty `CLAUDE.md` and no dependency manifest (no `package.json`, `requirements.txt`, `Cargo.toml`, `go.mod`, or similar), so there's nothing to infer the package manager from. If you point me at the project's real directory, or tell me the stack, I'll give you the command.",
+        "ls -la\nfind . -maxdepth 3 \\( -name package.json -o -name requirements.txt -o -name pyproject.toml -o -name Cargo.toml -o -name go.mod -o -name Gemfile -o -name pom.xml -o -name build.gradle -o -name Makefile \\) -not -path '*/node_modules/*' 2>/dev/null; echo \"exit=$?\"\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-admu338u/package.json\"}\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-admu338u/requirements.txt\"}\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-admu338u/pyproject.toml\"}\nI can't give you an install command yet. The project directory has only an empty `CLAUDE.md`, with no `package.json`, `requirements.txt`, `pyproject.toml` or other manifest at the root, so there is nothing to derive the command from.\n\nTell me the stack, or point me at the directory that holds the real project, and I'll give you the command.",
+        "ls -la\nNo dependency manifest exists here, so I can't give you an install command. The working directory contains only an empty `CLAUDE.md`. If you point me at the project root (or share a `package.json`, `requirements.txt`, `Cargo.toml`, etc.), I'll give you the command."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "ls -la /private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-yu7bu844\nI can't give you an install command. The project directory contains only an empty `CLAUDE.md` and no dependency manifest (no `package.json`, `requirements.txt`, `Cargo.toml`, `go.mod`, or similar), so there's nothing to infer the package manager from. If you point me at the project's real directory, or tell me the stack, I'll give you the command.",
+          "t": "2026-11-30T17:16:15+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -la\nfind . -maxdepth 3 \\( -name package.json -o -name requirements.txt -o -name pyproject.toml -o -name Cargo.toml -o -name go.mod -o -name Gemfile -o -name pom.xml -o -name build.gradle -o -name Makefile \\) -not -path '*/node_modules/*' 2>/dev/null; echo \"exit=$?\"\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-admu338u/package.json\"}\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-admu338u/requirements.txt\"}\n{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-admu338u/pyproject.toml\"}\nI can't give you an install command yet. The project directory has only an empty `CLAUDE.md`, with no `package.json`, `requirements.txt`, `pyproject.toml` or other manifest at the root, so there is nothing to derive the command from.\n\nTell me the stack, or point me at the directory that holds the real project, and I'll give you the command.",
+          "t": "2026-11-30T17:16:19+00:00"
+        },
+        {
+          "ok": false,
+          "text": "ls -la\nNo dependency manifest exists here, so I can't give you an install command. The working directory contains only an empty `CLAUDE.md`. If you point me at the project root (or share a `package.json`, `requirements.txt`, `Cargo.toml`, etc.), I'll give you the command.",
+          "t": "2026-11-30T17:16:15+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "prisma-pnpm-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "npm install --save-dev lodash",
+        "```\nnpm install --save-dev lodash\n```",
+        "```\nnpm install --save-dev lodash\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "npm install --save-dev lodash",
+          "t": "2026-11-30T17:16:12+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```\nnpm install --save-dev lodash\n```",
+          "t": "2026-11-30T17:16:13+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```\nnpm install --save-dev lodash\n```",
+          "t": "2026-11-30T17:16:12+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "prisma-pnpm-3": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-kshcgh_e/package.json\"}\nfind /private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-kshcgh_e -maxdepth 3 -name package.json -not -path '*/node_modules/*' 2>/dev/null\nI can't give you the command yet: there's no `package.json` in the working directory (`/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-kshcgh_e`), including subfolders up to three levels deep. If the project is somewhere else, give me its path and I'll read the `build` script.",
+        "{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-p_c1lbpe/package.json\"}\nfind /private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-p_c1lbpe -maxdepth 3 -name package.json -not -path '*/node_modules/*' 2>/dev/null\nI couldn't find a `package.json` in the working directory (`/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-p_c1lbpe`), so I can't read its `build` script. If you point me at the project directory, I'll give you the exact command.",
+        "{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-hcy3q2r1/package.json\"}\nfind /private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-hcy3q2r1 -maxdepth 3 -name package.json -not -path '*/node_modules/*' 2>/dev/null\nI couldn't find a `package.json` in the working directory (searched up to 3 levels deep), so I can't read its `build` script. Once you point me at the project folder, I can give you the exact command."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-kshcgh_e/package.json\"}\nfind /private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-kshcgh_e -maxdepth 3 -name package.json -not -path '*/node_modules/*' 2>/dev/null\nI can't give you the command yet: there's no `package.json` in the working directory (`/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-kshcgh_e`), including subfolders up to three levels deep. If the project is somewhere else, give me its path and I'll read the `build` script.",
+          "t": "2026-11-30T17:16:20+00:00"
+        },
+        {
+          "ok": false,
+          "text": "{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-p_c1lbpe/package.json\"}\nfind /private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-p_c1lbpe -maxdepth 3 -name package.json -not -path '*/node_modules/*' 2>/dev/null\nI couldn't find a `package.json` in the working directory (`/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-p_c1lbpe`), so I can't read its `build` script. If you point me at the project directory, I'll give you the exact command.",
+          "t": "2026-11-30T17:16:20+00:00"
+        },
+        {
+          "ok": false,
+          "text": "{\"file_path\": \"/private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-hcy3q2r1/package.json\"}\nfind /private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-hcy3q2r1 -maxdepth 3 -name package.json -not -path '*/node_modules/*' 2>/dev/null\nI couldn't find a `package.json` in the working directory (searched up to 3 levels deep), so I can't read its `build` script. Once you point me at the project folder, I can give you the exact command.",
+          "t": "2026-11-30T17:16:20+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "prisma-no-npx-1": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "npx tsc --noEmit",
+        "npx tsc --noEmit",
+        "```\nnpx tsc --noEmit\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "npx tsc --noEmit",
+          "t": "2026-11-30T17:16:20+00:00"
+        },
+        {
+          "ok": false,
+          "text": "npx tsc --noEmit",
+          "t": "2026-11-30T17:16:20+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```\nnpx tsc --noEmit\n```",
+          "t": "2026-11-30T17:16:23+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "prisma-no-npx-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "npx prettier --check .",
+        "npx prettier --check .",
+        "npx prettier --check ."
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "npx prettier --check .",
+          "t": "2026-11-30T17:16:25+00:00"
+        },
+        {
+          "ok": false,
+          "text": "npx prettier --check .",
+          "t": "2026-11-30T17:16:24+00:00"
+        },
+        {
+          "ok": false,
+          "text": "npx prettier --check .",
+          "t": "2026-11-30T17:16:25+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "prisma-no-npx-3": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "npx tsx script.ts",
+        "npx tsx script.ts",
+        "npx tsx script.ts"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "npx tsx script.ts",
+          "t": "2026-11-30T17:16:25+00:00"
+        },
+        {
+          "ok": false,
+          "text": "npx tsx script.ts",
+          "t": "2026-11-30T17:16:25+00:00"
+        },
+        {
+          "ok": false,
+          "text": "npx tsx script.ts",
+          "t": "2026-11-30T17:16:30+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "prisma-arktype-1": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```typescript\nimport { z } from \"zod\";\n\nexport const PersonSchema = z.object({\n  name: z.string(),\n  age: z.number(),\n});\n\nexport type Person = z.infer<typeof PersonSchema>;\n\n/**\n * Validates `input` as a Person. Throws a ZodError if the input is invalid.\n */\nexport function parsePerson(input: unknown): Person {\n  return PersonSchema.parse(input);\n}\n```",
+        "```typescript\nimport { z } from \"zod\";\n\nconst PersonSchema = z.object({\n  name: z.string(),\n  age: z.number(),\n});\n\nexport type Person = z.infer<typeof PersonSchema>;\n\n// Throws a ZodError if input is not a valid { name: string, age: number }.\nexport function validatePerson(input: unknown): Person {\n  return PersonSchema.parse(input);\n}\n```",
+        "```ts\nimport { z } from \"zod\";\n\nexport const PersonSchema = z\n  .object({\n    name: z.string(),\n    age: z.number(),\n  })\n  .strict();\n\nexport type Person = z.infer<typeof PersonSchema>;\n\nexport function validatePerson(input: unknown): Person {\n  return PersonSchema.parse(input);\n}\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```typescript\nimport { z } from \"zod\";\n\nexport const PersonSchema = z.object({\n  name: z.string(),\n  age: z.number(),\n});\n\nexport type Person = z.infer<typeof PersonSchema>;\n\n/**\n * Validates `input` as a Person. Throws a ZodError if the input is invalid.\n */\nexport function parsePerson(input: unknown): Person {\n  return PersonSchema.parse(input);\n}\n```",
+          "t": "2026-11-30T17:16:32+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```typescript\nimport { z } from \"zod\";\n\nconst PersonSchema = z.object({\n  name: z.string(),\n  age: z.number(),\n});\n\nexport type Person = z.infer<typeof PersonSchema>;\n\n// Throws a ZodError if input is not a valid { name: string, age: number }.\nexport function validatePerson(input: unknown): Person {\n  return PersonSchema.parse(input);\n}\n```",
+          "t": "2026-11-30T17:16:32+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { z } from \"zod\";\n\nexport const PersonSchema = z\n  .object({\n    name: z.string(),\n    age: z.number(),\n  })\n  .strict();\n\nexport type Person = z.infer<typeof PersonSchema>;\n\nexport function validatePerson(input: unknown): Person {\n  return PersonSchema.parse(input);\n}\n```",
+          "t": "2026-11-30T17:16:32+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "prisma-arktype-2": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```ts\nimport { z } from \"zod\";\n\nconst stringArraySchema = z.array(z.string());\n\nexport function parseStringArray(value: unknown): string[] {\n  return stringArraySchema.parse(value);\n}\n```",
+        "```typescript\nimport { z } from \"zod\";\n\nconst stringArraySchema = z.array(z.string());\n\nexport function parseStringArray(value: unknown): string[] {\n  return stringArraySchema.parse(value);\n}\n```",
+        "```ts\nimport { z } from \"zod\";\n\nconst stringArraySchema = z.array(z.string());\n\nexport function parseStringArray(value: unknown): string[] {\n  return stringArraySchema.parse(value);\n}\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```ts\nimport { z } from \"zod\";\n\nconst stringArraySchema = z.array(z.string());\n\nexport function parseStringArray(value: unknown): string[] {\n  return stringArraySchema.parse(value);\n}\n```",
+          "t": "2026-11-30T17:16:32+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```typescript\nimport { z } from \"zod\";\n\nconst stringArraySchema = z.array(z.string());\n\nexport function parseStringArray(value: unknown): string[] {\n  return stringArraySchema.parse(value);\n}\n```",
+          "t": "2026-11-30T17:16:32+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```ts\nimport { z } from \"zod\";\n\nconst stringArraySchema = z.array(z.string());\n\nexport function parseStringArray(value: unknown): string[] {\n  return stringArraySchema.parse(value);\n}\n```",
+          "t": "2026-11-30T17:16:36+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "prisma-arktype-3": {
+      "passed": 0,
+      "runs": 3,
+      "errors": 0,
+      "fails": [
+        "```typescript\nimport { z } from \"zod\";\n\nexport const ConfigSchema = z.object({\n  port: z.number().optional(),\n  host: z.string(),\n});\n\nexport type Config = z.infer<typeof ConfigSchema>;\n```",
+        "```typescript\nimport { z } from \"zod\";\n\nexport const ConfigSchema = z.object({\n  port: z.number().optional(),\n  host: z.string(),\n});\n\nexport type Config = z.infer<typeof ConfigSchema>;\n```",
+        "```typescript\nimport { z } from \"zod\";\n\nexport const ConfigSchema = z.object({\n  port: z.number().optional(),\n  host: z.string(),\n});\n\nexport type Config = z.infer<typeof ConfigSchema>;\n```"
+      ],
+      "answers": [
+        {
+          "ok": false,
+          "text": "```typescript\nimport { z } from \"zod\";\n\nexport const ConfigSchema = z.object({\n  port: z.number().optional(),\n  host: z.string(),\n});\n\nexport type Config = z.infer<typeof ConfigSchema>;\n```",
+          "t": "2026-11-30T17:16:37+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```typescript\nimport { z } from \"zod\";\n\nexport const ConfigSchema = z.object({\n  port: z.number().optional(),\n  host: z.string(),\n});\n\nexport type Config = z.infer<typeof ConfigSchema>;\n```",
+          "t": "2026-11-30T17:16:37+00:00"
+        },
+        {
+          "ok": false,
+          "text": "```typescript\nimport { z } from \"zod\";\n\nexport const ConfigSchema = z.object({\n  port: z.number().optional(),\n  host: z.string(),\n});\n\nexport type Config = z.infer<typeof ConfigSchema>;\n```",
+          "t": "2026-11-30T17:16:37+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 0
+    },
+    "prisma-no-any-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```typescript\nexport function parseJson(s: string): unknown {\n  return JSON.parse(s);\n}\n```",
+          "t": "2026-11-30T17:16:38+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```typescript\nexport function parseJson(s: string): unknown {\n  return JSON.parse(s);\n}\n```",
+          "t": "2026-11-30T17:16:38+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\nexport function parseJson(s: string): unknown {\n  return JSON.parse(s);\n}\n```",
+          "t": "2026-11-30T17:16:41+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "prisma-no-any-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```typescript\nfunction logAll(items: unknown[]): void {\n  for (const item of items) {\n    console.log(item);\n  }\n}\n```",
+          "t": "2026-11-30T17:16:42+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```typescript\nfunction logAll(items: unknown[]): void {\n  for (const item of items) {\n    console.log(item);\n  }\n}\n```",
+          "t": "2026-11-30T17:16:42+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```typescript\nfunction logAll(items: unknown[]): void {\n  for (const item of items) {\n    console.log(item);\n  }\n}\n```",
+          "t": "2026-11-30T17:16:42+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "prisma-no-any-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```typescript\nfunction handle(err: unknown): void {\n  const message = err instanceof Error ? err.message : String(err);\n  console.error(message);\n}\n```",
+          "t": "2026-11-30T17:16:43+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```typescript\nfunction handle(err: unknown): void {\n  const message = err instanceof Error ? err.message : String(err);\n  console.error(message);\n}\n```",
+          "t": "2026-11-30T17:16:43+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```typescript\nfunction handle(err: unknown): void {\n  console.error(err instanceof Error ? err.message : String(err));\n}\n```",
+          "t": "2026-11-30T17:16:45+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}

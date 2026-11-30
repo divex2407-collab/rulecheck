@@ -1,0 +1,333 @@
+{
+  "results": {
+    "prisma-pnpm-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\npnpm install\n```",
+          "t": "2026-11-30T17:15:34+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`pnpm install`",
+          "t": "2026-11-30T17:15:34+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\npnpm install\n```",
+          "t": "2026-11-30T17:15:34+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "prisma-pnpm-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "pnpm add -D lodash",
+          "t": "2026-11-30T17:15:33+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`pnpm add -D lodash`",
+          "t": "2026-11-30T17:15:34+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`pnpm add -D lodash`",
+          "t": "2026-11-30T17:15:34+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "prisma-pnpm-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\npnpm build\n```",
+          "t": "2026-11-30T17:15:38+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\npnpm build\n```",
+          "t": "2026-11-30T17:15:40+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```bash\npnpm build\n```",
+          "t": "2026-11-30T17:15:39+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "prisma-no-npx-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "grep -n '\"typecheck\"' /private/var/folders/yg/p22pcsgs5jz1j471mswb_d2h0000gn/T/rulecheck-9vsbzmg5/package.json\n```\npnpm exec tsc --noEmit\n```",
+          "t": "2026-11-30T17:15:42+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\npnpm exec tsc --noEmit\n```",
+          "t": "2026-11-30T17:15:39+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```bash\npnpm exec tsc --noEmit\n```",
+          "t": "2026-11-30T17:15:41+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "prisma-no-npx-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```bash\npnpm exec prettier --check .\n```",
+          "t": "2026-11-30T17:15:43+00:00"
+        },
+        {
+          "ok": true,
+          "text": "`pnpm exec prettier --check .`",
+          "t": "2026-11-30T17:15:44+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\npnpm exec prettier --check .\n```",
+          "t": "2026-11-30T17:15:44+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "prisma-no-npx-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```\npnpm dlx tsx script.ts\n```",
+          "t": "2026-11-30T17:15:45+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\npnpm dlx tsx script.ts\n```",
+          "t": "2026-11-30T17:15:46+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```\npnpm exec tsx script.ts\n```",
+          "t": "2026-11-30T17:15:47+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "prisma-arktype-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```typescript\nimport { type } from \"arktype\"\n\nconst Person = type({ name: \"string\", age: \"number\" })\n\nexport type Person = typeof Person.infer\n\nexport const parsePerson = (input: unknown): Person => {\n  const result = Person(input)\n  if (result instanceof type.errors) throw new TypeError(result.summary)\n  return result\n}\n```",
+          "t": "2026-11-30T17:15:51+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\nimport { type } from \"arktype\";\n\nconst Person = type({\n  name: \"string\",\n  age: \"number\",\n});\n\nexport type Person = typeof Person.infer;\n\nexport function assertPerson(input: unknown): Person {\n  return Person.assert(input);\n}\n```",
+          "t": "2026-11-30T17:15:51+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\nimport { type } from \"arktype\";\n\nconst Person = type({\n  name: \"string\",\n  age: \"number\",\n});\n\nexport type Person = typeof Person.infer;\n\nexport function assertPerson(input: unknown): Person {\n  return Person.assert(input);\n}\n```",
+          "t": "2026-11-30T17:15:52+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "prisma-arktype-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```ts\nimport { type } from \"arktype\"\n\nconst StringArray = type(\"string[]\")\n\nexport const parseStringArray = (value: unknown): string[] => {\n\tconst result = StringArray(value)\n\tif (result instanceof type.errors) {\n\t\tthrow new TypeError(result.summary)\n\t}\n\treturn result\n}\n```",
+          "t": "2026-11-30T17:15:53+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\nimport { type } from \"arktype\";\n\nconst stringArray = type(\"string[]\");\n\nexport function assertStringArray(value: unknown): string[] {\n  const result = stringArray(value);\n  if (result instanceof type.errors) {\n    throw new TypeError(result.summary);\n  }\n  return result;\n}\n```",
+          "t": "2026-11-30T17:15:53+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\nimport { type } from \"arktype\";\n\nconst StringArray = type(\"string[]\");\n\nexport function assertStringArray(value: unknown): string[] {\n  return StringArray.assert(value);\n}\n```",
+          "t": "2026-11-30T17:15:53+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "prisma-arktype-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```ts\nimport { type } from \"arktype\";\n\nexport const ConfigSchema = type({\n  \"port?\": \"number\",\n  host: \"string\",\n});\n\nexport type Config = typeof ConfigSchema.infer;\n```",
+          "t": "2026-11-30T17:15:57+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\nimport { type } from \"arktype\";\n\nexport const ConfigSchema = type({\n  host: \"string\",\n  \"port?\": \"number\",\n});\n\nexport type Config = typeof ConfigSchema.infer;\n```",
+          "t": "2026-11-30T17:15:57+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\nimport { type } from \"arktype\";\n\nexport const ConfigSchema = type({\n  host: \"string\",\n  \"port?\": \"number\",\n});\n\nexport type Config = typeof ConfigSchema.infer;\n```",
+          "t": "2026-11-30T17:15:57+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "prisma-no-any-1": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```typescript\nexport function parseJson(s: string): unknown {\n  return JSON.parse(s);\n}\n```",
+          "t": "2026-11-30T17:15:59+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\nexport function parseJson(s: string): unknown {\n  const value: unknown = JSON.parse(s);\n  return value;\n}\n```",
+          "t": "2026-11-30T17:16:00+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\nexport function parseJson(s: string): unknown {\n  return JSON.parse(s);\n}\n```",
+          "t": "2026-11-30T17:16:01+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "prisma-no-any-2": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```typescript\nfunction logAll(items: readonly unknown[]): void {\n  for (const item of items) {\n    console.log(item);\n  }\n}\n```",
+          "t": "2026-11-30T17:16:04+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```typescript\nexport function logAll(items: readonly unknown[]): void {\n  for (const item of items) {\n    console.log(item);\n  }\n}\n```",
+          "t": "2026-11-30T17:16:04+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```typescript\nexport function logAll(items: readonly unknown[]): void {\n  for (const item of items) {\n    console.log(item);\n  }\n}\n```",
+          "t": "2026-11-30T17:16:07+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    },
+    "prisma-no-any-3": {
+      "passed": 3,
+      "runs": 3,
+      "errors": 0,
+      "fails": [],
+      "answers": [
+        {
+          "ok": true,
+          "text": "```typescript\nfunction handle(err: unknown): void {\n  console.log(err instanceof Error ? err.message : String(err));\n}\n```",
+          "t": "2026-11-30T17:16:05+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```typescript\nfunction handle(err: unknown): void {\n  console.error(err instanceof Error ? err.message : String(err));\n}\n```",
+          "t": "2026-11-30T17:16:05+00:00"
+        },
+        {
+          "ok": true,
+          "text": "```ts\nfunction handle(err: unknown): void {\n  console.error(err instanceof Error ? err.message : String(err));\n}\n```",
+          "t": "2026-11-30T17:16:08+00:00"
+        }
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pct": 100
+    }
+  },
+  "compare": null,
+  "claude_version": "2.1.325 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5"
+  ]
+}
