@@ -14,7 +14,7 @@ The sign-off rule works. The comment rule changes nothing: Sonnet started its do
 ## Install
 
 ```
-pip install git+https://github.com/divex2407-collab/rulecheck
+pip install git+https://github.com/ericfhernandez/rulecheck
 ```
 
 Needs Python 3.8+ and a logged-in `claude` CLI.
